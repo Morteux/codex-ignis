@@ -2,6 +2,16 @@
 
 Decisions Claude took on its own while implementing tasks, pending the owner's review. When the owner confirms or changes one, move it to `PLANET_SIM_GDD.md` (as an owner decision) and remove it from here. Newest first.
 
+## T4108 — 4.6.0 questions about the Shroud, astral rifts, artifacts, subjects and modifiers (2026-11-29)
+
+New data sets of 4.6.0 (relics, artifact actions, astral rifts, patrons, accords, Shroud events, agreement presets, terms and values, specialist types and perks); the 4.6.0 bank gets about 500 questions (the templates of `q_shroud.py`, `q_relics.py` and 25 hand-written ones) and has 1366 in all.
+
+- [ ] **DLC of a relic**: the data names no DLC for relics, so it comes from the English localisation file that defines the relic's name (`ancient_relics` → Ancient Relics Story Pack, `grand_archive` → Grand Archive…, `q_relics.RELIC_DLC`); relics of other files are not asked. Rifts get Astral Planes, patrons Shadows of the Shroud, Minor Artifact actions Ancient Relics, agreements and specialisations Overlord (also the Vassal or Satellite presets, which the base game has in a simpler form), and Shroud events Utopia or Shadows of the Shroud by their file.
+- [ ] **Relic effects** are the passive modifiers that always apply (or apply to every empire that is not nomadic); activation effects and durations are not asked.
+- [ ] **Subject agreements**: only the presets of the normal and Astral Planes files, and only terms whose value is the same in every preset the player sees under that name (war variants included, AI ones not). The perks of the specialisations are not asked (their names give the specialisation away).
+- [ ] **Shroud events**: only titles used by one event and choices said by one event (12–80 characters); which event leads to which, and their effects, are not asked.
+- [ ] **Hand-written rift scenes** retell the first text of 12 rifts in our own words (es / jp need a native review), as are the plain effect names of `q_relics.RELIC_EFFECTS`, "grieta astral" / "アストラル・リフト", "acuerdo de subordinación" / "属国協定" and "patrón del Velo" / "シュラウドの後援者".
+
 ## T4107 — 4.6.0 questions about policies, edicts, decisions, traditions and ascension perks (2026-11-29)
 
 New data sets `decisions` and `resources` of 4.6.0; the 4.6.0 bank gets about 410 questions: the policy and edict templates of 4.5.4, `q_traditions.py` and 12 hand-written ones.

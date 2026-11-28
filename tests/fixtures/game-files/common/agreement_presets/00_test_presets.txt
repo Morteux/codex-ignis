@@ -1,0 +1,10 @@
+preset_test = {
+	term_data = {
+		discrete_terms = {
+			{
+				key = term_test
+				value = term_value_test
+			}
+		}
+	}
+}

@@ -1,0 +1,3 @@
+term_value_test = {
+	term = term_test
+}

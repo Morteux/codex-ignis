@@ -1,0 +1,8 @@
+namespace = test_shroud
+country_event = {
+	id = test_shroud.1
+	title = test.1.name
+	option = {
+		name = test.1.a
+	}
+}

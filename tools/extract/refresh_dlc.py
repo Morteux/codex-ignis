@@ -41,6 +41,11 @@ FIELDS = {
     "councilors": [((), ("possible",))],
     "leader_traits": [((), ("potential",))],
     "decisions": [((), ("potential", "allow"))],
+    "relics": [((), ("possible",))],
+    "artifact_actions": [((), ("potential", "allow"))],
+    "astral_rifts": [((), ("event_weight",))],
+    "patrons": [((), ("potential",))],
+    "agreement_presets": [((), ("potential",))],
 }
 
 

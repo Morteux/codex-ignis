@@ -1,0 +1,2052 @@
+{
+ "set": "relics",
+ "rulesetId": "stellaris-pc-4.6.0",
+ "gameVersion": "Corona Borealis v4.6.0 (3d1a)",
+ "sources": [
+  "common/relics"
+ ],
+ "count": 68,
+ "items": [
+  {
+   "id": "r_the_modularium",
+   "file": "common/relics/grand_archive_relics.txt",
+   "name": "The Modularium",
+   "desc": "A modular refinery system that autonomously produces valuable resources at exponential rates but requires a significant energy supply to do so.",
+   "cost": {
+    "energy": 2500
+   },
+   "activation_duration": 3600,
+   "score": 3000,
+   "passive": [],
+   "active_effect": "hidden_effect = {\n\tchange_variable = {\n\t\twhich = modularium_usage_count\n\t\tvalue = 1\n\t}\n}\ncustom_tooltip = the_modularium_active_effect_tt\ncustom_tooltip = relic_triumph_cooldown\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_the_modularium\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_the_modularium.dds",
+    "asset": "relics/r_the_modularium.png"
+   },
+   "name_file": "grand_archive"
+  },
+  {
+   "id": "r_flowmetal_alloy",
+   "file": "common/relics/grand_archive_relics.txt",
+   "name": "Flowmetal Alloy",
+   "desc": "This self-replicating material fortifies the chemical bonds of any metal it comes in contact with. Integrating flowmetal into our assembly process can greatly enhance large-scale machine production.",
+   "cost": {
+    "unity": 3000
+   },
+   "activation_duration": 3600,
+   "score": 3000,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "planet_pops_robotics_upkeep_mult": -0.3,
+      "starbase_shipyard_build_speed_mult": 0.15
+     }
+    }
+   ],
+   "active_effect": "hidden_effect = {\n\tcreate_built_robot_species = yes\n\tcapital_scope = {\n\t\tcreate_pop_group = {\n\t\t\tsize = 300\n\t\t\tspecies = last_created_species\n\t\t}\n\t}\n}\ncustom_tooltip = flowmetal_alloy_active_effect_tt\ncustom_tooltip = relic_triumph_cooldown\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_flowmetal_alloy\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_flowmetal_alloy.dds",
+    "asset": "relics/r_flowmetal_alloy.png"
+   },
+   "name_file": "grand_archive"
+  },
+  {
+   "id": "r_crystallinus_diffuser",
+   "file": "common/relics/grand_archive_relics.txt",
+   "name": "Crystallinus Diffuser",
+   "desc": "A machine capable of converting synthesized crystals into an extremely potent performance-enhancing drug. In its purest form, the resulting chemical is biologically volatile and can cause multiple organ system failure in a small percentage of its users.",
+   "cost": {
+    "unity": 3000
+   },
+   "activation_duration": 3600,
+   "score": 3000,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "planet_jobs_produces_mult": 0.05
+     }
+    },
+    {
+     "potential": "is_synthetic_empire = yes",
+     "modifier": {
+      "_text": "custom_tooltip = relic_crystallinus_diffuser_opinon"
+     }
+    }
+   ],
+   "active_effect": "if = {\n\tlimit = {\n\t\tis_synthetic_empire = yes\n\t}\n\tset_timed_country_flag = {\n\t\tflag = crystallinus_diffuser_machine_empire_triumph\n\t\tdays = 3600\n\t}\n\tcustom_tooltip = crystallinus_diffuser_machine_empire_active_effect_tt\n}\nelse = {\n\thidden_effect = {\n\t\tadd_modifier = {\n\t\t\tmodifier = crystallinus_diffuser_modifier\n\t\t\tdays = 3600\n\t\t}\n\t\tcountry_event = {\n\t\t\tid = grand_archive.5000\n\t\t\tdays = 3600\n\t\t}\n\t}\n\tcustom_tooltip = crystallinus_diffuser_active_effect_tt\n}\ncustom_tooltip = relic_triumph_cooldown\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_crystallinus_diffuser\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_crystallinus_diffuser.dds",
+    "asset": "relics/r_crystallinus_diffuser.png"
+   },
+   "name_file": "grand_archive"
+  },
+  {
+   "id": "r_everchanging_stone",
+   "file": "common/relics/grand_archive_relics.txt",
+   "name": "Ever-changing Stone",
+   "desc": "An engineered gemstone that shifts in color and chemical composition based on its surroundings. When placed next to any object, it mimics elements of its material and allows us to better understand the subject's molecular composition.",
+   "cost": {
+    "unity": 3000
+   },
+   "activation_duration": 3600,
+   "score": 3000,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "xeno_geology_specimens_produces_mult": 0.3
+     }
+    },
+    {
+     "potential": "is_catalytic_empire = no",
+     "modifier": {
+      "planet_metallurgists_minerals_upkeep_add": -1,
+      "planet_artisans_minerals_upkeep_add": -1
+     }
+    },
+    {
+     "potential": "is_catalytic_empire = yes",
+     "modifier": {
+      "planet_metallurgists_food_upkeep_add": -1,
+      "planet_artisans_food_upkeep_add": -1
+     }
+    }
+   ],
+   "active_effect": "custom_tooltip = everchanging_stone_modifier_tt\nif = {\n\tlimit = {\n\t\tany_exhibit = {\n\t\t\tis_exhibit_active = yes\n\t\t\tis_specimen_category = xeno_geology\n\t\t}\n\t}\n\tadd_modifier = {\n\t\tmodifier = everchanging_stone_modifier\n\t\tmult = value:everchanging_stone_modifier_mult\n\t\tdays = 3600\n\t}\n}\ncustom_tooltip = relic_triumph_cooldown\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_everchanging_stone\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_everchanging_stone.dds",
+    "asset": "relics/r_everchanging_stone.png"
+   },
+   "name_file": "grand_archive"
+  },
+  {
+   "id": "r_pulsestone",
+   "file": "common/relics/grand_archive_relics.txt",
+   "name": "Pulsestone",
+   "desc": "A highly radioactive stone which creates dangerous waves of magnetic force. It has the potential to revolutionize our understanding of field manipulation, but the energy it emits is almost impossible to contain.",
+   "cost": {
+    "unity": 3000
+   },
+   "activation_duration": 3600,
+   "score": 3000,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "category_field_manipulation_research_speed_mult": 0.25,
+      "category_field_manipulation_draw_chance_mult": 0.5
+     }
+    }
+   ],
+   "active_effect": "add_modifier = {\n\tmodifier = pulsestone_modifier\n\tdays = 3600\n}\ncustom_tooltip = relic_triumph_cooldown\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_pulsestone\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_pulsestone.dds",
+    "asset": "relics/r_pulsestone.png"
+   },
+   "name_file": "grand_archive"
+  },
+  {
+   "id": "r_gavel_of_the_tribunal",
+   "file": "common/relics/grand_archive_relics.txt",
+   "name": "Gavel of the Tribunal",
+   "desc": "Inscribed on the handle of this gavel are the names of an ancient triumvirate of minds which governed a now dead galaxy. Though it is far too large for any of our kind to wield, its mere presence evokes no small amount of awe.",
+   "cost": {
+    "unity": 3000
+   },
+   "activation_duration": 3600,
+   "score": 3000,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "diplo_weight_delegate_mult": 0.05
+     }
+    }
+   ],
+   "active_effect": "if = {\n\tlimit = {\n\t\tis_galactic_community_member = yes\n\t}\n\tadd_modifier = {\n\t\tmodifier = gavel_of_the_tribunal_galcom\n\t\tdays = 3600\n\t}\n}\nelse_if = {\n\tlimit = {\n\t\tis_nomadic = yes\n\t}\n\tadd_modifier = {\n\t\tmodifier = gavel_of_the_tribunal_no_galcom_nomads\n\t\tdays = 3600\n\t}\n}\nelse = {\n\tadd_modifier = {\n\t\tmodifier = gavel_of_the_tribunal_no_galcom\n\t\tdays = 3600\n\t}\n}\ncustom_tooltip = relic_triumph_cooldown\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_gavel_of_the_tribunal\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_gavel_of_the_tribunal.dds",
+    "asset": "relics/r_gavel_of_the_tribunal.png"
+   },
+   "name_file": "grand_archive"
+  },
+  {
+   "id": "r_entangled_relay",
+   "file": "common/relics/grand_archive_relics.txt",
+   "name": "Entangled Relay",
+   "desc": "This ancient object is able to connect distant information transmission networks via quantum entanglement, allowing for seamless galactic communication.",
+   "cost": {
+    "unity": 3000
+   },
+   "activation_duration": 3600,
+   "score": 3000,
+   "passive": [
+    {
+     "potential": "is_nomadic = no",
+     "modifier": {
+      "sector_max_jumps_add": 2,
+      "country_starbase_influence_cost_distance_mult": -0.5
+     }
+    },
+    {
+     "potential": "is_nomadic = yes",
+     "modifier": {
+      "country_starbase_capacity_add": 2,
+      "megastructures_waystations_cost_mult": -0.25,
+      "starbase_waystations_cost_mult": -0.25
+     }
+    }
+   ],
+   "active_effect": "if = {\n\tlimit = {\n\t\tis_nomadic = no\n\t}\n\tadd_modifier = {\n\t\tmodifier = entangled_relay_modifier\n\t\tdays = 3600\n\t}\n}\nelse = {\n\tadd_modifier = {\n\t\tmodifier = entangled_relay_nomads_modifier\n\t\tdays = 3600\n\t}\n}\ncustom_tooltip = relic_triumph_cooldown\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_entangled_relay\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_entangled_relay.dds",
+    "asset": "relics/r_entangled_relay.png"
+   },
+   "name_file": "grand_archive"
+  },
+  {
+   "id": "r_prototype_vir_core",
+   "file": "common/relics/grand_archive_relics.txt",
+   "name": "Prototype VIR Core",
+   "desc": "This isolated Artificial Intelligence is a particularly effective teacher and mentor, able to assist in almost every situation. It excels in describing complicated explanations in simple terms, laying out information clearly to allow the user to make well-informed decisions.",
+   "cost": {
+    "unity": 3000
+   },
+   "activation_duration": 3600,
+   "score": 3000,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "country_official_cap_add": 1,
+      "country_commander_cap_add": 1,
+      "country_scientist_cap_add": 1
+     }
+    }
+   ],
+   "active_effect": "add_modifier = {\n\tmodifier = prototype_vir_core_modifier\n\tdays = 3600\n}\ncustom_tooltip = relic_triumph_cooldown\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_prototype_vir_core\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_prototype_vir_core.dds",
+    "asset": "relics/r_prototype_vir_core.png"
+   },
+   "name_file": "grand_archive"
+  },
+  {
+   "id": "r_propagandosphere",
+   "file": "common/relics/grand_archive_relics.txt",
+   "name": "Propagandosphere",
+   "desc": "This holographic sphere contains an archive of propaganda films from a bygone civilization. Incredibly inventive and enthralling to watch, they could be remade in our image to inspire our troops and people.",
+   "cost": {
+    "energy": 5000
+   },
+   "activation_duration": 3600,
+   "score": 3000,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "planet_soldiers_unity_produces_add": 2,
+      "pop_government_ethic_attraction": 0.25
+     }
+    }
+   ],
+   "active_effect": "add_monthly_resource_mult = {\n\tresource = unity\n\tvalue = 48\n\tmin = 700\n\tmax = 2000000\n}\ncustom_tooltip = relic_triumph_cooldown\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_propagandosphere\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_propagandosphere.dds",
+    "asset": "relics/r_propagandosphere.png"
+   },
+   "name_file": "grand_archive"
+  },
+  {
+   "id": "r_executus_compendium",
+   "file": "common/relics/grand_archive_relics.txt",
+   "name": "Executus Compendium",
+   "desc": "These extensive records of an ancient civilization's council were preserved in a sealed capsule. Within its trillions of pages are detailed accounts of bureaucratic optimizations and innovative organizational tools. Many of these improvements could be implemented in our own government processes.",
+   "cost": {},
+   "activation_duration": 3600,
+   "score": 3000,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "councilor_skill_add": 1,
+      "council_agenda_progress_speed": 0.25
+     }
+    }
+   ],
+   "active_effect": "hidden_effect = {\n\tfinish_council_agenda = yes\n}\ncustom_tooltip = executus_compendium_triumph_tt\ncustom_tooltip = relic_triumph_cooldown\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n}",
+   "possible": "has_agenda_selected = yes\ncustom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_executus_compendium\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_executus_compendium.dds",
+    "asset": "relics/r_executus_compendium.png"
+   },
+   "name_file": "grand_archive"
+  },
+  {
+   "id": "r_the_pattern_maker",
+   "file": "common/relics/grand_archive_relics.txt",
+   "name": "The Pattern Maker",
+   "desc": "This ancient calculator has an unrivaled ability to monitor dynamic trajectories and predict how objects such as enemy ships will behave. The data patterns generated from its prediction algorithms are as deeply layered as a master architect's designs. When given sufficient power and materials, it can produce a specialized scouting vessel equipped with high-powered sensors.",
+   "cost": {
+    "unity": 3000,
+    "alloys": 750
+   },
+   "activation_duration": 3600,
+   "score": 3000,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "intel_decryption_add": 4,
+      "ship_tracking_add": 5,
+      "ship_accuracy_mult": 0.05
+     }
+    }
+   ],
+   "active_effect": "custom_tooltip = r_the_pattern_maker_effect_tt\nhidden_effect = {\n\tcreate_fleet = {\n\t\tname = \"NAME_Patternwalker\"\n\t\tsettings = {\n\t\t\tcan_upgrade = no\n\t\t\tcan_change_composition = no\n\t\t\tcan_change_leader = yes\n\t\t\tuses_naval_capacity = yes\n\t\t\tspawn_debris = no\n\t\t}\n\t\teffect = {\n\t\t\tset_owner = root\n\t\t\tif = {\n\t\t\t\tlimit = {\n\t\t\t\t\thas_first_contact_dlc = yes\n\t\t\t\t}\n\t\t\t\tcreate_ship = {\n\t\t\t\t\tname = \"NAME_Patternwalker\"\n\t\t\t\t\tdesign = \"NAME_Patternwalker_Cloak\"\n\t\t\t\t\tupgradable = no\n\t\t\t\t}\n\t\t\t}\n\t\t\telse = {\n\t\t\t\tcreate_ship = {\n\t\t\t\t\tname = \"NAME_Patternwalker\"\n\t\t\t\t\tdesign = \"NAME_Patternwalker\"\n\t\t\t\t\tupgradable = no\n\t\t\t\t}\n\t\t\t}\n\t\t\tset_location = root.capital_scope\n\t\t}\n\t}\n}\ncustom_tooltip = relic_triumph_cooldown\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_the_pattern_maker\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_the_pattern_maker.dds",
+    "asset": "relics/r_the_pattern_maker.png"
+   },
+   "name_file": "grand_archive"
+  },
+  {
+   "id": "r_vaporous_mega_orchid",
+   "file": "common/relics/grand_archive_relics.txt",
+   "name": "Vaporous Mega-Orchid",
+   "desc": "This particularly massive orchid blooms only once every 50 years. Its aroma has been shown to have an mollifying effect, temporarily blocking the mental synapses that cause aggression and distrust.",
+   "cost": {
+    "unity": 3000
+   },
+   "activation_duration": 3600,
+   "score": 3000,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "country_organic_trust_cap_add": 50,
+      "monthly_loyalty_from_organic_subjects": 1
+     }
+    }
+   ],
+   "active_effect": "custom_tooltip = r_vaporous_mega_orchid_effect_tt\nhidden_effect = {\n\tevery_playable_country = {\n\t\tlimit = {\n\t\t\tis_homicidal = no\n\t\t\tis_robot_empire = no\n\t\t\thas_communications = root\n\t\t}\n\t\tadd_opinion_modifier = {\n\t\t\tmodifier = opinion_vaporous_mega_orchid\n\t\t\twho = root\n\t\t}\n\t\tcountry_event = {\n\t\t\tid = grand_archive.5010\n\t\t\tyears = 10\n\t\t}\n\t}\n}\ncustom_tooltip = relic_triumph_cooldown\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_vaporous_mega_orchid\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_vaporous_mega_orchid.dds",
+    "asset": "relics/r_vaporous_mega_orchid.png"
+   },
+   "name_file": "grand_archive"
+  },
+  {
+   "id": "r_tiyanki_matriarch_nerve_core",
+   "file": "common/relics/grand_archive_relics.txt",
+   "name": "Tiyanki Matriarch Nerve Core",
+   "desc": "The brain matter of this ancient space whale contains centuries of evolutionary data encoded with its neurons. By decoding its network, we're able to find vulnerabilities in other super predators, as well as unlock the secrets of their survival.",
+   "cost": {
+    "unity": 3000
+   },
+   "activation_duration": 3600,
+   "score": 3000,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "ship_damage_against_boss_mult": 0.25
+     }
+    }
+   ],
+   "active_effect": "add_modifier = {\n\tmodifier = tiyanki_matriarch_nerve_core\n\tdays = 3600\n}\ncustom_tooltip = relic_triumph_cooldown\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_tiyanki_matriarch_nerve_core\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_tiyanki_matriarch_nerve_core.dds",
+    "asset": "relics/r_tiyanki_matriarch_nerve_core.png"
+   },
+   "name_file": "grand_archive"
+  },
+  {
+   "id": "r_preservation_chamber",
+   "file": "common/relics/grand_archive_relics.txt",
+   "name": "Preservation Chamber",
+   "desc": "An advanced machine that can compress space in a manner that can be restored at a later time. Its makers used it to imprison beings far too powerful to be subdued. While it can no longer accept inputs, it has many secrets left to share.",
+   "cost": {},
+   "activation_duration": 3600,
+   "score": 3000,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "country_resource_max_add": 25000,
+      "country_vivarium_max_capacity_add": 25
+     }
+    }
+   ],
+   "active_effect": "custom_tooltip = preservation_chamber_triumph_tt\nhidden_effect = {\n\trandom_list = {\n\t\t1 = {\n\t\t\tadd_to_vivarium = {\n\t\t\t\tdesign = NAME_Cutholoids\n\t\t\t\trarity = exceptional\n\t\t\t\tamount = 2\n\t\t\t}\n\t\t}\n\t\t1 = {\n\t\t\tadd_to_vivarium = {\n\t\t\t\tdesign = NAME_Voidworms_Mature\n\t\t\t\trarity = exceptional\n\t\t\t\tamount = 2\n\t\t\t}\n\t\t}\n\t\t1 = {\n\t\t\tadd_to_vivarium = {\n\t\t\t\tdesign = NAME_Large_Crystal_Entity_Blue\n\t\t\t\trarity = exceptional\n\t\t\t\tamount = 2\n\t\t\t}\n\t\t}\n\t\t1 = {\n\t\t\tadd_to_vivarium = {\n\t\t\t\tdesign = NAME_Tiyanki_Ox_Clonable\n\t\t\t\trarity = exceptional\n\t\t\t\tamount = 2\n\t\t\t}\n\t\t}\n\t\t1 = {\n\t\t\tadd_to_vivarium = {\n\t\t\t\tdesign = NAME_Large_Space_Organism_Blue\n\t\t\t\trarity = exceptional\n\t\t\t\tamount = 2\n\t\t\t}\n\t\t}\n\t}\n}\ncustom_tooltip = relic_triumph_cooldown_short\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 1800\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_preservation_chamber\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_preservation_chamber.dds",
+    "asset": "relics/r_preservation_chamber.png"
+   },
+   "name_file": "grand_archive"
+  },
+  {
+   "id": "r_celestial_resonator",
+   "file": "common/relics/grand_archive_relics.txt",
+   "name": "Celestial Resonator",
+   "desc": "A strange device that generates massive awe-inspiring light shows and increases in potency when put in proximity of specimens.",
+   "cost": {
+    "energy": 100
+   },
+   "activation_duration": 1800,
+   "score": 3000,
+   "passive": [
+    {
+     "potential": null,
+     "modifier": {
+      "_text": "custom_tooltip = celestial_resonator_tt"
+     }
+    }
+   ],
+   "active_effect": "custom_tooltip = celestial_resonator_triumph_tt\nif = {\n\tlimit = {\n\t\tany_exhibit = {\n\t\t\tis_exhibit_active = yes\n\t\t}\n\t}\n\tadd_modifier = {\n\t\tmodifier = celestial_resonator_modifier\n\t\tmult = value:celestial_resonator_value\n\t\tdays = 1800\n\t}\n}\ncustom_tooltip = relic_triumph_cooldown_short\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 1800\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_celestial_resonator\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_celestial_resonator.dds",
+    "asset": "relics/r_celestial_resonator.png"
+   },
+   "name_file": "grand_archive"
+  },
+  {
+   "id": "r_celestial_chart_0",
+   "file": "common/relics/grand_archive_relics.txt",
+   "name": "Mysterious Orbital Capsule",
+   "desc": "A peculiar capsule that has orbited our homeworld for thousands of years. We have yet to determine what information it contains.",
+   "cost": {},
+   "activation_duration": null,
+   "score": 0,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "_text": "custom_tooltip = LABEL_NA"
+     }
+    }
+   ],
+   "active_effect": "custom_tooltip = LABEL_NA",
+   "possible": "custom_tooltip = {\n\tfail_text = \"relic_cant_activate\"\n\talways = no\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_celestial_chart_0.dds",
+    "asset": "relics/r_celestial_chart_0.png"
+   },
+   "name_file": "grand_archive"
+  },
+  {
+   "id": "r_celestial_chart_1",
+   "file": "common/relics/grand_archive_relics.txt",
+   "name": "Celestial Chart",
+   "desc": "The first piece of an extensive map found inside of an ancient capsule.",
+   "cost": {},
+   "activation_duration": null,
+   "score": 50,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "science_ship_survey_speed": 0.1
+     }
+    }
+   ],
+   "active_effect": null,
+   "possible": "custom_tooltip = {\n\tfail_text = \"relic_cant_activate\"\n\talways = no\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_celestial_chart_1.dds",
+    "asset": "relics/r_celestial_chart_1.png"
+   },
+   "name_file": "grand_archive"
+  },
+  {
+   "id": "r_celestial_chart_2",
+   "file": "common/relics/grand_archive_relics.txt",
+   "name": "Celestial Chart",
+   "desc": "A partially-completed map found inside of an ancient capsule.",
+   "cost": {},
+   "activation_duration": null,
+   "score": 100,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "science_ship_survey_speed": 0.2
+     }
+    }
+   ],
+   "active_effect": null,
+   "possible": "custom_tooltip = {\n\tfail_text = \"relic_cant_activate\"\n\talways = no\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_celestial_chart_2.dds",
+    "asset": "relics/r_celestial_chart_2.png"
+   },
+   "name_file": "grand_archive"
+  },
+  {
+   "id": "r_celestial_chart_3",
+   "file": "common/relics/grand_archive_relics.txt",
+   "name": "Celestial Chart",
+   "desc": "A near-complete map found inside of an ancient capsule.",
+   "cost": {},
+   "activation_duration": null,
+   "score": 500,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "science_ship_survey_speed": 0.3
+     }
+    }
+   ],
+   "active_effect": null,
+   "possible": "custom_tooltip = {\n\tfail_text = \"relic_cant_activate\"\n\talways = no\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_celestial_chart_3.dds",
+    "asset": "relics/r_celestial_chart_3.png"
+   },
+   "name_file": "grand_archive"
+  },
+  {
+   "id": "r_celestial_chart_4",
+   "file": "common/relics/grand_archive_relics.txt",
+   "name": "Celestial Chart",
+   "desc": "An extensive star chart and databank created by the legendary pirate Captain Ness.",
+   "cost": {
+    "unity": 3000
+   },
+   "activation_duration": 1800,
+   "score": 2000,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "science_ship_survey_speed": 0.4
+     }
+    }
+   ],
+   "active_effect": "custom_tooltip = r_celestial_chart_4_effect_tt\nhidden_effect = {\n\tcountry_event = {\n\t\tid = grand_archive.5015\n\t}\n}\ncustom_tooltip = relic_triumph_cooldown_short\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 1800\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = celestial_chart_no_treasure_planet\n\tany_owned_colony = {\n\t\tis_planet_eligible_for_treasure_planet = yes\n\t\tNOT = {\n\t\t\thas_deposit = d_treasure_planet\n\t\t}\n\t}\n\tcustom_tooltip = {\n\t\tfail_text = \"requires_relic_no_cooldown\"\n\t\tNOT = {\n\t\t\thas_modifier = relic_activation_cooldown\n\t\t}\n\t}\n\tcustom_tooltip = {\n\t\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\t\tNAND = {\n\t\t\thas_country_flag = lateral_artifacting_available\n\t\t\tlast_activated_relic = r_celestial_chart_4\n\t\t}\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_celestial_chart_4.dds",
+    "asset": "relics/r_celestial_chart_4.png"
+   },
+   "name_file": "grand_archive"
+  },
+  {
+   "id": "r_mutated_voidworm_nest",
+   "file": "common/relics/grand_archive_relics.txt",
+   "name": "Mutated Voidworm Nest",
+   "desc": "A nest of mutated Voidworms evolved to reproduce without the need for parasitic infection. Some of these spawn are able to fully mature in a matter of days.",
+   "cost": {
+    "minerals": 5000
+   },
+   "activation_duration": 3600,
+   "score": 3000,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "starbase_shipyard_space_fauna_build_speed_mult": 0.25,
+      "country_vivarium_max_capacity_add": 25
+     }
+    },
+    {
+     "potential": "has_country_flag = killed_enraged_voidworms",
+     "modifier": {
+      "space_fauna_ship_damage_mult": 0.1
+     }
+    }
+   ],
+   "active_effect": "custom_tooltip = r_mutated_voidworm_nest_effect_tt\nhidden_effect = {\n\tcountry_event = {\n\t\tid = grand_archive.9900\n\t}\n}\ncustom_tooltip = relic_triumph_cooldown\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_mutated_voidworm_nest\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_mutated_voidworm_nest.dds",
+    "asset": "relics/r_mutated_voidworm_nest.png"
+   },
+   "name_file": "grand_archive"
+  },
+  {
+   "id": "r_dragon_trophy",
+   "file": "common/relics/relics.txt",
+   "name": "Ether Drake Trophy",
+   "desc": "A trophy commemorating our victory over the nefarious Ether Drake. Were it not for its immense size, it would look good mounted on a wall.",
+   "cost": {
+    "unity": 3000
+   },
+   "activation_duration": 3600,
+   "score": 1000,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "country_unity_produces_mult": 0.1
+     }
+    }
+   ],
+   "active_effect": "add_modifier = {\n\tmodifier = \"ether_drake_triumph\"\n\tdays = 3600\n}\ncustom_tooltip = relic_triumph_cooldown\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_dragon_trophy\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_dragon_trophy.dds",
+    "asset": "relics/r_dragon_trophy.png"
+   },
+   "name_file": "ancient_relics"
+  },
+  {
+   "id": "r_khans_throne",
+   "file": "common/relics/relics.txt",
+   "name": "Khan's Throne",
+   "desc": "This piece of furniture is actually the throne from which the Great Khan ruled the Horde. It was recovered from the wreckage of the Great Khan's flagship after it was destroyed.",
+   "cost": {
+    "unity": 3000
+   },
+   "activation_duration": 3600,
+   "score": 3000,
+   "passive": [
+    {
+     "potential": "is_nomadic = no",
+     "modifier": {
+      "country_claim_influence_cost_mult": -0.2
+     }
+    },
+    {
+     "potential": "is_nomadic = yes\nNOT = {\n\thas_origin = origin_heirs_of_the_khan\n}",
+     "modifier": {
+      "country_naval_cap_add": 200
+     }
+    },
+    {
+     "potential": "NOT = {\n\thas_origin = origin_heirs_of_the_khan\n}",
+     "modifier": {
+      "_text": "custom_tooltip = khans_throne_passive_effect"
+     }
+    },
+    {
+     "potential": "has_origin = origin_heirs_of_the_khan",
+     "modifier": {
+      "country_naval_cap_add": 400
+     }
+    }
+   ],
+   "active_effect": "add_modifier = {\n\tmodifier = \"drums_of_war\"\n\tdays = 3600\n}\ncustom_tooltip = relic_triumph_cooldown\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_khans_throne\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_khans_throne.dds",
+    "asset": "relics/r_khans_throne.png"
+   },
+   "name_file": "ancient_relics"
+  },
+  {
+   "id": "r_worm_scales",
+   "file": "common/relics/relics.txt",
+   "name": "Scales of the Worm",
+   "desc": "Lucent and still warm to the touch. The scales emit a low-pitched hum which cannot be explained by way of science.",
+   "cost": {
+    "unity": 3000
+   },
+   "activation_duration": 3600,
+   "score": 1000,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "country_physics_tech_research_speed": 0.05
+     }
+    }
+   ],
+   "active_effect": "add_modifier = {\n\tmodifier = \"worm_scales\"\n\tdays = 3600\n}\ncustom_tooltip = relic_triumph_cooldown\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_worm_scales\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_worm_scales.dds",
+    "asset": "relics/r_worm_scales.png"
+   },
+   "name_file": "ancient_relics"
+  },
+  {
+   "id": "r_rubricator",
+   "file": "common/relics/relics.txt",
+   "name": "The Rubricator",
+   "desc": "This tiny cube fits snugly within your palm yet holds a digital treasure of innumerable scanned alien artifacts, dating back to the youth of the universe. And it can replicate them infinitely. Never before has the unknown been so close.",
+   "cost": {
+    "unity": 3000
+   },
+   "activation_duration": 3600,
+   "score": 1000,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "weapon_archaeotech_weapon_damage_mult": 0.15
+     }
+    }
+   ],
+   "active_effect": "custom_tooltip = relic_rubricator_active\ncustom_tooltip = relic_triumph_cooldown\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n\tadd_resource = {\n\t\tminor_artifacts = 2000\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_rubricator\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_rubricator.dds",
+    "asset": "relics/r_rubricator.png"
+   },
+   "name_file": "ancient_relics"
+  },
+  {
+   "id": "r_galaxy",
+   "file": "common/relics/relics.txt",
+   "name": "Miniature Galaxy",
+   "desc": "This miniature galaxy was constructed by a civilization known only as \"Belligerent Party C,\" who then used it to escape the confines of their trapped homeworld.\\n\\nThe galaxy is contained within an impenetrable subspace field inside its tank, but the activities of its denizens can still be observed to an extent.",
+   "cost": {
+    "unity": 3000
+   },
+   "activation_duration": 3600,
+   "score": 2000,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "all_technology_research_speed": 0.05
+     }
+    }
+   ],
+   "active_effect": "custom_tooltip = relic_galaxy_active\ncustom_tooltip = relic_triumph_cooldown\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n\tcountry_event = {\n\t\tid = ancrel.7007\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_galaxy\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_galaxy.dds",
+    "asset": "relics/r_galaxy.png"
+   },
+   "name_file": "ancient_relics"
+  },
+  {
+   "id": "r_omnicodex",
+   "file": "common/relics/relics.txt",
+   "name": "The Omnicodex",
+   "desc": "Eons ago a benevolent race of Cyborgs set out to ensure the perpetuation of biological life by sampling and indexing every race in the galaxy, to ensure that any extinction event need not be permanent. While their goal of galactic salvation was eventually thwarted by foolish zealots and a disgusting Hivemind, their legacy remains.",
+   "cost": {
+    "unity": 3000
+   },
+   "activation_duration": 3600,
+   "score": 500,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "BIOLOGICAL_species_trait_points_add": 1
+     }
+    },
+    {
+     "potential": "is_robot_empire = yes",
+     "modifier": {
+      "_text": "custom_tooltip = relic_omicodex_opinon"
+     }
+    }
+   ],
+   "active_effect": "custom_tooltip = relic_omnicodex_active\ncustom_tooltip = relic_triumph_cooldown\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n\tcountry_event = {\n\t\tid = ancrel.6000\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_omnicodex\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_omnicodex.dds",
+    "asset": "relics/r_omnicodex.png"
+   },
+   "name_file": "ancient_relics"
+  },
+  {
+   "id": "r_surveyor",
+   "file": "common/relics/relics.txt",
+   "name": "The Surveyor",
+   "desc": "An incredibly powerful scanning tool that uses technology that cannot be replicated. Its origins are shrouded in mystery - it does not seem to have been built by the Mining Drones who last possessed it.",
+   "cost": {
+    "energy": 500
+   },
+   "activation_duration": 3600,
+   "score": 200,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "ship_sensor_range_add": 1
+     }
+    }
+   ],
+   "active_effect": "custom_tooltip = relic_surveyor_active\ncustom_tooltip = relic_triumph_cooldown_short\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 1800\n\t}\n\tcountry_event = {\n\t\tid = story.335\n\t}\n\trandom_list = {\n\t\t50 = {\n\t\t\tcountry_event = {\n\t\t\t\tid = story.335\n\t\t\t\tdays = 720\n\t\t\t\trandom = 360\n\t\t\t}\n\t\t}\n\t\t50 = { }\n\t}\n\trandom_list = {\n\t\t20 = {\n\t\t\tcountry_event = {\n\t\t\t\tid = story.335\n\t\t\t\tdays = 1440\n\t\t\t\trandom = 360\n\t\t\t}\n\t\t}\n\t\t80 = { }\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_surveyor\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_surveyor.dds",
+    "asset": "relics/r_surveyor.png"
+   },
+   "name_file": "ancient_relics"
+  },
+  {
+   "id": "r_galatron",
+   "file": "common/relics/relics.txt",
+   "name": "The Galatron",
+   "desc": "§LThe §EGalatron§! pulsates with indescribable power...§!",
+   "cost": {
+    "unity": 3000
+   },
+   "activation_duration": 3600,
+   "score": 20000,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "diplo_weight_mult": 1.0
+     }
+    }
+   ],
+   "active_effect": "custom_tooltip = relic_galatron_active\ncustom_tooltip = relic_triumph_cooldown\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n\tcountry_event = {\n\t\tid = cara.970\n\t}\n\tcountry_event = {\n\t\tid = action.650\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_galatron\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_galatron.dds",
+    "asset": "relics/r_galatron.png"
+   },
+   "name_file": "ancient_relics"
+  },
+  {
+   "id": "r_ancient_sword",
+   "file": "common/relics/relics.txt",
+   "name": "Blade of the Huntress",
+   "desc": "An ancient and well-preserved weapon forged out of an unknown material. It vibrates slightly with barely contained psionic power.",
+   "cost": {
+    "unity": 3000
+   },
+   "activation_duration": 3600,
+   "score": 200,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "army_morale": 0.25,
+      "planet_sensor_range_add": 2,
+      "diplo_weight_mult": 0.1
+     }
+    }
+   ],
+   "active_effect": "add_modifier = {\n\tmodifier = \"ancient_sword\"\n\tdays = 3600\n}\ncustom_tooltip = relic_triumph_cooldown\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_ancient_sword\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_ancient_sword.dds",
+    "asset": "relics/r_ancient_sword.png"
+   },
+   "name_file": "ancient_relics"
+  },
+  {
+   "id": "r_severed_head",
+   "file": "common/relics/relics.txt",
+   "name": "Head of Zarqlan",
+   "desc": "Excerpt, Symbols of Worship (102nd Edition):\\n\\nZARQLAN (zaar-klann)\\nRenowned holy figure of indeterminate species, worshiped as divine prophet by at least seven distinct galactic religions during Fourth Interregnum (32nd Cycle of Kavabh). Ultimate fate unknown, but references in historical records cease after 38th Cycle. Historicity heavily debated since at least (early) 41st Cycle; dismissed by many today as fable or legend.",
+   "cost": {
+    "unity": 3000
+   },
+   "activation_duration": 3600,
+   "score": 200,
+   "passive": [
+    {
+     "potential": "is_nomadic = no",
+     "modifier": {
+      "_text": "custom_tooltip = r_severed_head_passive"
+     }
+    },
+    {
+     "potential": "is_nomadic = yes",
+     "modifier": {
+      "_text": "custom_tooltip = r_severed_head_nomads_passive"
+     }
+    }
+   ],
+   "active_effect": "custom_tooltip = relic_summon_pilgrims\nadd_modifier = {\n\tmodifier = severed_head_modifier\n\tdays = 3600\n}\ncustom_tooltip = relic_triumph_cooldown\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n\tcountry_event = {\n\t\tid = ancrel.6131\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_severed_head\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_severed_head.dds",
+    "asset": "relics/r_severed_head.png"
+   },
+   "name_file": "ancient_relics"
+  },
+  {
+   "id": "r_odryskan_crystal",
+   "file": "common/relics/relics.txt",
+   "name": "Crystal of Odryskia",
+   "desc": "A crystal of incalculable wealth. It is said that the value of even a single shard is enough to drive mortal minds to insanity.",
+   "cost": {
+    "unity": 3000
+   },
+   "activation_duration": 3600,
+   "score": 3000,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "country_rare_crystals_produces_mult": 0.15
+     }
+    }
+   ],
+   "active_effect": "hidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n}\nadd_monthly_resource_mult = {\n\tresource = energy\n\tvalue = 60\n\tmax = 999999\n}\nif = {\n\tlimit = {\n\t\tis_gestalt = no\n\t}\n\tcustom_tooltip = r_odryskan_crystal_regular_effect\n\thidden_effect = {\n\t\trandom_owned_leader = {\n\t\t\tlimit = {\n\t\t\t\tleader_class = scientist\n\t\t\t\tNOR = {\n\t\t\t\t\thas_trait = leader_trait_maniacal\n\t\t\t\t\thas_trait = leader_trait_maniacal_2\n\t\t\t\t\thas_trait = leader_trait_maniacal_3\n\t\t\t\t}\n\t\t\t}\n\t\t\tadd_trait = {\n\t\t\t\ttrait = leader_trait_maniacal\n\t\t\t}\n\t\t}\n\t}\n}\ncustom_tooltip = relic_triumph_cooldown",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_odryskan_crystal\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_odryskan_crystal.dds",
+    "asset": "relics/r_odryskan_crystal.png"
+   },
+   "name_file": "arcsite_events"
+  },
+  {
+   "id": "r_the_rulerchip",
+   "file": "common/relics/relics.txt",
+   "name": "RulerChip",
+   "desc": "This advanced augmentation stores the experiences of its past owners, allowing rulers to accumulate knowledge over multiple generations.",
+   "cost": {
+    "unity": 3000
+   },
+   "activation_duration": 3600,
+   "score": 0,
+   "passive": [
+    {
+     "potential": "is_variable_set = num_rulerchip_admin",
+     "modifier": {
+      "planet_jobs_produces_mult": 0.05,
+      "_text": "mult = value:rulerchip_dead_leader_admin\ncustom_tooltip = \"rulerchip_intergenerational_knowledge_admin_tooltip\"\nshow_only_custom_tooltip = no"
+     }
+    },
+    {
+     "potential": "is_variable_set = num_rulerchip_military",
+     "modifier": {
+      "ship_weapon_damage": 0.05,
+      "_text": "mult = value:rulerchip_dead_leader_military\ncustom_tooltip = \"rulerchip_intergenerational_knowledge_military_tooltip\"\nshow_only_custom_tooltip = no"
+     }
+    },
+    {
+     "potential": "is_variable_set = num_rulerchip_scientific",
+     "modifier": {
+      "all_technology_research_speed": 0.05,
+      "_text": "mult = value:rulerchip_dead_leader_scientific\ncustom_tooltip = \"rulerchip_intergenerational_knowledge_science_tooltip\"\nshow_only_custom_tooltip = no"
+     }
+    }
+   ],
+   "active_effect": "add_modifier = {\n\tmodifier = \"rulerchip_intergenerational_knowledge\"\n\tdays = 3600\n}\ncustom_tooltip = relic_triumph_cooldown\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_the_rulerchip\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_the_rulerchip.dds",
+    "asset": "relics/r_the_rulerchip.png"
+   },
+   "name_file": "machine_age_situations_1"
+  },
+  {
+   "id": "r_voidspawn_myocardium",
+   "file": "common/relics/relics.txt",
+   "name": "Voidspawn Myocardium",
+   "desc": "The undying heart of an almost invincible monster. Its unholy rhythm repels our blows, and drives us into a frenzy of mindless aggression.",
+   "cost": {
+    "unity": 3000
+   },
+   "activation_duration": 3600,
+   "score": 1000,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "ship_fire_rate_mult": 0.1,
+      "ship_damage_reduction_mult": 0.05
+     }
+    }
+   ],
+   "active_effect": "if = {\n\tlimit = {\n\t\tany_owned_ship = {\n\t\t\tis_ship_size = behemoth_04\n\t\t}\n\t}\n\tcustom_tooltip = eat_the_voidspawn\n\thidden_effect = {\n\t\tremove_relic = r_voidspawn_myocardium\n\t}\n\trandom_owned_ship = {\n\t\tlimit = {\n\t\t\tis_ship_size = behemoth_04\n\t\t}\n\t\tadd_modifier = {\n\t\t\tmodifier = voidspawn_devourer\n\t\t\tdays = -1\n\t\t}\n\t}\n}\nelse = {\n\tadd_modifier = {\n\t\tmodifier = \"voidslayers\"\n\t\tdays = 3600\n\t}\n\tcustom_tooltip = relic_triumph_cooldown\n\thidden_effect = {\n\t\tadd_modifier = {\n\t\t\tmodifier = \"relic_activation_cooldown\"\n\t\t\tdays = 3600\n\t\t}\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_worm_scales\n\t}\n}",
+   "dlc": [],
+   "icon": null,
+   "name_file": "biogenesis"
+  },
+  {
+   "id": "r_prethoryn_queen",
+   "file": "common/relics/relics.txt",
+   "name": "Prethoryn Brood-Queen",
+   "desc": "This captured Prethoryn Brood-Queen has been pacified through the use of neural transmitters. It can be used to breed a sizeable Prethoryn fleet.",
+   "cost": {
+    "food": 10000
+   },
+   "activation_duration": 3600,
+   "score": 5000,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "country_society_tech_research_speed": 0.5
+     }
+    },
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "weapon_swarm_weapon_fire_rate_mult": 0.05,
+      "_text": "mult = brood_usage"
+     }
+    }
+   ],
+   "active_effect": "custom_tooltip = relic_queen_spawn\ncustom_tooltip = relic_triumph_cooldown\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n\tcountry_event = {\n\t\tid = crisis.250\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_prethoryn_queen\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_prethoryn_queen.dds",
+    "asset": "relics/r_prethoryn_queen.png"
+   },
+   "name_file": "ancient_relics"
+  },
+  {
+   "id": "r_unbidden_warlock",
+   "file": "common/relics/relics.txt",
+   "name": "Extradimensional Warlock",
+   "desc": "The psionic energies of this captured extradimensional maintained the dimensional portal between their realm and our own, before the portal was destroyed.\\n\\nNow our prisoner, the creature has been compelled to use its power to increase the sublight speed of our ships as well as the range of our jump drives.",
+   "cost": {
+    "unity": 3000
+   },
+   "activation_duration": 3600,
+   "score": 5000,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "ship_speed_mult": 0.3,
+      "ship_weapon_range_mult": 0.3
+     }
+    }
+   ],
+   "active_effect": "add_modifier = {\n\tmodifier = \"unbidden_ritual\"\n\tdays = 3600\n}\ncustom_tooltip = relic_triumph_cooldown\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_unbidden_warlock\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_unbidden_warlock.dds",
+    "asset": "relics/r_unbidden_warlock.png"
+   },
+   "name_file": "ancient_relics"
+  },
+  {
+   "id": "r_contingency_core",
+   "file": "common/relics/relics.txt",
+   "name": "Isolated Contingency Core",
+   "desc": "An isolated Contingency Mainframe Core that was salvaged from the wreckage of their last Machine World. It can greatly speed up the process of building robots and megastructures.",
+   "cost": {
+    "unity": 3000
+   },
+   "activation_duration": 3600,
+   "score": 5000,
+   "passive": [
+    {
+     "potential": "is_hive_empire = no",
+     "modifier": {
+      "planet_pop_assembly_mult": 1.0,
+      "_text": "show_only_custom_tooltip = no\ncustom_tooltip = relic_contingecy_core"
+     }
+    },
+    {
+     "potential": "is_hive_empire = yes",
+     "modifier": {
+      "country_engineering_research_produces_mult": 1.5,
+      "_text": "show_only_custom_tooltip = no\ncustom_tooltip = relic_contingecy_core"
+     }
+    }
+   ],
+   "active_effect": "add_modifier = {\n\tmodifier = \"contingency_calculation\"\n\tdays = 3600\n}\ncustom_tooltip = relic_triumph_cooldown\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_contingency_core\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_contingency_core.dds",
+    "asset": "relics/r_contingency_core.png"
+   },
+   "name_file": "ancient_relics"
+  },
+  {
+   "id": "r_cetanas_heart",
+   "file": "common/relics/relics.txt",
+   "name": "Cetana's Heart",
+   "desc": "Once embedded in the body of Cetana, the Synthetic Queen, this digital storage matrix houses countless minds that have been freed from their suffering.",
+   "cost": {
+    "unity": 3000,
+    "nanites": 500
+   },
+   "activation_duration": 3600,
+   "score": 5000,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "planetary_ascension_cost_mult": -0.5
+     }
+    }
+   ],
+   "active_effect": "if = {\n\tlimit = {\n\t\tis_hive_empire = no\n\t}\n\tcustom_tooltip = relic_cetanas_heart_active\n}\nelse_if = {\n\tlimit = {\n\t\tis_hive_empire = yes\n\t}\n\tadd_modifier = {\n\t\tmodifier = \"cetanas_heart_hive_modifier\"\n\t\tdays = 3600\n\t}\n}\ncustom_tooltip = relic_triumph_cooldown\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n\tcountry_event = {\n\t\tid = crisis.10015\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_cetanas_heart\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_cetanas_heart.dds",
+    "asset": "relics/r_cetanas_heart.png"
+   },
+   "name_file": "machine_age"
+  },
+  {
+   "id": "r_zro_crystal",
+   "file": "common/relics/relics.txt",
+   "name": "Psionic Archive",
+   "desc": "A Zro psionic crystal archive, containing the essence of §YJa'Baxti§!. From time to time it can be consulted for guidance.",
+   "cost": {
+    "unity": 3000
+   },
+   "activation_duration": 3600,
+   "score": 1000,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "shroud_delve_cooldown": -0.5,
+      "_text": "custom_tooltip = relic_zro_crystal_passive"
+     }
+    }
+   ],
+   "active_effect": "custom_tooltip = relic_zro_crystal_active\ncustom_tooltip = relic_triumph_cooldown\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n\tcountry_event = {\n\t\tid = ancrel.7006\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_zro_crystal\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_zro_crystal.dds",
+    "asset": "relics/r_zro_crystal.png"
+   },
+   "name_file": "ancient_relics"
+  },
+  {
+   "id": "r_the_last_baol",
+   "file": "common/relics/relics.txt",
+   "name": "The Last Baol",
+   "desc": "Preserved in stasis, the body of the last known Baol specimen serves as a silent memorial to the fate of the species, who, afflicted with the tragedy of genocide, ultimately retreated from sentience.",
+   "cost": {
+    "unity": 3000
+   },
+   "activation_duration": 3600,
+   "score": 1000,
+   "passive": [
+    {
+     "potential": "is_machine_empire = no\nis_wilderness_empire = no",
+     "modifier": {
+      "logistic_growth_mult": 0.1
+     }
+    },
+    {
+     "potential": "OR = {\n\tis_machine_empire = yes\n\tis_wilderness_empire = yes\n}",
+     "modifier": {
+      "logistic_growth_mult": 0.1,
+      "country_society_research_produces_mult": 0.1
+     }
+    }
+   ],
+   "active_effect": "custom_tooltip = relic_last_baol_active_tooltip\ncustom_tooltip = relic_triumph_cooldown\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n\tset_country_flag = not_activated_baol\n\tset_timed_country_flag = {\n\t\tflag = relic_last_baol_activated\n\t\tdays = 3600\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_the_last_baol\n\t}\n}",
+   "dlc": [],
+   "icon": null,
+   "name_file": "ancient_relics_events"
+  },
+  {
+   "id": "r_the_defragmentor",
+   "file": "common/relics/relics.txt",
+   "name": "The Defragmentor",
+   "desc": "An ancient computer chip straight from the C.A.R.E Interactive Interface mainframe. It contains a number of remarkably clever algorithms, which can be used to maximize energy generation.",
+   "cost": {
+    "unity": 3000
+   },
+   "activation_duration": 3600,
+   "score": 1000,
+   "passive": [
+    {
+     "potential": "is_machine_empire = no",
+     "modifier": {
+      "planet_pops_robotics_upkeep_mult": -0.1,
+      "planet_buildings_energy_upkeep_mult": -0.1,
+      "planet_districts_energy_upkeep_mult": -0.1,
+      "planet_jobs_energy_upkeep_mult": -0.1
+     }
+    },
+    {
+     "potential": "is_machine_empire = yes",
+     "modifier": {
+      "planet_pops_robotics_upkeep_mult": -0.1,
+      "pop_housing_usage_mult": -0.1,
+      "planet_buildings_energy_upkeep_mult": -0.1,
+      "planet_districts_energy_upkeep_mult": -0.1,
+      "planet_jobs_energy_upkeep_mult": -0.1
+     }
+    }
+   ],
+   "active_effect": "add_modifier = {\n\tmodifier = \"relic_defragmentor\"\n\tdays = 3600\n}\ncustom_tooltip = relic_triumph_cooldown\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_the_defragmentor\n\t}\n}",
+   "dlc": [],
+   "icon": null,
+   "name_file": "ancient_relics_events"
+  },
+  {
+   "id": "r_reality_perforator",
+   "file": "common/relics/relics.txt",
+   "name": "Vultaum Reality Perforator",
+   "desc": "A dense and incredibly heavy orb composed of an unknown material. The Vultaum claimed this device was capable of briefly destabilizing the simulated reality they believed themselves trapped inside, offering a glimpse of the real world.\\n\\nWhether true or not, when activated the orb makes it possible to manipulate minor aspects of reality in a localized bubble. This effect lasts only for a short while, as the universe seems to quickly right itself again, but if timed right it would give our fleets a decisive advantage.",
+   "cost": {
+    "unity": 3000
+   },
+   "activation_duration": 3600,
+   "score": 5000,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "pop_amenities_usage_mult": -0.1
+     }
+    }
+   ],
+   "active_effect": "custom_tooltip = relic_reality_perforated\ncustom_tooltip = relic_triumph_cooldown\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n\tcountry_event = {\n\t\tid = precursor.105\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_reality_perforator\n\t}\n}",
+   "dlc": [],
+   "icon": null,
+   "name_file": "ancient_relics"
+  },
+  {
+   "id": "r_pox_sample",
+   "file": "common/relics/relics.txt",
+   "name": "Javorian Pox Sample",
+   "desc": "A sample of the dreaded Javorian Pox that wiped out the Irassian species. Although harmless to most other life forms, the virus that causes the disease has many unique genetic properties, some of which can actually prolong life in most organics.\\n\\nThe virus could also be used to create a new strain of the Javorian Pox that can infect non-Irassians. Although not as virulent or lethal as the original disease was to the Irassians, it would still make a potent biological weapon.",
+   "cost": {
+    "unity": 3000
+   },
+   "activation_duration": 3600,
+   "score": 5000,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "leader_lifespan_add": 20,
+      "_text": "show_only_custom_tooltip = no\ncustom_tooltip = relic_javorian_pox"
+     }
+    }
+   ],
+   "active_effect": "add_modifier = {\n\tmodifier = \"javorian_pox\"\n\tdays = 3600\n}\ncustom_tooltip = relic_triumph_cooldown\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_pox_sample\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_pox_sample.dds",
+    "asset": "relics/r_pox_sample.png"
+   },
+   "name_file": "ancient_relics"
+  },
+  {
+   "id": "r_cryo_core",
+   "file": "common/relics/relics.txt",
+   "name": "Yuht Cryo Core",
+   "desc": "As the Yuht never discovered the existence of hyperspace, they depended on their long lifespans and cryogenic technology to travel between the stars. This prototype cryo core was created by Yuht scientists shortly before their empire fell to the Jabbardeeni.\\n\\nThe cryo field generated by this core is well beyond our current levels of technology. ",
+   "cost": {
+    "unity": 3000
+   },
+   "activation_duration": 3600,
+   "score": 5000,
+   "passive": [
+    {
+     "potential": "is_wilderness_empire = no\nis_nomadic = no",
+     "modifier": {
+      "planet_colony_development_speed_mult": 2,
+      "weapon_type_energy_weapon_fire_rate_mult": 0.2
+     }
+    },
+    {
+     "potential": "is_wilderness_empire = yes\nis_nomadic = no",
+     "modifier": {
+      "weapon_type_energy_weapon_fire_rate_mult": 0.2,
+      "_text": "custom_tooltip = tr_expansion_colonization_fever_wilderness_desc\nshow_only_custom_tooltip = no"
+     }
+    },
+    {
+     "potential": "is_nomadic = yes",
+     "modifier": {
+      "megastructure_build_speed_mult": 0.5,
+      "weapon_type_energy_weapon_fire_rate_mult": 0.2
+     }
+    }
+   ],
+   "active_effect": "add_modifier = {\n\tmodifier = \"yuht_cryo_core\"\n\tdays = 3600\n}\ncustom_tooltip = relic_triumph_cooldown\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_cryo_core\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_cryo_core.dds",
+    "asset": "relics/r_cryo_core.png"
+   },
+   "name_file": "ancient_relics"
+  },
+  {
+   "id": "r_war_forge",
+   "file": "common/relics/relics.txt",
+   "name": "Cybrex War Forge",
+   "desc": "A relatively small and portable war forge, the last of its kind in the universe. It is a relic from the time when the Cybrex made war upon the galaxy, before their \"Adjustment\" made them change their ways.\\n\\nThe forge's ability to produce warships has been permanently disabled by the Cybrex, but still has the capacity to convert massive amounts of minerals into alloys.",
+   "cost": {
+    "unity": 3000,
+    "minerals": 2000
+   },
+   "activation_duration": 3600,
+   "score": 5000,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "_text": "custom_tooltip = relic_cybrex_passive"
+     }
+    }
+   ],
+   "active_effect": "add_resource = {\n\talloys = 1000\n\tmult = cybrex_count\n}\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 900\n\t}\n}\ncustom_tooltip = \"relic_triumph_cooldown_veryshort\"\nhidden_effect = {\n\tif = {\n\t\tlimit = {\n\t\t\tcheck_variable = {\n\t\t\t\twhich = cybrex_count\n\t\t\t\tvalue <= 19\n\t\t\t}\n\t\t}\n\t\tchange_variable = {\n\t\t\twhich = cybrex_count\n\t\t\tvalue = 1\n\t\t}\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_war_forge\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_war_forge.dds",
+    "asset": "relics/r_war_forge.png"
+   },
+   "name_file": "ancient_relics"
+  },
+  {
+   "id": "r_vacuum_flower",
+   "file": "common/relics/relics.txt",
+   "name": "Vacuum Flower",
+   "desc": "The Kaleidoscope's bloom is a fragile florescence of ever-shifting petals, possessing the ability to manipulate, absorb, and reflect light waves.",
+   "cost": {
+    "unity": 3000
+   },
+   "activation_duration": 3600,
+   "score": 1000,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "country_energy_produces_mult": 0.1
+     }
+    }
+   ],
+   "active_effect": "capital_scope.solar_system = {\n\tswitch = {\n\t\ttrigger = is_star_class\n\t\tsc_b = {\n\t\t\troot.owner = {\n\t\t\t\tadd_modifier = {\n\t\t\t\t\tmodifier = \"relic_vacuum_flower_B\"\n\t\t\t\t\tdays = 3600\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tsc_a = {\n\t\t\troot.owner = {\n\t\t\t\tadd_modifier = {\n\t\t\t\t\tmodifier = \"relic_vacuum_flower_A\"\n\t\t\t\t\tdays = 3600\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tsc_f = {\n\t\t\troot.owner = {\n\t\t\t\tadd_modifier = {\n\t\t\t\t\tmodifier = \"relic_vacuum_flower_F\"\n\t\t\t\t\tdays = 3600\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tsc_g = {\n\t\t\troot.owner = {\n\t\t\t\tadd_modifier = {\n\t\t\t\t\tmodifier = \"relic_vacuum_flower_G\"\n\t\t\t\t\tdays = 3600\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tsc_k = {\n\t\t\troot.owner = {\n\t\t\t\tadd_modifier = {\n\t\t\t\t\tmodifier = \"relic_vacuum_flower_K\"\n\t\t\t\t\tdays = 3600\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tsc_m = {\n\t\t\troot.owner = {\n\t\t\t\tadd_modifier = {\n\t\t\t\t\tmodifier = \"relic_vacuum_flower_M\"\n\t\t\t\t\tdays = 3600\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tsc_m_giant = {\n\t\t\troot.owner = {\n\t\t\t\tadd_modifier = {\n\t\t\t\t\tmodifier = \"relic_vacuum_flower_M_giant\"\n\t\t\t\t\tdays = 3600\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tsc_t = {\n\t\t\troot.owner = {\n\t\t\t\tadd_modifier = {\n\t\t\t\t\tmodifier = \"relic_vacuum_flower_T_dwarf\"\n\t\t\t\t\tdays = 3600\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tsc_black_hole = {\n\t\t\troot.owner = {\n\t\t\t\tadd_modifier = {\n\t\t\t\t\tmodifier = \"relic_vacuum_flower_black_hole\"\n\t\t\t\t\tdays = 3600\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tsc_neutron_star = {\n\t\t\troot.owner = {\n\t\t\t\tadd_modifier = {\n\t\t\t\t\tmodifier = \"relic_vacuum_flower_neutron\"\n\t\t\t\t\tdays = 3600\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tsc_pulsar = {\n\t\t\troot.owner = {\n\t\t\t\tadd_modifier = {\n\t\t\t\t\tmodifier = \"relic_vacuum_flower_pulsar\"\n\t\t\t\t\tdays = 3600\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tsc_binary_1 = {\n\t\t\troot.owner = {\n\t\t\t\tadd_modifier = {\n\t\t\t\t\tmodifier = \"relic_vacuum_flower_A\"\n\t\t\t\t\tdays = 3600\n\t\t\t\t}\n\t\t\t\tadd_modifier = {\n\t\t\t\t\tmodifier = \"relic_vacuum_flower_pulsar\"\n\t\t\t\t\tdays = 3600\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tsc_binary_2 = {\n\t\t\troot.owner = {\n\t\t\t\tadd_modifier = {\n\t\t\t\t\tmodifier = \"relic_vacuum_flower_B\"\n\t\t\t\t\tdays = 3600\n\t\t\t\t}\n\t\t\t\tadd_modifier = {\n\t\t\t\t\tmodifier = \"relic_vacuum_flower_neutron\"\n\t\t\t\t\tdays = 3600\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tsc_binary_3 = {\n\t\t\troot.owner = {\n\t\t\t\tadd_modifier = {\n\t\t\t\t\tmodifier = \"relic_vacuum_flower_M_giant\"\n\t\t\t\t\tdays = 3600\n\t\t\t\t}\n\t\t\t\tadd_modifier = {\n\t\t\t\t\tmodifier = \"relic_vacuum_flower_B\"\n\t\t\t\t\tdays = 3600\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tsc_binary_4 = {\n\t\t\troot.owner = {\n\t\t\t\tadd_modifier = {\n\t\t\t\t\tmodifier = \"relic_vacuum_flower_M_giant\"\n\t\t\t\t\tdays = 3600\n\t\t\t\t}\n\t\t\t\tadd_modifier = {\n\t\t\t\t\tmodifier = \"relic_vacuum_flower_F\"\n\t\t\t\t\tdays = 3600\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tsc_binary_5 = {\n\t\t\troot.owner = {\n\t\t\t\tadd_modifier = {\n\t\t\t\t\tmodifier = \"relic_vacuum_flower_B\"\n\t\t\t\t\tdays = 3600\n\t\t\t\t}\n\t\t\t\tadd_modifier = {\n\t\t\t\t\tmodifier = \"relic_vacuum_flower_B\"\n\t\t\t\t\tdays = 3600\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tsc_binary_6 = {\n\t\t\troot.owner = {\n\t\t\t\tadd_modifier = {\n\t\t\t\t\tmodifier = \"relic_vacuum_flower_M\"\n\t\t\t\t\tdays = 3600\n\t\t\t\t}\n\t\t\t\tadd_modifier = {\n\t\t\t\t\tmodifier = \"relic_vacuum_flower_G\"\n\t\t\t\t\tdays = 3600\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tsc_binary_7 = {\n\t\t\troot.owner = {\n\t\t\t\tadd_modifier = {\n\t\t\t\t\tmodifier = \"relic_vacuum_flower_K\"\n\t\t\t\t\tdays = 3600\n\t\t\t\t}\n\t\t\t\tadd_modifier = {\n\t\t\t\t\tmodifier = \"relic_vacuum_flower_F\"\n\t\t\t\t\tdays = 3600\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tsc_binary_8 = {\n\t\t\troot.owner = {\n\t\t\t\tadd_modifier = {\n\t\t\t\t\tmodifier = \"relic_vacuum_flower_G\"\n\t\t\t\t\tdays = 3600\n\t\t\t\t}\n\t\t\t\tadd_modifier = {\n\t\t\t\t\tmodifier = \"relic_vacuum_flower_F\"\n\t\t\t\t\tdays = 3600\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tsc_binary_9 = {\n\t\t\troot.owner = {\n\t\t\t\tadd_modifier = {\n\t\t\t\t\tmodifier = \"relic_vacuum_flower_A\"\n\t\t\t\t\tdays = 3600\n\t\t\t\t}\n\t\t\t\tadd_modifier = {\n\t\t\t\t\tmodifier = \"relic_vacuum_flower_F\"\n\t\t\t\t\tdays = 3600\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tsc_binary_10 = {\n\t\t\troot.owner = {\n\t\t\t\tadd_modifier = {\n\t\t\t\t\tmodifier = \"relic_vacuum_flower_A\"\n\t\t\t\t\tdays = 3600\n\t\t\t\t}\n\t\t\t\tadd_modifier = {\n\t\t\t\t\tmodifier = \"relic_vacuum_flower_T_dwarf\"\n\t\t\t\t\tdays = 3600\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tsc_trinary_1 = {\n\t\t\troot.owner = {\n\t\t\t\tadd_modifier = {\n\t\t\t\t\tmodifier = \"relic_vacuum_flower_G\"\n\t\t\t\t\tdays = 3600\n\t\t\t\t}\n\t\t\t\tadd_modifier = {\n\t\t\t\t\tmodifier = \"relic_vacuum_flower_M\"\n\t\t\t\t\tdays = 3600\n\t\t\t\t}\n\t\t\t\tadd_modifier = {\n\t\t\t\t\tmodifier = \"relic_vacuum_flower_K\"\n\t\t\t\t\tdays = 3600\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tsc_trinary_2 = {\n\t\t\troot.owner = {\n\t\t\t\tadd_modifier = {\n\t\t\t\t\tmodifier = \"relic_vacuum_flower_B\"\n\t\t\t\t\tdays = 3600\n\t\t\t\t}\n\t\t\t\tadd_modifier = {\n\t\t\t\t\tmodifier = \"relic_vacuum_flower_A\"\n\t\t\t\t\tdays = 3600\n\t\t\t\t}\n\t\t\t\tadd_modifier = {\n\t\t\t\t\tmodifier = \"relic_vacuum_flower_F\"\n\t\t\t\t\tdays = 3600\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tsc_trinary_3 = {\n\t\t\troot.owner = {\n\t\t\t\tadd_modifier = {\n\t\t\t\t\tmodifier = \"relic_vacuum_flower_K\"\n\t\t\t\t\tdays = 3600\n\t\t\t\t}\n\t\t\t\tadd_modifier = {\n\t\t\t\t\tmodifier = \"relic_vacuum_flower_F\"\n\t\t\t\t\tdays = 3600\n\t\t\t\t}\n\t\t\t\tadd_modifier = {\n\t\t\t\t\tmodifier = \"relic_vacuum_flower_G\"\n\t\t\t\t\tdays = 3600\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tsc_trinary_4 = {\n\t\t\troot.owner = {\n\t\t\t\tadd_modifier = {\n\t\t\t\t\tmodifier = \"relic_vacuum_flower_B\"\n\t\t\t\t\tdays = 3600\n\t\t\t\t}\n\t\t\t\tadd_modifier = {\n\t\t\t\t\tmodifier = \"relic_vacuum_flower_K\"\n\t\t\t\t\tdays = 3600\n\t\t\t\t}\n\t\t\t\tadd_modifier = {\n\t\t\t\t\tmodifier = \"relic_vacuum_flower_T_dwarf\"\n\t\t\t\t\tdays = 3600\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tsc_quaternary_1 = {\n\t\t\troot.owner = {\n\t\t\t\tadd_modifier = {\n\t\t\t\t\tmodifier = \"relic_vacuum_flower_F\"\n\t\t\t\t\tdays = 3600\n\t\t\t\t\tmultiplier = 3\n\t\t\t\t}\n\t\t\t\tadd_modifier = {\n\t\t\t\t\tmodifier = \"relic_vacuum_flower_G\"\n\t\t\t\t\tdays = 3600\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tsc_toxoid_star = {\n\t\t\troot.owner = {\n\t\t\t\tadd_modifier = {\n\t\t\t\t\tmodifier = \"relic_vacuum_flower_lightbringer\"\n\t\t\t\t\tdays = 3600\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tsc_rift_star = {\n\t\t\troot.owner = {\n\t\t\t\tadd_modifier = {\n\t\t\t\t\tmodifier = \"relic_vacuum_flower_rift_star\"\n\t\t\t\t\tdays = 3600\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\tif = {\n\t\tlimit = {\n\t\t\thas_star_flag = gh_crisis_star\n\t\t}\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\towner = {\n\t\t\t\t\thas_ascension_perk = ap_galactic_hyperthermia\n\t\t\t\t}\n\t\t\t}\n\t\t\towner = {\n\t\t\t\tadd_modifier = {\n\t\t\t\t\tmodifier = \"relic_vacuum_flower_crisis_empire_star\"\n\t\t\t\t\tdays = 3600\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\telse = {\n\t\t\towner = {\n\t\t\t\tadd_modifier = {\n\t\t\t\t\tmodifier = \"relic_vacuum_flower_crisis_star\"\n\t\t\t\t\tdays = 3600\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n}\ncustom_tooltip = relic_vacuum_flower_active\ncustom_tooltip = relic_triumph_cooldown\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_vacuum_flower\n\t}\n}",
+   "dlc": [],
+   "icon": null,
+   "name_file": "situations"
+  },
+  {
+   "id": "r_toxic_god",
+   "file": "common/relics/relics.txt",
+   "name": "Maw of the Toxic Entity",
+   "desc": "Some believed the entity this great maw was salvaged from held divine power. A God no more, the creature lies slain, this trophy the only monument to mark its passing.",
+   "cost": {
+    "unity": 3000
+   },
+   "activation_duration": 3600,
+   "score": 3000,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "weapon_type_strike_craft_weapon_damage_mult": 0.15
+     }
+    },
+    {
+     "potential": "has_origin = origin_toxic_knights\nis_nomadic = yes",
+     "modifier": {
+      "_text": "custom_tooltip = arkship_knights_detox_unlock_tt"
+     }
+    }
+   ],
+   "active_effect": "hidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n}\nif = {\n\tlimit = {\n\t\tNOT = {\n\t\t\thas_origin = origin_toxic_knights\n\t\t}\n\t}\n\tadd_monthly_resource_mult = {\n\t\tresource = exotic_gases\n\t\tvalue = 60\n\t\tmin = 1000\n\t}\n}\nelse = {\n\tcustom_tooltip = r_toxic_god_knights_effect\n\thidden_effect = {\n\t\tchange_variable = {\n\t\t\twhich = toxic_castles_available\n\t\t\tvalue = 1\n\t\t}\n\t}\n}\ncustom_tooltip = relic_triumph_cooldown",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_toxic_god\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_toxic_god.dds",
+    "asset": "relics/r_toxic_god.png"
+   },
+   "name_file": "toxoids"
+  },
+  {
+   "id": "r_wormhole_key_fragment_1",
+   "file": "common/relics/relics.txt",
+   "name": "Relic Fragment (1/4)",
+   "desc": "Found inside Exakeides's cryostasis capsule, little is known about this mysterious relic.",
+   "cost": {},
+   "activation_duration": null,
+   "score": null,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "country_physics_tech_research_speed": 0.05
+     }
+    }
+   ],
+   "active_effect": null,
+   "possible": "custom_tooltip = {\n\tfail_text = \"relic_cant_activate\"\n\talways = no\n}",
+   "dlc": [],
+   "icon": null,
+   "name_file": "paragon_1"
+  },
+  {
+   "id": "r_wormhole_key_fragment_2",
+   "file": "common/relics/relics.txt",
+   "name": "Relic Fragments (2/4)",
+   "desc": "Not much is known about these relic fragments, neither their composition, nor their purpose.",
+   "cost": {},
+   "activation_duration": null,
+   "score": null,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "country_physics_tech_research_speed": 0.1
+     }
+    }
+   ],
+   "active_effect": null,
+   "possible": "custom_tooltip = {\n\tfail_text = \"relic_cant_activate\"\n\talways = no\n}",
+   "dlc": [],
+   "icon": null,
+   "name_file": "paragon_1"
+  },
+  {
+   "id": "r_wormhole_key_fragment_3",
+   "file": "common/relics/relics.txt",
+   "name": "Relic Fragments (3/4)",
+   "desc": "Not much is known about these relic fragments, neither their composition, nor their purpose.",
+   "cost": {},
+   "activation_duration": null,
+   "score": null,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "country_physics_tech_research_speed": 0.15
+     }
+    }
+   ],
+   "active_effect": null,
+   "possible": "custom_tooltip = {\n\tfail_text = \"relic_cant_activate\"\n\talways = no\n}",
+   "dlc": [],
+   "icon": null,
+   "name_file": "paragon_1"
+  },
+  {
+   "id": "r_wormhole_key_fragment_4",
+   "file": "common/relics/relics.txt",
+   "name": "Restored Relic",
+   "desc": "The seams of the fragments have disappeared, restoring this Relic to full capacity. Still not much is known about its composition or mechanics.",
+   "cost": {},
+   "activation_duration": null,
+   "score": null,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "country_physics_tech_research_speed": 0.15
+     }
+    }
+   ],
+   "active_effect": null,
+   "possible": "custom_tooltip = {\n\tfail_text = \"relic_cant_activate\"\n\talways = no\n}",
+   "dlc": [],
+   "icon": null,
+   "name_file": "paragon_1"
+  },
+  {
+   "id": "r_wormhole_key",
+   "file": "common/relics/relics.txt",
+   "name": "The Key",
+   "desc": "Proof of Exakeides's Vagrosian legacy, this Relic is capable of folding two points in space, allowing near-instantaneous travel across the expanse.",
+   "cost": {
+    "unity": 3000
+   },
+   "activation_duration": 3600,
+   "score": 2500,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "country_physics_tech_research_speed": 0.2,
+      "ship_jumpdrive_cooldown_mult": -0.25
+     }
+    }
+   ],
+   "active_effect": "add_modifier = {\n\tmodifier = \"paragon_relic_wormhole_key\"\n\tdays = 100\n}\ncustom_tooltip = relic_triumph_cooldown\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n}\nset_timed_country_flag = {\n\tflag = jump_drive_allowed\n\tdays = 100\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_wormhole_key\n\t}\n}",
+   "dlc": [],
+   "icon": null,
+   "name_file": "paragon_1"
+  },
+  {
+   "id": "r_core_of_the_reckoning",
+   "file": "common/relics/relics.txt",
+   "name": "Core of the Reckoning",
+   "desc": "Recovered from the remains of the Reckoning, this core is still radiating high levels of psionic energy.",
+   "cost": {
+    "sr_zro": 500
+   },
+   "activation_duration": 3600,
+   "score": 5000,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "planet_jobs_produces_mult": 0.25,
+      "station_gatherers_produces_mult": 0.25,
+      "station_researchers_produces_mult": 0.25,
+      "country_naval_cap_mult": 0.25,
+      "ships_upkeep_mult": -0.25,
+      "country_base_influence_produces_add": 1,
+      "country_starbase_capacity_add": 1,
+      "_text": "mult = value:core_of_the_reckoning_mult"
+     }
+    }
+   ],
+   "active_effect": "custom_tooltip = core_of_reckoning_active_effect_tt\ncustom_tooltip = relic_triumph_cooldown\nhidden_effect = {\n\tchange_variable = {\n\t\twhich = available_banish_decisions\n\t\tvalue = 1\n\t}\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_core_of_the_reckoning\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_core_of_the_reckoning.dds",
+    "asset": "relics/r_core_of_the_reckoning.png"
+   },
+   "name_file": "shroud"
+  },
+  {
+   "id": "r_ever_spinning_top",
+   "file": "common/relics/relics.txt",
+   "name": "Ever Spinning Top",
+   "desc": "An extra-dimensional spinning top. Its flow is seamless, hypnotic; perfect motion in perpetuity.",
+   "cost": {
+    "unity": 3000
+   },
+   "activation_duration": 1800,
+   "score": 3000,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "country_energy_produces_mult": 0.1
+     }
+    }
+   ],
+   "active_effect": "add_modifier = {\n\tmodifier = \"ever_spinning_top_modifier\"\n\tdays = 1800\n}\ncustom_tooltip = relic_triumph_cooldown_short\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 1800\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_ever_spinning_top\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_ever_spinning_top.dds",
+    "asset": "relics/r_ever_spinning_top.png"
+   },
+   "name_file": "astral_planes"
+  },
+  {
+   "id": "r_celestial_tear",
+   "file": "common/relics/relics.txt",
+   "name": "Celestial Tear",
+   "desc": "A sample of an astral teardrop from a mourning celestial body. The closer it is placed to an active sun, the brighter it glows.",
+   "cost": {
+    "unity": 3000
+   },
+   "activation_duration": 3600,
+   "score": 3000,
+   "passive": [
+    {
+     "potential": "is_nomadic = no",
+     "modifier": {
+      "_text": "custom_tooltip = celestial_tear_acquisition_tt"
+     }
+    },
+    {
+     "potential": "is_nomadic = yes",
+     "modifier": {
+      "_text": "custom_tooltip = celestial_tear_acquisition_nomads_tt"
+     }
+    }
+   ],
+   "active_effect": "owner = {\n\tadd_resource_astral_threads = {\n\t\tVALUE = 1000\n\t}\n}\ncustom_tooltip = relic_triumph_cooldown\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_celestial_tear\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_celestial_tear.dds",
+    "asset": "relics/r_celestial_tear.png"
+   },
+   "name_file": "astral_planes"
+  },
+  {
+   "id": "r_plasmic_core",
+   "file": "common/relics/relics.txt",
+   "name": "Plasmic Core",
+   "desc": "The nucleus of a giant cell from an alien dimension. A reminder of the infinite diversity of organic life.",
+   "cost": {
+    "unity": 3000
+   },
+   "activation_duration": 3600,
+   "score": 3000,
+   "passive": [
+    {
+     "potential": "is_robot_empire = no",
+     "modifier": {
+      "logistic_growth_mult": 0.1
+     }
+    },
+    {
+     "potential": "is_robot_empire = yes",
+     "modifier": {
+      "species_leader_exp_gain": 0.1
+     }
+    }
+   ],
+   "active_effect": "if = {\n\tlimit = {\n\t\tOR = {\n\t\t\tis_robot_empire = yes\n\t\t\tis_wilderness_empire = yes\n\t\t}\n\t}\n\tcustom_tooltip = machine_plasmic_core_effect\n\thidden_effect = {\n\t\trandom_owned_leader = {\n\t\t\tadd_trait = {\n\t\t\t\ttrait = random_common\n\t\t\t}\n\t\t\tadd_trait = {\n\t\t\t\ttrait = random_common\n\t\t\t}\n\t\t\tadd_trait = {\n\t\t\t\ttrait = random_common\n\t\t\t}\n\t\t}\n\t}\n}\nelse_if = {\n\tlimit = {\n\t\tNOT = {\n\t\t\thas_origin = origin_evolutionary_predators\n\t\t}\n\t}\n\tcustom_tooltip = plasmic_core_effect\n\thidden_effect = {\n\t\trandom_owned_colony = {\n\t\t\tlimit = {\n\t\t\t\tany_owned_pop_group = {\n\t\t\t\t\tis_robot_pop_group = no\n\t\t\t\t\tNOT = {\n\t\t\t\t\t\tpop_group_has_trait = trait_plasmic\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t\tevery_owned_pop_group = {\n\t\t\t\tlimit = {\n\t\t\t\t\tis_robot_pop_group = no\n\t\t\t\t}\n\t\t\t\tmodify_species = {\n\t\t\t\t\tspecies = this\n\t\t\t\t\tadd_trait = trait_plasmic\n\t\t\t\t\tportrait = this\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n}\nelse = {\n\tcustom_tooltip = plasmic_core_effect_evopred\n\thidden_effect = {\n\t\tset_country_flag = consumed_plasmic_dna\n\t\trandom_situation = {\n\t\t\tlimit = {\n\t\t\t\tis_situation_type = evolutionary_predators_situation\n\t\t\t}\n\t\t\tadd_situation_progress = value:evopred_50\n\t\t}\n\t}\n}\ncustom_tooltip = relic_triumph_cooldown\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"plasmic_core_no_suitable_planet\"\n\tOR = {\n\t\tis_robot_empire = yes\n\t\tis_wilderness_empire = yes\n\t\thas_origin = origin_evolutionary_predators\n\t\tany_owned_colony = {\n\t\t\tany_owned_pop_group = {\n\t\t\t\tis_robot_pop_group = no\n\t\t\t\tNOT = {\n\t\t\t\t\tpop_group_has_trait = trait_plasmic\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_plasmic_core\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_plasmic_core.dds",
+    "asset": "relics/r_plasmic_core.png"
+   },
+   "name_file": "astral_planes"
+  },
+  {
+   "id": "r_infinity_root",
+   "file": "common/relics/relics.txt",
+   "name": "Infinity Root",
+   "desc": "A cluster of organic material that aggressively spreads wherever it is placed.",
+   "cost": {
+    "astral_threads": 100
+   },
+   "activation_duration": 3600,
+   "score": 3000,
+   "passive": [
+    {
+     "potential": "has_country_flag = infinity_root_v1",
+     "modifier": {
+      "country_food_produces_mult": 0.1
+     }
+    },
+    {
+     "potential": "has_country_flag = infinity_root_v2",
+     "modifier": {
+      "country_food_produces_mult": 0.2
+     }
+    }
+   ],
+   "active_effect": "create_leader = {\n\tname = random\n\tspecies = event_target:infinity_root_leader_species\n\tclass = scientist\n\tset_age = 1\n\trandomize_traits = no\n\tcustom_description = infinity_root_leader_desc\n\ttraits = {\n\t\t1 = leader_trait_eager\n\t\t2 = leader_trait_adaptable\n\t}\n\teffect = {\n\t\tset_skill = 3\n\t\tset_leader_flag = should_not_have_upkeep\n\t}\n}\ncustom_tooltip = infinity_root_active_effect_tt\ncustom_tooltip = relic_triumph_cooldown\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_infinity_root\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_infinity_root.dds",
+    "asset": "relics/r_infinity_root.png"
+   },
+   "name_file": "astral_planes"
+  },
+  {
+   "id": "r_time_crystal",
+   "file": "common/relics/relics.txt",
+   "name": "Time Crystal",
+   "desc": "A sealed crystal chamber containing an isolated temporal loop.",
+   "cost": {
+    "unity": 3000
+   },
+   "activation_duration": 3600,
+   "score": 3000,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "leader_lifespan_add": 10
+     }
+    }
+   ],
+   "active_effect": "every_owned_leader = {\n\tadd_experience = 800\n}\ncustom_tooltip = relic_triumph_cooldown\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_time_crystal\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_time_crystal.dds",
+    "asset": "relics/r_time_crystal.png"
+   },
+   "name_file": "astral_planes"
+  },
+  {
+   "id": "r_daedalus_seal",
+   "file": "common/relics/relics.txt",
+   "name": "Daedalus Seal",
+   "desc": "This advanced device is able to vibrate at a frequency that resonates with nearby folds in space and time, sealing them temporarily.",
+   "cost": {
+    "unity": 3000
+   },
+   "activation_duration": 1800,
+   "score": 3000,
+   "passive": [
+    {
+     "potential": "is_nomadic = no",
+     "modifier": {
+      "dimensional_lock_duration_mult": 0.25,
+      "_text": "custom_tooltip = daedalus_seal_acquisition_tt"
+     }
+    }
+   ],
+   "active_effect": "if = {\n\tlimit = {\n\t\tis_nomadic = yes\n\t}\n\tcustom_tooltip = daedalus_seal_active_effect_nomads_tt\n\tcustom_tooltip = relic_triumph_cooldown_short\n\thidden_effect = {\n\t\tevery_bypass = {\n\t\t\tlimit = {\n\t\t\t\tOR = {\n\t\t\t\t\tis_bypass_type = wormhole\n\t\t\t\t\tis_bypass_type = lgate\n\t\t\t\t\tis_bypass_type = shroud_tunnel\n\t\t\t\t}\n\t\t\t\tsolar_system = {\n\t\t\t\t\tany_fleet_in_system = {\n\t\t\t\t\t\towner = {\n\t\t\t\t\t\t\tis_same_value = root.owner\n\t\t\t\t\t\t}\n\t\t\t\t\t\tis_arkship_fleet = yes\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t\tlock_bypass = {\n\t\t\t\tcountry = root.owner\n\t\t\t\tduration = 1440\n\t\t\t}\n\t\t}\n\t\tadd_modifier = {\n\t\t\tmodifier = \"relic_activation_cooldown\"\n\t\t\tdays = 1800\n\t\t}\n\t}\n}\nelse = {\n\tcustom_tooltip = daedalus_seal_active_effect_tt\n\tcustom_tooltip = relic_triumph_cooldown_short\n\thidden_effect = {\n\t\tevery_bypass = {\n\t\t\tlimit = {\n\t\t\t\tOR = {\n\t\t\t\t\tis_bypass_type = wormhole\n\t\t\t\t\tis_bypass_type = lgate\n\t\t\t\t\tis_bypass_type = shroud_tunnel\n\t\t\t\t}\n\t\t\t\tsolar_system = {\n\t\t\t\t\thas_owner = yes\n\t\t\t\t\towner = {\n\t\t\t\t\t\tis_same_value = root.owner\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t\tlock_bypass = {\n\t\t\t\tcountry = owner\n\t\t\t\tduration = 1440\n\t\t\t}\n\t\t}\n\t\tadd_modifier = {\n\t\t\tmodifier = \"relic_activation_cooldown\"\n\t\t\tdays = 1800\n\t\t}\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_daedalus_seal\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"daedalus_seal_no_bypasses_fail\"\n\tOR = {\n\t\tany_bypass = {\n\t\t\tsolar_system = {\n\t\t\t\tany_fleet_in_system = {\n\t\t\t\t\towner = {\n\t\t\t\t\t\tis_same_value = root.owner\n\t\t\t\t\t}\n\t\t\t\t\tis_arkship_fleet = yes\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tany_bypass = {\n\t\t\tsolar_system = {\n\t\t\t\thas_owner = yes\n\t\t\t\towner = {\n\t\t\t\t\tis_same_value = root.owner\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_daedalus_seal.dds",
+    "asset": "relics/r_daedalus_seal.png"
+   },
+   "name_file": "astral_planes"
+  },
+  {
+   "id": "r_the_lost_patron",
+   "file": "common/relics/relics.txt",
+   "name": "The Dreamer",
+   "desc": "This numinous entity is the physical form of a being within the Shroud - the former 'patron' of a nonextant psionic empire. Exactly how it materialized in this physical reality is unknown, but its unique connection to the psionic realm grants it profound power.",
+   "cost": {
+    "sr_zro": 500
+   },
+   "activation_duration": 3600,
+   "score": 3000,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "_text": "custom_tooltip = the_lost_patron_passive_effect"
+     }
+    }
+   ],
+   "active_effect": "if = {\n\tlimit = {\n\t\tNOT = {\n\t\t\thas_country_flag = has_activated_the_lost_patron\n\t\t}\n\t}\n\tcustom_tooltip = the_lost_patron_before_activation_tt\n\thidden_effect = {\n\t\tset_country_flag = has_activated_the_lost_patron\n\t\tcountry_event = {\n\t\t\tid = shroud.6780\n\t\t}\n\t}\n}\nelse = {\n\tcustom_tooltip = the_lost_patron_after_activation_effect_tt\n\tcustom_tooltip = relic_triumph_cooldown\n\thidden_effect = {\n\t\tchange_variable = {\n\t\t\twhich = available_dreamscaping_decisions\n\t\t\tvalue = 1\n\t\t}\n\t\tadd_modifier = {\n\t\t\tmodifier = \"relic_activation_cooldown\"\n\t\t\tdays = 3600\n\t\t}\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_the_lost_patron\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_the_lost_patron.dds",
+    "asset": "relics/r_the_lost_patron.png"
+   },
+   "name_file": "shroud"
+  },
+  {
+   "id": "r_continuum",
+   "file": "common/relics/relics.txt",
+   "name": "The Continuum",
+   "desc": "The golden core of an extradimensional timing mechanism, this remarkable device has the ability to manipulate time as if it were yet another of its gears.",
+   "cost": {
+    "unity": 3000
+   },
+   "activation_duration": 3600,
+   "score": 3000,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "country_energy_produces_mult": 0.05,
+      "country_minerals_produces_mult": 0.05,
+      "country_food_produces_mult": 0.05,
+      "country_alloys_produces_mult": 0.05,
+      "country_consumer_goods_produces_mult": 0.05,
+      "country_physics_tech_research_speed": 0.05,
+      "country_society_tech_research_speed": 0.05,
+      "country_engineering_tech_research_speed": 0.05
+     }
+    }
+   ],
+   "active_effect": "add_monthly_resource_mult_if_produced = {\n\tRESOURCE = energy\n\tVALUE = 12\n}\nadd_monthly_resource_mult_if_produced = {\n\tRESOURCE = minerals\n\tVALUE = 12\n}\nadd_monthly_resource_mult_if_produced = {\n\tRESOURCE = food\n\tVALUE = 12\n}\nadd_monthly_resource_mult_if_produced = {\n\tRESOURCE = alloys\n\tVALUE = 12\n}\nadd_monthly_resource_mult_if_produced = {\n\tRESOURCE = consumer_goods\n\tVALUE = 12\n}\nadd_monthly_resource_mult_if_produced = {\n\tRESOURCE = physics_research\n\tVALUE = 12\n}\nadd_monthly_resource_mult_if_produced = {\n\tRESOURCE = society_research\n\tVALUE = 12\n}\nadd_monthly_resource_mult_if_produced = {\n\tRESOURCE = engineering_research\n\tVALUE = 12\n}\nadd_monthly_resource_mult_if_produced = {\n\tRESOURCE = exotic_gases\n\tVALUE = 12\n}\nadd_monthly_resource_mult_if_produced = {\n\tRESOURCE = rare_crystals\n\tVALUE = 12\n}\nadd_monthly_resource_mult_if_produced = {\n\tRESOURCE = volatile_motes\n\tVALUE = 12\n}\ncustom_tooltip = relic_triumph_cooldown\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_continuum\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_continuum.dds",
+    "asset": "relics/r_continuum.png"
+   },
+   "name_file": "astral_planes"
+  },
+  {
+   "id": "r_eternal_throne",
+   "file": "common/relics/relics.txt",
+   "name": "Eternal Throne",
+   "desc": "An extradimensional harbor capable of granting eternal life. Those who are touched by its influence exist in a reality free from fear, wonder, or conclusion.",
+   "cost": {
+    "astral_threads": 333
+   },
+   "activation_duration": 3600,
+   "score": 3000,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "_text": "custom_tooltip = eternal_throne_active_effect_tt"
+     }
+    }
+   ],
+   "active_effect": "add_modifier = {\n\tmodifier = eternal_throne_modifier\n\tdays = 3600\n}\ncustom_tooltip = relic_triumph_cooldown\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_eternal_throne\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_eternal_throne.dds",
+    "asset": "relics/r_eternal_throne.png"
+   },
+   "name_file": "astral_planes"
+  },
+  {
+   "id": "r_weather_manipulator",
+   "file": "common/relics/relics.txt",
+   "name": "The Disturbance Oppressor",
+   "desc": "A more advanced version of the machine the Inetian Traders used to manipulate cosmic storms; by default this device will increase the effectiveness of all our storm-related technology, but when properly utilized it can even drive out all storms from our borders.",
+   "cost": {
+    "unity": 3000
+   },
+   "activation_duration": 3600,
+   "score": 1000,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "country_physics_research_produces_mult": 0.15
+     }
+    }
+   ],
+   "active_effect": "custom_tooltip = storm_relic_repelling_field_modifier_tt\ncapital_scope = {\n\thidden_effect = {\n\t\tadd_modifier = {\n\t\t\tmodifier = storm_relic_repelling_field_modifier\n\t\t\tmonths = 36\n\t\t}\n\t}\n\tcreate_cosmic_storm_influence_field = {\n\t\tcenter = this.solar_system\n\t\tradius = {\n\t\t\tbase = 300\n\t\t\tmodifier = {\n\t\t\t\tmult = value:storm_size_multiplier\n\t\t\t}\n\t\t}\n\t\tis_timed_influence_field = yes\n\t}\n}\ncustom_tooltip = relic_triumph_cooldown\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_weather_manipulator\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_weather_manipulator.dds",
+    "asset": "relics/r_weather_manipulator.png"
+   },
+   "name_file": "cosmic_storms"
+  },
+  {
+   "id": "r_the_tempest_invocator",
+   "file": "common/relics/relics.txt",
+   "name": "The Tempest Invocator",
+   "desc": "The waiting potential of this device is tangible even in a powered-down state. Dare we invoke tempestuous fury inside one of our best and brightest? For the glory of our nation, sacrifices must be made.",
+   "cost": {
+    "energy": 50000
+   },
+   "activation_duration": 3600,
+   "score": 1000,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "country_unity_produces_mult": 0.1,
+      "ships_upkeep_mult": -0.15
+     }
+    }
+   ],
+   "active_effect": "custom_tooltip = r_the_tempest_invocator_active_effect_tt\nset_country_flag = \"started_placing_storm\"\nstart_storm_area_placing = {\n\tsacrifice_leader_with_ui = yes\n\tcosmic_storm = nexus_storm\n\timmediate = yes\n\treticle_radius = {\n\t\tbase = 100\n\t\tmodifier = {\n\t\t\tmult = value:storm_area_placing_reticle_radius_multiplier\n\t\t}\n\t}\n\tmax_range = {\n\t\tbase = 1500\n\t\tmodifier = {\n\t\t\tmult = value:storm_area_placing_max_range_multiplier\n\t\t}\n\t}\n\ton_confirm = {\n\t\tadd_modifier = {\n\t\t\tmodifier = tempest_invocator_active_modifier\n\t\t\tdays = 3600\n\t\t}\n\t\tcustom_tooltip = relic_triumph_cooldown\n\t\thidden_effect = {\n\t\t\tadd_modifier = {\n\t\t\t\tmodifier = \"relic_activation_cooldown\"\n\t\t\t\tdays = 3600\n\t\t\t}\n\t\t\tset_country_flag = used_tempest_invocator_relic_achievement\n\t\t}\n\t\tremove_country_flag = \"started_placing_storm\"\n\t}\n\ton_cancel = {\n\t\tadd_resource = {\n\t\t\tenergy = 50000\n\t\t}\n\t\tremove_country_flag = \"started_placing_storm\"\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_the_tempest_invocator\n\t}\n}\ncustom_tooltip = {\n\tfail_text = r_the_tempest_invocator_started_placing_fail_tt\n\tNOT = {\n\t\thas_country_flag = \"started_placing_storm\"\n\t}\n}\ncustom_tooltip = {\n\tfail_text = r_the_tempest_invocator_requirement_fail_tt\n\tany_owned_leader = {\n\t\tleader_class = scientist\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_the_tempest_invocator.dds",
+    "asset": "relics/r_the_tempest_invocator.png"
+   },
+   "name_file": "cosmic_storms"
+  },
+  {
+   "id": "r_pyroglyphic_codex",
+   "file": "common/relics/relics.txt",
+   "name": "Pyroglyphic Codex",
+   "desc": "An intricate crystal orrery that contains a wealth of information about a civilization from the dawn of time. Its contents have much to teach about building a greater society.",
+   "cost": {
+    "energy": 10000
+   },
+   "activation_duration": 3600,
+   "score": 1000,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "country_unity_produces_mult": 0.1
+     }
+    }
+   ],
+   "active_effect": "add_modifier = {\n\tmodifier = pyroglyphic_codex_mod\n\tyears = 10\n}\ncustom_tooltip = r_pyroglyphic_codex_effect_tt\nhidden_effect = {\n\tif = {\n\t\tlimit = {\n\t\t\tNOT = {\n\t\t\t\thas_country_flag = pyroglyphic_codex\n\t\t\t}\n\t\t}\n\t\tset_country_flag = pyroglyphic_codex\n\t\tcapital_scope = {\n\t\t\tadd_modifier = {\n\t\t\t\tmodifier = infernal_library\n\t\t\t}\n\t\t}\n\t}\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n}\ncustom_tooltip = relic_triumph_cooldown",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_pyroglyphic_codex\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_pyroglyphic_codex.dds",
+    "asset": "relics/r_pyroglyphic_codex.png"
+   },
+   "name_file": "infernals_events"
+  },
+  {
+   "id": "r_crystallized_singularity",
+   "file": "common/relics/relics.txt",
+   "name": "Crystallized Singularity",
+   "desc": "Warped by a burning galaxy, this singularity crackles with an alluring heat. Unless carefully sealed, it will inexplicably draw pilgrims, even to the most desolate worlds. Those who stand before it feel compelled to embrace a simpler life... closer to the flames.",
+   "cost": {
+    "unity": 3000
+   },
+   "activation_duration": 3600,
+   "score": 1500,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "country_physics_tech_research_speed": 0.1
+     }
+    }
+   ],
+   "active_effect": "add_modifier = {\n\tmodifier = crystallized_singularity_mod\n\tyears = 10\n}\ncustom_tooltip = r_crystallized_singularity_effect_tt\nif = {\n\tlimit = {\n\t\tNOR = {\n\t\t\thas_civic = civic_hive_devouring_swarm\n\t\t\thas_civic = civic_fanatic_purifiers\n\t\t\thas_civic = civic_machine_terminator\n\t\t}\n\t}\n\tcustom_tooltip = r_crystallized_singularity_ls_effect_tt\n}\nhidden_effect = {\n\tset_timed_country_flag = {\n\t\tflag = relic_cs_trigger\n\t\tdays = 3600\n\t}\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n\tif = {\n\t\tlimit = {\n\t\t\tNOR = {\n\t\t\t\thas_civic = civic_hive_devouring_swarm\n\t\t\t\thas_civic = civic_fanatic_purifiers\n\t\t\t\thas_civic = civic_machine_terminator\n\t\t\t}\n\t\t}\n\t\tset_variable = {\n\t\t\twhich = gh_life_seeder_var\n\t\t\tvalue = 3\n\t\t}\n\t}\n}\ncustom_tooltip = relic_triumph_cooldown",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_crystallized_singularity\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_crystallized_singularity.dds",
+    "asset": "relics/r_crystallized_singularity.png"
+   },
+   "name_file": "infernals_crisis"
+  },
+  {
+   "id": "r_cfl_trophy",
+   "file": "common/relics/relics.txt",
+   "name": "Champion's Forge Live! Trophy",
+   "desc": "Inscribed on the trophy are the names of previous winners:[global_event_country.GetCLFWinner1][global_event_country.GetCLFWinner2][global_event_country.GetCLFWinner3][global_event_country.GetCLFWinner4][global_event_country.GetCLFWinner5][global_event_country.GetCLFWinner6][global_event_country.GetCLFWinner7][global_event_country.GetCLFWinner8][global_event_country.GetCLFWinner9][global_event_country.GetCLFWinner10][global_event_country.GetCLFWinner11][global_event_country.GetCLFWinner12]",
+   "cost": {
+    "influence": 200
+   },
+   "activation_duration": 3600,
+   "score": 200,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "diplo_weight_naval_mult": 0.3
+     }
+    }
+   ],
+   "active_effect": "add_modifier = {\n\tmodifier = \"cfl_trophy\"\n\tdays = 3600\n}\ncustom_tooltip = relic_triumph_cooldown\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_cfl_trophy\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_cfl_trophy.dds",
+    "asset": "relics/r_cfl_trophy.png"
+   },
+   "name_file": "nomads_1"
+  },
+  {
+   "id": "r_tarnished_cfl_trophy",
+   "file": "common/relics/relics.txt",
+   "name": "Tarnished Champion's Forge Live! Trophy",
+   "desc": "Inscribed on the trophy are the names of previous winners:[global_event_country.GetCLFWinner1][global_event_country.GetCLFWinner2][global_event_country.GetCLFWinner3][global_event_country.GetCLFWinner4][global_event_country.GetCLFWinner5][global_event_country.GetCLFWinner6][global_event_country.GetCLFWinner7][global_event_country.GetCLFWinner8][global_event_country.GetCLFWinner9][global_event_country.GetCLFWinner10][global_event_country.GetCLFWinner11][global_event_country.GetCLFWinner12]\\n\\nNo further names will ever be added.",
+   "cost": {
+    "influence": 200
+   },
+   "activation_duration": 3600,
+   "score": 200,
+   "passive": [
+    {
+     "potential": "always = yes",
+     "modifier": {
+      "diplo_weight_naval_mult": 0.25
+     }
+    },
+    {
+     "potential": "has_country_flag = champions_forge_destroyer",
+     "modifier": {
+      "_text": "custom_tooltip = champions_forge_destroyer_trophy_opinion"
+     }
+    }
+   ],
+   "active_effect": "add_modifier = {\n\tmodifier = \"tarnished_cfl_trophy\"\n\tdays = 3600\n}\ncustom_tooltip = relic_triumph_cooldown\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"relic_activation_cooldown\"\n\t\tdays = 3600\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_relic_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = relic_activation_cooldown\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"action_lateral_artifacting_not_same_relic\"\n\tNAND = {\n\t\thas_country_flag = lateral_artifacting_available\n\t\tlast_activated_relic = r_tarnished_cfl_trophy\n\t}\n}",
+   "dlc": [],
+   "icon": {
+    "sprite": null,
+    "texture": "gfx/interface/icons/relics/r_tarnished_cfl_trophy.dds",
+    "asset": "relics/r_tarnished_cfl_trophy.png"
+   },
+   "name_file": "nomads_1"
+  }
+ ],
+ "warnings": [
+  "common/scripted_triggers/08_scripted_triggers_shroud.txt:640: unknown variable @po_apply_pop_template_tier$TIER$_nb_pop",
+  "common/scripted_triggers/10_scripted_triggers_forceofwill.txt:1307: unknown variable @\\[(",
+  "common/scripted_triggers/10_scripted_triggers_forceofwill.txt:1320: unknown variable @\\[(",
+  "common/scripted_loc/13_scripted_loc_shroud.txt: defined_txt redefined (first in common/scripted_loc/13_scripted_loc_shroud.txt)",
+  "common/scripted_loc/15_scripted_loc_nomads.txt: GetDatabankNomadsDlc redefined (first in common/scripted_loc/15_scripted_loc_nomads.txt)"
+ ]
+}

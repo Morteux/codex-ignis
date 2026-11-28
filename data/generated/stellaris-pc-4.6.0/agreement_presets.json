@@ -1,0 +1,1176 @@
+{
+ "set": "agreement_presets",
+ "rulesetId": "stellaris-pc-4.6.0",
+ "gameVersion": "Corona Borealis v4.6.0 (3d1a)",
+ "sources": [
+  "common/agreement_presets"
+ ],
+ "count": 57,
+ "items": [
+  {
+   "id": "preset_vassal",
+   "file": "common/agreement_presets/00_agreement_presets.txt",
+   "name": "Vassal",
+   "desc": "A Vassal is a Subject type with an open subject agreement and several available options for both the Subject and the Overlord.",
+   "terms": {
+    "specialist_type": "specialist_none",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_do_diplomacy_but_not_vote",
+    "subject_expand": "subject_can_expand_with_tithe",
+    "joins_overlord_wars": "joins_overlord_wars_defensive",
+    "joins_subject_wars": "joins_subject_wars_defensive",
+    "subject_holdings_limit": "subject_holdings_limit_1",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": false,
+   "potential": "from = {\n\tNOR = {\n\t\tis_megacorp = yes\n\t\tis_country_type = awakened_fallen_empire\n\t\thas_civic = civic_inwards_perfection\n\t\thas_country_flag = heir_of_the_khan_khan\n\t}\n}\nNOR = {\n\thas_civic = civic_inwards_perfection\n\thas_origin = origin_nomadic_purger\n}\nOR = {\n\tfrom = {\n\t\thas_origin = origin_imperial_vassal_overlord\n\t}\n\ttech_unlocked_ratio = {\n\t\twho = from\n\t\tratio >= 0.4\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "preset_subsidiary",
+   "file": "common/agreement_presets/00_agreement_presets.txt",
+   "name": "Subsidiary",
+   "desc": "A Subsidiary is a Subject type with a Corporate Overlord, and they are obligated to pay a monthly basic resource tax as part of their subject agreement.",
+   "terms": {
+    "specialist_type": "specialist_none",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_do_diplomacy_but_not_vote",
+    "subject_expand": "subject_can_expand_with_tithe",
+    "joins_overlord_wars": "joins_overlord_wars_defensive",
+    "joins_subject_wars": "joins_subject_wars_defensive",
+    "subject_holdings_limit": "subject_holdings_limit_1",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": false,
+   "potential": "from = {\n\tis_megacorp = yes\n\tNOT = {\n\t\thas_country_flag = heir_of_the_khan_khan\n\t}\n}\nNOT = {\n\thas_origin = origin_nomadic_purger\n}\ntech_unlocked_ratio = {\n\twho = from\n\tratio >= 0.4\n}",
+   "dlc": []
+  },
+  {
+   "id": "preset_tributary",
+   "file": "common/agreement_presets/00_agreement_presets.txt",
+   "name": "Tributary",
+   "desc": "A Tributary is a Subject type obligated to pay their Overlord a basic resource tax on a monthly basis.",
+   "terms": {
+    "specialist_type": "specialist_none",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_do_diplomacy",
+    "subject_expand": "subject_can_expand",
+    "joins_overlord_wars": "joins_overlord_wars_none",
+    "joins_subject_wars": "joins_subject_wars_defensive",
+    "subject_holdings_limit": "subject_holdings_limit_0",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": false,
+   "potential": "from = {\n\tNOR = {\n\t\tis_megacorp = yes\n\t\tis_country_type = awakened_fallen_empire\n\t\thas_country_flag = heir_of_the_khan_khan\n\t}\n}\nNOT = {\n\thas_origin = origin_nomadic_purger\n}\ntech_unlocked_ratio = {\n\twho = from\n\tratio >= 0.4\n}",
+   "dlc": []
+  },
+  {
+   "id": "preset_bulwark",
+   "file": "common/agreement_presets/00_agreement_presets.txt",
+   "name": "Bulwark",
+   "desc": "A Bulwark is a Specialist Subject type focused on military prowess at the cost of basic resource production.",
+   "terms": {
+    "specialist_type": "specialist_bulwark",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_do_diplomacy_but_not_vote",
+    "subject_expand": "subject_can_expand",
+    "joins_overlord_wars": "joins_overlord_wars_defensive",
+    "joins_subject_wars": "joins_subject_wars_defensive",
+    "subject_holdings_limit": "subject_holdings_limit_1",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": false,
+   "potential": "has_overlord_dlc = yes\nNOR = {\n\tis_nomadic = yes\n\thas_civic = civic_inwards_perfection\n\tFROM = {\n\t\thas_civic = civic_inwards_perfection\n\t}\n\tFROM = {\n\t\thas_country_flag = heir_of_the_khan_khan\n\t}\n\thas_origin = origin_nomadic_purger\n}\nOR = {\n\tFROM = {\n\t\thas_origin = origin_imperial_vassal_overlord\n\t}\n\tis_specialist_subject_type = {\n\t\tTYPE = bulwark\n\t}\n\thas_country_flag = specialistion_subject_conversion_flag\n\ttech_unlocked_ratio = {\n\t\twho = from\n\t\tratio >= 0.4\n\t}\n\thas_origin = origin_enlightened\n}\nFROM = {\n\tis_nomadic = no\n}\nis_nomadic = no",
+   "dlc": [
+    "Overlord"
+   ]
+  },
+  {
+   "id": "preset_scholarium",
+   "file": "common/agreement_presets/00_agreement_presets.txt",
+   "name": "Scholarium",
+   "desc": "A Scholarium is a Specialist Subject type focused on technological progress at the cost of reduced military capacity.",
+   "terms": {
+    "specialist_type": "specialist_scholarium",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_do_diplomacy_but_not_vote",
+    "subject_expand": "subject_can_expand",
+    "joins_overlord_wars": "joins_overlord_wars_none",
+    "joins_subject_wars": "joins_subject_wars_defensive",
+    "subject_holdings_limit": "subject_holdings_limit_1",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": false,
+   "potential": "has_overlord_dlc = yes\nNOR = {\n\tis_nomadic = yes\n\thas_civic = civic_inwards_perfection\n\tFROM = {\n\t\thas_civic = civic_inwards_perfection\n\t}\n\tFROM = {\n\t\thas_country_flag = heir_of_the_khan_khan\n\t}\n\thas_origin = origin_nomadic_purger\n}\nOR = {\n\tFROM = {\n\t\thas_origin = origin_imperial_vassal_overlord\n\t}\n\tis_specialist_subject_type = {\n\t\tTYPE = scholarium\n\t}\n\thas_country_flag = specialistion_subject_conversion_flag\n\ttech_unlocked_ratio = {\n\t\twho = from\n\t\tratio >= 0.4\n\t}\n\thas_origin = origin_enlightened\n}\nFROM = {\n\tis_nomadic = no\n}\nis_nomadic = no",
+   "dlc": [
+    "Overlord"
+   ]
+  },
+  {
+   "id": "preset_prospectorium",
+   "file": "common/agreement_presets/00_agreement_presets.txt",
+   "name": "Prospectorium",
+   "desc": "A Prospectorium is a Specialist Subject type focused on resource production at the cost of reduced research output.",
+   "terms": {
+    "specialist_type": "specialist_prospectorium",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_do_diplomacy_but_not_vote",
+    "subject_expand": "subject_can_expand",
+    "joins_overlord_wars": "joins_overlord_wars_defensive",
+    "joins_subject_wars": "joins_subject_wars_defensive",
+    "subject_holdings_limit": "subject_holdings_limit_1",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": false,
+   "potential": "has_overlord_dlc = yes\nNOR = {\n\tis_nomadic = yes\n\thas_civic = civic_inwards_perfection\n\tFROM = {\n\t\thas_civic = civic_inwards_perfection\n\t}\n\tFROM = {\n\t\thas_country_flag = heir_of_the_khan_khan\n\t}\n\thas_origin = origin_nomadic_purger\n}\nOR = {\n\tFROM = {\n\t\thas_origin = origin_imperial_vassal_overlord\n\t}\n\tis_specialist_subject_type = {\n\t\tTYPE = prospectorium\n\t}\n\thas_country_flag = specialistion_subject_conversion_flag\n\ttech_unlocked_ratio = {\n\t\twho = from\n\t\tratio >= 0.4\n\t}\n\thas_origin = origin_enlightened\n}\nFROM = {\n\tis_nomadic = no\n}\nis_nomadic = no",
+   "dlc": [
+    "Overlord"
+   ]
+  },
+  {
+   "id": "preset_release_sector",
+   "file": "common/agreement_presets/00_agreement_presets.txt",
+   "name": null,
+   "desc": null,
+   "terms": {},
+   "hidden": true,
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "preset_protectorate",
+   "file": "common/agreement_presets/00_agreement_presets.txt",
+   "name": "Protectorate",
+   "desc": "A Protectorate is a Subject type with significantly weaker technology than their Overlord. They will receive a boost towards all technology their Overlord already possesses.",
+   "terms": {
+    "subject_integration": "subject_can_not_be_integrated",
+    "joins_overlord_wars": "joins_overlord_wars_none",
+    "joins_subject_wars": "joins_subject_wars_defensive",
+    "subject_diplomacy": "subject_can_do_diplomacy_but_not_vote",
+    "subject_expand": "subject_can_expand",
+    "protectorate": "subject_is_protectorate",
+    "subject_loyalty": "subject_loyalty_effects"
+   },
+   "hidden": false,
+   "potential": "from = {\n\tNOR = {\n\t\thas_origin = origin_imperial_vassal_overlord\n\t\thas_country_flag = heir_of_the_khan_khan\n\t}\n\tis_country_type = default\n}\nhas_been_declared_crisis = no\nNOR = {\n\thas_country_flag = specialistion_subject_conversion_flag\n\thas_origin = origin_nomadic_purger\n}\ntech_unlocked_ratio = {\n\twho = from\n\tratio < 0.5\n}",
+   "dlc": []
+  },
+  {
+   "id": "preset_scion",
+   "file": "common/agreement_presets/00_agreement_presets.txt",
+   "name": "Scion",
+   "desc": "A Scion is a Subject type that was guided through their development by a Fallen Empire Overlord.",
+   "terms": {
+    "specialist_type": "specialist_none",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_do_diplomacy",
+    "subject_expand": "subject_can_expand",
+    "joins_overlord_wars": "joins_overlord_wars_all",
+    "joins_subject_wars": "joins_subject_wars_none",
+    "subject_holdings_limit": "subject_holdings_limit_0",
+    "has_access": "no_access",
+    "subject_sensors": "subject_does_not_get_sensors",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": false,
+   "potential": "any_agreement = {\n\tagreement_preset = preset_scion\n}\nfrom = {\n\tOR = {\n\t\tis_country_type = fallen_empire\n\t\tis_country_type = awakened_fallen_empire\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "preset_dominion",
+   "file": "common/agreement_presets/00_agreement_presets.txt",
+   "name": "Dominion",
+   "desc": "A Dominion is a Fallen Empire Subject type obligated to pay a monthly basic resource tax to their ancient Overlord.",
+   "terms": {
+    "specialist_type": "specialist_none",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_do_diplomacy",
+    "subject_expand": "subject_can_expand",
+    "joins_overlord_wars": "joins_overlord_wars_none",
+    "joins_subject_wars": "joins_subject_wars_none",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": false,
+   "potential": "from = {\n\tis_country_type = awakened_fallen_empire\n\tis_fanatic_spiritualist = yes\n}",
+   "dlc": []
+  },
+  {
+   "id": "preset_satellite",
+   "file": "common/agreement_presets/00_agreement_presets.txt",
+   "name": "Satellite",
+   "desc": "A Satellite is a Fallen Empire Subject type obligated to pay a significant research tax to their ancient Overlord.",
+   "terms": {
+    "specialist_type": "specialist_none",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_do_diplomacy",
+    "subject_expand": "subject_can_expand",
+    "joins_overlord_wars": "joins_overlord_wars_none",
+    "joins_subject_wars": "joins_subject_wars_none",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": false,
+   "potential": "from = {\n\tis_country_type = awakened_fallen_empire\n\tis_fanatic_materialist = yes\n}",
+   "dlc": []
+  },
+  {
+   "id": "preset_signatory",
+   "file": "common/agreement_presets/00_agreement_presets.txt",
+   "name": "Signatory",
+   "desc": "A Signatory is a Fallen Empire Subject type with no independent diplomacy from their ancient Overlord.",
+   "terms": {
+    "specialist_type": "specialist_none",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_not_do_diplomacy",
+    "subject_expand": "subject_can_expand",
+    "joins_overlord_wars": "joins_overlord_wars_none",
+    "joins_subject_wars": "joins_subject_wars_defensive",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": false,
+   "potential": "from = {\n\tis_country_type = awakened_fallen_empire\n\tis_fanatic_xenophile = yes\n}",
+   "dlc": []
+  },
+  {
+   "id": "preset_thrall",
+   "file": "common/agreement_presets/00_agreement_presets.txt",
+   "name": "Thrall",
+   "desc": "A Thrall is a Fallen Empire Subject type obligated to pay a monthly basic resource tax to their ancient Overlord and with no ability to expand their borders.",
+   "terms": {
+    "specialist_type": "specialist_none",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_do_diplomacy",
+    "subject_expand": "subject_cannot_expand",
+    "joins_overlord_wars": "joins_overlord_wars_none",
+    "joins_subject_wars": "joins_subject_wars_none",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": false,
+   "potential": "from = {\n\tis_country_type = awakened_fallen_empire\n\tis_fanatic_xenophobe = yes\n}",
+   "dlc": []
+  },
+  {
+   "id": "preset_political_client",
+   "file": "common/agreement_presets/00_agreement_presets.txt",
+   "name": "Political Client",
+   "desc": "A Political Client is a Fallen Empire Subject type that has to support their ancient Overlord in all matters political.",
+   "terms": {
+    "specialist_type": "specialist_none",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_not_do_diplomacy",
+    "subject_expand": "subject_cannot_expand",
+    "joins_overlord_wars": "joins_overlord_wars_none",
+    "joins_subject_wars": "joins_subject_wars_none",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": false,
+   "potential": "from = {\n\tis_country_type = awakened_fallen_empire\n\thas_country_flag = fallen_empire_hive_control\n}",
+   "dlc": []
+  },
+  {
+   "id": "preset_herald",
+   "file": "common/agreement_presets/00_agreement_presets.txt",
+   "name": "Herald",
+   "desc": "A Herald is a Fallen Empire Subject type obligated to join in every war their ancient Overlord starts.",
+   "terms": {
+    "specialist_type": "specialist_none",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_do_diplomacy",
+    "subject_expand": "subject_cannot_expand",
+    "joins_overlord_wars": "joins_overlord_wars_all",
+    "joins_subject_wars": "joins_subject_wars_defensive",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": false,
+   "potential": "from = {\n\tis_country_type = awakened_fallen_empire\n\thas_country_flag = fallen_empire_hive_war\n}",
+   "dlc": []
+  },
+  {
+   "id": "preset_satrapy",
+   "file": "common/agreement_presets/00_agreement_presets.txt",
+   "name": "Satrapy",
+   "desc": "A Satrapy is a Khan Subject type obligated to pay their warmongering Overlord both ships and basic resources.",
+   "terms": {
+    "specialist_type": "specialist_none",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_do_diplomacy",
+    "subject_expand": "subject_can_expand",
+    "joins_overlord_wars": "joins_overlord_wars_all",
+    "joins_subject_wars": "joins_subject_wars_none",
+    "naval_capacity": "naval_cap_satrapy",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate",
+    "subject_ideology": "subject_ideological_freedom"
+   },
+   "hidden": false,
+   "potential": "from = {\n\tis_country_type = awakened_marauders\n}",
+   "dlc": []
+  },
+  {
+   "id": "preset_relic_satrapy",
+   "file": "common/agreement_presets/00_agreement_presets.txt",
+   "name": "Satrapy",
+   "desc": "A Satrapy is a Subject type continuing the traditions of a Khan that is obligated to provide their Overlord with both ships and resources.",
+   "terms": {
+    "specialist_type": "specialist_none",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_do_diplomacy",
+    "subject_expand": "subject_can_expand",
+    "joins_overlord_wars": "joins_overlord_wars_all",
+    "joins_subject_wars": "joins_subject_wars_none",
+    "subject_holdings_limit": "subject_holdings_limit_1",
+    "naval_capacity": "naval_cap_relic_satrapy",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": false,
+   "potential": "from = {\n\tOR = {\n\t\thas_relic = r_khans_throne\n\t\thas_origin = origin_heirs_of_the_khan\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "preset_nomad_tributary",
+   "file": "common/agreement_presets/00_agreement_presets.txt",
+   "name": "Tributary",
+   "desc": "A Tributary is a Subject type obligated to pay their Overlord a basic resource tax on a monthly basis.",
+   "terms": {
+    "specialist_type": "specialist_none",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_do_diplomacy",
+    "subject_expand": "subject_can_expand",
+    "joins_overlord_wars": "joins_overlord_wars_all",
+    "joins_subject_wars": "joins_subject_wars_defensive",
+    "subject_holdings_limit": "subject_holdings_limit_0",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": false,
+   "potential": "always = no",
+   "dlc": []
+  },
+  {
+   "id": "preset_nomadic_purger",
+   "file": "common/agreement_presets/00_agreement_presets.txt",
+   "name": "Planetary Purgers",
+   "desc": "A temporary nomadic government overseeing worlds as they are purged of planetbound life.",
+   "terms": {
+    "specialist_type": "specialist_none",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_not_do_diplomacy",
+    "subject_expand": "subject_cannot_expand",
+    "joins_overlord_wars": "joins_overlord_wars_all",
+    "joins_subject_wars": "joins_subject_wars_none",
+    "subject_holdings_limit": "subject_holdings_limit_0",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": false,
+   "potential": "has_origin = origin_nomadic_purger",
+   "dlc": []
+  },
+  {
+   "id": "preset_doctrinal_proxy",
+   "file": "common/agreement_presets/00_agreement_presets.txt",
+   "name": "Doctrinal Proxy",
+   "desc": "A Doctrinal Proxy is a Subject type with limited Naval Capacity, which is obligated to adopt their Overlord's Ideology and help spread its message.",
+   "terms": {
+    "specialist_type": "specialist_none",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_do_diplomacy",
+    "subject_expand": "subject_can_expand",
+    "joins_overlord_wars": "joins_overlord_wars_none",
+    "joins_subject_wars": "joins_subject_wars_none",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate",
+    "subject_sensors": "subject_gets_sensors",
+    "subject_ideology": "subject_unified_ideology",
+    "doctrinal_proxy_conditions": "modifiers_doctrinal_proxy"
+   },
+   "hidden": false,
+   "potential": "from = {\n\thas_country_flag = unlock_doctrinal_proxy\n}\nNOT = {\n\thas_ascension_perk = ap_force_of_will\n}",
+   "dlc": []
+  },
+  {
+   "id": "preset_subsidiary_mean_01",
+   "file": "common/agreement_presets/01_agreement_presets_ai_subsidiary.txt",
+   "name": "Subsidiary",
+   "desc": "A Subsidiary is a Subject type with a Corporate Overlord, and they are obligated to pay a monthly basic resource tax as part of their subject agreement.",
+   "terms": {
+    "specialist_type": "specialist_none",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_do_diplomacy_but_not_vote",
+    "subject_expand": "subject_can_expand_with_tithe",
+    "joins_overlord_wars": "joins_overlord_wars_all",
+    "joins_subject_wars": "joins_subject_wars_defensive",
+    "subject_holdings_limit": "subject_holdings_limit_2",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": true,
+   "potential": "from = {\n\tis_megacorp = yes\n}",
+   "dlc": []
+  },
+  {
+   "id": "preset_subsidiary_mean_02",
+   "file": "common/agreement_presets/01_agreement_presets_ai_subsidiary.txt",
+   "name": "Subsidiary",
+   "desc": "A Subsidiary is a Subject type with a Corporate Overlord, and they are obligated to pay a monthly basic resource tax as part of their subject agreement.",
+   "terms": {
+    "specialist_type": "specialist_none",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_do_diplomacy_but_not_vote",
+    "subject_expand": "subject_can_expand_with_tithe",
+    "joins_overlord_wars": "joins_overlord_wars_all",
+    "joins_subject_wars": "joins_subject_wars_defensive",
+    "subject_holdings_limit": "subject_holdings_limit_2",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": true,
+   "potential": "from = {\n\tis_megacorp = yes\n}",
+   "dlc": []
+  },
+  {
+   "id": "preset_subsidiary_mean_03",
+   "file": "common/agreement_presets/01_agreement_presets_ai_subsidiary.txt",
+   "name": "Subsidiary",
+   "desc": "A Subsidiary is a Subject type with a Corporate Overlord, and they are obligated to pay a monthly basic resource tax as part of their subject agreement.",
+   "terms": {
+    "specialist_type": "specialist_none",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_do_diplomacy_but_not_vote",
+    "subject_expand": "subject_can_expand_with_tithe",
+    "joins_overlord_wars": "joins_overlord_wars_all",
+    "joins_subject_wars": "joins_subject_wars_defensive",
+    "subject_holdings_limit": "subject_holdings_limit_3",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": true,
+   "potential": "from = {\n\tis_megacorp = yes\n}",
+   "dlc": []
+  },
+  {
+   "id": "preset_subsidiary_nice_01",
+   "file": "common/agreement_presets/01_agreement_presets_ai_subsidiary.txt",
+   "name": "Subsidiary",
+   "desc": "A Subsidiary is a Subject type with a Corporate Overlord, and they are obligated to pay a monthly basic resource tax as part of their subject agreement.",
+   "terms": {
+    "specialist_type": "specialist_none",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_do_diplomacy",
+    "subject_expand": "subject_can_expand",
+    "joins_overlord_wars": "joins_overlord_wars_defensive",
+    "joins_subject_wars": "joins_subject_wars_defensive",
+    "subject_holdings_limit": "subject_holdings_limit_1",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": true,
+   "potential": "from = {\n\tis_megacorp = yes\n}",
+   "dlc": []
+  },
+  {
+   "id": "preset_subsidiary_nice_02",
+   "file": "common/agreement_presets/01_agreement_presets_ai_subsidiary.txt",
+   "name": "Subsidiary",
+   "desc": "A Subsidiary is a Subject type with a Corporate Overlord, and they are obligated to pay a monthly basic resource tax as part of their subject agreement.",
+   "terms": {
+    "specialist_type": "specialist_none",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_do_diplomacy",
+    "subject_expand": "subject_can_expand",
+    "joins_overlord_wars": "joins_overlord_wars_defensive",
+    "joins_subject_wars": "joins_subject_wars_defensive",
+    "subject_holdings_limit": "subject_holdings_limit_0",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": true,
+   "potential": "from = {\n\tis_megacorp = yes\n}",
+   "dlc": []
+  },
+  {
+   "id": "preset_vassal_mean_01",
+   "file": "common/agreement_presets/01_agreement_presets_ai_vassal.txt",
+   "name": "Vassal",
+   "desc": "A Vassal is a Subject type with an open subject agreement and several available options for both the Subject and the Overlord.",
+   "terms": {
+    "specialist_type": "specialist_none",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_do_diplomacy_but_not_vote",
+    "subject_expand": "subject_can_expand_with_tithe",
+    "joins_overlord_wars": "joins_overlord_wars_all",
+    "joins_subject_wars": "joins_subject_wars_defensive",
+    "subject_holdings_limit": "subject_holdings_limit_2",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": true,
+   "potential": "from = {\n\tNOR = {\n\t\tis_megacorp = yes\n\t\tis_country_type = awakened_fallen_empire\n\t\thas_civic = civic_inwards_perfection\n\t}\n}\nNOT = {\n\thas_civic = civic_inwards_perfection\n}\ntech_unlocked_ratio = {\n\twho = from\n\tratio >= 0.4\n}",
+   "dlc": []
+  },
+  {
+   "id": "preset_vassal_mean_02",
+   "file": "common/agreement_presets/01_agreement_presets_ai_vassal.txt",
+   "name": "Vassal",
+   "desc": "A Vassal is a Subject type with an open subject agreement and several available options for both the Subject and the Overlord.",
+   "terms": {
+    "specialist_type": "specialist_none",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_do_diplomacy_but_not_vote",
+    "subject_expand": "subject_can_expand_with_tithe",
+    "joins_overlord_wars": "joins_overlord_wars_all",
+    "joins_subject_wars": "joins_subject_wars_defensive",
+    "subject_holdings_limit": "subject_holdings_limit_2",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": true,
+   "potential": "from = {\n\tNOR = {\n\t\tis_megacorp = yes\n\t\tis_country_type = awakened_fallen_empire\n\t\thas_civic = civic_inwards_perfection\n\t}\n}\nNOT = {\n\thas_civic = civic_inwards_perfection\n}\ntech_unlocked_ratio = {\n\twho = from\n\tratio >= 0.4\n}",
+   "dlc": []
+  },
+  {
+   "id": "preset_vassal_mean_03",
+   "file": "common/agreement_presets/01_agreement_presets_ai_vassal.txt",
+   "name": "Vassal",
+   "desc": "A Vassal is a Subject type with an open subject agreement and several available options for both the Subject and the Overlord.",
+   "terms": {
+    "specialist_type": "specialist_none",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_do_diplomacy_but_not_vote",
+    "subject_expand": "subject_can_expand_with_tithe",
+    "joins_overlord_wars": "joins_overlord_wars_all",
+    "joins_subject_wars": "joins_subject_wars_defensive",
+    "subject_holdings_limit": "subject_holdings_limit_3",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": true,
+   "potential": "from = {\n\tNOR = {\n\t\tis_megacorp = yes\n\t\tis_country_type = awakened_fallen_empire\n\t\thas_civic = civic_inwards_perfection\n\t}\n}\nNOT = {\n\thas_civic = civic_inwards_perfection\n}\ntech_unlocked_ratio = {\n\twho = from\n\tratio >= 0.4\n}",
+   "dlc": []
+  },
+  {
+   "id": "preset_vassal_nice_01",
+   "file": "common/agreement_presets/01_agreement_presets_ai_vassal.txt",
+   "name": "Vassal",
+   "desc": "A Vassal is a Subject type with an open subject agreement and several available options for both the Subject and the Overlord.",
+   "terms": {
+    "specialist_type": "specialist_none",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_do_diplomacy",
+    "subject_expand": "subject_can_expand",
+    "joins_overlord_wars": "joins_overlord_wars_defensive",
+    "joins_subject_wars": "joins_subject_wars_defensive",
+    "subject_holdings_limit": "subject_holdings_limit_1",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": true,
+   "potential": "from = {\n\tNOR = {\n\t\tis_megacorp = yes\n\t\tis_country_type = awakened_fallen_empire\n\t\thas_civic = civic_inwards_perfection\n\t}\n}\nNOT = {\n\thas_civic = civic_inwards_perfection\n}\ntech_unlocked_ratio = {\n\twho = from\n\tratio >= 0.4\n}",
+   "dlc": []
+  },
+  {
+   "id": "preset_vassal_nice_02",
+   "file": "common/agreement_presets/01_agreement_presets_ai_vassal.txt",
+   "name": "Vassal",
+   "desc": "A Vassal is a Subject type with an open subject agreement and several available options for both the Subject and the Overlord.",
+   "terms": {
+    "specialist_type": "specialist_none",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_do_diplomacy",
+    "subject_expand": "subject_can_expand",
+    "joins_overlord_wars": "joins_overlord_wars_defensive",
+    "joins_subject_wars": "joins_subject_wars_defensive",
+    "subject_holdings_limit": "subject_holdings_limit_0",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": true,
+   "potential": "from = {\n\tNOR = {\n\t\tis_megacorp = yes\n\t\tis_country_type = awakened_fallen_empire\n\t\thas_civic = civic_inwards_perfection\n\t}\n}\nNOT = {\n\thas_civic = civic_inwards_perfection\n}\ntech_unlocked_ratio = {\n\twho = from\n\tratio >= 0.4\n}",
+   "dlc": []
+  },
+  {
+   "id": "preset_bulwark_nice_01",
+   "file": "common/agreement_presets/02_agreement_presets_ai_bulwark.txt",
+   "name": "Bulwark",
+   "desc": "A Bulwark is a Specialist Subject type focused on military prowess at the cost of basic resource production.",
+   "terms": {
+    "specialist_type": "specialist_bulwark",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_do_diplomacy",
+    "subject_expand": "subject_can_expand",
+    "joins_overlord_wars": "joins_overlord_wars_defensive",
+    "joins_subject_wars": "joins_subject_wars_defensive",
+    "subject_holdings_limit": "subject_holdings_limit_1",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": true,
+   "potential": "has_overlord_dlc = yes\nNOR = {\n\tis_nomadic = yes\n\thas_civic = civic_inwards_perfection\n\tFROM = {\n\t\thas_civic = civic_inwards_perfection\n\t}\n}\nOR = {\n\tFROM = {\n\t\thas_origin = origin_imperial_vassal_overlord\n\t}\n\tis_specialist_subject_type = {\n\t\tTYPE = bulwark\n\t}\n\ttech_unlocked_ratio = {\n\t\twho = from\n\t\tratio >= 0.4\n\t}\n}\nFROM = {\n\tis_nomadic = no\n}\nis_nomadic = no",
+   "dlc": [
+    "Overlord"
+   ]
+  },
+  {
+   "id": "preset_bulwark_nice_02",
+   "file": "common/agreement_presets/02_agreement_presets_ai_bulwark.txt",
+   "name": "Bulwark",
+   "desc": "A Bulwark is a Specialist Subject type focused on military prowess at the cost of basic resource production.",
+   "terms": {
+    "specialist_type": "specialist_bulwark",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_do_diplomacy",
+    "subject_expand": "subject_can_expand",
+    "joins_overlord_wars": "joins_overlord_wars_defensive",
+    "joins_subject_wars": "joins_subject_wars_defensive",
+    "subject_holdings_limit": "subject_holdings_limit_0",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": true,
+   "potential": "has_overlord_dlc = yes\nNOR = {\n\tis_nomadic = yes\n\thas_civic = civic_inwards_perfection\n\tFROM = {\n\t\thas_civic = civic_inwards_perfection\n\t}\n}\nOR = {\n\tFROM = {\n\t\thas_origin = origin_imperial_vassal_overlord\n\t}\n\tis_specialist_subject_type = {\n\t\tTYPE = bulwark\n\t}\n\ttech_unlocked_ratio = {\n\t\twho = from\n\t\tratio >= 0.4\n\t}\n}\nFROM = {\n\tis_nomadic = no\n}\nis_nomadic = no",
+   "dlc": [
+    "Overlord"
+   ]
+  },
+  {
+   "id": "preset_bulwark_mean_01",
+   "file": "common/agreement_presets/02_agreement_presets_ai_bulwark.txt",
+   "name": "Bulwark",
+   "desc": "A Bulwark is a Specialist Subject type focused on military prowess at the cost of basic resource production.",
+   "terms": {
+    "specialist_type": "specialist_bulwark",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_do_diplomacy_but_not_vote",
+    "subject_expand": "subject_can_expand_with_tithe",
+    "joins_overlord_wars": "joins_overlord_wars_all",
+    "joins_subject_wars": "joins_subject_wars_defensive",
+    "subject_holdings_limit": "subject_holdings_limit_2",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": true,
+   "potential": "has_overlord_dlc = yes\nNOR = {\n\tis_nomadic = yes\n\thas_civic = civic_inwards_perfection\n\tFROM = {\n\t\thas_civic = civic_inwards_perfection\n\t}\n}\nOR = {\n\tFROM = {\n\t\thas_origin = origin_imperial_vassal_overlord\n\t}\n\tis_specialist_subject_type = {\n\t\tTYPE = bulwark\n\t}\n\ttech_unlocked_ratio = {\n\t\twho = from\n\t\tratio >= 0.4\n\t}\n}\nFROM = {\n\tis_nomadic = no\n}\nis_nomadic = no",
+   "dlc": [
+    "Overlord"
+   ]
+  },
+  {
+   "id": "preset_bulwark_mean_02",
+   "file": "common/agreement_presets/02_agreement_presets_ai_bulwark.txt",
+   "name": "Bulwark",
+   "desc": "A Bulwark is a Specialist Subject type focused on military prowess at the cost of basic resource production.",
+   "terms": {
+    "specialist_type": "specialist_bulwark",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_do_diplomacy_but_not_vote",
+    "subject_expand": "subject_can_expand_with_tithe",
+    "joins_overlord_wars": "joins_overlord_wars_all",
+    "joins_subject_wars": "joins_subject_wars_none",
+    "subject_holdings_limit": "subject_holdings_limit_2",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": true,
+   "potential": "has_overlord_dlc = yes\nNOR = {\n\tis_nomadic = yes\n\thas_civic = civic_inwards_perfection\n\tFROM = {\n\t\thas_civic = civic_inwards_perfection\n\t}\n}\nOR = {\n\tFROM = {\n\t\thas_origin = origin_imperial_vassal_overlord\n\t}\n\tis_specialist_subject_type = {\n\t\tTYPE = bulwark\n\t}\n\ttech_unlocked_ratio = {\n\t\twho = from\n\t\tratio >= 0.4\n\t}\n}\nFROM = {\n\tis_nomadic = no\n}\nis_nomadic = no",
+   "dlc": [
+    "Overlord"
+   ]
+  },
+  {
+   "id": "preset_bulwark_mean_03",
+   "file": "common/agreement_presets/02_agreement_presets_ai_bulwark.txt",
+   "name": "Bulwark",
+   "desc": "A Bulwark is a Specialist Subject type focused on military prowess at the cost of basic resource production.",
+   "terms": {
+    "specialist_type": "specialist_bulwark",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_do_diplomacy_but_not_vote",
+    "subject_expand": "subject_can_expand_with_tithe",
+    "joins_overlord_wars": "joins_overlord_wars_all",
+    "joins_subject_wars": "joins_subject_wars_none",
+    "subject_holdings_limit": "subject_holdings_limit_4",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": true,
+   "potential": "has_overlord_dlc = yes\nNOR = {\n\tis_nomadic = yes\n\thas_civic = civic_inwards_perfection\n\tFROM = {\n\t\thas_civic = civic_inwards_perfection\n\t}\n}\nOR = {\n\tFROM = {\n\t\thas_origin = origin_imperial_vassal_overlord\n\t}\n\tis_specialist_subject_type = {\n\t\tTYPE = bulwark\n\t}\n\ttech_unlocked_ratio = {\n\t\twho = from\n\t\tratio >= 0.4\n\t}\n}\nFROM = {\n\tis_nomadic = no\n}\nis_nomadic = no",
+   "dlc": [
+    "Overlord"
+   ]
+  },
+  {
+   "id": "preset_scholarium_nice_01",
+   "file": "common/agreement_presets/03_agreement_presets_ai_scholarium.txt",
+   "name": "Scholarium",
+   "desc": "A Scholarium is a Specialist Subject type focused on technological progress at the cost of reduced military capacity.",
+   "terms": {
+    "specialist_type": "specialist_scholarium",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_do_diplomacy",
+    "subject_expand": "subject_can_expand",
+    "joins_overlord_wars": "joins_overlord_wars_none",
+    "joins_subject_wars": "joins_subject_wars_defensive",
+    "subject_holdings_limit": "subject_holdings_limit_1",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": true,
+   "potential": "has_overlord_dlc = yes\nNOR = {\n\tis_nomadic = yes\n\thas_civic = civic_inwards_perfection\n\tFROM = {\n\t\thas_civic = civic_inwards_perfection\n\t}\n}\nOR = {\n\tFROM = {\n\t\thas_origin = origin_imperial_vassal_overlord\n\t}\n\tis_specialist_subject_type = {\n\t\tTYPE = scholarium\n\t}\n\ttech_unlocked_ratio = {\n\t\twho = from\n\t\tratio >= 0.4\n\t}\n}\nFROM = {\n\tis_nomadic = no\n}\nis_nomadic = no",
+   "dlc": [
+    "Overlord"
+   ]
+  },
+  {
+   "id": "preset_scholarium_nice_02",
+   "file": "common/agreement_presets/03_agreement_presets_ai_scholarium.txt",
+   "name": "Scholarium",
+   "desc": "A Scholarium is a Specialist Subject type focused on technological progress at the cost of reduced military capacity.",
+   "terms": {
+    "specialist_type": "specialist_scholarium",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_do_diplomacy",
+    "subject_expand": "subject_can_expand",
+    "joins_overlord_wars": "joins_overlord_wars_none",
+    "joins_subject_wars": "joins_subject_wars_defensive",
+    "subject_holdings_limit": "subject_holdings_limit_0",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": true,
+   "potential": "has_overlord_dlc = yes\nNOR = {\n\tis_nomadic = yes\n\thas_civic = civic_inwards_perfection\n\tFROM = {\n\t\thas_civic = civic_inwards_perfection\n\t}\n}\nOR = {\n\tFROM = {\n\t\thas_origin = origin_imperial_vassal_overlord\n\t}\n\tis_specialist_subject_type = {\n\t\tTYPE = scholarium\n\t}\n\ttech_unlocked_ratio = {\n\t\twho = from\n\t\tratio >= 0.4\n\t}\n}\nFROM = {\n\tis_nomadic = no\n}\nis_nomadic = no",
+   "dlc": [
+    "Overlord"
+   ]
+  },
+  {
+   "id": "preset_scholarium_mean_01",
+   "file": "common/agreement_presets/03_agreement_presets_ai_scholarium.txt",
+   "name": "Scholarium",
+   "desc": "A Scholarium is a Specialist Subject type focused on technological progress at the cost of reduced military capacity.",
+   "terms": {
+    "specialist_type": "specialist_scholarium",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_do_diplomacy_but_not_vote",
+    "subject_expand": "subject_can_expand_with_tithe",
+    "joins_overlord_wars": "joins_overlord_wars_none",
+    "joins_subject_wars": "joins_subject_wars_defensive",
+    "subject_holdings_limit": "subject_holdings_limit_2",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": true,
+   "potential": "has_overlord_dlc = yes\nNOR = {\n\tis_nomadic = yes\n\thas_civic = civic_inwards_perfection\n\tFROM = {\n\t\thas_civic = civic_inwards_perfection\n\t}\n}\nOR = {\n\tFROM = {\n\t\thas_origin = origin_imperial_vassal_overlord\n\t}\n\tis_specialist_subject_type = {\n\t\tTYPE = scholarium\n\t}\n\ttech_unlocked_ratio = {\n\t\twho = from\n\t\tratio >= 0.4\n\t}\n}\nFROM = {\n\tis_nomadic = no\n}\nis_nomadic = no",
+   "dlc": [
+    "Overlord"
+   ]
+  },
+  {
+   "id": "preset_scholarium_mean_02",
+   "file": "common/agreement_presets/03_agreement_presets_ai_scholarium.txt",
+   "name": "Scholarium",
+   "desc": "A Scholarium is a Specialist Subject type focused on technological progress at the cost of reduced military capacity.",
+   "terms": {
+    "specialist_type": "specialist_scholarium",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_do_diplomacy_but_not_vote",
+    "subject_expand": "subject_can_expand_with_tithe",
+    "joins_overlord_wars": "joins_overlord_wars_none",
+    "joins_subject_wars": "joins_subject_wars_defensive",
+    "subject_holdings_limit": "subject_holdings_limit_2",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": true,
+   "potential": "has_overlord_dlc = yes\nNOR = {\n\tis_nomadic = yes\n\thas_civic = civic_inwards_perfection\n\tFROM = {\n\t\thas_civic = civic_inwards_perfection\n\t}\n}\nOR = {\n\tFROM = {\n\t\thas_origin = origin_imperial_vassal_overlord\n\t}\n\tis_specialist_subject_type = {\n\t\tTYPE = scholarium\n\t}\n\ttech_unlocked_ratio = {\n\t\twho = from\n\t\tratio >= 0.4\n\t}\n}\nFROM = {\n\tis_nomadic = no\n}\nis_nomadic = no",
+   "dlc": [
+    "Overlord"
+   ]
+  },
+  {
+   "id": "preset_scholarium_mean_03",
+   "file": "common/agreement_presets/03_agreement_presets_ai_scholarium.txt",
+   "name": "Scholarium",
+   "desc": "A Scholarium is a Specialist Subject type focused on technological progress at the cost of reduced military capacity.",
+   "terms": {
+    "specialist_type": "specialist_scholarium",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_do_diplomacy_but_not_vote",
+    "subject_expand": "subject_can_expand_with_tithe",
+    "joins_overlord_wars": "joins_overlord_wars_none",
+    "joins_subject_wars": "joins_subject_wars_defensive",
+    "subject_holdings_limit": "subject_holdings_limit_3",
+    "subject_loyalty": "subject_loyalty_effects"
+   },
+   "hidden": true,
+   "potential": "has_overlord_dlc = yes\nNOR = {\n\tis_nomadic = yes\n\thas_civic = civic_inwards_perfection\n\tFROM = {\n\t\thas_civic = civic_inwards_perfection\n\t}\n}\nOR = {\n\tFROM = {\n\t\thas_origin = origin_imperial_vassal_overlord\n\t}\n\tis_specialist_subject_type = {\n\t\tTYPE = scholarium\n\t}\n\ttech_unlocked_ratio = {\n\t\twho = from\n\t\tratio >= 0.4\n\t}\n}\nFROM = {\n\tis_nomadic = no\n}\nis_nomadic = no",
+   "dlc": [
+    "Overlord"
+   ]
+  },
+  {
+   "id": "preset_prospectorium_nice_01",
+   "file": "common/agreement_presets/04_agreement_presets_ai_prospectorium.txt",
+   "name": "Prospectorium",
+   "desc": "A Prospectorium is a Specialist Subject type focused on resource production at the cost of reduced research output.",
+   "terms": {
+    "specialist_type": "specialist_prospectorium",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_do_diplomacy",
+    "subject_expand": "subject_can_expand",
+    "joins_overlord_wars": "joins_overlord_wars_defensive",
+    "joins_subject_wars": "joins_subject_wars_defensive",
+    "subject_holdings_limit": "subject_holdings_limit_1",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": true,
+   "potential": "has_overlord_dlc = yes\nNOR = {\n\tis_nomadic = yes\n\thas_civic = civic_inwards_perfection\n\tFROM = {\n\t\thas_civic = civic_inwards_perfection\n\t}\n}\nOR = {\n\tFROM = {\n\t\thas_origin = origin_imperial_vassal_overlord\n\t}\n\tis_specialist_subject_type = {\n\t\tTYPE = prospectorium\n\t}\n\ttech_unlocked_ratio = {\n\t\twho = from\n\t\tratio >= 0.4\n\t}\n}\nFROM = {\n\tis_nomadic = no\n}\nis_nomadic = no",
+   "dlc": [
+    "Overlord"
+   ]
+  },
+  {
+   "id": "preset_prospectorium_nice_02",
+   "file": "common/agreement_presets/04_agreement_presets_ai_prospectorium.txt",
+   "name": "Prospectorium",
+   "desc": "A Prospectorium is a Specialist Subject type focused on resource production at the cost of reduced research output.",
+   "terms": {
+    "specialist_type": "specialist_prospectorium",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_do_diplomacy",
+    "subject_expand": "subject_can_expand",
+    "joins_overlord_wars": "joins_overlord_wars_defensive",
+    "joins_subject_wars": "joins_subject_wars_defensive",
+    "subject_holdings_limit": "subject_holdings_limit_0",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": true,
+   "potential": "has_overlord_dlc = yes\nNOR = {\n\tis_nomadic = yes\n\thas_civic = civic_inwards_perfection\n\tFROM = {\n\t\thas_civic = civic_inwards_perfection\n\t}\n}\nOR = {\n\tFROM = {\n\t\thas_origin = origin_imperial_vassal_overlord\n\t}\n\tis_specialist_subject_type = {\n\t\tTYPE = prospectorium\n\t}\n\ttech_unlocked_ratio = {\n\t\twho = from\n\t\tratio >= 0.4\n\t}\n}\nFROM = {\n\tis_nomadic = no\n}\nis_nomadic = no",
+   "dlc": [
+    "Overlord"
+   ]
+  },
+  {
+   "id": "preset_prospectorium_mean_01",
+   "file": "common/agreement_presets/04_agreement_presets_ai_prospectorium.txt",
+   "name": "Prospectorium",
+   "desc": "A Prospectorium is a Specialist Subject type focused on resource production at the cost of reduced research output.",
+   "terms": {
+    "specialist_type": "specialist_prospectorium",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_do_diplomacy_but_not_vote",
+    "subject_expand": "subject_can_expand_with_tithe",
+    "joins_overlord_wars": "joins_overlord_wars_all",
+    "joins_subject_wars": "joins_subject_wars_defensive",
+    "subject_holdings_limit": "subject_holdings_limit_2",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": true,
+   "potential": "has_overlord_dlc = yes\nNOR = {\n\tis_nomadic = yes\n\thas_civic = civic_inwards_perfection\n\tFROM = {\n\t\thas_civic = civic_inwards_perfection\n\t}\n}\nOR = {\n\tFROM = {\n\t\thas_origin = origin_imperial_vassal_overlord\n\t}\n\tis_specialist_subject_type = {\n\t\tTYPE = prospectorium\n\t}\n\ttech_unlocked_ratio = {\n\t\twho = from\n\t\tratio >= 0.4\n\t}\n}\nFROM = {\n\tis_nomadic = no\n}\nis_nomadic = no",
+   "dlc": [
+    "Overlord"
+   ]
+  },
+  {
+   "id": "preset_prospectorium_mean_02",
+   "file": "common/agreement_presets/04_agreement_presets_ai_prospectorium.txt",
+   "name": "Prospectorium",
+   "desc": "A Prospectorium is a Specialist Subject type focused on resource production at the cost of reduced research output.",
+   "terms": {
+    "specialist_type": "specialist_prospectorium",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_do_diplomacy_but_not_vote",
+    "subject_expand": "subject_can_expand_with_tithe",
+    "joins_overlord_wars": "joins_overlord_wars_all",
+    "joins_subject_wars": "joins_subject_wars_defensive",
+    "subject_holdings_limit": "subject_holdings_limit_2",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": true,
+   "potential": "has_overlord_dlc = yes\nNOR = {\n\tis_nomadic = yes\n\thas_civic = civic_inwards_perfection\n\tFROM = {\n\t\thas_civic = civic_inwards_perfection\n\t}\n}\nOR = {\n\tFROM = {\n\t\thas_origin = origin_imperial_vassal_overlord\n\t}\n\tis_specialist_subject_type = {\n\t\tTYPE = prospectorium\n\t}\n\ttech_unlocked_ratio = {\n\t\twho = from\n\t\tratio >= 0.4\n\t}\n}\nFROM = {\n\tis_nomadic = no\n}\nis_nomadic = no",
+   "dlc": [
+    "Overlord"
+   ]
+  },
+  {
+   "id": "preset_prospectorium_mean_03",
+   "file": "common/agreement_presets/04_agreement_presets_ai_prospectorium.txt",
+   "name": "Prospectorium",
+   "desc": "A Prospectorium is a Specialist Subject type focused on resource production at the cost of reduced research output.",
+   "terms": {
+    "specialist_type": "specialist_prospectorium",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_do_diplomacy_but_not_vote",
+    "subject_expand": "subject_can_expand_with_tithe",
+    "joins_overlord_wars": "joins_overlord_wars_all",
+    "joins_subject_wars": "joins_subject_wars_defensive",
+    "subject_holdings_limit": "subject_holdings_limit_3",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": true,
+   "potential": "has_overlord_dlc = yes\nNOR = {\n\tis_nomadic = yes\n\thas_civic = civic_inwards_perfection\n\tFROM = {\n\t\thas_civic = civic_inwards_perfection\n\t}\n}\nOR = {\n\tFROM = {\n\t\thas_origin = origin_imperial_vassal_overlord\n\t}\n\tis_specialist_subject_type = {\n\t\tTYPE = prospectorium\n\t}\n\ttech_unlocked_ratio = {\n\t\twho = from\n\t\tratio >= 0.4\n\t}\n}\nFROM = {\n\tis_nomadic = no\n}\nis_nomadic = no",
+   "dlc": [
+    "Overlord"
+   ]
+  },
+  {
+   "id": "preset_vassal_oppressive",
+   "file": "common/agreement_presets/05_agreement_presets_subjugation_wars.txt",
+   "name": "Vassal",
+   "desc": "A Vassal is a Subject type with an open subject agreement and several available options for both the Subject and the Overlord.",
+   "terms": {
+    "specialist_type": "specialist_none",
+    "subject_integration": "subject_can_be_integrated",
+    "subject_diplomacy": "subject_can_not_do_diplomacy",
+    "subject_expand": "subject_cannot_expand",
+    "joins_overlord_wars": "joins_overlord_wars_all",
+    "joins_subject_wars": "joins_subject_wars_defensive",
+    "subject_holdings_limit": "subject_holdings_limit_1",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": true,
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "preset_vassal_oppressive_ai",
+   "file": "common/agreement_presets/05_agreement_presets_subjugation_wars.txt",
+   "name": "Vassal",
+   "desc": "A Vassal is a Subject type with an open subject agreement and several available options for both the Subject and the Overlord.",
+   "terms": {
+    "specialist_type": "specialist_none",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_not_do_diplomacy",
+    "subject_expand": "subject_cannot_expand",
+    "joins_overlord_wars": "joins_overlord_wars_all",
+    "joins_subject_wars": "joins_subject_wars_defensive",
+    "subject_holdings_limit": "subject_holdings_limit_1",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": true,
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "preset_vassal_balanced",
+   "file": "common/agreement_presets/05_agreement_presets_subjugation_wars.txt",
+   "name": "Vassal",
+   "desc": "A Vassal is a Subject type with an open subject agreement and several available options for both the Subject and the Overlord.",
+   "terms": {
+    "specialist_type": "specialist_none",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_do_diplomacy_but_not_vote",
+    "subject_expand": "subject_can_expand_with_tithe",
+    "joins_overlord_wars": "joins_overlord_wars_defensive",
+    "joins_subject_wars": "joins_subject_wars_defensive",
+    "subject_holdings_limit": "subject_holdings_limit_1",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": true,
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "preset_vassal_benevolent",
+   "file": "common/agreement_presets/05_agreement_presets_subjugation_wars.txt",
+   "name": "Vassal",
+   "desc": "A Vassal is a Subject type with an open subject agreement and several available options for both the Subject and the Overlord.",
+   "terms": {
+    "specialist_type": "specialist_none",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_do_diplomacy",
+    "subject_expand": "subject_can_expand",
+    "joins_overlord_wars": "joins_overlord_wars_defensive",
+    "joins_subject_wars": "joins_subject_wars_defensive",
+    "subject_holdings_limit": "subject_holdings_limit_1",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": true,
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "preset_subsidiary_oppressive",
+   "file": "common/agreement_presets/05_agreement_presets_subjugation_wars.txt",
+   "name": "Subsidiary",
+   "desc": "A Subsidiary is a Subject type with a Corporate Overlord, and they are obligated to pay a monthly basic resource tax as part of their subject agreement.",
+   "terms": {
+    "specialist_type": "specialist_none",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_do_diplomacy_but_not_vote",
+    "subject_expand": "subject_can_expand_with_tithe",
+    "joins_overlord_wars": "joins_overlord_wars_all",
+    "joins_subject_wars": "joins_subject_wars_defensive",
+    "subject_holdings_limit": "subject_holdings_limit_1",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": true,
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "preset_subsidiary_oppressive_ai",
+   "file": "common/agreement_presets/05_agreement_presets_subjugation_wars.txt",
+   "name": "Subsidiary",
+   "desc": "A Subsidiary is a Subject type with a Corporate Overlord, and they are obligated to pay a monthly basic resource tax as part of their subject agreement.",
+   "terms": {
+    "specialist_type": "specialist_none",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_not_do_diplomacy",
+    "subject_expand": "subject_cannot_expand",
+    "joins_overlord_wars": "joins_overlord_wars_all",
+    "joins_subject_wars": "joins_subject_wars_defensive",
+    "subject_holdings_limit": "subject_holdings_limit_1",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": true,
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "preset_subsidiary_balanced",
+   "file": "common/agreement_presets/05_agreement_presets_subjugation_wars.txt",
+   "name": "Subsidiary",
+   "desc": "A Subsidiary is a Subject type with a Corporate Overlord, and they are obligated to pay a monthly basic resource tax as part of their subject agreement.",
+   "terms": {
+    "specialist_type": "specialist_none",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_do_diplomacy_but_not_vote",
+    "subject_expand": "subject_can_expand_with_tithe",
+    "joins_overlord_wars": "joins_overlord_wars_defensive",
+    "joins_subject_wars": "joins_subject_wars_defensive",
+    "subject_holdings_limit": "subject_holdings_limit_1",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": true,
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "preset_subsidiary_benevolent",
+   "file": "common/agreement_presets/05_agreement_presets_subjugation_wars.txt",
+   "name": "Subsidiary",
+   "desc": "A Subsidiary is a Subject type with a Corporate Overlord, and they are obligated to pay a monthly basic resource tax as part of their subject agreement.",
+   "terms": {
+    "specialist_type": "specialist_none",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_do_diplomacy",
+    "subject_expand": "subject_can_expand",
+    "joins_overlord_wars": "joins_overlord_wars_defensive",
+    "joins_subject_wars": "joins_subject_wars_defensive",
+    "subject_holdings_limit": "subject_holdings_limit_1",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": true,
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "preset_payback_subsidiary_oppressive",
+   "file": "common/agreement_presets/06_agreement_presets_MSI.txt",
+   "name": null,
+   "desc": null,
+   "terms": {
+    "specialist_type": "specialist_none",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_do_diplomacy_but_not_vote",
+    "subject_expand": "subject_can_expand_with_tithe",
+    "joins_overlord_wars": "joins_overlord_wars_all",
+    "joins_subject_wars": "joins_subject_wars_defensive",
+    "subject_holdings_limit": "subject_holdings_limit_1",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": true,
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "preset_payback_subsidiary_balanced",
+   "file": "common/agreement_presets/06_agreement_presets_MSI.txt",
+   "name": null,
+   "desc": null,
+   "terms": {
+    "specialist_type": "specialist_none",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_do_diplomacy_but_not_vote",
+    "subject_expand": "subject_can_expand_with_tithe",
+    "joins_overlord_wars": "joins_overlord_wars_defensive",
+    "joins_subject_wars": "joins_subject_wars_defensive",
+    "subject_holdings_limit": "subject_holdings_limit_1",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": true,
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "preset_payback_subsidiary_benevolent",
+   "file": "common/agreement_presets/06_agreement_presets_MSI.txt",
+   "name": null,
+   "desc": null,
+   "terms": {
+    "specialist_type": "specialist_none",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_do_diplomacy",
+    "subject_expand": "subject_can_expand",
+    "joins_overlord_wars": "joins_overlord_wars_defensive",
+    "joins_subject_wars": "joins_subject_wars_defensive",
+    "subject_holdings_limit": "subject_holdings_limit_1",
+    "subject_loyalty": "subject_loyalty_effects",
+    "protectorate": "subject_is_not_protectorate"
+   },
+   "hidden": true,
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "preset_luminarium",
+   "file": "common/agreement_presets/07_agreement_presets_astral_planes.txt",
+   "name": "Luminarium",
+   "desc": "A Luminarium is a subject type created by the owner of the Eternal Throne. Those who claim this seat hold influence over the Formless, whose dimension-spanning empire has since fallen into ruin.",
+   "terms": {
+    "specialist_type": "specialist_none",
+    "subject_integration": "subject_can_not_be_integrated",
+    "subject_diplomacy": "subject_can_not_do_diplomacy",
+    "subject_expand": "subject_cannot_expand",
+    "joins_overlord_wars": "joins_overlord_wars_all",
+    "joins_subject_wars": "joins_subject_wars_all",
+    "subject_holdings_limit": "subject_holdings_limit_0",
+    "subject_sensors": "subject_gets_sensors",
+    "subject_loyalty": "subject_loyalty_effects",
+    "formless_conditions": "modifiers_eternal_throne"
+   },
+   "hidden": false,
+   "potential": "exists = event_target:formless_country\nis_same_value = event_target:formless_country",
+   "dlc": []
+  }
+ ],
+ "warnings": []
+}

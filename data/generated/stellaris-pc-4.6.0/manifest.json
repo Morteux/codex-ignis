@@ -3,6 +3,26 @@
  "gameVersion": "Corona Borealis v4.6.0 (3d1a)",
  "date": "2026-11-29",
  "sets": {
+  "agreement_presets": {
+   "file": "agreement_presets.json",
+   "count": 57,
+   "warnings": 0
+  },
+  "agreement_term_values": {
+   "file": "agreement_term_values.json",
+   "count": 50,
+   "warnings": 0
+  },
+  "agreement_terms": {
+   "file": "agreement_terms.json",
+   "count": 19,
+   "warnings": 0
+  },
+  "artifact_actions": {
+   "file": "artifact_actions.json",
+   "count": 27,
+   "warnings": 0
+  },
   "ascension_perks": {
    "file": "ascension_perks.json",
    "count": 50,
@@ -10,6 +30,11 @@
    "icons": {
     "unchanged": 44
    }
+  },
+  "astral_rifts": {
+   "file": "astral_rifts.json",
+   "count": 32,
+   "warnings": 0
   },
   "authorities": {
    "file": "authorities.json",
@@ -182,6 +207,16 @@
     "unchanged": 121
    }
   },
+  "patron_accords": {
+   "file": "patron_accords.json",
+   "count": 36,
+   "warnings": 0
+  },
+  "patrons": {
+   "file": "patrons.json",
+   "count": 14,
+   "warnings": 0
+  },
   "planet_classes": {
    "file": "planet_classes.json",
    "count": 69,
@@ -206,6 +241,11 @@
     "unchanged": 11
    }
   },
+  "relics": {
+   "file": "relics.json",
+   "count": 68,
+   "warnings": 5
+  },
   "resources": {
    "file": "resources.json",
    "count": 27,
@@ -229,6 +269,21 @@
    "count": 320,
    "warnings": 0,
    "icons": {}
+  },
+  "shroud_events": {
+   "file": "shroud_events.json",
+   "count": 468,
+   "warnings": 0
+  },
+  "specialist_subject_perks": {
+   "file": "specialist_subject_perks.json",
+   "count": 47,
+   "warnings": 0
+  },
+  "specialist_subject_types": {
+   "file": "specialist_subject_types.json",
+   "count": 3,
+   "warnings": 0
   },
   "species_traits": {
    "file": "species_traits.json",

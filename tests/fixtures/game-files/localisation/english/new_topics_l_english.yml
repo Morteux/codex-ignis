@@ -25,3 +25,7 @@
  scientist:0 "Scientist"
  decision_test:0 "Test Decision"
  unity:0 "Unity"
+ r_test:0 "Test Relic"
+ astral_rift_test:0 "Test Rift"
+ patron_test:0 "Test Patron"
+ ACCORD_TEST:0 "Test Accord"

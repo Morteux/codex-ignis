@@ -1,0 +1,216 @@
+{
+ "set": "patrons",
+ "rulesetId": "stellaris-pc-4.6.0",
+ "gameVersion": "Corona Borealis v4.6.0 (3d1a)",
+ "sources": [
+  "common/patrons"
+ ],
+ "count": 14,
+ "items": [
+  {
+   "id": "the_eater_of_worlds",
+   "file": "common/patrons/patron_types.txt",
+   "name": "Eater of Worlds",
+   "desc": "An unending hunger that cannot be sated.",
+   "category": "major_patron",
+   "covenant": "COVENANT_EATER",
+   "accords": [
+    "ACCORD_FRENZY",
+    "ACCORD_HUNGER",
+    "ACCORD_DOOM",
+    "ACCORD_DIGEST"
+   ],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "the_cradle_of_souls",
+   "file": "common/patrons/patron_types.txt",
+   "name": "Cradle of Souls",
+   "desc": "A welcoming vessel for communication and exchange.",
+   "category": "major_patron",
+   "covenant": "COVENANT_CRADLE",
+   "accords": [
+    "ACCORD_CHARITY",
+    "ACCORD_TRUST",
+    "ACCORD_THOUGHTBOND",
+    "ACCORD_FAVOR"
+   ],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "the_instrument_of_desire",
+   "file": "common/patrons/patron_types.txt",
+   "name": "Instrument of Desire",
+   "desc": "A boundless urge to possess and indulge.",
+   "category": "major_patron",
+   "covenant": "COVENANT_INSTRUMENT",
+   "accords": [
+    "ACCORD_PROGRESS",
+    "ACCORD_BLISS",
+    "ACCORD_ASCENSION",
+    "ACCORD_EXPLOITATION"
+   ],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "the_composer_of_strands",
+   "file": "common/patrons/patron_types.txt",
+   "name": "Composer of Strands",
+   "desc": "A primal connection to the natural world.",
+   "category": "major_patron",
+   "covenant": "COVENANT_COMPOSER",
+   "accords": [
+    "ACCORD_LIFE",
+    "ACCORD_FERTILITY",
+    "ACCORD_TRANSFORMATION",
+    "ACCORD_GENERATION"
+   ],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "whisperers_in_the_void",
+   "file": "common/patrons/patron_types.txt",
+   "name": "Whisperers in the Void",
+   "desc": "At the center of the Shroud spins the Whisperers, an ever-shifting amalgam of all Patrons with knowledge of all things. When called upon, they take their place in the outer domains in order to more directly influence the physical realm.",
+   "category": "great_patron",
+   "covenant": "COVENANT_WITV",
+   "accords": [
+    "ACCORD_KNOWLEDGE",
+    "ACCORD_WISDOM",
+    "ACCORD_FORESIGHT",
+    "ACCORD_HINDSIGHT"
+   ],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "end_of_the_cycle",
+   "file": "common/patrons/patron_types.txt",
+   "name": "The End of the Cycle",
+   "desc": "At the very center of the Shroud dwells the End of the Cycle. An amalgamation of psionic will, it is a great force of balance among the various domains of this dimension. Without ends, there can be no beginnings.",
+   "category": "great_patron",
+   "covenant": "COVENANT_EOTC",
+   "accords": [
+    "ACCORD_CREATION",
+    "ACCORD_ANNIHILATION",
+    "ACCORD_FRACTALIZATION",
+    "ACCORD_EXTERMINATION",
+    "ACCORD_DISTORTION",
+    "ACCORD_DESTRUCTION",
+    "ACCORD_INTENSIFICATION",
+    "ACCORD_ERADICATION"
+   ],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "the_animator_of_clay",
+   "file": "common/patrons/patron_types.txt",
+   "name": "Animator of Clay",
+   "desc": "The spark of life is beholden to no vessel.",
+   "category": "minor_patron",
+   "covenant": null,
+   "accords": [
+    "the_animator_of_clay"
+   ],
+   "potential": "OR = {\n\thas_origin = origin_shroud_forged\n\tNOR = {\n\t\tany_country = {\n\t\t\thas_origin = origin_shroud_forged\n\t\t}\n\t\tallowed_crisis_type = synth_queen\n\t\tallowed_crisis_type = all\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "the_outsider",
+   "file": "common/patrons/patron_types.txt",
+   "name": "Outsider",
+   "desc": "What steps out is not who steps in.",
+   "category": "minor_patron",
+   "covenant": null,
+   "accords": [
+    "the_outsider"
+   ],
+   "potential": "NOT = {\n\thas_origin = origin_shroud_forged\n}",
+   "dlc": []
+  },
+  {
+   "id": "the_endless_tide",
+   "file": "common/patrons/patron_types.txt",
+   "name": "Endless Tide",
+   "desc": "The flood of existence spares nothing.",
+   "category": "minor_patron",
+   "covenant": null,
+   "accords": [
+    "the_endless_tide"
+   ],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "the_pale_mountain",
+   "file": "common/patrons/patron_types.txt",
+   "name": "Pale Mountain",
+   "desc": "All heights are drawn from the depths.",
+   "category": "minor_patron",
+   "covenant": null,
+   "accords": [
+    "the_pale_mountain"
+   ],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "the_golden_dream",
+   "file": "common/patrons/patron_types.txt",
+   "name": "Golden Dream",
+   "desc": "The dream shines because the sleeper does not stir.",
+   "category": "minor_patron",
+   "covenant": null,
+   "accords": [
+    "the_golden_dream"
+   ],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "the_hollow_point",
+   "file": "common/patrons/patron_types.txt",
+   "name": "Hollow Point",
+   "desc": "The point is not the weapon, but the space it leaves behind.",
+   "category": "minor_patron",
+   "covenant": null,
+   "accords": [
+    "the_hollow_point"
+   ],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "the_vacant_throne",
+   "file": "common/patrons/patron_types.txt",
+   "name": "Vacant Throne",
+   "desc": "The ruler is gone. The rule remains.",
+   "category": "minor_patron",
+   "covenant": null,
+   "accords": [
+    "the_vacant_throne"
+   ],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "the_black_river",
+   "file": "common/patrons/patron_types.txt",
+   "name": "Black River",
+   "desc": "The course is certain, though the obstacles are not.",
+   "category": "minor_patron",
+   "covenant": null,
+   "accords": [
+    "the_black_river"
+   ],
+   "potential": null,
+   "dlc": []
+  }
+ ],
+ "warnings": []
+}

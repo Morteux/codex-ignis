@@ -1,0 +1,3 @@
+term_test = {
+	term_type = discrete
+}

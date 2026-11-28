@@ -101,6 +101,10 @@ Python 3.10 or newer; the only dependency is Pillow (icons).
 | `leader_classes`, `leader_traits` (T4103) | `extract_leaders.py` | `common/leader_classes`, `common/traits` (the traits with a `leader_class`) | none |
 | `decisions` (T4107) | `extract_decisions.py` | `common/decisions` | none |
 | `resources` (T4107) | `extract_resources.py` | `common/strategic_resources` | none |
+| `relics`, `artifact_actions` (T4108) | `extract_relics.py` | `common/relics` (with the localisation file of each name), `common/artifact_actions` | the relic image → `relics/` |
+| `astral_rifts` (T4108) | `extract_astral.py` | `common/astral_rifts` (and the relic a rift can give) | none |
+| `patrons`, `patron_accords`, `shroud_events` (T4108) | `extract_shroud.py` | `common/patrons`; the events of the `events/` files named after the Shroud, with their choices | none |
+| `agreement_presets`, `agreement_terms`, `agreement_term_values`, `specialist_subject_types`, `specialist_subject_perks` (T4108) | `extract_subjects.py` | the folders of the same names | none |
 | `resources` (icons only, T2525) | `extract_economic_categories.py` | `common/strategic_resources` | `gfx/interface/icons/resources` → `resources/` |
 
 Shared inputs, read by the library for every set:

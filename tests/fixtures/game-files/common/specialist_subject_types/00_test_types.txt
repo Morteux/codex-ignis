@@ -1,0 +1,11 @@
+specialist_test = {
+	preferred_ethic = ethic_test
+	levels = {
+		{
+			experience_needed_for_next_level = 100
+			perks = {
+				perk_test
+			}
+		}
+	}
+}

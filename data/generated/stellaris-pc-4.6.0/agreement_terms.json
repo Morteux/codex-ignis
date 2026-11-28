@@ -1,0 +1,164 @@
+{
+ "set": "agreement_terms",
+ "rulesetId": "stellaris-pc-4.6.0",
+ "gameVersion": "Corona Borealis v4.6.0 (3d1a)",
+ "sources": [
+  "common/agreement_terms"
+ ],
+ "count": 19,
+ "items": [
+  {
+   "id": "specialist_type",
+   "file": "common/agreement_terms/00_agreement_terms.txt",
+   "name": "Specialization",
+   "desc": "This Term dictates what sort of Specialization, if any, the Subject empire will be converted into.",
+   "term_type": "specialist_type",
+   "hidden": true
+  },
+  {
+   "id": "subject_integration",
+   "file": "common/agreement_terms/00_agreement_terms.txt",
+   "name": "Subject Integration",
+   "desc": "This Term dictates whether the Overlord can integrate the Subject into their own empire.",
+   "term_type": "discrete",
+   "hidden": false
+  },
+  {
+   "id": "subject_diplomacy",
+   "file": "common/agreement_terms/00_agreement_terms.txt",
+   "name": "Diplomatic Freedom",
+   "desc": "This Term dictates how much diplomatic freedom is given to the Subject, and whether they are allowed to vote freely from their Overlord.",
+   "term_type": "discrete",
+   "hidden": false
+  },
+  {
+   "id": "subject_expand",
+   "file": "common/agreement_terms/00_agreement_terms.txt",
+   "name": "Expansion",
+   "desc": "This Term dictates whether the Subject can expand their empire freely, in a regulated manner, or if they are prohibited from expansion altogether.",
+   "term_type": "discrete",
+   "hidden": false
+  },
+  {
+   "id": "resource_subsidies",
+   "file": "common/agreement_terms/00_agreement_terms.txt",
+   "name": "Contribution",
+   "desc": "This Term dictates the amount of resources the Subject is obligated to pay to the Overlord each month. The number is a percentage of the Subject's current monthly production.\\n\\nA negative value means the Overlord is obligated to pay the Subject rather than the other way around, but it is still based on a percentage of the Subject's current monthly production.",
+   "term_type": "resource",
+   "hidden": false
+  },
+  {
+   "id": "joins_overlord_wars",
+   "file": "common/agreement_terms/00_agreement_terms.txt",
+   "name": "Overlord Conflicts",
+   "desc": "This Term dictates whether the Subject is obligated to join wars the Overlord is directly involved in.",
+   "term_type": "discrete",
+   "hidden": false
+  },
+  {
+   "id": "joins_subject_wars",
+   "file": "common/agreement_terms/00_agreement_terms.txt",
+   "name": "Subject Conflicts",
+   "desc": "This Term dictates whether the Overlord is obligated to join wars that the Subject is directly involved in.",
+   "term_type": "discrete",
+   "hidden": false
+  },
+  {
+   "id": "subject_holdings_limit",
+   "file": "common/agreement_terms/00_agreement_terms.txt",
+   "name": "Holdings Limit",
+   "desc": "This Term dictates how many Holdings the Overlord can have in total across the Subject's colonies.",
+   "term_type": "discrete_number",
+   "hidden": false
+  },
+  {
+   "id": "subject_sensors",
+   "file": "common/agreement_terms/00_agreement_terms.txt",
+   "name": "Sensors",
+   "desc": "This Term dictates whether the Subject receives any sensor data from their Overlord.",
+   "term_type": "discrete",
+   "hidden": false
+  },
+  {
+   "id": "subject_dna",
+   "file": "common/agreement_terms/00_agreement_terms.txt",
+   "name": "DNA Tithe",
+   "desc": "This Term dictates whether or not the Subject sends samples of their DNA to their Overlord.",
+   "term_type": "discrete",
+   "hidden": false
+  },
+  {
+   "id": "subject_ideology",
+   "file": "common/agreement_terms/00_agreement_terms.txt",
+   "name": "Subject Ideology",
+   "desc": "This Term dictates how the Overlord can dictate the Subject's Ideology.",
+   "term_type": "discrete",
+   "hidden": false
+  },
+  {
+   "id": "protectorate",
+   "file": "common/agreement_terms/00_agreement_terms.txt",
+   "name": null,
+   "desc": null,
+   "term_type": "discrete",
+   "hidden": true
+  },
+  {
+   "id": "subject_loyalty",
+   "file": "common/agreement_terms/00_agreement_terms.txt",
+   "name": "Subject",
+   "desc": null,
+   "term_type": "discrete",
+   "hidden": true
+  },
+  {
+   "id": "has_access",
+   "file": "common/agreement_terms/00_agreement_terms.txt",
+   "name": "",
+   "desc": null,
+   "term_type": "discrete",
+   "hidden": true
+  },
+  {
+   "id": "subject_xenophobe",
+   "file": "common/agreement_terms/00_agreement_terms.txt",
+   "name": "Is Xenophobe",
+   "desc": null,
+   "term_type": "discrete",
+   "hidden": true
+  },
+  {
+   "id": "subject_pompous",
+   "file": "common/agreement_terms/00_agreement_terms.txt",
+   "name": null,
+   "desc": null,
+   "term_type": "discrete",
+   "hidden": true
+  },
+  {
+   "id": "naval_capacity",
+   "file": "common/agreement_terms/00_agreement_terms.txt",
+   "name": null,
+   "desc": null,
+   "term_type": "discrete",
+   "hidden": true
+  },
+  {
+   "id": "formless_conditions",
+   "file": "common/agreement_terms/00_agreement_terms.txt",
+   "name": null,
+   "desc": null,
+   "term_type": "discrete",
+   "hidden": true
+  },
+  {
+   "id": "doctrinal_proxy_conditions",
+   "file": "common/agreement_terms/00_agreement_terms.txt",
+   "name": "Modifier",
+   "desc": null,
+   "term_type": "discrete",
+   "hidden": true
+  }
+ ],
+ "warnings": []
+}

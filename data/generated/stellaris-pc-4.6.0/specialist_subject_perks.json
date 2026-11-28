@@ -1,0 +1,341 @@
+{
+ "set": "specialist_subject_perks",
+ "rulesetId": "stellaris-pc-4.6.0",
+ "gameVersion": "Corona Borealis v4.6.0 (3d1a)",
+ "sources": [
+  "common/specialist_subject_perks"
+ ],
+ "count": 47,
+ "items": [
+  {
+   "id": "bulwark_1_modifier",
+   "file": "common/specialist_subject_perks/00_specialist_subject_perks.txt",
+   "name": "Bulwark Bonuses I",
+   "desc": null,
+   "main_perk": true
+  },
+  {
+   "id": "bulwark_1_penalties",
+   "file": "common/specialist_subject_perks/00_specialist_subject_perks.txt",
+   "name": "Bulwark Penalties I",
+   "desc": null,
+   "main_perk": true
+  },
+  {
+   "id": "bulwark_1_overlord_modifier",
+   "file": "common/specialist_subject_perks/00_specialist_subject_perks.txt",
+   "name": "Bulwark Advisory",
+   "desc": null,
+   "main_perk": false
+  },
+  {
+   "id": "bulwark_1_neighbor_bonuses",
+   "file": "common/specialist_subject_perks/00_specialist_subject_perks.txt",
+   "name": "Bulwark Watch",
+   "desc": "The Overlord's Relay Network will project the following effects if connected to the Subject's capital:",
+   "main_perk": false
+  },
+  {
+   "id": "bulwark_1_bulwark_array",
+   "file": "common/specialist_subject_perks/00_specialist_subject_perks.txt",
+   "name": "Bulwark Shield Magnifier",
+   "desc": "§EFriendly Ships in Owned Systems:§!\\n    Shield Hit Points: §G+100%§!",
+   "main_perk": false
+  },
+  {
+   "id": "bulwark_1_bulwark_insight",
+   "file": "common/specialist_subject_perks/00_specialist_subject_perks.txt",
+   "name": "Bulwark Insight I",
+   "desc": "§EGain Technology:§!\\n    £physics£ FTL Inhibition\\n§EAdd to Researchable Technologies:§!\\n    £engineering£ Starhold\\n    £physics£ Planetary Shields",
+   "main_perk": false
+  },
+  {
+   "id": "bulwark_2_modifier",
+   "file": "common/specialist_subject_perks/00_specialist_subject_perks.txt",
+   "name": "Bulwark Bonuses II",
+   "desc": null,
+   "main_perk": true
+  },
+  {
+   "id": "bulwark_2_penalties",
+   "file": "common/specialist_subject_perks/00_specialist_subject_perks.txt",
+   "name": "Bulwark Penalties II",
+   "desc": null,
+   "main_perk": true
+  },
+  {
+   "id": "bulwark_2_bulwark_insight",
+   "file": "common/specialist_subject_perks/00_specialist_subject_perks.txt",
+   "name": "Bulwark Insight II",
+   "desc": "§EAdd to Researchable Technologies:§!\\n    £engineering£ Modular Engineering\\n    £engineering£ Star Fortress",
+   "main_perk": false
+  },
+  {
+   "id": "bulwark_2_leaders",
+   "file": "common/specialist_subject_perks/00_specialist_subject_perks.txt",
+   "name": "Bulwark Commanders",
+   "desc": "§ETransfer Leader:§!\\n    £commander£ Commanders with a Bulwark trait can be traded with the Overlord.",
+   "main_perk": false
+  },
+  {
+   "id": "bulwark_2_traits",
+   "file": "common/specialist_subject_perks/00_specialist_subject_perks.txt",
+   "name": "Bulwark Traits",
+   "desc": "§E£commander£ Commanders gain one random trait:§!\\n    §LBulwark Watcher§!\\n        Evasion Chance in Friendly Systems: §G+15%§!\\n        Tracking in Friendly Systems: §G+15%§!\\n    §LBulwark Retaliator§!\\n        Ship Fire Rate in Friendly Systems: §G+30%§!\\n    §LBulwark Sentinel§!\\n        Shield Hit Pts in Friendly Systems: §G+30%§!",
+   "main_perk": false
+  },
+  {
+   "id": "bulwark_3_modifier",
+   "file": "common/specialist_subject_perks/00_specialist_subject_perks.txt",
+   "name": "Bulwark Bonuses III",
+   "desc": null,
+   "main_perk": true
+  },
+  {
+   "id": "bulwark_3_penalties",
+   "file": "common/specialist_subject_perks/00_specialist_subject_perks.txt",
+   "name": "Bulwark Penalties III",
+   "desc": null,
+   "main_perk": true
+  },
+  {
+   "id": "bulwark_3_bulwark_insight",
+   "file": "common/specialist_subject_perks/00_specialist_subject_perks.txt",
+   "name": "Bulwark Insight III",
+   "desc": "§EAdd to Researchable Technologies:§!\\n    £engineering£ Citadel",
+   "main_perk": false
+  },
+  {
+   "id": "bulwark_3_battlewright",
+   "file": "common/specialist_subject_perks/00_specialist_subject_perks.txt",
+   "name": "Bulwark Battlewright",
+   "desc": "§EAdd Ship Design:§!\\n    £construction_ship£ §LBulwark Battlewright§!\\n        All Friendly Ships in System:\\n            Hull Regen Rating: §G+5§!\\n        Ship Hull Points: §G+50%§!\\n        Armor Hit Points: §G+50%§!",
+   "main_perk": false
+  },
+  {
+   "id": "bulwark_3_disintegrator_field",
+   "file": "common/specialist_subject_perks/00_specialist_subject_perks.txt",
+   "name": "Bulwark Disintegrator Field",
+   "desc": "§EHostile Ships in Owned Systems:§!\\n    Hull Regen Rating: §R-30§!\\n    §LFortification§! Tradition Tree Completed:\\n        Additional Hull Regen Rating: §R-20§!",
+   "main_perk": false
+  },
+  {
+   "id": "scholarium_1_modifier",
+   "file": "common/specialist_subject_perks/00_specialist_subject_perks.txt",
+   "name": "Scholarium Bonuses I",
+   "desc": "Monthly Scientific Research: §G+20%§!\\nResearch Alternatives: §G+1§!",
+   "main_perk": true
+  },
+  {
+   "id": "scholarium_1_penalties",
+   "file": "common/specialist_subject_perks/00_specialist_subject_perks.txt",
+   "name": "Scholarium Penalties I",
+   "desc": null,
+   "main_perk": true
+  },
+  {
+   "id": "scholarium_1_overlord_modifier",
+   "file": "common/specialist_subject_perks/00_specialist_subject_perks.txt",
+   "name": "Scholarium Advisory",
+   "desc": "Monthly Scientific Research: §G+10%§!",
+   "main_perk": false
+  },
+  {
+   "id": "scholarium_1_neighbor_bonuses",
+   "file": "common/specialist_subject_perks/00_specialist_subject_perks.txt",
+   "name": "Scholarium Tutelage",
+   "desc": "The Overlord's Relay Network will project the following effects if connected to the Subject's capital:",
+   "main_perk": false
+  },
+  {
+   "id": "scholarium_1_planetary_sensors",
+   "file": "common/specialist_subject_perks/00_specialist_subject_perks.txt",
+   "name": "Scholarium Planetary Sensors",
+   "desc": "§EPlanets Within Border Every Year:§!\\n    Chance for Research Cache: §G20%§!",
+   "main_perk": false
+  },
+  {
+   "id": "scholarium_1_discovery",
+   "file": "common/specialist_subject_perks/00_specialist_subject_perks.txt",
+   "name": "Scholarium Discovery I",
+   "desc": "§EPlanetary Sensors May Yield:§!\\n    §LPhysics Cache§!\\n        £physics£ Physics Research: §G+2000§!\\n    §LEngineering Cache§!\\n        £engineering£ Engineering Research: §G+2000§!\\n    §LSociety Cache§!\\n        £society£ Society Research: §G+2000§!",
+   "main_perk": false
+  },
+  {
+   "id": "scholarium_2_modifier",
+   "file": "common/specialist_subject_perks/00_specialist_subject_perks.txt",
+   "name": "Scholarium Bonuses II",
+   "desc": "Monthly Scientific Research: §G+30%§!\\nResearch Alternatives: §G+1§!",
+   "main_perk": true
+  },
+  {
+   "id": "scholarium_2_penalties",
+   "file": "common/specialist_subject_perks/00_specialist_subject_perks.txt",
+   "name": "Scholarium Penalties II",
+   "desc": null,
+   "main_perk": true
+  },
+  {
+   "id": "scholarium_2_leaders",
+   "file": "common/specialist_subject_perks/00_specialist_subject_perks.txt",
+   "name": "Scholarium Scientists",
+   "desc": "§ETransfer Leader:§!\\n    £scientist£ Scientists with a Scholarium trait can be traded with the Overlord.",
+   "main_perk": false
+  },
+  {
+   "id": "scholarium_2_traits",
+   "file": "common/specialist_subject_perks/00_specialist_subject_perks.txt",
+   "name": "Scholarium Traits",
+   "desc": "§E£scientist£ Scientists gain one random trait:§!\\n    §LScholarium Investigator§!\\n        Research Speed: §G+10%§!\\n    §LScholarium Explorer§!\\n        Survey Speed: §G+20%§!\\n    §LScholarium Observer§!\\n        Anomaly Research Speed: §G+25%§!\\n        Anomaly Discovery Chance: §G+5%§!",
+   "main_perk": false
+  },
+  {
+   "id": "scholarium_2_discovery",
+   "file": "common/specialist_subject_perks/00_specialist_subject_perks.txt",
+   "name": "Scholarium Discovery II",
+   "desc": "§EPlanetary Sensors Reward:§!\\n    Research Points in Caches: §G+1000§!",
+   "main_perk": false
+  },
+  {
+   "id": "scholarium_3_modifier",
+   "file": "common/specialist_subject_perks/00_specialist_subject_perks.txt",
+   "name": "Scholarium Bonuses III",
+   "desc": "Monthly Scientific Research: §G+40%§!\\nResearch Alternatives: §G+1§!",
+   "main_perk": true
+  },
+  {
+   "id": "scholarium_3_penalties",
+   "file": "common/specialist_subject_perks/00_specialist_subject_perks.txt",
+   "name": "Scholarium Penalties III",
+   "desc": null,
+   "main_perk": true
+  },
+  {
+   "id": "scholarium_3_discovery",
+   "file": "common/specialist_subject_perks/00_specialist_subject_perks.txt",
+   "name": "Scholarium Discovery III",
+   "desc": "§EPlanetary Sensors Reward:§!\\n    §LDiscovery§! Tradition Tree Completed:\\n        Research Points in Caches: §G+1000§!\\n§EPlanetary Sensors May Yield:§!\\n    §LRare Cache§!\\n        Add to Researchable Technologies:\\n            £physics£ £engineering£ £society£ Random Technology",
+   "main_perk": false
+  },
+  {
+   "id": "scholarium_3_arctrellis",
+   "file": "common/specialist_subject_perks/00_specialist_subject_perks.txt",
+   "name": "Scholarium Arctrellis",
+   "desc": "§EAdd Ship Design:§!\\n    £science_ship£ §LScholarium Arctrellis§!\\n        Any Ship in System Piloted by AI:\\n            Accuracy: §R-25%§!\\n            Ship Fire Rate: §R-25%§!\\n            Base Ship Speed: §R-25%§!",
+   "main_perk": false
+  },
+  {
+   "id": "prospectorium_1_modifier",
+   "file": "common/specialist_subject_perks/00_specialist_subject_perks.txt",
+   "name": "Prospectorium Bonuses I",
+   "desc": "Mining Station Build Cost: §G-10%§!\\nMonthly Energy Credits: §G+10%§!\\nMonthly Minerals: §G+10%§!\\nMonthly Alloys: §G+10%§!\\nMonthly Strategic Resources: §G+10%§!",
+   "main_perk": true
+  },
+  {
+   "id": "prospectorium_1_penalties",
+   "file": "common/specialist_subject_perks/00_specialist_subject_perks.txt",
+   "name": "Prospectorium Penalties I",
+   "desc": "Monthly Scientific Research: §R-30%§!",
+   "main_perk": true
+  },
+  {
+   "id": "prospectorium_1_overlord_modifier",
+   "file": "common/specialist_subject_perks/00_specialist_subject_perks.txt",
+   "name": "Prospectorium Advisory",
+   "desc": null,
+   "main_perk": false
+  },
+  {
+   "id": "prospectorium_1_neighbor_bonuses",
+   "file": "common/specialist_subject_perks/00_specialist_subject_perks.txt",
+   "name": "Prospectorium Supply",
+   "desc": "The Overlord's Relay Network will project the following effects if connected to the Subject's capital:",
+   "main_perk": false
+  },
+  {
+   "id": "prospectorium_1_deposits",
+   "file": "common/specialist_subject_perks/00_specialist_subject_perks.txt",
+   "name": "Prospectorium Deposits I",
+   "desc": "§EPlanets Within Border Every Year:§!\\n    Chance for Resource Discovery: §G20%§! \\n    £energy£ §YEnergy Credits§!\\n    £minerals£ §YMinerals§!",
+   "main_perk": false
+  },
+  {
+   "id": "prospectorium_2_modifier",
+   "file": "common/specialist_subject_perks/00_specialist_subject_perks.txt",
+   "name": "Prospectorium Bonuses II",
+   "desc": "Mining Station Build Cost: §G-25%§!\\nMonthly Energy Credits: §G+20%§!\\nMonthly Minerals: §G+20%§!\\nMonthly Alloys: §G+20%§!\\nMonthly Strategic Resources: §G+20%§!",
+   "main_perk": true
+  },
+  {
+   "id": "prospectorium_2_penalties",
+   "file": "common/specialist_subject_perks/00_specialist_subject_perks.txt",
+   "name": "Prospectorium Penalties II",
+   "desc": "Monthly Scientific Research: §R-40%§!",
+   "main_perk": true
+  },
+  {
+   "id": "prospectorium_2_leaders",
+   "file": "common/specialist_subject_perks/00_specialist_subject_perks.txt",
+   "name": "Prospectorium Officials",
+   "desc": "§ETransfer Leader:§!\\n    £official£ Officials with a Prospectorium trait can be traded with the Overlord.",
+   "main_perk": false
+  },
+  {
+   "id": "prospectorium_2_traits",
+   "file": "common/specialist_subject_perks/00_specialist_subject_perks.txt",
+   "name": "Prospectorium Traits",
+   "desc": "§E£official£ Officials gain one random trait:§!\\n    §LProspectorium Extractor§!\\n        £energy£ Energy Credits from £job£ Jobs: §G+20%§!\\n        £minerals£ Minerals from £job£ Jobs: §G+20%§!\\n        £alloys£ Alloys from £job£ Jobs: §G+20%§!\\n    §LProspectorium Optimizer§!\\n        Upkeep from £job£ Jobs: §G-15%§!\\n    §LProspectorium Refiner§!\\n        £volatile_motes£ Produced from [chemist.GetIcon] [chemist.GetNamePlural]: §G+25%§!\\n        £exotic_gases£ Produced from [gas_refiner.GetIcon] [gas_refiner.GetNamePlural]: §G+25%§!\\n        £rare_crystals£ Produced from [translucer.GetIcon] [translucer.GetNamePlural]: §G+25%§!",
+   "main_perk": false
+  },
+  {
+   "id": "prospectorium_2_mining_tech",
+   "file": "common/specialist_subject_perks/00_specialist_subject_perks.txt",
+   "name": "Prospectorium Mining Tech I",
+   "desc": "§EAdd to Researchable Technologies:§!\\n    £engineering£ Rare Crystal Mining\\n    £physics£ Mote Stabilization\\n    £engineering£ Exotic Gas Extraction",
+   "main_perk": false
+  },
+  {
+   "id": "prospectorium_2_deposits",
+   "file": "common/specialist_subject_perks/00_specialist_subject_perks.txt",
+   "name": "Prospectorium Deposits II",
+   "desc": "§EResource Discovery can now give one of the following resources:§!\\n    £alloys£ §YAlloys§!\\n    £rare_crystals£ §YRare Crystals§!\\n    £volatile_motes£ §YVolatile Motes§!\\n    £exotic_gases£ §YExotic Gases§!",
+   "main_perk": false
+  },
+  {
+   "id": "prospectorium_3_modifier",
+   "file": "common/specialist_subject_perks/00_specialist_subject_perks.txt",
+   "name": "Prospectorium Bonuses III",
+   "desc": "Mining Station Build Cost: §G-50%§!\\nMonthly Energy Credits: §G+30%§!\\nMonthly Minerals: §G+30%§!\\nMonthly Alloys: §G+30%§!\\nMonthly Strategic Resources: §G+30%§!",
+   "main_perk": true
+  },
+  {
+   "id": "prospectorium_3_penalties",
+   "file": "common/specialist_subject_perks/00_specialist_subject_perks.txt",
+   "name": "Prospectorium Penalties III",
+   "desc": "Monthly Scientific Research: §R-50%§!",
+   "main_perk": true
+  },
+  {
+   "id": "prospectorium_3_mining_tech",
+   "file": "common/specialist_subject_perks/00_specialist_subject_perks.txt",
+   "name": "Prospectorium Mining Tech II",
+   "desc": "§EAdd to Researchable Technologies:§!\\n    £society£ Zro Distillation\\n    £physics£ Dark Matter Drawing\\n    £engineering£ Living Metal",
+   "main_perk": false
+  },
+  {
+   "id": "prospectorium_3_deposits",
+   "file": "common/specialist_subject_perks/00_specialist_subject_perks.txt",
+   "name": "Prospectorium Deposits III",
+   "desc": "§EResource Discovery can now give one of the following resources:§!\\n    £sr_zro£ §YZro§!\\n    £sr_dark_matter£ §YDark Matter§!\\n    £sr_living_metal£ §YLiving Metal§!",
+   "main_perk": false
+  },
+  {
+   "id": "prospectorium_3_strip_mining",
+   "file": "common/specialist_subject_perks/00_specialist_subject_perks.txt",
+   "name": "Prospectorium Strip Mining",
+   "desc": "§EAdd Colony Decision:§!\\n    §LStrip Mining§!\\n        Remove Random Agricultural Feature\\n        Add §LStrip Mine§! Feature\\n            Max Mining Districts: §G+2§!",
+   "main_perk": false
+  }
+ ],
+ "warnings": []
+}

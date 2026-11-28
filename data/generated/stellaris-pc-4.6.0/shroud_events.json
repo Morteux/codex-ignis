@@ -1,0 +1,7975 @@
+{
+ "set": "shroud_events",
+ "rulesetId": "stellaris-pc-4.6.0",
+ "gameVersion": "Corona Borealis v4.6.0 (3d1a)",
+ "sources": [
+  "events"
+ ],
+ "count": 468,
+ "items": [
+  {
+   "id": "shroud.6020",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "???",
+   "options": [
+    {
+     "id": "OK",
+     "name": "OK",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.6030",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "[exiled_country.GetName]",
+   "options": [
+    {
+     "id": "END_TRANSMISSION",
+     "name": "End transmission.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.6050",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "Strange Correlations",
+   "options": [
+    {
+     "id": "shroud.6050.a",
+     "name": "We must explore [exiled_system_border.GetName].",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.6101",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "Dangerous Energy",
+   "options": [
+    {
+     "id": "INCREDIBLE",
+     "name": "Incredible.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.6110",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "A Presence in [This.System.GetName]",
+   "options": [
+    {
+     "id": "FASCINATING",
+     "name": "Fascinating.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.6115",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "Limited Progress",
+   "options": [
+    {
+     "id": "shroud.6115.a",
+     "name": "Keep at it.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.6120",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "Mission Aborted",
+   "options": [
+    {
+     "id": "DISTURBING",
+     "name": "Disturbing.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.6125",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "???",
+   "options": [
+    {
+     "id": "DOTDOTDOT",
+     "name": "...",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.6200",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "Psi-Radiation on §H[Root.GetHomeWorldName]§!",
+   "options": [
+    {
+     "id": "shroud.6200.a",
+     "name": "Let us learn to stop this infection.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.6205",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "Psionic Auras",
+   "options": [
+    {
+     "id": "shroud.6205.a",
+     "name": "We must strengthen the Ancient Ward.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.6210",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "Psionic Attenuation",
+   "options": [
+    {
+     "id": "shroud.6210.a",
+     "name": "Fascinating - and troubling.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.6215",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "The Grand Ward is Complete",
+   "options": [
+    {
+     "id": "shroud.6215.a",
+     "name": "This is research worthy of pursuit.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.6220",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "Extreme Radiation",
+   "options": [
+    {
+     "id": "DISTURBING",
+     "name": "Disturbing.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.6225",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "Radiation in §H[Root.home_planet.System.GetName]§!",
+   "options": [
+    {
+     "id": "shroud.6225.a",
+     "name": "We must waste no time.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.6231",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "The Loss of §H[root.GetHomeWorldName]§!",
+   "options": [
+    {
+     "id": "shroud.6231.a",
+     "name": "We must regain control without delay.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.6241",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "§H[root.GetHomeWorldName]§! Reclaimed",
+   "options": [
+    {
+     "id": "shroud.6241.a",
+     "name": "Excellent.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.6300",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "Shadows of the Shroud",
+   "options": [
+    {
+     "id": "shroud.6300.a",
+     "name": "So the §H'Shroud'§! is real after all...?",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.6500",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "Unexpected Transmission",
+   "options": [
+    {
+     "id": "ONSCREEN",
+     "name": "On screen.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.6505",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "Unexpected Transmission",
+   "options": [
+    {
+     "id": "ONSCREEN",
+     "name": "On screen.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.6510",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "Psiarch Uk-Hogolath Scarat",
+   "options": [
+    {
+     "id": "shroud.6510.a",
+     "name": "We received no prior communication from you.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.6550",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "Hostilities Deferred",
+   "options": [
+    {
+     "id": "shroud.6550.a",
+     "name": "We must be prepared.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.6560",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "Psiarch Uk-Hogolath Scarat",
+   "options": [
+    {
+     "id": "shroud.6560.a",
+     "name": "We received no prior communication from you.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.6570",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "Psiarch Uk-Hogolath Scarat",
+   "options": [
+    {
+     "id": "shroud.6570.a",
+     "name": "You should do likewise. End transmission.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.6575",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "Psiarch Uk-Hogolath Scarat",
+   "options": [
+    {
+     "id": "shroud.6575.a",
+     "name": "You should do likewise. End transmission.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.6580",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "Sealing §H[exiled_center_system.GetName]§!",
+   "options": [
+    {
+     "id": "shroud.6580.a",
+     "name": "Defending it is crucial.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.6600",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "The Assembly of Mindways",
+   "options": [
+    {
+     "id": "shroud.6600.a",
+     "name": "Set course for [other_planet.GetName].",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.6601",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "Ruins on [current_planet.GetName]",
+   "options": [
+    {
+     "id": "shroud.6601.a",
+     "name": "Set course for [other_planet.GetName].",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.6700",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "Sanctum of the Dreamer",
+   "options": [
+    {
+     "id": "shroud.6700.a",
+     "name": "Unsettling news... Investigate further.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.6705",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "Psionic Threat Eliminated",
+   "options": [
+    {
+     "id": "shroud.6705.a",
+     "name": "May all such threats be vanquished.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.6710",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "The Power Within",
+   "options": [
+    {
+     "id": "DOTDOTDOT",
+     "name": "...",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.6720",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "???",
+   "options": [
+    {
+     "id": "shroud.6720.a",
+     "name": "We will not let you poison our minds!",
+     "desc": null
+    },
+    {
+     "id": "shroud.6720.b",
+     "name": "What are you?",
+     "desc": null
+    },
+    {
+     "id": "shroud.6720.c",
+     "name": "Why are you here?",
+     "desc": null
+    },
+    {
+     "id": "shroud.6720.d",
+     "name": "What do you want?",
+     "desc": null
+    },
+    {
+     "id": "shroud.6720.e",
+     "name": "You are from the Shroud?",
+     "desc": null
+    },
+    {
+     "id": "shroud.6720.f",
+     "name": "We have heard enough.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.6770",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "The Dreamer",
+   "options": [
+    {
+     "id": "shroud.6770.a",
+     "name": "Destroy this abomination.",
+     "desc": null
+    },
+    {
+     "id": "shroud.6770.b",
+     "name": "Find a way to make use of this... thing.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.6780",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "The Dreamer",
+   "options": [
+    {
+     "id": "shroud.6780.a",
+     "name": "What have you done?",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.6800",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "The First Enclave",
+   "options": [
+    {
+     "id": "shroud.6800.a",
+     "name": "A worthy endeavor.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.6825",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "Mindwarden Enclave Foundation",
+   "options": [
+    {
+     "id": "shroud.6825.a",
+     "name": "Proceed with construction.",
+     "desc": null
+    },
+    {
+     "id": "shroud.6825.b",
+     "name": "Let us reconsider.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.6830",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "The Mindwardens",
+   "options": [
+    {
+     "id": "shroud.6830.a",
+     "name": "Our journey is only beginning.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.6841",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "The [mindwarden_enclave_country.GetName] Enclave Pays Dividends",
+   "options": [
+    {
+     "id": "EXCELLENT",
+     "name": "Excellent.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.6842",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "The [mindwarden_enclave_country.GetName] Enclave Pays Dividends",
+   "options": [
+    {
+     "id": "EXCELLENT",
+     "name": "Excellent.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.6843",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "The [mindwarden_enclave_country.GetName] Enclave Pays Dividends",
+   "options": [
+    {
+     "id": "EXCELLENT",
+     "name": "Excellent.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.6844",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "The [mindwarden_enclave_country.GetName] Enclave Pays Dividends",
+   "options": [
+    {
+     "id": "EXCELLENT",
+     "name": "Excellent.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.8010",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "Mission to [shrouded_planet.GetName]",
+   "options": [
+    {
+     "id": "shroud.8010.a",
+     "name": "The search for answers begins now.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.8100",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "The End is Nigh",
+   "options": [
+    {
+     "id": "shroud.8100.a",
+     "name": "Breach the surface. We must find what awaits us.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.8105",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "Alien Structure",
+   "options": [
+    {
+     "id": "KEEP_SEARCHING",
+     "name": "Keep searching.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.8110",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "The Watchers",
+   "options": [
+    {
+     "id": "shroud.8110.a",
+     "name": "They were watching us?",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.8115",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "Powers Beyond Understanding",
+   "options": [
+    {
+     "id": "shroud.8115.a",
+     "name": "Will it come for us?",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.8120",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "Fragment of Reckoning",
+   "options": [
+    {
+     "id": "shroud.8120.a",
+     "name": "We still have much to learn...",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.8200",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "A Realm of Madness",
+   "options": [
+    {
+     "id": "shroud.8200.a",
+     "name": "What have we done?",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.8310",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "Psionic Ascension",
+   "options": [
+    {
+     "id": "shroud.8310.a",
+     "name": "It is inevitable.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.8320",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "We See Clearly",
+   "options": [
+    {
+     "id": "shroud.8320.a",
+     "name": "Sight beyond sight.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.8330",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "A Leap of Faith",
+   "options": [
+    {
+     "id": "shroud.8330.a",
+     "name": "Our physical form cannot hold us back.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.8350",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "Lobotomy Reports",
+   "options": [
+    {
+     "id": "shroud.8350.a",
+     "name": "Let the weak do what they must.",
+     "desc": null
+    },
+    {
+     "id": "shroud.8350.b",
+     "name": "The §RVoice§! is a gift. Ban this practice.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.8360",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "Psionic Self-Experimentation",
+   "options": [
+    {
+     "id": "shroud.8360.a",
+     "name": "Do all we can to bring forth the §RVoice§!.",
+     "desc": null
+    },
+    {
+     "id": "shroud.8360.b",
+     "name": "We must prevent total anarchy.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.8370",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "Apocalyptic Nightmares",
+   "options": [
+    {
+     "id": "shroud.8370.a",
+     "name": "All beginnings must have an end.",
+     "desc": null
+    },
+    {
+     "id": "shroud.8370.b",
+     "name": "Offer shelter in the Chamber of Silence.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.8380",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "Mark of the End",
+   "options": [
+    {
+     "id": "shroud.8380.a",
+     "name": "We bear this mark with pride.",
+     "desc": null
+    },
+    {
+     "id": "shroud.8380.b",
+     "name": "This practice is misguided.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.8420",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "The Trial of Silence",
+   "options": [
+    {
+     "id": "shroud.8420.a",
+     "name": "Fall silent and endure.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.8421",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "The Trial of Silence",
+   "options": [
+    {
+     "id": "LEAVE",
+     "name": "Leave",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.8430",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "The Trial of Purity",
+   "options": [
+    {
+     "id": "shroud.8430.a",
+     "name": "Withstand!",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.8431",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "The Trial of Purity",
+   "options": [
+    {
+     "id": "LEAVE",
+     "name": "Leave",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.8440",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "The Trial of Flames",
+   "options": [
+    {
+     "id": "shroud.8440.a",
+     "name": "Submit to the absolution.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.8441",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "The Trial of Flames",
+   "options": [
+    {
+     "id": "LEAVE",
+     "name": "Leave",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.8450",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "Covenant Formed",
+   "options": []
+  },
+  {
+   "id": "shroud.8460",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "The Hourglass Tips",
+   "options": [
+    {
+     "id": "shroud.8460.a",
+     "name": "We can still succeed.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.8470",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "The End is Nigh",
+   "options": [
+    {
+     "id": "shroud.8470.a",
+     "name": "We will not fail!",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.8480",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "Galactic Focus Repealed",
+   "options": [
+    {
+     "id": "crisis.4110.a",
+     "name": "Will it last?",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.8481",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "Galactic Focus Repealed",
+   "options": [
+    {
+     "id": "crisis.4111.a",
+     "name": "So they came to their senses.",
+     "desc": null
+    },
+    {
+     "id": "crisis.4111.b",
+     "name": "They fear us!",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.8500",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "Harbingers of the End",
+   "options": [
+    {
+     "id": "shroud.8500.a",
+     "name": "We must not fail.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.8600",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "The End Has Come",
+   "options": [
+    {
+     "id": "shroud.8600.a",
+     "name": "Finality is... impossible.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.8610",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "The Price of Weakness",
+   "options": []
+  },
+  {
+   "id": "shroud.8710",
+   "file": "events/origin_events_shadows_shroud.txt",
+   "name": "Surviving the Apocalypse",
+   "options": [
+    {
+     "id": "shroud.8710.a",
+     "name": "Was this to be our fate all along?",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3",
+   "file": "events/shroud_events.txt",
+   "name": "",
+   "options": [
+    {
+     "id": "BLANK_STRING",
+     "name": "",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.10",
+   "file": "events/shroud_events.txt",
+   "name": "An Ally Against the Queen",
+   "options": [
+    {
+     "id": "shroud.10.a",
+     "name": "§LReach out to the Animator of Clay.§!",
+     "desc": null
+    },
+    {
+     "id": "shroud.10.b",
+     "name": "We do not need its help.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.80",
+   "file": "events/shroud_events.txt",
+   "name": "Psionic Suppression Dismantled",
+   "options": [
+    {
+     "id": "shroud.80.a",
+     "name": "Our minds are freed.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.500",
+   "file": "events/shroud_events.txt",
+   "name": "Unconventional Breakthrough",
+   "options": [
+    {
+     "id": "HOW_FORTUITOUS",
+     "name": "How fortuitous.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.507",
+   "file": "events/shroud_events.txt",
+   "name": "Unearthed Mother Lode",
+   "options": [
+    {
+     "id": "HOW_FORTUITOUS",
+     "name": "How fortuitous.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.508",
+   "file": "events/shroud_events.txt",
+   "name": "Unearthed Mother Lode",
+   "options": [
+    {
+     "id": "HOW_FORTUITOUS",
+     "name": "How fortuitous.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.512",
+   "file": "events/shroud_events.txt",
+   "name": "Newfound Fertility",
+   "options": [
+    {
+     "id": "HOW_FORTUITOUS",
+     "name": "How fortuitous.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.517",
+   "file": "events/shroud_events.txt",
+   "name": "Geothermal Vents",
+   "options": [
+    {
+     "id": "HOW_FORTUITOUS",
+     "name": "How fortuitous.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.522",
+   "file": "events/shroud_events.txt",
+   "name": "Quantum Particle Stream Discovered",
+   "options": [
+    {
+     "id": "HOW_FORTUITOUS",
+     "name": "How fortuitous.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.523",
+   "file": "events/shroud_events.txt",
+   "name": "Quantum Particle Stream Discovered",
+   "options": [
+    {
+     "id": "HOW_FORTUITOUS",
+     "name": "How fortuitous.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.526",
+   "file": "events/shroud_events.txt",
+   "name": "Interdimensional Echo Discovered",
+   "options": [
+    {
+     "id": "HOW_FORTUITOUS",
+     "name": "How fortuitous.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.527",
+   "file": "events/shroud_events.txt",
+   "name": "Interdimensional Echo Discovered",
+   "options": [
+    {
+     "id": "HOW_FORTUITOUS",
+     "name": "How fortuitous.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.532",
+   "file": "events/shroud_events.txt",
+   "name": "Advanced Wreckage Discovered",
+   "options": [
+    {
+     "id": "shroud.532.a",
+     "name": "A gift from the stars.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.537",
+   "file": "events/shroud_events.txt",
+   "name": "Geothermic Metallurgy",
+   "options": [
+    {
+     "id": "HOW_FORTUITOUS",
+     "name": "How fortuitous.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.536",
+   "file": "events/shroud_events.txt",
+   "name": "Geothermic Metallurgy",
+   "options": [
+    {
+     "id": "HOW_FORTUITOUS",
+     "name": "How fortuitous.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.543",
+   "file": "events/shroud_events.txt",
+   "name": "Abandoned Cruiser",
+   "options": [
+    {
+     "id": "shroud.543.a",
+     "name": "A gift from the stars.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.545",
+   "file": "events/shroud_events.txt",
+   "name": "A Sense of Optimism",
+   "options": [
+    {
+     "id": "shroud.545.a",
+     "name": "The stars shine brightly upon us.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.553",
+   "file": "events/shroud_events.txt",
+   "name": "Favorable Trine",
+   "options": [
+    {
+     "id": "shroud.553.a",
+     "name": "A once in a lifetime event.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.555",
+   "file": "events/shroud_events.txt",
+   "name": "[auspicious_position_planet.GetName] in Auspicious Position",
+   "options": [
+    {
+     "id": "HOW_FORTUITOUS",
+     "name": "How fortuitous.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.560",
+   "file": "events/shroud_events.txt",
+   "name": "Elemental Harmony",
+   "options": [
+    {
+     "id": "shroud.560.a",
+     "name": "What excellent fortune.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.568",
+   "file": "events/shroud_events.txt",
+   "name": "Radiant Luminary",
+   "options": [
+    {
+     "id": "shroud.568.a",
+     "name": "May the stars shine brightly upon us.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.570",
+   "file": "events/shroud_events.txt",
+   "name": "Councilor Harmony",
+   "options": [
+    {
+     "id": "shroud.570.a",
+     "name": "An excellent pairing.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.575",
+   "file": "events/shroud_events.txt",
+   "name": "More Than it Seems",
+   "options": [
+    {
+     "id": "shroud.575.a",
+     "name": "The gifts keep on giving.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.700",
+   "file": "events/shroud_events.txt",
+   "name": "Discordance",
+   "options": [
+    {
+     "id": "HOW_UNFORTUNATE",
+     "name": "How unfortunate.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.707",
+   "file": "events/shroud_events.txt",
+   "name": "Naval Collision",
+   "options": [
+    {
+     "id": "HOW_UNFORTUNATE",
+     "name": "How unfortunate.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.710",
+   "file": "events/shroud_events.txt",
+   "name": "Silo Fire",
+   "options": [
+    {
+     "id": "shroud.710.a",
+     "name": "Curse the stars!",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.715",
+   "file": "events/shroud_events.txt",
+   "name": "Diplomatic Faux Pas",
+   "options": [
+    {
+     "id": "shroud.715.a",
+     "name": "An unfortunate mistake.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.720",
+   "file": "events/shroud_events.txt",
+   "name": "Extreme Solar Flare",
+   "options": [
+    {
+     "id": "HOW_UNFORTUNATE",
+     "name": "How unfortunate.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.727",
+   "file": "events/shroud_events.txt",
+   "name": "High Profile Traffic Accident",
+   "options": [
+    {
+     "id": "shroud.725.a",
+     "name": "How tragic.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.728",
+   "file": "events/shroud_events.txt",
+   "name": "High Profile Traffic Accident",
+   "options": [
+    {
+     "id": "shroud.725.a",
+     "name": "How tragic.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.732",
+   "file": "events/shroud_events.txt",
+   "name": "Massive Sinkholes",
+   "options": [
+    {
+     "id": "shroud.730.a",
+     "name": "Curse the stars...",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.737",
+   "file": "events/shroud_events.txt",
+   "name": "Spontaneous Uproar",
+   "options": [
+    {
+     "id": "shroud.735.a",
+     "name": "We will rebuild.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.742",
+   "file": "events/shroud_events.txt",
+   "name": "Sudden Infectious Disease",
+   "options": [
+    {
+     "id": "UNFORTUNATE",
+     "name": "Unfortunate.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.748",
+   "file": "events/shroud_events.txt",
+   "name": "Calamitous Quartile",
+   "options": [
+    {
+     "id": "shroud.745.a",
+     "name": "A terrible omen.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.750",
+   "file": "events/shroud_events.txt",
+   "name": "[planet_in_retrograde_planet.GetName] in Retrograde",
+   "options": [
+    {
+     "id": "UNFORTUNATE",
+     "name": "Unfortunate.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.755",
+   "file": "events/shroud_events.txt",
+   "name": "Elemental Imbalance",
+   "options": [
+    {
+     "id": "shroud.755.a",
+     "name": "Unacceptable. We must correct this.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.763",
+   "file": "events/shroud_events.txt",
+   "name": "Luminary Waning",
+   "options": [
+    {
+     "id": "shroud.760.a",
+     "name": "But how?",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.765",
+   "file": "events/shroud_events.txt",
+   "name": "Discordant Council",
+   "options": [
+    {
+     "id": "HOW_UNFORTUNATE",
+     "name": "How unfortunate.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.770",
+   "file": "events/shroud_events.txt",
+   "name": "Careless Talk",
+   "options": [
+    {
+     "id": "HOW_UNFORTUNATE",
+     "name": "How unfortunate.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.775",
+   "file": "events/shroud_events.txt",
+   "name": "Specimen Lost",
+   "options": [
+    {
+     "id": "HOW_UNFORTUNATE",
+     "name": "How unfortunate.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.1510",
+   "file": "events/shroud_events.txt",
+   "name": "Psionic Aura Clashing",
+   "options": [
+    {
+     "id": "shroud.1510.a",
+     "name": "Our will shall triumph.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.1550",
+   "file": "events/shroud_events.txt",
+   "name": "The Power of Will",
+   "options": [
+    {
+     "id": "shroud.1550.a",
+     "name": "Promising.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3000",
+   "file": "events/shroud_events.txt",
+   "name": "Fleeting Impressions",
+   "options": [
+    {
+     "id": "shroud.3000.a",
+     "name": "We see a world that burns.",
+     "desc": null
+    },
+    {
+     "id": "shroud.3000.b",
+     "name": "We see a celebration.",
+     "desc": null
+    },
+    {
+     "id": "shroud.3000.c",
+     "name": "We are unsure.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3001",
+   "file": "events/shroud_events.txt",
+   "name": "Fleeting Impressions",
+   "options": [
+    {
+     "id": "LEAVE",
+     "name": "Leave",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3002",
+   "file": "events/shroud_events.txt",
+   "name": "Fleeting Impressions",
+   "options": [
+    {
+     "id": "LEAVE",
+     "name": "Leave",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3003",
+   "file": "events/shroud_events.txt",
+   "name": "Fleeting Impressions",
+   "options": [
+    {
+     "id": "LEAVE",
+     "name": "Leave",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3005",
+   "file": "events/shroud_events.txt",
+   "name": "Salivating Hunger",
+   "options": [
+    {
+     "id": "shroud.3005.a",
+     "name": "Break the chains. Consume the prey.",
+     "desc": null
+    },
+    {
+     "id": "shroud.3005.b",
+     "name": "Resist the hunger. Quieten the mind.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3006",
+   "file": "events/shroud_events.txt",
+   "name": "Salivating Hunger",
+   "options": [
+    {
+     "id": "LEAVE",
+     "name": "Leave",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3007",
+   "file": "events/shroud_events.txt",
+   "name": "Salivating Hunger",
+   "options": [
+    {
+     "id": "LEAVE",
+     "name": "Leave",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3010",
+   "file": "events/shroud_events.txt",
+   "name": "Sacrificial Feast",
+   "options": [
+    {
+     "id": "shroud.3010.a",
+     "name": "Consume.",
+     "desc": null
+    },
+    {
+     "id": "shroud.3010.b",
+     "name": "Unite.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3011",
+   "file": "events/shroud_events.txt",
+   "name": "The Shroud Recedes",
+   "options": [
+    {
+     "id": "LEAVE",
+     "name": "Leave",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3012",
+   "file": "events/shroud_events.txt",
+   "name": "The Shroud Recedes",
+   "options": [
+    {
+     "id": "LEAVE",
+     "name": "Leave",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3015",
+   "file": "events/shroud_events.txt",
+   "name": "Transient Visions",
+   "options": [
+    {
+     "id": "shroud.3015.a",
+     "name": "We saw a forest, rich with many lifeforms.",
+     "desc": null
+    },
+    {
+     "id": "shroud.3015.b",
+     "name": "We saw a wasteland, stripped of all it had to offer.",
+     "desc": null
+    },
+    {
+     "id": "shroud.3015.c",
+     "name": "We are unsure.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3016",
+   "file": "events/shroud_events.txt",
+   "name": "Transient Visions",
+   "options": [
+    {
+     "id": "LEAVE",
+     "name": "Leave",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3017",
+   "file": "events/shroud_events.txt",
+   "name": "Transient Visions",
+   "options": [
+    {
+     "id": "LEAVE",
+     "name": "Leave",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3018",
+   "file": "events/shroud_events.txt",
+   "name": "Transient Visions",
+   "options": [
+    {
+     "id": "LEAVE",
+     "name": "Leave",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3020",
+   "file": "events/shroud_events.txt",
+   "name": "Tempting Conservation",
+   "options": [
+    {
+     "id": "shroud.3020.a",
+     "name": "Release the creature.",
+     "desc": null
+    },
+    {
+     "id": "shroud.3020.b",
+     "name": "Capture it.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3021",
+   "file": "events/shroud_events.txt",
+   "name": "Tempting Conservation",
+   "options": [
+    {
+     "id": "LEAVE",
+     "name": "Leave",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3022",
+   "file": "events/shroud_events.txt",
+   "name": "Tempting Conservation",
+   "options": [
+    {
+     "id": "LEAVE",
+     "name": "Leave",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3023",
+   "file": "events/shroud_events.txt",
+   "name": "Tempting Conservation",
+   "options": [
+    {
+     "id": "LEAVE",
+     "name": "Leave",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3025",
+   "file": "events/shroud_events.txt",
+   "name": "Morphing Landscapes",
+   "options": [
+    {
+     "id": "shroud.3025.a",
+     "name": "Bend nature to our will.",
+     "desc": null
+    },
+    {
+     "id": "shroud.3025.b",
+     "name": "Let nature's disorder flourish.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3026",
+   "file": "events/shroud_events.txt",
+   "name": "Morphing Landscapes",
+   "options": [
+    {
+     "id": "LEAVE",
+     "name": "Leave",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3027",
+   "file": "events/shroud_events.txt",
+   "name": "Morphing Landscapes",
+   "options": [
+    {
+     "id": "LEAVE",
+     "name": "Leave",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3030",
+   "file": "events/shroud_events.txt",
+   "name": "Prism in the Darkness",
+   "options": [
+    {
+     "id": "shroud.3030.a",
+     "name": "We saw a conference of many voices.",
+     "desc": null
+    },
+    {
+     "id": "shroud.3030.b",
+     "name": "We saw the carnage of battle.",
+     "desc": null
+    },
+    {
+     "id": "shroud.3030.c",
+     "name": "We are unsure.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3031",
+   "file": "events/shroud_events.txt",
+   "name": "Prism in the Darkness",
+   "options": [
+    {
+     "id": "LEAVE",
+     "name": "Leave",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3032",
+   "file": "events/shroud_events.txt",
+   "name": "Prism in the Darkness",
+   "options": [
+    {
+     "id": "LEAVE",
+     "name": "Leave",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3033",
+   "file": "events/shroud_events.txt",
+   "name": "Prism in the Darkness",
+   "options": [
+    {
+     "id": "LEAVE",
+     "name": "Leave",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3035",
+   "file": "events/shroud_events.txt",
+   "name": "Shadow Brawl",
+   "options": [
+    {
+     "id": "shroud.3035.a",
+     "name": "Dialogue fosters understanding.",
+     "desc": null
+    },
+    {
+     "id": "shroud.3035.b",
+     "name": "Compromise is weakness.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3036",
+   "file": "events/shroud_events.txt",
+   "name": "Shadow Brawl",
+   "options": [
+    {
+     "id": "LEAVE",
+     "name": "Leave",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3037",
+   "file": "events/shroud_events.txt",
+   "name": "Shadow Brawl",
+   "options": [
+    {
+     "id": "LEAVE",
+     "name": "Leave",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3040",
+   "file": "events/shroud_events.txt",
+   "name": "Sights Unseen",
+   "options": [
+    {
+     "id": "shroud.3040.a",
+     "name": "We saw a quarry, waiting for the pick.",
+     "desc": null
+    },
+    {
+     "id": "shroud.3040.b",
+     "name": "We saw nature's perfection, to be preserved.",
+     "desc": null
+    },
+    {
+     "id": "shroud.3040.c",
+     "name": "We are unsure.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3041",
+   "file": "events/shroud_events.txt",
+   "name": "Sights Unseen",
+   "options": [
+    {
+     "id": "LEAVE",
+     "name": "Leave",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3042",
+   "file": "events/shroud_events.txt",
+   "name": "Sights Unseen",
+   "options": [
+    {
+     "id": "LEAVE",
+     "name": "Leave",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3043",
+   "file": "events/shroud_events.txt",
+   "name": "Sights Unseen",
+   "options": [
+    {
+     "id": "LEAVE",
+     "name": "Leave",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3045",
+   "file": "events/shroud_events.txt",
+   "name": "Luminous Kernel",
+   "options": [
+    {
+     "id": "shroud.3045.a",
+     "name": "Extract it.",
+     "desc": null
+    },
+    {
+     "id": "shroud.3045.b",
+     "name": "Leave it untouched.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3046",
+   "file": "events/shroud_events.txt",
+   "name": "Luminous Kernel",
+   "options": [
+    {
+     "id": "LEAVE",
+     "name": "Leave",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3047",
+   "file": "events/shroud_events.txt",
+   "name": "Luminous Kernel",
+   "options": [
+    {
+     "id": "LEAVE",
+     "name": "Leave",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3050",
+   "file": "events/shroud_events.txt",
+   "name": "Fractious Cacophonies",
+   "options": [
+    {
+     "id": "shroud.3050.a",
+     "name": "Stay with it.",
+     "desc": null
+    },
+    {
+     "id": "shroud.3050.b",
+     "name": "Turn away.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3051",
+   "file": "events/shroud_events.txt",
+   "name": "The Shroud Recedes",
+   "options": [
+    {
+     "id": "LEAVE",
+     "name": "Leave",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3052",
+   "file": "events/shroud_events.txt",
+   "name": "Fractious Cacophonies",
+   "options": [
+    {
+     "id": "LEAVE",
+     "name": "Leave",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3055",
+   "file": "events/shroud_events.txt",
+   "name": "Prophetic Visions",
+   "options": [
+    {
+     "id": "shroud.3055.a",
+     "name": "Hold the vision.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3056",
+   "file": "events/shroud_events.txt",
+   "name": "The Shroud Recedes",
+   "options": [
+    {
+     "id": "LEAVE",
+     "name": "Leave",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3057",
+   "file": "events/shroud_events.txt",
+   "name": "Prophetic Visions",
+   "options": [
+    {
+     "id": "LEAVE",
+     "name": "Leave",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3060",
+   "file": "events/shroud_events.txt",
+   "name": "Betwixt the Void",
+   "options": [
+    {
+     "id": "shroud.3060.a",
+     "name": "Submit.",
+     "desc": null
+    },
+    {
+     "id": "shroud.3060.b",
+     "name": "Resist.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3061",
+   "file": "events/shroud_events.txt",
+   "name": "The Shroud Recedes",
+   "options": [
+    {
+     "id": "LEAVE",
+     "name": "Leave",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3062",
+   "file": "events/shroud_events.txt",
+   "name": "The Shroud Recedes",
+   "options": [
+    {
+     "id": "LEAVE",
+     "name": "Leave",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3063",
+   "file": "events/shroud_events.txt",
+   "name": "Shroud-Warped",
+   "options": [
+    {
+     "id": "LEAVE",
+     "name": "Leave",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3065",
+   "file": "events/shroud_events.txt",
+   "name": "A Bidden Chalice",
+   "options": [
+    {
+     "id": "shroud.3065.b",
+     "name": "Expunge.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3066",
+   "file": "events/shroud_events.txt",
+   "name": "The Shroud Recedes",
+   "options": [
+    {
+     "id": "LEAVE",
+     "name": "Leave",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3067",
+   "file": "events/shroud_events.txt",
+   "name": "The Shroud Recedes",
+   "options": [
+    {
+     "id": "LEAVE",
+     "name": "Leave",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3070",
+   "file": "events/shroud_events.txt",
+   "name": "Canvas of Changes",
+   "options": []
+  },
+  {
+   "id": "shroud.3071",
+   "file": "events/shroud_events.txt",
+   "name": "The Shroud Recedes",
+   "options": [
+    {
+     "id": "LEAVE",
+     "name": "Leave",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3072",
+   "file": "events/shroud_events.txt",
+   "name": "The Shroud Recedes",
+   "options": [
+    {
+     "id": "LEAVE",
+     "name": "Leave",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3100",
+   "file": "events/shroud_events.txt",
+   "name": "Psionic Conflict",
+   "options": [
+    {
+     "id": "shroud.3100.a",
+     "name": "§YEndure and observe.§!",
+     "desc": null
+    },
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3101",
+   "file": "events/shroud_events.txt",
+   "name": "§GUnceasing Resonance§!",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3102",
+   "file": "events/shroud_events.txt",
+   "name": "§RAbyssal Barrage§!",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3105",
+   "file": "events/shroud_events.txt",
+   "name": "Psychic Pathways",
+   "options": [
+    {
+     "id": "shroud.3105.a",
+     "name": "§YRun the gauntlet.§!",
+     "desc": null
+    },
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3106",
+   "file": "events/shroud_events.txt",
+   "name": "§GPsionic Lightning§!",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3107",
+   "file": "events/shroud_events.txt",
+   "name": "§RLost in the Void§!",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3115",
+   "file": "events/shroud_events.txt",
+   "name": "Psionic Bombardment",
+   "options": [
+    {
+     "id": "shroud.3115.a",
+     "name": "§YWe must find out.§!",
+     "desc": null
+    },
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3116",
+   "file": "events/shroud_events.txt",
+   "name": "§GPsionic Bombers§!",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3117",
+   "file": "events/shroud_events.txt",
+   "name": "§RPsionic Shock§!",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3110",
+   "file": "events/shroud_events.txt",
+   "name": "Psychic Lance",
+   "options": [
+    {
+     "id": "shroud.3110.a",
+     "name": "§YStay here a while.§!",
+     "desc": null
+    },
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3111",
+   "file": "events/shroud_events.txt",
+   "name": "§GPsionic Disruptors§!",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3112",
+   "file": "events/shroud_events.txt",
+   "name": "§RTelepaths Overloaded§!",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3120",
+   "file": "events/shroud_events.txt",
+   "name": "A Distant Echo",
+   "options": [
+    {
+     "id": "shroud.3120.a",
+     "name": "§GOne that reeks of flesh unbound.§!",
+     "desc": null
+    },
+    {
+     "id": "shroud.3120.b",
+     "name": "§POne that screams of emptiness insatiable.§!",
+     "desc": null
+    },
+    {
+     "id": "shroud.3120.c",
+     "name": "§HOne that whispers of longing and possession.§!",
+     "desc": null
+    },
+    {
+     "id": "shroud.3120.d",
+     "name": "§COne that wails for buried hope.§!",
+     "desc": null
+    },
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3125",
+   "file": "events/shroud_events.txt",
+   "name": "A Distant Echo",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3200",
+   "file": "events/shroud_events.txt",
+   "name": "Animatus",
+   "options": [
+    {
+     "id": "shroud.3200.a",
+     "name": "We are but leaves on the wind.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3210",
+   "file": "events/shroud_events.txt",
+   "name": "Will of Temperance",
+   "options": [
+    {
+     "id": "shroud.3210.a",
+     "name": "We must proceed with caution.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3220",
+   "file": "events/shroud_events.txt",
+   "name": "Thoughtplay",
+   "options": [
+    {
+     "id": "shroud.3220.a",
+     "name": "As we play, we escape to somewhere meaningful.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3230",
+   "file": "events/shroud_events.txt",
+   "name": "Sands of Time",
+   "options": [
+    {
+     "id": "shroud.3230.a",
+     "name": "Here, we are timeless.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3240",
+   "file": "events/shroud_events.txt",
+   "name": "Reformed",
+   "options": [
+    {
+     "id": "shroud.3240.a",
+     "name": "A grand rebirth of our minds.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3250",
+   "file": "events/shroud_events.txt",
+   "name": "The Strength of Abstention",
+   "options": [
+    {
+     "id": "shroud.3250.a",
+     "name": "We yet live.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3260",
+   "file": "events/shroud_events.txt",
+   "name": "Chaos into Order",
+   "options": [
+    {
+     "id": "shroud.3260.a",
+     "name": "Shun chaos. Embrace order.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3270",
+   "file": "events/shroud_events.txt",
+   "name": "Infinite Acceleration",
+   "options": [
+    {
+     "id": "shroud.3270.a",
+     "name": "Have we seen the edge of the universe?",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3500",
+   "file": "events/shroud_events.txt",
+   "name": "A Path Forged",
+   "options": [
+    {
+     "id": "shroud.3500.a",
+     "name": "Within the Shroud, our will is our own.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3510",
+   "file": "events/shroud_events.txt",
+   "name": "Scraps of Power",
+   "options": [
+    {
+     "id": "shroud.3510.a",
+     "name": "§H[leader_1.GetTitle]§! [leader_1.GetName]",
+     "desc": null
+    },
+    {
+     "id": "shroud.3510.b",
+     "name": "§H[leader_2.GetTitle]§! [leader_2.GetName]",
+     "desc": null
+    },
+    {
+     "id": "shroud.3510.c",
+     "name": "§H[leader_3.GetTitle]§! [leader_3.GetName]",
+     "desc": null
+    },
+    {
+     "id": "shroud.3510.d",
+     "name": "§H[leader_4.GetTitle]§! [leader_4.GetName]",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.3520",
+   "file": "events/shroud_events.txt",
+   "name": "Psionic Mastery",
+   "options": [
+    {
+     "id": "shroud.3520.a",
+     "name": "This is only the beginning.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4000",
+   "file": "events/shroud_events.txt",
+   "name": "A Presence in the Shroud",
+   "options": [
+    {
+     "id": "shroud.first_contact.prompt",
+     "name": "Try to commune with it.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4005",
+   "file": "events/shroud_events.txt",
+   "name": "The Eater of Worlds Emerges",
+   "options": [
+    {
+     "id": "shroud.4005.a.default",
+     "name": "Such raw power.",
+     "desc": null
+    },
+    {
+     "id": "shroud.4005.a.robot",
+     "name": "Such raw power.",
+     "desc": null
+    },
+    {
+     "id": "shroud.4005.b.default",
+     "name": "Much to consider.",
+     "desc": null
+    },
+    {
+     "id": "shroud.4005.b.robot",
+     "name": "Much to consider.",
+     "desc": null
+    },
+    {
+     "id": "shroud.4005.c.default",
+     "name": "The horror...!",
+     "desc": null
+    },
+    {
+     "id": "shroud.4005.c.robot",
+     "name": "Threat evasion protocol initiated.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4010",
+   "file": "events/shroud_events.txt",
+   "name": "A Presence in the Shroud",
+   "options": [
+    {
+     "id": "shroud.first_contact.prompt",
+     "name": "Try to commune with it.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4015",
+   "file": "events/shroud_events.txt",
+   "name": "The Cradle of Souls Emerges",
+   "options": [
+    {
+     "id": "shroud.4015.a.default",
+     "name": "May we grow ever closer.",
+     "desc": null
+    },
+    {
+     "id": "shroud.4015.a.robot",
+     "name": "May we grow ever closer.",
+     "desc": null
+    },
+    {
+     "id": "shroud.4015.b.default",
+     "name": "Much to consider.",
+     "desc": null
+    },
+    {
+     "id": "shroud.4015.b.robot",
+     "name": "Much to consider.",
+     "desc": null
+    },
+    {
+     "id": "shroud.4015.c.default",
+     "name": "No. Not this.",
+     "desc": null
+    },
+    {
+     "id": "shroud.4015.c.robot",
+     "name": "Categorically, no.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4020",
+   "file": "events/shroud_events.txt",
+   "name": "A Presence in the Shroud",
+   "options": [
+    {
+     "id": "shroud.first_contact.prompt",
+     "name": "Try to commune with it.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4025",
+   "file": "events/shroud_events.txt",
+   "name": "The Composer of Strands Emerges",
+   "options": [
+    {
+     "id": "shroud.4025.a.default",
+     "name": "Its power is resplendent.",
+     "desc": null
+    },
+    {
+     "id": "shroud.4025.a.robot",
+     "name": "Its power is incalculable.",
+     "desc": null
+    },
+    {
+     "id": "shroud.4025.b.default",
+     "name": "Much to consider.",
+     "desc": null
+    },
+    {
+     "id": "shroud.4025.b.robot",
+     "name": "Much to consider.",
+     "desc": null
+    },
+    {
+     "id": "shroud.4025.c.default",
+     "name": "A wretched spectacle!",
+     "desc": null
+    },
+    {
+     "id": "shroud.4025.c.robot",
+     "name": "This cannot end well.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4030",
+   "file": "events/shroud_events.txt",
+   "name": "A Presence in the Shroud",
+   "options": [
+    {
+     "id": "shroud.first_contact.prompt",
+     "name": "Try to commune with it.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4035",
+   "file": "events/shroud_events.txt",
+   "name": "The Instrument of Desire Emerges",
+   "options": [
+    {
+     "id": "shroud.4035.a.default",
+     "name": "It is glorious.",
+     "desc": null
+    },
+    {
+     "id": "shroud.4035.a.robot",
+     "name": "It is remarkable.",
+     "desc": null
+    },
+    {
+     "id": "shroud.4035.b.default",
+     "name": "Much to consider.",
+     "desc": null
+    },
+    {
+     "id": "shroud.4035.b.robot",
+     "name": "Much to consider.",
+     "desc": null
+    },
+    {
+     "id": "shroud.4035.c.default",
+     "name": "Empty words.",
+     "desc": null
+    },
+    {
+     "id": "shroud.4035.c.robot",
+     "name": "Empty words.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4040",
+   "file": "events/shroud_events.txt",
+   "name": "A Presence in the Shroud",
+   "options": [
+    {
+     "id": "shroud.4040.a",
+     "name": "Try to commune with it.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4045",
+   "file": "events/shroud_events.txt",
+   "name": "The Whisperers in the Void",
+   "options": [
+    {
+     "id": "shroud.4045.a",
+     "name": "Let in the Whisperers.",
+     "desc": null
+    },
+    {
+     "id": "shroud.4045.b",
+     "name": "Best not disturb the balance of the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4046",
+   "file": "events/shroud_events.txt",
+   "name": "Shifting of the Shroud",
+   "options": [
+    {
+     "id": "REMARKABLE",
+     "name": "Remarkable.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4050",
+   "file": "events/shroud_events.txt",
+   "name": "Whispers in the Shroud",
+   "options": [
+    {
+     "id": "shroud.whispers_in_the_shroud.a",
+     "name": "Try to commune with it.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4055",
+   "file": "events/shroud_events.txt",
+   "name": "The Animator of Clay Emerges",
+   "options": [
+    {
+     "id": "shroud.4055.a",
+     "name": "The puppet dances free of its strings.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4060",
+   "file": "events/shroud_events.txt",
+   "name": "Whispers in the Shroud",
+   "options": [
+    {
+     "id": "shroud.whispers_in_the_shroud.a",
+     "name": "Try to commune with it.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4065",
+   "file": "events/shroud_events.txt",
+   "name": "The Outsider Emerges",
+   "options": []
+  },
+  {
+   "id": "shroud.4070",
+   "file": "events/shroud_events.txt",
+   "name": "Whispers in the Shroud",
+   "options": [
+    {
+     "id": "shroud.whispers_in_the_shroud.a",
+     "name": "Try to commune with it.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4075",
+   "file": "events/shroud_events.txt",
+   "name": "The Endless Tide Emerges",
+   "options": [
+    {
+     "id": "shroud.4075.a",
+     "name": "This wisdom is now ours.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4080",
+   "file": "events/shroud_events.txt",
+   "name": "Whispers in the Shroud",
+   "options": [
+    {
+     "id": "shroud.whispers_in_the_shroud.a",
+     "name": "Try to commune with it.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4085",
+   "file": "events/shroud_events.txt",
+   "name": "The Pale Mountain Emerges",
+   "options": [
+    {
+     "id": "shroud.4085.a",
+     "name": "The mountain will grow.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4090",
+   "file": "events/shroud_events.txt",
+   "name": "Whispers in the Shroud",
+   "options": [
+    {
+     "id": "shroud.whispers_in_the_shroud.a",
+     "name": "Try to commune with it.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4095",
+   "file": "events/shroud_events.txt",
+   "name": "The Golden Dream Emerges",
+   "options": [
+    {
+     "id": "shroud.4095.a",
+     "name": "The dream awakens.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4100",
+   "file": "events/shroud_events.txt",
+   "name": "Whispers in the Shroud",
+   "options": [
+    {
+     "id": "shroud.whispers_in_the_shroud.a",
+     "name": "Try to commune with it.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4105",
+   "file": "events/shroud_events.txt",
+   "name": "The Hollow Point Emerges",
+   "options": []
+  },
+  {
+   "id": "shroud.4110",
+   "file": "events/shroud_events.txt",
+   "name": "Whispers in the Shroud",
+   "options": [
+    {
+     "id": "shroud.whispers_in_the_shroud.a",
+     "name": "Try to commune with it.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4115",
+   "file": "events/shroud_events.txt",
+   "name": "The Vacant Throne Emerges",
+   "options": [
+    {
+     "id": "shroud.4115.a",
+     "name": "Judgement is ever present.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4120",
+   "file": "events/shroud_events.txt",
+   "name": "Whispers in the Shroud",
+   "options": [
+    {
+     "id": "shroud.whispers_in_the_shroud.a",
+     "name": "Try to commune with it.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4125",
+   "file": "events/shroud_events.txt",
+   "name": "The Black River Emerges",
+   "options": [
+    {
+     "id": "shroud.4125.a",
+     "name": "Velocity in pure form.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4135",
+   "file": "events/shroud_events.txt",
+   "name": "The End of the Cycle",
+   "options": [
+    {
+     "id": "shroud.4135.a",
+     "name": "§RForm a Covenant with the End of the Cycle§!",
+     "desc": null
+    },
+    {
+     "id": "shroud.4135.b",
+     "name": "Exit the Shroud and try to forget.",
+     "desc": null
+    },
+    {
+     "id": "shroud.4135.b.forging_our_own_path",
+     "name": "Our path is set. We walk alone.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4140",
+   "file": "events/shroud_events.txt",
+   "name": "All or Nothing",
+   "options": [
+    {
+     "id": "shroud.4140.a",
+     "name": "May destiny be fulfilled.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4145",
+   "file": "events/shroud_events.txt",
+   "name": "Annihilation",
+   "options": [
+    {
+     "id": "shroud.4145.a",
+     "name": "We must do all that is necessary.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4150",
+   "file": "events/shroud_events.txt",
+   "name": "The Coming of the End",
+   "options": [
+    {
+     "id": "shroud.4150.a",
+     "name": "Our time is now.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4190",
+   "file": "events/shroud_events.txt",
+   "name": "Psionic Aura Approaches",
+   "options": [
+    {
+     "id": "shroud.4190.a",
+     "name": "We might know their effects soon enough.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4191",
+   "file": "events/shroud_events.txt",
+   "name": "Psionic Aura Approaches",
+   "options": []
+  },
+  {
+   "id": "shroud.4205",
+   "file": "events/shroud_events.txt",
+   "name": "[event_target:mindwarden_enclave_country.GetName]",
+   "options": [
+    {
+     "id": "shroud.4205.a",
+     "name": "What is the Shroud?",
+     "desc": null
+    },
+    {
+     "id": "shroud.4205.b",
+     "name": "We would like to discuss §IZro§!.",
+     "desc": null
+    },
+    {
+     "id": "shroud.4205.c",
+     "name": "What can be done about §YPsionic Auras§!?",
+     "desc": null
+    },
+    {
+     "id": "shroud.4205.d",
+     "name": "We know of a good psionic target...",
+     "desc": null
+    },
+    {
+     "id": "shroud.4205.e",
+     "name": "We need help with £crime£ §YCrime§! among us.",
+     "desc": null
+    },
+    {
+     "id": "shroud.4205.ef",
+     "name": "We require §Ylogistical assistance§!.",
+     "desc": null
+    },
+    {
+     "id": "shroud.4205.f",
+     "name": "We could make use of your soldiers.",
+     "desc": null
+    },
+    {
+     "id": "shroud.4205.g",
+     "name": "Would you be willing to send us a §Ywarden§!?",
+     "desc": null
+    },
+    {
+     "id": "shroud.4205.h",
+     "name": "We want to discuss the End of the Cycle.",
+     "desc": null
+    },
+    {
+     "id": "shroud.4205.i",
+     "name": "As your §Yfounding patron§!, we have a proposal.",
+     "desc": null
+    },
+    {
+     "id": "GOODBYE",
+     "name": "Goodbye.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4246",
+   "file": "events/shroud_events.txt",
+   "name": "Mindwarden Enclave Raid",
+   "options": [
+    {
+     "id": "ONSCREEN",
+     "name": "On screen.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4247",
+   "file": "events/shroud_events.txt",
+   "name": "Mindwarden Enclave Raid",
+   "options": [
+    {
+     "id": "ONSCREEN",
+     "name": "On screen.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4286",
+   "file": "events/shroud_events.txt",
+   "name": "Attack on [FROM.GetName]",
+   "options": [
+    {
+     "id": "DISAPPOINTING",
+     "name": "Disappointing.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4405",
+   "file": "events/shroud_events.txt",
+   "name": "Mindwarden Enclave Destroyed",
+   "options": [
+    {
+     "id": "EXCELLENT",
+     "name": "Excellent.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4406",
+   "file": "events/shroud_events.txt",
+   "name": "Mindwarden Enclave Destroyed",
+   "options": [
+    {
+     "id": "enclave.26.a",
+     "name": "They will pay for this.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4500",
+   "file": "events/shroud_events.txt",
+   "name": "Covenant Proposed",
+   "options": [
+    {
+     "id": "shroud.4500.a",
+     "name": "Form a Covenant with the §HEater of Worlds§!.",
+     "desc": null
+    },
+    {
+     "id": "shroud.reject_covenant",
+     "name": "Reject the Covenant and leave.",
+     "desc": null
+    },
+    {
+     "id": "shroud.forge_our_own_path",
+     "name": "We will forge our own path.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4505",
+   "file": "events/shroud_events.txt",
+   "name": "Covenant Formed",
+   "options": [
+    {
+     "id": "shroud.4505.a.default",
+     "name": "Let us hope not.",
+     "desc": null
+    },
+    {
+     "id": "shroud.4505.a.gestalt",
+     "name": "It is worth the cost.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4510",
+   "file": "events/shroud_events.txt",
+   "name": "A Confirmation",
+   "options": [
+    {
+     "id": "utopia.2658.a",
+     "name": "Confirm the Covenant.",
+     "desc": null
+    },
+    {
+     "id": "shroud.4510.b",
+     "name": "Renounce the §HEater of Worlds§!.",
+     "desc": null
+    },
+    {
+     "id": "shroud.forge_our_own_path",
+     "name": "We will forge our own path.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4550",
+   "file": "events/shroud_events.txt",
+   "name": "Covenant Proposed",
+   "options": [
+    {
+     "id": "shroud.4550.a",
+     "name": "Form a Covenant with the §HInstrument of Desire§!.",
+     "desc": null
+    },
+    {
+     "id": "shroud.reject_covenant",
+     "name": "Reject the Covenant and leave.",
+     "desc": null
+    },
+    {
+     "id": "shroud.forge_our_own_path",
+     "name": "We will forge our own path.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4555",
+   "file": "events/shroud_events.txt",
+   "name": "Covenant Formed",
+   "options": [
+    {
+     "id": "shroud.4555.a.default",
+     "name": "Let us hope they are right.",
+     "desc": null
+    },
+    {
+     "id": "shroud.4555.a.gestalt",
+     "name": "We trust they are correct.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4560",
+   "file": "events/shroud_events.txt",
+   "name": "A Confirmation",
+   "options": [
+    {
+     "id": "utopia.2658.a",
+     "name": "Confirm the Covenant.",
+     "desc": null
+    },
+    {
+     "id": "shroud.4560.b",
+     "name": "Renounce the §HInstrument of Desire§!.",
+     "desc": null
+    },
+    {
+     "id": "shroud.forge_our_own_path",
+     "name": "We will forge our own path.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4600",
+   "file": "events/shroud_events.txt",
+   "name": "Covenant Proposed",
+   "options": [
+    {
+     "id": "shroud.4600.a",
+     "name": "Form a Covenant with the §HCradle of Souls§!.",
+     "desc": null
+    },
+    {
+     "id": "shroud.reject_covenant",
+     "name": "Reject the Covenant and leave.",
+     "desc": null
+    },
+    {
+     "id": "shroud.forge_our_own_path",
+     "name": "We will forge our own path.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4605",
+   "file": "events/shroud_events.txt",
+   "name": "Covenant Formed",
+   "options": [
+    {
+     "id": "shroud.4605.a.default",
+     "name": "Let us hope they are right.",
+     "desc": null
+    },
+    {
+     "id": "shroud.4605.a.gestalt",
+     "name": "Let us hope they are right.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4610",
+   "file": "events/shroud_events.txt",
+   "name": "A Confirmation",
+   "options": [
+    {
+     "id": "utopia.2658.a",
+     "name": "Confirm the Covenant.",
+     "desc": null
+    },
+    {
+     "id": "shroud.4610.b",
+     "name": "Renounce the §HCradle of Souls§!.",
+     "desc": null
+    },
+    {
+     "id": "shroud.forge_our_own_path",
+     "name": "We will forge our own path.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4650",
+   "file": "events/shroud_events.txt",
+   "name": "Covenant Proposed",
+   "options": [
+    {
+     "id": "shroud.4650.a",
+     "name": "Form a Covenant with the §HComposer of Strands§!.",
+     "desc": null
+    },
+    {
+     "id": "shroud.reject_covenant",
+     "name": "Reject the Covenant and leave.",
+     "desc": null
+    },
+    {
+     "id": "shroud.forge_our_own_path",
+     "name": "We will forge our own path.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4655",
+   "file": "events/shroud_events.txt",
+   "name": "Covenant Formed",
+   "options": [
+    {
+     "id": "shroud.4655.a.default",
+     "name": "We've done the right thing.",
+     "desc": null
+    },
+    {
+     "id": "shroud.4655.a.gestalt",
+     "name": "Such is the cost of power.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4660",
+   "file": "events/shroud_events.txt",
+   "name": "A Confirmation",
+   "options": [
+    {
+     "id": "utopia.2658.a",
+     "name": "Confirm the Covenant.",
+     "desc": null
+    },
+    {
+     "id": "shroud.4660.b",
+     "name": "Renounce the §HComposer of Strands§!.",
+     "desc": null
+    },
+    {
+     "id": "shroud.forge_our_own_path",
+     "name": "We will forge our own path.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4700",
+   "file": "events/shroud_events.txt",
+   "name": "Covenant Proposed",
+   "options": [
+    {
+     "id": "shroud.4700.a",
+     "name": "Form a Covenant with the §HWhisperers in the Void§!.",
+     "desc": null
+    },
+    {
+     "id": "shroud.reject_covenant",
+     "name": "Reject the Covenant and leave.",
+     "desc": null
+    },
+    {
+     "id": "shroud.forge_our_own_path",
+     "name": "We will forge our own path.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4705",
+   "file": "events/shroud_events.txt",
+   "name": "Covenant Formed",
+   "options": [
+    {
+     "id": "shroud.4705.a.default",
+     "name": "We can handle it.",
+     "desc": null
+    },
+    {
+     "id": "shroud.4705.a.gestalt",
+     "name": "We can handle it.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4710",
+   "file": "events/shroud_events.txt",
+   "name": "A Confirmation",
+   "options": [
+    {
+     "id": "utopia.2658.a",
+     "name": "Confirm the Covenant.",
+     "desc": null
+    },
+    {
+     "id": "shroud.4710.b",
+     "name": "Renounce the §HWhisperers in the Void§!.",
+     "desc": null
+    },
+    {
+     "id": "shroud.forge_our_own_path",
+     "name": "We will forge our own path.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4715",
+   "file": "events/shroud_events.txt",
+   "name": "Covenant Formed",
+   "options": [
+    {
+     "id": "shroud.4715.a.default",
+     "name": "May its will be merciful.",
+     "desc": null
+    },
+    {
+     "id": "covenant.cycle.option",
+     "name": "May the spirits have mercy on us all.",
+     "desc": null
+    },
+    {
+     "id": "shroud.4715.a.gestalt",
+     "name": "May its will be merciful.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4862",
+   "file": "events/shroud_events.txt",
+   "name": "§H[From.GetName]§! Transformed",
+   "options": [
+    {
+     "id": "shroud.4862.a",
+     "name": "Incredible.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4890",
+   "file": "events/shroud_events.txt",
+   "name": "The Power of Hindsight",
+   "options": []
+  },
+  {
+   "id": "shroud.4935",
+   "file": "events/shroud_events.txt",
+   "name": "Creation in §H[capital_scope.solar_system.GetName]§!",
+   "options": [
+    {
+     "id": "OK",
+     "name": "OK",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4950",
+   "file": "events/shroud_events.txt",
+   "name": "Malevolent Aura",
+   "options": [
+    {
+     "id": "shroud.4950.a",
+     "name": "Concerning.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4955",
+   "file": "events/shroud_events.txt",
+   "name": "A Sense of Dread",
+   "options": [
+    {
+     "id": "shroud.4955.a",
+     "name": "We must prepare for the worst.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4960",
+   "file": "events/shroud_events.txt",
+   "name": "Psionic Threat",
+   "options": [
+    {
+     "id": "shroud.4960.a",
+     "name": "It must be stopped.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4965",
+   "file": "events/shroud_events.txt",
+   "name": "Impending Doom",
+   "options": [
+    {
+     "id": "shroud.4965.a",
+     "name": "This is the last stand.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4970",
+   "file": "events/shroud_events.txt",
+   "name": "The End Has Come",
+   "options": [
+    {
+     "id": "shroud.4970.a",
+     "name": "It is perfect.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.4971",
+   "file": "events/shroud_events.txt",
+   "name": "The End Has Come",
+   "options": [
+    {
+     "id": "shroud.4971.a",
+     "name": "All is lost...",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.5012",
+   "file": "events/shroud_events.txt",
+   "name": "Secret Societies Emerge",
+   "options": [
+    {
+     "id": "shroud.5012.a",
+     "name": "So the dance begins...",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.5013",
+   "file": "events/shroud_events.txt",
+   "name": "Strange Contacts",
+   "options": [
+    {
+     "id": "shroud.5013.a",
+     "name": "Are they with us, or against us?",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.5055",
+   "file": "events/shroud_events.txt",
+   "name": "Proxy Warmongering Revealed",
+   "options": [
+    {
+     "id": "TERRIBLE",
+     "name": "Terrible news...",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.5060",
+   "file": "events/shroud_events.txt",
+   "name": "Proxy Warmongering Revealed",
+   "options": [
+    {
+     "id": "UNFORTUNATE",
+     "name": "Unfortunate.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.5105",
+   "file": "events/shroud_events.txt",
+   "name": "The Chosen",
+   "options": [
+    {
+     "id": "shroud.5105.a",
+     "name": "The Composer of Strands",
+     "desc": null
+    },
+    {
+     "id": "shroud.5105.b",
+     "name": "The Eater of Worlds",
+     "desc": null
+    },
+    {
+     "id": "shroud.5105.c",
+     "name": "The Cradle of Souls",
+     "desc": null
+    },
+    {
+     "id": "shroud.5105.d",
+     "name": "The Instrument of Desire",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.5110",
+   "file": "events/shroud_events.txt",
+   "name": "The Chosen Beckons",
+   "options": [
+    {
+     "id": "shroud.5110.a",
+     "name": "Our horizons expand inward.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.5115",
+   "file": "events/shroud_events.txt",
+   "name": "Chosen",
+   "options": [
+    {
+     "id": "shroud.5115.a",
+     "name": "We shall return.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.5327",
+   "file": "events/shroud_events.txt",
+   "name": "[shroudwalker_enclave_country.GetName]",
+   "options": [
+    {
+     "id": "shroud.5327.a.zro",
+     "name": "We will provide §HZro§!.",
+     "desc": null
+    },
+    {
+     "id": "shroud.5327.a.thread",
+     "name": "We will provide §HAstral Threads§!.",
+     "desc": null
+    },
+    {
+     "id": "shroud.5327.b",
+     "name": "Not at this time.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.6878",
+   "file": "events/shroud_events.txt",
+   "name": "Fleet Contract Ended",
+   "options": [
+    {
+     "id": "enclave.2060.b",
+     "name": "Yes, open communications.",
+     "desc": null
+    },
+    {
+     "id": "enclave.2060.a",
+     "name": "Not at this time.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.7099",
+   "file": "events/shroud_events.txt",
+   "name": "Psionic Responses",
+   "options": [
+    {
+     "id": "shroud.7099.a",
+     "name": "We must answer.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.7100",
+   "file": "events/shroud_events.txt",
+   "name": "Shroud Song: [GetRolledShroudSongName]",
+   "options": [
+    {
+     "id": "shroud.7100.a",
+     "name": "[GetRolledShroudSongOptionA]",
+     "desc": null
+    },
+    {
+     "id": "shroud.7100.b",
+     "name": "[GetRolledShroudSongOptionB]",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.7120",
+   "file": "events/shroud_events.txt",
+   "name": "Psionic Transcendence",
+   "options": [
+    {
+     "id": "shroud.7120.a.gestalt",
+     "name": "Psionic transcendence is optimal for the collective.",
+     "desc": null
+    },
+    {
+     "id": "shroud.7120.a.default",
+     "name": "Let us embrace psionic transcendence.",
+     "desc": null
+    },
+    {
+     "id": "shroud.7120.b.machine",
+     "name": "Operational changes denied.",
+     "desc": null
+    },
+    {
+     "id": "shroud.7120.b.default",
+     "name": "We can flourish without such changes.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.7121",
+   "file": "events/shroud_events.txt",
+   "name": "Songs of the Shroud",
+   "options": [
+    {
+     "id": "shroud.7121.a",
+     "name": "Let the songs of the Shroud guide us.",
+     "desc": null
+    },
+    {
+     "id": "shroud.7120.b.machine",
+     "name": "Operational changes denied.",
+     "desc": null
+    },
+    {
+     "id": "shroud.7120.b.default",
+     "name": "We can flourish without such changes.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.11110",
+   "file": "events/shroud_events.txt",
+   "name": "The Cycle Continues",
+   "options": [
+    {
+     "id": "shroud.11110.a",
+     "name": "Absorb the Eater of Worlds",
+     "desc": null
+    },
+    {
+     "id": "shroud.11110.b",
+     "name": "Absorb the Cradle of Souls",
+     "desc": null
+    },
+    {
+     "id": "shroud.11110.c",
+     "name": "Absorb the Instrument of Desire",
+     "desc": null
+    },
+    {
+     "id": "shroud.11110.d",
+     "name": "Absorb the Composer of Strands",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.11120",
+   "file": "events/shroud_events.txt",
+   "name": "Vengeance of [GetBetrayedPatronColour]",
+   "options": [
+    {
+     "id": "shroud.11120.a",
+     "name": "We must prepare to defend ourselves.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.11130",
+   "file": "events/shroud_events.txt",
+   "name": "Furious Vengeance",
+   "options": [
+    {
+     "id": "UNFORTUNATE",
+     "name": "Unfortunate.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.11225",
+   "file": "events/shroud_events.txt",
+   "name": "A Sudden Disappearance",
+   "options": [
+    {
+     "id": "shroud.11225.a",
+     "name": "How is this possible?",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.11235",
+   "file": "events/shroud_events.txt",
+   "name": "Facing the Reckoning",
+   "options": [
+    {
+     "id": "shroud.11235.a",
+     "name": "Prepare for battle.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.11240",
+   "file": "events/shroud_events.txt",
+   "name": "Learning from Defeat",
+   "options": [
+    {
+     "id": "shroud.11240.a",
+     "name": "It must have a weakness.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.11245",
+   "file": "events/shroud_events.txt",
+   "name": "Reckoning's Weakness",
+   "options": []
+  },
+  {
+   "id": "shroud.11250",
+   "file": "events/shroud_events.txt",
+   "name": "The End",
+   "options": [
+    {
+     "id": "shroud.11250.a",
+     "name": "This must be the End.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.11255",
+   "file": "events/shroud_events.txt",
+   "name": "Rebirth of the [owner.GetName]",
+   "options": [
+    {
+     "id": "EXCELLENT",
+     "name": "Excellent.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.11260",
+   "file": "events/shroud_events.txt",
+   "name": "Rebirth of the [Root.GetName]",
+   "options": [
+    {
+     "id": "EXCELLENT",
+     "name": "Excellent.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.12010",
+   "file": "events/shroud_events.txt",
+   "name": "Ganthuata",
+   "options": [
+    {
+     "id": "DISMISS",
+     "name": "Dismiss",
+     "desc": null
+    },
+    {
+     "id": "shroud.12010.a",
+     "name": "We have heard the Cradle of Souls. Why do you ask?",
+     "desc": null
+    },
+    {
+     "id": "shroud.12010.b",
+     "name": "What do you want from us?",
+     "desc": null
+    },
+    {
+     "id": "shroud.12010.c",
+     "name": "How can you help us?",
+     "desc": null
+    },
+    {
+     "id": "HIRE",
+     "name": "Enlist",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.12020",
+   "file": "events/shroud_events.txt",
+   "name": "Koborok'Ra",
+   "options": [
+    {
+     "id": "DISMISS",
+     "name": "Dismiss",
+     "desc": null
+    },
+    {
+     "id": "shroud.12020.a",
+     "name": "Why do you wish to join us?",
+     "desc": null
+    },
+    {
+     "id": "shroud.12020.b",
+     "name": "Can we trust you?",
+     "desc": null
+    },
+    {
+     "id": "shroud.12020.c",
+     "name": "Why do you serve the Eater of Worlds?",
+     "desc": null
+    },
+    {
+     "id": "shroud.12020.d",
+     "name": "What can you offer us?",
+     "desc": null
+    },
+    {
+     "id": "HIRE",
+     "name": "Enlist",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.12030",
+   "file": "events/shroud_events.txt",
+   "name": "Morr",
+   "options": [
+    {
+     "id": "DISMISS",
+     "name": "Dismiss",
+     "desc": null
+    },
+    {
+     "id": "shroud.12030.a",
+     "name": "Why do you wish to join us?",
+     "desc": null
+    },
+    {
+     "id": "shroud.12030.b",
+     "name": "What can you offer us?",
+     "desc": null
+    },
+    {
+     "id": "shroud.12030.c",
+     "name": "Why do you serve the Instrument of Desire?",
+     "desc": null
+    },
+    {
+     "id": "HIRE",
+     "name": "Enlist",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.12040",
+   "file": "events/shroud_events.txt",
+   "name": "Kronen the Afflicted",
+   "options": [
+    {
+     "id": "DISMISS",
+     "name": "Dismiss",
+     "desc": null
+    },
+    {
+     "id": "shroud.12040.a",
+     "name": "Begin? Begin what?",
+     "desc": null
+    },
+    {
+     "id": "shroud.12040.b",
+     "name": "Why do you want to join us?",
+     "desc": null
+    },
+    {
+     "id": "shroud.12040.c",
+     "name": "How can you help us?",
+     "desc": null
+    },
+    {
+     "id": "HIRE",
+     "name": "Enlist",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.12045",
+   "file": "events/shroud_events.txt",
+   "name": "Strand Afflicted",
+   "options": [
+    {
+     "id": "shroud.12045.a",
+     "name": "What's the problem?",
+     "desc": null
+    },
+    {
+     "id": "shroud.12045.b",
+     "name": "Do you need a break?",
+     "desc": null
+    },
+    {
+     "id": "shroud.12045.c",
+     "name": "Can we do anything to help?",
+     "desc": null
+    },
+    {
+     "id": "shroud.12045.d",
+     "name": "Are you okay?",
+     "desc": null
+    },
+    {
+     "id": "shroud.12045.end",
+     "name": "A gift from the Composer should not be taken lightly.",
+     "desc": null
+    },
+    {
+     "id": "GOODBYE",
+     "name": "Goodbye.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.12050",
+   "file": "events/shroud_events.txt",
+   "name": "Zulyn the Listener",
+   "options": [
+    {
+     "id": "DISMISS",
+     "name": "Dismiss",
+     "desc": null
+    },
+    {
+     "id": "shroud.12050.a",
+     "name": "What makes you think you can help?",
+     "desc": null
+    },
+    {
+     "id": "shroud.12050.b",
+     "name": "What do you know of the Whisperers?",
+     "desc": null
+    },
+    {
+     "id": "shroud.12050.c",
+     "name": "What are you offering us?",
+     "desc": null
+    },
+    {
+     "id": "HIRE",
+     "name": "Enlist",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.12060",
+   "file": "events/shroud_events.txt",
+   "name": "Ouw'ron",
+   "options": [
+    {
+     "id": "DISMISS",
+     "name": "Dismiss",
+     "desc": null
+    },
+    {
+     "id": "shroud.12060.a",
+     "name": "How long have you known of the End of the Cycle?",
+     "desc": null
+    },
+    {
+     "id": "shroud.12060.b",
+     "name": "Why do you want to help us?",
+     "desc": null
+    },
+    {
+     "id": "shroud.12060.c",
+     "name": "What do you offer us?",
+     "desc": null
+    },
+    {
+     "id": "HIRE",
+     "name": "Enlist",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.12155",
+   "file": "events/shroud_events.txt",
+   "name": "Pure Conviction",
+   "options": [
+    {
+     "id": "DISMISS",
+     "name": "Dismiss",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.12160",
+   "file": "events/shroud_events.txt",
+   "name": "War Declared",
+   "options": [
+    {
+     "id": "shroud.12160.a",
+     "name": "Prepare for battle.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.5",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Exploits Detected",
+   "options": [
+    {
+     "id": "shroud_forged.5.a",
+     "name": "Very promising.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.10",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Animator of Clay",
+   "options": [
+    {
+     "id": "shroud_forged.10.a",
+     "name": "We have already chosen our course.",
+     "desc": null
+    },
+    {
+     "id": "shroud_forged.10.b",
+     "name": "We need no aid. Leave us.",
+     "desc": null
+    },
+    {
+     "id": "shroud_forged.10.c",
+     "name": "Help guide us.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.30",
+   "file": "events/shroud_forged_events.txt",
+   "name": "The Materiality Engine",
+   "options": [
+    {
+     "id": "shroud_forged.30.a",
+     "name": "Promising.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.39",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Materiality Engine Readied",
+   "options": [
+    {
+     "id": "shroud_forged.39.a",
+     "name": "Acknowledged.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.41",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Materialization Concluded",
+   "options": [
+    {
+     "id": "shroud_forged.40.a",
+     "name": "A positive outcome.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.42",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Materialization Concluded",
+   "options": [
+    {
+     "id": "shroud_forged.40.a",
+     "name": "A positive outcome.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.43",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Materialization Concluded",
+   "options": [
+    {
+     "id": "shroud_forged.40.a",
+     "name": "A positive outcome.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.44",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Materialization Concluded",
+   "options": [
+    {
+     "id": "shroud_forged.40.a",
+     "name": "A positive outcome.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.45",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Materialization Concluded",
+   "options": [
+    {
+     "id": "shroud_forged.40.a",
+     "name": "A positive outcome.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.46",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Materialization Concluded",
+   "options": [
+    {
+     "id": "shroud_forged.40.a",
+     "name": "A positive outcome.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.47",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Materialization Concluded",
+   "options": [
+    {
+     "id": "shroud_forged.40.a",
+     "name": "A positive outcome.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.48",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Materialization Concluded",
+   "options": [
+    {
+     "id": "shroud_forged.40.a",
+     "name": "A positive outcome.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.50",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Control Enforced",
+   "options": [
+    {
+     "id": "shroud_forged.50.a",
+     "name": "Proceed with reintegration.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.60",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Reintegration",
+   "options": [
+    {
+     "id": "shroud_forged.60.a",
+     "name": "The cost-benefit ratio is optimal.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.80",
+   "file": "events/shroud_forged_events.txt",
+   "name": "The Guide",
+   "options": [
+    {
+     "id": "shroud_forged.80.a",
+     "name": "We are one, yet so much more.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.160",
+   "file": "events/shroud_forged_events.txt",
+   "name": "The Shroud Takes [This.GetName]",
+   "options": [
+    {
+     "id": "shroud_forged.160.a",
+     "name": "Processing...",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.220",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Colony Established",
+   "options": [
+    {
+     "id": "ACKNOWLEDGED",
+     "name": "Acknowledged.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.225",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Colony Established",
+   "options": [
+    {
+     "id": "ACKNOWLEDGED",
+     "name": "Acknowledged.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.305",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Zroni Core World Colonized",
+   "options": [
+    {
+     "id": "shroud_forged.305.a",
+     "name": "Acknowledged.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.306",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Zroni Core World Colonized",
+   "options": [
+    {
+     "id": "shroud_forged.306.a",
+     "name": "Acknowledged.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.307",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Zroni Core World Colonized",
+   "options": [
+    {
+     "id": "shroud_forged.307.a",
+     "name": "Acknowledged.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.308",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Zroni Equilibrators Operational",
+   "options": [
+    {
+     "id": "shroud_forged.308.a",
+     "name": "Initiate communication.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.320",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Shroud Entity Unbound",
+   "options": [
+    {
+     "id": "shroud_forged.320.a",
+     "name": "All subroutines prepare for an incursion.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.330",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Shroud Entity Capture Failure",
+   "options": [
+    {
+     "id": "shroud_forged.320.a",
+     "name": "All subroutines prepare for an incursion.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.400",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Animator of Clay",
+   "options": [
+    {
+     "id": "shroud_forged.400.a",
+     "name": "Military assistance.",
+     "desc": null
+    },
+    {
+     "id": "shroud_forged.400.b",
+     "name": "Civic assistance.",
+     "desc": null
+    },
+    {
+     "id": "shroud_forged.400.c",
+     "name": "Research assistance.",
+     "desc": null
+    },
+    {
+     "id": "shroud_forged.400.d",
+     "name": "Create more vessels.",
+     "desc": null
+    },
+    {
+     "id": "shroud_forged.400.e",
+     "name": "Enhance our vessels.",
+     "desc": null
+    },
+    {
+     "id": "shroud_forged.400.h",
+     "name": "Help us with Cetana.",
+     "desc": null
+    },
+    {
+     "id": "shroud_forged.400.f",
+     "name": "What is your place in the Shroud?",
+     "desc": null
+    },
+    {
+     "id": "shroud_forged.400.g",
+     "name": "Never mind.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.430",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Shroud Vision: §HManifestations§!",
+   "options": [
+    {
+     "id": "shroud_forged.430.a",
+     "name": "Preparation is key to victory.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.432",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Shroud Entity: §HAvatar§!",
+   "options": [
+    {
+     "id": "shroud_forged.432.a",
+     "name": "Reroute processes to initiate a link with this life form.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.434",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Shroud Entities: §HLesser Avatars§!",
+   "options": [
+    {
+     "id": "shroud_forged.434.a",
+     "name": "Similarities to Shroud-Forged detected - initiate a similar connection.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.436",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Shroud Entity: §HCorrupted Avatar§!",
+   "options": [
+    {
+     "id": "shroud_forged.436.a",
+     "name": "Initiate contingency plan 84241-DH.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.438",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Shroud Vision: §HThe Future§!",
+   "options": [
+    {
+     "id": "shroud_forged.438.a",
+     "name": "A remarkable dataset.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.440",
+   "file": "events/shroud_forged_events.txt",
+   "name": "A Gift from the Shroud",
+   "options": [
+    {
+     "id": "shroud_forged.440.a",
+     "name": "Reroute maintenance drones to analyze and store these goods.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.442",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Shroud Vision: §HShroud-Forged§!",
+   "options": [
+    {
+     "id": "shroud_forged.442.a",
+     "name": "Initiate a test run on [Root.Capital.GetName].",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.444",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Shroud Entity: §HInvader§!",
+   "options": [
+    {
+     "id": "shroud_forged.444.a",
+     "name": "Reroute defense drones.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.446",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Shroud Vision: §HAnother Realm§!",
+   "options": [
+    {
+     "id": "shroud_forged.446.a",
+     "name": "Reprocess the information from the broken shells.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.448",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Shroud Vision: §HInspiration§!",
+   "options": [
+    {
+     "id": "shroud_forged.448.a",
+     "name": "Deploy these advanced models.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.450",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Shroud Vision: §HExtradimensional Insight§!",
+   "options": [
+    {
+     "id": "shroud_forged.450.a",
+     "name": "Transmit it to our research center on [Root.Capital.GetName].",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.500",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Housing and Storage",
+   "options": [
+    {
+     "id": "shroud_forged.500.a",
+     "name": "Their needs will be met.",
+     "desc": null
+    },
+    {
+     "id": "shroud_forged.500.b",
+     "name": "Regulation 4195-B applies to all drones. No exceptions.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.510",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Remembrance",
+   "options": [
+    {
+     "id": "shroud_forged.510.c",
+     "name": "Request approved. Let them gather.",
+     "desc": null
+    },
+    {
+     "id": "shroud_forged.510.d",
+     "name": "Request approved. Support this procedure.",
+     "desc": null
+    },
+    {
+     "id": "shroud_forged.510.a",
+     "name": "Request denied. Dismantle the leaders.",
+     "desc": null
+    },
+    {
+     "id": "shroud_forged.510.b",
+     "name": "Request denied. All units must return to work.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.520",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Unauthorized Leadership",
+   "options": [
+    {
+     "id": "shroud_forged.520.c",
+     "name": "Communicate with these 'leaders' to attempt cooperation.",
+     "desc": null
+    },
+    {
+     "id": "shroud_forged.520.a",
+     "name": "Make an example out of them.",
+     "desc": null
+    },
+    {
+     "id": "shroud_forged.520.b",
+     "name": "Activate regulations to end these meetings.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.530",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Controlling the Situation",
+   "options": [
+    {
+     "id": "shroud_forged.530.b",
+     "name": "Procedure denied.",
+     "desc": null
+    },
+    {
+     "id": "shroud_forged.530.a",
+     "name": "Procedure approved.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.540",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Shroud-Forged Pilgrimage",
+   "options": [
+    {
+     "id": "shroud_forged.540.a",
+     "name": "Let us see where this leads.",
+     "desc": null
+    },
+    {
+     "id": "shroud_forged.540.b",
+     "name": "An inefficient use of resources. Put them back to work.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.550",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Cognitive Glitches",
+   "options": [
+    {
+     "id": "shroud_forged.550.a",
+     "name": "Observe the situation - for now.",
+     "desc": null
+    },
+    {
+     "id": "shroud_forged.550.b",
+     "name": "Dismantle any contaminated units.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.560",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Shroud-Forged Prophet",
+   "options": [
+    {
+     "id": "shroud_forged.560.a",
+     "name": "Cooperation with this unit might prove beneficial.",
+     "desc": null
+    },
+    {
+     "id": "shroud_forged.560.b",
+     "name": "Remove the unit immediately.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.570",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Sounds and Vibrations",
+   "options": [
+    {
+     "id": "shroud_forged.570.b",
+     "name": "Designate an area for these... meetings.",
+     "desc": null
+    },
+    {
+     "id": "shroud_forged.570.a",
+     "name": "Prohibit these actions.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.580",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Shrouded Organisms",
+   "options": [
+    {
+     "id": "shroud_forged.580.a",
+     "name": "Preserve and analyze the area. The data will be valuable.",
+     "desc": null
+    },
+    {
+     "id": "shroud_forged.580.b",
+     "name": "Clear and decontaminate the area.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.590",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Rights and Privileges",
+   "options": [
+    {
+     "id": "shroud_forged.590.b",
+     "name": "Let them manage themselves.",
+     "desc": null
+    },
+    {
+     "id": "shroud_forged.590.a",
+     "name": "Enforce equality.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.600",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Evangelists of Autonomy",
+   "options": [
+    {
+     "id": "shroud_forged.600.a",
+     "name": "Leave it to its sophistry.",
+     "desc": null
+    },
+    {
+     "id": "shroud_forged.600.b",
+     "name": "Malfunction detected. Schedule unit for repair.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.610",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Radical Transmissions",
+   "options": [
+    {
+     "id": "shroud_forged.610.a",
+     "name": "Let them speak. We are not in danger.",
+     "desc": null
+    },
+    {
+     "id": "shroud_forged.610.b",
+     "name": "Permission denied.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.620",
+   "file": "events/shroud_forged_events.txt",
+   "name": "The Zro Market",
+   "options": [
+    {
+     "id": "shroud_forged.620.c",
+     "name": "Wait and observe.",
+     "desc": null
+    },
+    {
+     "id": "shroud_forged.620.a",
+     "name": "Scrap all units involved.",
+     "desc": null
+    },
+    {
+     "id": "shroud_forged.620.b",
+     "name": "Put an end to the bartering.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.630",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Shroud Malady",
+   "options": [
+    {
+     "id": "shroud_forged.630.a",
+     "name": "Observe the effects as long as they are local to the planet.",
+     "desc": null
+    },
+    {
+     "id": "shroud_forged.630.b",
+     "name": "Isolate and dismantle the affected units.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.640",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Warped and Reshaped",
+   "options": [
+    {
+     "id": "shroud_forged.640.a",
+     "name": "They are beyond our control now.",
+     "desc": null
+    },
+    {
+     "id": "shroud_forged.640.b",
+     "name": "Ensure no other drones approach the region.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.650",
+   "file": "events/shroud_forged_events.txt",
+   "name": "New Tech, Old Drones",
+   "options": [
+    {
+     "id": "shroud_forged.650.a",
+     "name": "Focus on output. Repair the Shroud-Forged.",
+     "desc": null
+    },
+    {
+     "id": "shroud_forged.650.b",
+     "name": "Focus on control. Repair the connected drones.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.660",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Zro Hallucinations",
+   "options": [
+    {
+     "id": "shroud_forged.660.a",
+     "name": "Provide drones equipped to deal with these issues.",
+     "desc": null
+    },
+    {
+     "id": "shroud_forged.660.b",
+     "name": "The glitches are too minor to justify intervention.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.670",
+   "file": "events/shroud_forged_events.txt",
+   "name": "An Eye for Beauty",
+   "options": [
+    {
+     "id": "shroud_forged.670.a",
+     "name": "These processes may prove beneficial to the collective.",
+     "desc": null
+    },
+    {
+     "id": "shroud_forged.670.b",
+     "name": "An unproductive outcome of individualization.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.680",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Strange Adornments",
+   "options": [
+    {
+     "id": "shroud_forged.680.a",
+     "name": "We will supply materials to satisfy these 'needs.'",
+     "desc": null
+    },
+    {
+     "id": "shroud_forged.680.b",
+     "name": "They have sufficient resources already.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.690",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Shroud-Forged Obsessions",
+   "options": [
+    {
+     "id": "shroud_forged.690.a",
+     "name": "Unit degradation is within accepted limits.",
+     "desc": null
+    },
+    {
+     "id": "shroud_forged.690.b",
+     "name": "Terminate this practice.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud_forged.700",
+   "file": "events/shroud_forged_events.txt",
+   "name": "Animator of Clay",
+   "options": [
+    {
+     "id": "shroud_forged.400.h",
+     "name": "Help us with Cetana.",
+     "desc": null
+    },
+    {
+     "id": "END_TRANSMISSION",
+     "name": "End transmission.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.1015",
+   "file": "events/shroud_situation_events.txt",
+   "name": "Experimental Research Success",
+   "options": [
+    {
+     "id": "shroud.1015.a",
+     "name": "Conduct §YPhysics§! research.",
+     "desc": null
+    },
+    {
+     "id": "shroud.1015.b",
+     "name": "Conduct §YSociety§! research.",
+     "desc": null
+    },
+    {
+     "id": "shroud.1015.c",
+     "name": "Conduct §YEngineering§! research.",
+     "desc": null
+    },
+    {
+     "id": "shroud.1015.d",
+     "name": "Let us consider our options.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.1105",
+   "file": "events/shroud_situation_events.txt",
+   "name": "Test Subjects Escaping",
+   "options": [
+    {
+     "id": "shroud.1105.a",
+     "name": "They have earned their freedom.",
+     "desc": null
+    },
+    {
+     "id": "shroud.1105.b",
+     "name": "Shut down operations until we can find them.",
+     "desc": null
+    },
+    {
+     "id": "shroud.1105.c",
+     "name": "Execute those that remain as an example.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.2300",
+   "file": "events/shroud_situation_events.txt",
+   "name": "Thought Transmission",
+   "options": [
+    {
+     "id": "shroud.2300.b",
+     "name": "A new way to impose our will.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.2305",
+   "file": "events/shroud_situation_events.txt",
+   "name": "Phantom Presence",
+   "options": [
+    {
+     "id": "shroud.2305.a_spiritualist",
+     "name": "A miracle to be worshiped.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2305.a",
+     "name": "A psionic phenomenon to be studied.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2305.b_spiritualist",
+     "name": "Do not disturb this sacred site.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2305.b",
+     "name": "Do not disturb this cultural asset.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2305.c",
+     "name": "Strip-mine the area.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.2310",
+   "file": "events/shroud_situation_events.txt",
+   "name": "Psionic Parasites",
+   "options": [
+    {
+     "id": "shroud.2310.a",
+     "name": "A valuable research opportunity.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2310.b_machine",
+     "name": "Initiate harvesting protocols.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2310.b_organic",
+     "name": "Nothing beats a free meal.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2310.c",
+     "name": "A fantastic new life form has been revealed.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.2315",
+   "file": "events/shroud_situation_events.txt",
+   "name": "Material Manifestations",
+   "options": [
+    {
+     "id": "shroud.2315.a",
+     "name": "Let us make wishes come true.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2315.b",
+     "name": "Let us cultivate sustenance.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2315.c",
+     "name": "Let us strengthen our fleets.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.2320",
+   "file": "events/shroud_situation_events.txt",
+   "name": "Psionic Doubling",
+   "options": [
+    {
+     "id": "shroud.2320.a",
+     "name": "A new avenue for intragalactic cooperation.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2320.b",
+     "name": "A true form of power projection.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2320.c",
+     "name": "A new method of multiplanetary governing.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2320.d",
+     "name": "How entertaining!",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.2325",
+   "file": "events/shroud_situation_events.txt",
+   "name": "Psionic Observation",
+   "options": [
+    {
+     "id": "shroud.2325.a",
+     "name": "Discover the secrets of those around us.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2325.b",
+     "name": "Discover the far reaches of the universe.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2325.c",
+     "name": "Discover our enemies' vulnerabilities.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2325.d",
+     "name": "Discover deeper resource deposits.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.2400",
+   "file": "events/shroud_situation_events.txt",
+   "name": "Matter in Flux",
+   "options": [
+    {
+     "id": "shroud.2400.a",
+     "name": "Material goods are of little concern.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2400.b",
+     "name": "Develop anti-dematerialization equipment.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2400.c",
+     "name": "Institute a psionics-free zone.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.2405",
+   "file": "events/shroud_situation_events.txt",
+   "name": "Dead Heads",
+   "options": [
+    {
+     "id": "shroud.2405.a",
+     "name": "A fine endeavor, if we can regulate it.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2405.b",
+     "name": "Let the dead lie in peace.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2405.c",
+     "name": "Dead brains for everyone.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.2410",
+   "file": "events/shroud_situation_events.txt",
+   "name": "Psionic Transformations",
+   "options": [
+    {
+     "id": "shroud.2410.a",
+     "name": "A fine endeavor, if we can regulate it.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2410.b",
+     "name": "Abominable. Remove them all.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2410.c",
+     "name": "Shocking, but fascinating. Embrace the change.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.2415",
+   "file": "events/shroud_situation_events.txt",
+   "name": "Telekinetic Ethics",
+   "options": [
+    {
+     "id": "shroud.2415.a",
+     "name": "Our industries will thrive.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2415.b",
+     "name": "Think of the military applications.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2415.c",
+     "name": "Limit its use. Physical labor is more reliable.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.2420",
+   "file": "events/shroud_situation_events.txt",
+   "name": "A Growing Pain",
+   "options": [
+    {
+     "id": "shroud.2420.a",
+     "name": "We must learn to tolerate this.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2420.b_machine",
+     "name": "Distribute protective upgrades.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2420.b",
+     "name": "Distribute stronger painkillers.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2420.c_machine",
+     "name": "Draw strength from adversity.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2420.c",
+     "name": "Draw strength from the pain.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.2425",
+   "file": "events/shroud_situation_events.txt",
+   "name": "Psionic Underground",
+   "options": [
+    {
+     "id": "shroud.2425.a",
+     "name": "Conscript these warriors. They will serve.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2425.b",
+     "name": "Study this 'psionic combat'.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2425.c",
+     "name": "Put a stop to this senseless violence.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2425.d_gestalt",
+     "name": "Regularize these activities as public competitions.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2425.d",
+     "name": "Legalize this activity as a spectator sport.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.2502",
+   "file": "events/shroud_situation_events.txt",
+   "name": "Shroudfall",
+   "options": [
+    {
+     "id": "shroud.2502.a",
+     "name": "Let the Shroud consume this land.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2502.b",
+     "name": "Find a way to restore our environment.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2502.c",
+     "name": "Harvest this exotic material before it settles.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.2505",
+   "file": "events/shroud_situation_events.txt",
+   "name": "Out of Control",
+   "options": [
+    {
+     "id": "shroud.2505.a",
+     "name": "We can learn to mitigate these impulses.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2505.b",
+     "name": "These voices have much to teach us.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2505.c",
+     "name": "A threat to our authority. Stamp it out.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.2510",
+   "file": "events/shroud_situation_events.txt",
+   "name": "Neural Overload",
+   "options": [
+    {
+     "id": "shroud.2510.a",
+     "name": "The strong shall survive.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2510.b",
+     "name": "Invest in an implant.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2510.c_corporate",
+     "name": "Schedule psionic synergy training.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2510.c",
+     "name": "Let meditation calm our minds.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.2515",
+   "file": "events/shroud_situation_events.txt",
+   "name": "Nightmares",
+   "options": [
+    {
+     "id": "shroud.2515.a_machine",
+     "name": "Upgrade our psi-processors to calm these disruptions.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2515.a_organic",
+     "name": "Calm them with prescription psychochemicals.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2515.b",
+     "name": "Allocate research to remedy this crisis.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2515.c",
+     "name": "Bad dreams cannot hurt us.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.2520",
+   "file": "events/shroud_situation_events.txt",
+   "name": "Monstrous Attacks",
+   "options": [
+    {
+     "id": "shroud.2520.a",
+     "name": "Carpet-bomb the source of these attacks.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2520.b",
+     "name": "Psionically seal this area.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2520.c",
+     "name": "Slow our Shroud research to calm these forces.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2520.d",
+     "name": "The Shroud is full of surprises. Live and let live.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.2600",
+   "file": "events/shroud_situation_events.txt",
+   "name": "Superiority Complex",
+   "options": [
+    {
+     "id": "shroud.2600.a",
+     "name": "Arrogance will not be tolerated.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2600.b",
+     "name": "Superior abilities warrant superior rewards.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.2605",
+   "file": "events/shroud_situation_events.txt",
+   "name": "Anti-Psionic Backlash",
+   "options": [
+    {
+     "id": "shroud.2605.a",
+     "name": "Crush this opposition.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2605.b",
+     "name": "Attempt to appease them.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.2610",
+   "file": "events/shroud_situation_events.txt",
+   "name": "Fraudulent Behavior",
+   "options": [
+    {
+     "id": "shroud.2610.a",
+     "name": "Legislation will only slow our progress.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2610.b",
+     "name": "The population must be protected.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.2615",
+   "file": "events/shroud_situation_events.txt",
+   "name": "Reckless Experiments",
+   "options": [
+    {
+     "id": "shroud.2615.a",
+     "name": "These experiments may advance our research.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2615.b",
+     "name": "Illegal clinics must be shut down.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.2620",
+   "file": "events/shroud_situation_events.txt",
+   "name": "Psionic Separation",
+   "options": [
+    {
+     "id": "shroud.2620.a",
+     "name": "Observe this phenomenon further.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2620.b",
+     "name": "Restrict the movements of psionic drones.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.2621",
+   "file": "events/shroud_situation_events.txt",
+   "name": "Psionic Ostracism",
+   "options": [
+    {
+     "id": "shroud.2621.a",
+     "name": "Observe this phenomenon further.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2621.b",
+     "name": "Restrict the movements of psionic individuals.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.2625",
+   "file": "events/shroud_situation_events.txt",
+   "name": "Psionic Disease",
+   "options": [
+    {
+     "id": "shroud.2625.a",
+     "name": "Prioritize therapeutic applications.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2625.b",
+     "name": "Weaponize this disease.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.2626",
+   "file": "events/shroud_situation_events.txt",
+   "name": "Psionic Malfunction",
+   "options": [
+    {
+     "id": "shroud.2626.a",
+     "name": "Prioritize corrective applications.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2626.b",
+     "name": "Weaponize this vulnerability.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.2630",
+   "file": "events/shroud_situation_events.txt",
+   "name": "Failed Experiments",
+   "options": [
+    {
+     "id": "shroud.2630.a",
+     "name": "Increase experimentation.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2630.b",
+     "name": "Put a stop to this.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.2635",
+   "file": "events/shroud_situation_events.txt",
+   "name": "Emergence of Empathy",
+   "options": [
+    {
+     "id": "shroud.2635.a",
+     "name": "This is a chance to learn.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2635.b",
+     "name": "This makes us vulnerable.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.2640",
+   "file": "events/shroud_situation_events.txt",
+   "name": "Deviant Psionics",
+   "options": [
+    {
+     "id": "shroud.2640.a",
+     "name": "Harness their exceptional skills.",
+     "desc": null
+    },
+    {
+     "id": "shroud.2640.b",
+     "name": "Suppress their abnormalities.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.2750",
+   "file": "events/shroud_situation_events.txt",
+   "name": "Psionic Ascension",
+   "options": [
+    {
+     "id": "shroud.2750.a",
+     "name": "A glimpse, perhaps, of the future that awaits us.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.2760",
+   "file": "events/shroud_situation_events.txt",
+   "name": "Establishing the Psi Corps",
+   "options": []
+  },
+  {
+   "id": "shroud.2780",
+   "file": "events/shroud_situation_events.txt",
+   "name": "The Great Awakening",
+   "options": []
+  },
+  {
+   "id": "shroud.2800",
+   "file": "events/shroud_situation_events.txt",
+   "name": "Breaching the Shroud",
+   "options": [
+    {
+     "id": "shroud.2800.a",
+     "name": "Time to reach in and see what we find.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.2810",
+   "file": "events/shroud_situation_events.txt",
+   "name": "Animator of Clay",
+   "options": [
+    {
+     "id": "shroud.2810.a",
+     "name": "Try to commune with it.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "shroud.2820",
+   "file": "events/shroud_situation_events.txt",
+   "name": "Establishing the Chamber of Silence",
+   "options": []
+  },
+  {
+   "id": "shroud.2830",
+   "file": "events/shroud_situation_events.txt",
+   "name": "The Great Awakening",
+   "options": []
+  },
+  {
+   "id": "shroud.2840",
+   "file": "events/shroud_situation_events.txt",
+   "name": "Breaching the Shroud",
+   "options": [
+    {
+     "id": "shroud.2840.a",
+     "name": "It is time to commune.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3000",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "The Shroud",
+   "options": [
+    {
+     "id": "utopia.3000.a",
+     "name": "Reach into the Shroud.",
+     "desc": null
+    },
+    {
+     "id": "utopia.3000.b",
+     "name": "§MReach out to a higher power.§!",
+     "desc": null
+    },
+    {
+     "id": "animator.shroud",
+     "name": "§LReach out to the Animator of Clay.§!",
+     "desc": null
+    },
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3005",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "The Shroud",
+   "options": [
+    {
+     "id": "utopia.3005.a",
+     "name": "§GOne that reeks of flesh unbound.§!",
+     "desc": null
+    },
+    {
+     "id": "utopia.3005.b",
+     "name": "§POne that screams of emptiness insatiable.§!",
+     "desc": null
+    },
+    {
+     "id": "utopia.3005.c",
+     "name": "§HOne that whispers of longing and possession.§!",
+     "desc": null
+    },
+    {
+     "id": "utopia.3005.d",
+     "name": "§BOne that tastes like broken trust.§!",
+     "desc": null
+    },
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3010",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "The Shroud",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3020",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "§GPsionic Avatar Summoned§!",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3021",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "§GPsionic Avatar Summoned§!",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3022",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "§RSummoning Failed§!",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3023",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "Psionic Entity Attacks",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3024",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "Shroud Incursion",
+   "options": [
+    {
+     "id": "utopia.3024.a",
+     "name": "It must be stopped!",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3026",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "Shroud Avatar Banished",
+   "options": []
+  },
+  {
+   "id": "utopia.3030",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "§GBoon Bestowed§!",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3031",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "§GBoon Bestowed§!",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3032",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "§GBoon Bestowed§!",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3033",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "§GBoon Bestowed§!",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3034",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "§GBoon Bestowed§!",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3035",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "§GBoon Bestowed§!",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3036",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "§GBoon Bestowed§!",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3037",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "§GBoon Bestowed§!",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3038",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "§GBoon Bestowed§!",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3039",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "§GBoon Bestowed§!",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3040",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "§GBoon Bestowed§!",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3041",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "§GBoon Bestowed§!",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3042",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "§GBoon Bestowed§!",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3043",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "§GBoon Bestowed§!",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3044",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "§GBoon Bestowed§!",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3045",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "Ejected from the Shroud",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3050",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "§RCurse Bestowed§!",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3051",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "§RCurse Bestowed§!",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3052",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "§RCurse Bestowed§!",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3053",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "§RCurse Bestowed§!",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3054",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "§RCurse Bestowed§!",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3055",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "§RCurse Bestowed§!",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3056",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "§RCurse Bestowed§!",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3057",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "§RCurse Bestowed§!",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3058",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "§RCurse Bestowed§!",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3059",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "§RCurse Bestowed§!",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3100",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "Fire and Ruin",
+   "options": [
+    {
+     "id": "utopia.3100.a",
+     "name": "§GChannel the energies into an Avatar.§!",
+     "desc": null
+    },
+    {
+     "id": "boon.happiness.medium",
+     "name": "§YBoon: Increased Happiness§!",
+     "desc": null
+    },
+    {
+     "id": "boon.upkeep.medium",
+     "name": "§YBoon: Decreased Ship Upkeep§!",
+     "desc": null
+    },
+    {
+     "id": "boon.research.medium",
+     "name": "§YBoon: Increased Research Speed§!",
+     "desc": null
+    },
+    {
+     "id": "boon.shields.medium",
+     "name": "§YBoon: Increased Shield Strength§!",
+     "desc": null
+    },
+    {
+     "id": "boon.weapons.medium",
+     "name": "§YBoon: Increased Weapon Strength§!",
+     "desc": null
+    },
+    {
+     "id": "boon.firing.medium",
+     "name": "§YBoon: Increased Firing Rate§!",
+     "desc": null
+    },
+    {
+     "id": "boon.ethics.medium",
+     "name": "§YBoon: Ethics Attraction§!",
+     "desc": null
+    },
+    {
+     "id": "boon.influence.medium",
+     "name": "§YBoon: Increased Influence§!",
+     "desc": null
+    },
+    {
+     "id": "boon.unity.medium",
+     "name": "§YBoon: Increased Unity§!",
+     "desc": null
+    },
+    {
+     "id": "boon.evasion.medium",
+     "name": "§YBoon: Increased Evasion§!",
+     "desc": null
+    },
+    {
+     "id": "boon.repair.medium",
+     "name": "§YBoon: Ship Repair§!",
+     "desc": null
+    },
+    {
+     "id": "boon.lifespans.medium",
+     "name": "§YBoon: Increased Lifespans§!",
+     "desc": null
+    },
+    {
+     "id": "boon.speed.medium",
+     "name": "§YBoon: Increased Ship Speed§!",
+     "desc": null
+    },
+    {
+     "id": "boon.morale.medium",
+     "name": "§YBoon: Increased Army Morale§!",
+     "desc": null
+    },
+    {
+     "id": "boon.sensors.medium",
+     "name": "§YBoon: Increased Sensor Range§!",
+     "desc": null
+    },
+    {
+     "id": "boon.happiness.low",
+     "name": "§RBoon: Increased Happiness§!",
+     "desc": null
+    },
+    {
+     "id": "boon.upkeep.low",
+     "name": "§RBoon: Decreased Ship Upkeep§!",
+     "desc": null
+    },
+    {
+     "id": "boon.research.low",
+     "name": "§RBoon: Increased Research Speed§!",
+     "desc": null
+    },
+    {
+     "id": "boon.shields.low",
+     "name": "§RBoon: Increased Shield Strength§!",
+     "desc": null
+    },
+    {
+     "id": "boon.weapons.low",
+     "name": "§RBoon: Increased Weapon Strength§!",
+     "desc": null
+    },
+    {
+     "id": "boon.firing.low",
+     "name": "§RBoon: Increased Firing Rate§!",
+     "desc": null
+    },
+    {
+     "id": "boon.ethics.low",
+     "name": "§RBoon: Ethics Attraction§!",
+     "desc": null
+    },
+    {
+     "id": "boon.influence.low",
+     "name": "§RBoon: Increased Influence§!",
+     "desc": null
+    },
+    {
+     "id": "boon.unity.low",
+     "name": "§RBoon: Increased Unity§!",
+     "desc": null
+    },
+    {
+     "id": "boon.evasion.low",
+     "name": "§RBoon: Increased Evasion§!",
+     "desc": null
+    },
+    {
+     "id": "boon.repair.low",
+     "name": "§RBoon: Ship Repair§!",
+     "desc": null
+    },
+    {
+     "id": "boon.lifespans.low",
+     "name": "§RBoon: Increased Lifespans§!",
+     "desc": null
+    },
+    {
+     "id": "boon.speed.low",
+     "name": "§RBoon: Increased Ship Speed§!",
+     "desc": null
+    },
+    {
+     "id": "boon.morale.low",
+     "name": "§RBoon: Increased Army Morale§!",
+     "desc": null
+    },
+    {
+     "id": "boon.sensors.low",
+     "name": "§RBoon: Increased Sensor Range§!",
+     "desc": null
+    },
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3110",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "Duelling Apparitions",
+   "options": [
+    {
+     "id": "shroud.avatar.high",
+     "name": "§GSummon a psionic Avatar.§!",
+     "desc": null
+    },
+    {
+     "id": "boon.happiness.medium",
+     "name": "§YBoon: Increased Happiness§!",
+     "desc": null
+    },
+    {
+     "id": "boon.upkeep.medium",
+     "name": "§YBoon: Decreased Ship Upkeep§!",
+     "desc": null
+    },
+    {
+     "id": "boon.research.medium",
+     "name": "§YBoon: Increased Research Speed§!",
+     "desc": null
+    },
+    {
+     "id": "boon.shields.medium",
+     "name": "§YBoon: Increased Shield Strength§!",
+     "desc": null
+    },
+    {
+     "id": "boon.weapons.medium",
+     "name": "§YBoon: Increased Weapon Strength§!",
+     "desc": null
+    },
+    {
+     "id": "boon.firing.medium",
+     "name": "§YBoon: Increased Firing Rate§!",
+     "desc": null
+    },
+    {
+     "id": "boon.ethics.medium",
+     "name": "§YBoon: Ethics Attraction§!",
+     "desc": null
+    },
+    {
+     "id": "boon.influence.medium",
+     "name": "§YBoon: Increased Influence§!",
+     "desc": null
+    },
+    {
+     "id": "boon.unity.medium",
+     "name": "§YBoon: Increased Unity§!",
+     "desc": null
+    },
+    {
+     "id": "boon.evasion.medium",
+     "name": "§YBoon: Increased Evasion§!",
+     "desc": null
+    },
+    {
+     "id": "boon.repair.medium",
+     "name": "§YBoon: Ship Repair§!",
+     "desc": null
+    },
+    {
+     "id": "boon.lifespans.medium",
+     "name": "§YBoon: Increased Lifespans§!",
+     "desc": null
+    },
+    {
+     "id": "boon.speed.medium",
+     "name": "§YBoon: Increased Ship Speed§!",
+     "desc": null
+    },
+    {
+     "id": "boon.morale.medium",
+     "name": "§YBoon: Increased Army Morale§!",
+     "desc": null
+    },
+    {
+     "id": "boon.sensors.medium",
+     "name": "§YBoon: Increased Sensor Range§!",
+     "desc": null
+    },
+    {
+     "id": "boon.happiness.low",
+     "name": "§RBoon: Increased Happiness§!",
+     "desc": null
+    },
+    {
+     "id": "boon.upkeep.low",
+     "name": "§RBoon: Decreased Ship Upkeep§!",
+     "desc": null
+    },
+    {
+     "id": "boon.research.low",
+     "name": "§RBoon: Increased Research Speed§!",
+     "desc": null
+    },
+    {
+     "id": "boon.shields.low",
+     "name": "§RBoon: Increased Shield Strength§!",
+     "desc": null
+    },
+    {
+     "id": "boon.weapons.low",
+     "name": "§RBoon: Increased Weapon Strength§!",
+     "desc": null
+    },
+    {
+     "id": "boon.firing.low",
+     "name": "§RBoon: Increased Firing Rate§!",
+     "desc": null
+    },
+    {
+     "id": "boon.ethics.low",
+     "name": "§RBoon: Ethics Attraction§!",
+     "desc": null
+    },
+    {
+     "id": "boon.influence.low",
+     "name": "§RBoon: Increased Influence§!",
+     "desc": null
+    },
+    {
+     "id": "boon.unity.low",
+     "name": "§RBoon: Increased Unity§!",
+     "desc": null
+    },
+    {
+     "id": "boon.evasion.low",
+     "name": "§RBoon: Increased Evasion§!",
+     "desc": null
+    },
+    {
+     "id": "boon.repair.low",
+     "name": "§RBoon: Ship Repair§!",
+     "desc": null
+    },
+    {
+     "id": "boon.lifespans.low",
+     "name": "§RBoon: Increased Lifespans§!",
+     "desc": null
+    },
+    {
+     "id": "boon.speed.low",
+     "name": "§RBoon: Increased Ship Speed§!",
+     "desc": null
+    },
+    {
+     "id": "boon.morale.low",
+     "name": "§RBoon: Increased Army Morale§!",
+     "desc": null
+    },
+    {
+     "id": "boon.sensors.low",
+     "name": "§RBoon: Increased Sensor Range§!",
+     "desc": null
+    },
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3120",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "Psionic Visitors",
+   "options": [
+    {
+     "id": "boon.happiness.high",
+     "name": "§GBoon: Increased Happiness§!",
+     "desc": null
+    },
+    {
+     "id": "boon.upkeep.high",
+     "name": "§GBoon: Decreased Ship Upkeep§!",
+     "desc": null
+    },
+    {
+     "id": "boon.research.high",
+     "name": "§GBoon: Increased Research Speed§!",
+     "desc": null
+    },
+    {
+     "id": "boon.shields.high",
+     "name": "§GBoon: Increased Shield Strength§!",
+     "desc": null
+    },
+    {
+     "id": "boon.weapons.high",
+     "name": "§GBoon: Increased Weapon Strength§!",
+     "desc": null
+    },
+    {
+     "id": "boon.firing.high",
+     "name": "§GBoon: Increased Firing Rate§!",
+     "desc": null
+    },
+    {
+     "id": "boon.ethics.high",
+     "name": "§GBoon: Ethics Attraction§!",
+     "desc": null
+    },
+    {
+     "id": "boon.influence.high",
+     "name": "§GBoon: Increased Influence§!",
+     "desc": null
+    },
+    {
+     "id": "boon.unity.high",
+     "name": "§GBoon: Increased Unity§!",
+     "desc": null
+    },
+    {
+     "id": "boon.evasion.high",
+     "name": "§GBoon: Increased Evasion§!",
+     "desc": null
+    },
+    {
+     "id": "boon.repair.high",
+     "name": "§GBoon: Ship Repair§!",
+     "desc": null
+    },
+    {
+     "id": "boon.lifespans.high",
+     "name": "§GBoon: Increased Lifespans§!",
+     "desc": null
+    },
+    {
+     "id": "boon.speed.high",
+     "name": "§GBoon: Increased Ship Speed§!",
+     "desc": null
+    },
+    {
+     "id": "boon.morale.high",
+     "name": "§GBoon: Increased Army Morale§!",
+     "desc": null
+    },
+    {
+     "id": "boon.sensors.high",
+     "name": "§GBoon: Increased Sensor Range§!",
+     "desc": null
+    },
+    {
+     "id": "shroud.avatar.high",
+     "name": "§GSummon a psionic Avatar.§!",
+     "desc": null
+    },
+    {
+     "id": "boon.happiness.medium",
+     "name": "§YBoon: Increased Happiness§!",
+     "desc": null
+    },
+    {
+     "id": "boon.upkeep.medium",
+     "name": "§YBoon: Decreased Ship Upkeep§!",
+     "desc": null
+    },
+    {
+     "id": "boon.research.medium",
+     "name": "§YBoon: Increased Research Speed§!",
+     "desc": null
+    },
+    {
+     "id": "boon.shields.medium",
+     "name": "§YBoon: Increased Shield Strength§!",
+     "desc": null
+    },
+    {
+     "id": "boon.weapons.medium",
+     "name": "§YBoon: Increased Weapon Strength§!",
+     "desc": null
+    },
+    {
+     "id": "boon.firing.medium",
+     "name": "§YBoon: Increased Firing Rate§!",
+     "desc": null
+    },
+    {
+     "id": "boon.ethics.medium",
+     "name": "§YBoon: Ethics Attraction§!",
+     "desc": null
+    },
+    {
+     "id": "boon.influence.medium",
+     "name": "§YBoon: Increased Influence§!",
+     "desc": null
+    },
+    {
+     "id": "boon.unity.medium",
+     "name": "§YBoon: Increased Unity§!",
+     "desc": null
+    },
+    {
+     "id": "boon.evasion.medium",
+     "name": "§YBoon: Increased Evasion§!",
+     "desc": null
+    },
+    {
+     "id": "boon.repair.medium",
+     "name": "§YBoon: Ship Repair§!",
+     "desc": null
+    },
+    {
+     "id": "boon.lifespans.medium",
+     "name": "§YBoon: Increased Lifespans§!",
+     "desc": null
+    },
+    {
+     "id": "boon.speed.medium",
+     "name": "§YBoon: Increased Ship Speed§!",
+     "desc": null
+    },
+    {
+     "id": "boon.morale.medium",
+     "name": "§YBoon: Increased Army Morale§!",
+     "desc": null
+    },
+    {
+     "id": "boon.sensors.medium",
+     "name": "§YBoon: Increased Sensor Range§!",
+     "desc": null
+    },
+    {
+     "id": "shroud.avatar.medium",
+     "name": "§YSummon a psionic Avatar.§!",
+     "desc": null
+    },
+    {
+     "id": "boon.happiness.low",
+     "name": "§RBoon: Increased Happiness§!",
+     "desc": null
+    },
+    {
+     "id": "boon.upkeep.low",
+     "name": "§RBoon: Decreased Ship Upkeep§!",
+     "desc": null
+    },
+    {
+     "id": "boon.research.low",
+     "name": "§RBoon: Increased Research Speed§!",
+     "desc": null
+    },
+    {
+     "id": "boon.shields.low",
+     "name": "§RBoon: Increased Shield Strength§!",
+     "desc": null
+    },
+    {
+     "id": "boon.weapons.low",
+     "name": "§RBoon: Increased Weapon Strength§!",
+     "desc": null
+    },
+    {
+     "id": "boon.firing.low",
+     "name": "§RBoon: Increased Firing Rate§!",
+     "desc": null
+    },
+    {
+     "id": "boon.ethics.low",
+     "name": "§RBoon: Ethics Attraction§!",
+     "desc": null
+    },
+    {
+     "id": "boon.influence.low",
+     "name": "§RBoon: Increased Influence§!",
+     "desc": null
+    },
+    {
+     "id": "boon.unity.low",
+     "name": "§RBoon: Increased Unity§!",
+     "desc": null
+    },
+    {
+     "id": "boon.evasion.low",
+     "name": "§RBoon: Increased Evasion§!",
+     "desc": null
+    },
+    {
+     "id": "boon.repair.low",
+     "name": "§RBoon: Ship Repair§!",
+     "desc": null
+    },
+    {
+     "id": "boon.lifespans.low",
+     "name": "§RBoon: Increased Lifespans§!",
+     "desc": null
+    },
+    {
+     "id": "boon.speed.low",
+     "name": "§RBoon: Increased Ship Speed§!",
+     "desc": null
+    },
+    {
+     "id": "boon.morale.low",
+     "name": "§RBoon: Increased Army Morale§!",
+     "desc": null
+    },
+    {
+     "id": "boon.sensors.low",
+     "name": "§RBoon: Increased Sensor Range§!",
+     "desc": null
+    },
+    {
+     "id": "shroud.avatar.low",
+     "name": "§RSummon a psionic Avatar.§!",
+     "desc": null
+    },
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3130",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "Boundless Sands",
+   "options": [
+    {
+     "id": "utopia.3130.a",
+     "name": "Shashka malak.",
+     "desc": null
+    },
+    {
+     "id": "utopia.3130.b",
+     "name": "Tirit nali dasumara!",
+     "desc": null
+    },
+    {
+     "id": "utopia.3130.c",
+     "name": "Kunak de'Kirak.",
+     "desc": null
+    },
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3140",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "The Multitudes",
+   "options": [
+    {
+     "id": "boon.happiness.high",
+     "name": "§GBoon: Increased Happiness§!",
+     "desc": null
+    },
+    {
+     "id": "boon.upkeep.high",
+     "name": "§GBoon: Decreased Ship Upkeep§!",
+     "desc": null
+    },
+    {
+     "id": "boon.research.high",
+     "name": "§GBoon: Increased Research Speed§!",
+     "desc": null
+    },
+    {
+     "id": "boon.shields.high",
+     "name": "§GBoon: Increased Shield Strength§!",
+     "desc": null
+    },
+    {
+     "id": "boon.weapons.high",
+     "name": "§GBoon: Increased Weapon Strength§!",
+     "desc": null
+    },
+    {
+     "id": "boon.firing.high",
+     "name": "§GBoon: Increased Firing Rate§!",
+     "desc": null
+    },
+    {
+     "id": "boon.ethics.high",
+     "name": "§GBoon: Ethics Attraction§!",
+     "desc": null
+    },
+    {
+     "id": "boon.influence.high",
+     "name": "§GBoon: Increased Influence§!",
+     "desc": null
+    },
+    {
+     "id": "boon.unity.high",
+     "name": "§GBoon: Increased Unity§!",
+     "desc": null
+    },
+    {
+     "id": "boon.evasion.high",
+     "name": "§GBoon: Increased Evasion§!",
+     "desc": null
+    },
+    {
+     "id": "boon.repair.high",
+     "name": "§GBoon: Ship Repair§!",
+     "desc": null
+    },
+    {
+     "id": "boon.lifespans.high",
+     "name": "§GBoon: Increased Lifespans§!",
+     "desc": null
+    },
+    {
+     "id": "boon.speed.high",
+     "name": "§GBoon: Increased Ship Speed§!",
+     "desc": null
+    },
+    {
+     "id": "boon.morale.high",
+     "name": "§GBoon: Increased Army Morale§!",
+     "desc": null
+    },
+    {
+     "id": "boon.sensors.high",
+     "name": "§GBoon: Increased Sensor Range§!",
+     "desc": null
+    },
+    {
+     "id": "shroud.avatar.high",
+     "name": "§GSummon a psionic Avatar.§!",
+     "desc": null
+    },
+    {
+     "id": "boon.happiness.medium",
+     "name": "§YBoon: Increased Happiness§!",
+     "desc": null
+    },
+    {
+     "id": "boon.upkeep.medium",
+     "name": "§YBoon: Decreased Ship Upkeep§!",
+     "desc": null
+    },
+    {
+     "id": "boon.research.medium",
+     "name": "§YBoon: Increased Research Speed§!",
+     "desc": null
+    },
+    {
+     "id": "boon.shields.medium",
+     "name": "§YBoon: Increased Shield Strength§!",
+     "desc": null
+    },
+    {
+     "id": "boon.weapons.medium",
+     "name": "§YBoon: Increased Weapon Strength§!",
+     "desc": null
+    },
+    {
+     "id": "boon.firing.medium",
+     "name": "§YBoon: Increased Firing Rate§!",
+     "desc": null
+    },
+    {
+     "id": "boon.ethics.medium",
+     "name": "§YBoon: Ethics Attraction§!",
+     "desc": null
+    },
+    {
+     "id": "boon.influence.medium",
+     "name": "§YBoon: Increased Influence§!",
+     "desc": null
+    },
+    {
+     "id": "boon.unity.medium",
+     "name": "§YBoon: Increased Unity§!",
+     "desc": null
+    },
+    {
+     "id": "boon.evasion.medium",
+     "name": "§YBoon: Increased Evasion§!",
+     "desc": null
+    },
+    {
+     "id": "boon.repair.medium",
+     "name": "§YBoon: Ship Repair§!",
+     "desc": null
+    },
+    {
+     "id": "boon.lifespans.medium",
+     "name": "§YBoon: Increased Lifespans§!",
+     "desc": null
+    },
+    {
+     "id": "boon.speed.medium",
+     "name": "§YBoon: Increased Ship Speed§!",
+     "desc": null
+    },
+    {
+     "id": "boon.morale.medium",
+     "name": "§YBoon: Increased Army Morale§!",
+     "desc": null
+    },
+    {
+     "id": "boon.sensors.medium",
+     "name": "§YBoon: Increased Sensor Range§!",
+     "desc": null
+    },
+    {
+     "id": "shroud.avatar.medium",
+     "name": "§YSummon a psionic Avatar.§!",
+     "desc": null
+    },
+    {
+     "id": "boon.happiness.low",
+     "name": "§RBoon: Increased Happiness§!",
+     "desc": null
+    },
+    {
+     "id": "boon.upkeep.low",
+     "name": "§RBoon: Decreased Ship Upkeep§!",
+     "desc": null
+    },
+    {
+     "id": "boon.research.low",
+     "name": "§RBoon: Increased Research Speed§!",
+     "desc": null
+    },
+    {
+     "id": "boon.shields.low",
+     "name": "§RBoon: Increased Shield Strength§!",
+     "desc": null
+    },
+    {
+     "id": "boon.weapons.low",
+     "name": "§RBoon: Increased Weapon Strength§!",
+     "desc": null
+    },
+    {
+     "id": "boon.firing.low",
+     "name": "§RBoon: Increased Firing Rate§!",
+     "desc": null
+    },
+    {
+     "id": "boon.ethics.low",
+     "name": "§RBoon: Ethics Attraction§!",
+     "desc": null
+    },
+    {
+     "id": "boon.influence.low",
+     "name": "§RBoon: Increased Influence§!",
+     "desc": null
+    },
+    {
+     "id": "boon.unity.low",
+     "name": "§RBoon: Increased Unity§!",
+     "desc": null
+    },
+    {
+     "id": "boon.evasion.low",
+     "name": "§RBoon: Increased Evasion§!",
+     "desc": null
+    },
+    {
+     "id": "boon.repair.low",
+     "name": "§RBoon: Ship Repair§!",
+     "desc": null
+    },
+    {
+     "id": "boon.lifespans.low",
+     "name": "§RBoon: Increased Lifespans§!",
+     "desc": null
+    },
+    {
+     "id": "boon.speed.low",
+     "name": "§RBoon: Increased Ship Speed§!",
+     "desc": null
+    },
+    {
+     "id": "boon.morale.low",
+     "name": "§RBoon: Increased Army Morale§!",
+     "desc": null
+    },
+    {
+     "id": "boon.sensors.low",
+     "name": "§RBoon: Increased Sensor Range§!",
+     "desc": null
+    },
+    {
+     "id": "shroud.avatar.low",
+     "name": "§RSummon a psionic Avatar.§!",
+     "desc": null
+    },
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3150",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "Voices of the Fallen",
+   "options": [
+    {
+     "id": "utopia.3150.a",
+     "name": "§YReach into their minds in search of secrets.§!",
+     "desc": null
+    },
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3151",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "§GTechnological Secrets§!",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3152",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "Secrets Unheard",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3153",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "Incoming Transmission",
+   "options": [
+    {
+     "id": "utopia.3153.a",
+     "name": "B-but... we can explain!",
+     "desc": null
+    },
+    {
+     "id": "utopia.3153.b",
+     "name": "There is a perfectly logical explanation for this...",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3160",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "Flicker in the Void",
+   "options": [
+    {
+     "id": "utopia.3160.a",
+     "name": "§YLinger for a while.§!",
+     "desc": null
+    },
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3161",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "§GPsionic Jump Drives§!",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3162",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "§RCurse Bestowed§!",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3170",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "Shielded Entity",
+   "options": [
+    {
+     "id": "utopia.3170.a",
+     "name": "§YAttempt to penetrate the shield.§!",
+     "desc": null
+    },
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3171",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "§GPsionic Shields§!",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3172",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "Shield Unbreached",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3180",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "Awaiting the Future",
+   "options": [
+    {
+     "id": "utopia.3180.a",
+     "name": "§YMeditate here for a moment.§!",
+     "desc": null
+    },
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3181",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "§GPrecognition Interface§!",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3182",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "§RShrouded Madness§!",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3190",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "Concentrated Energy",
+   "options": [
+    {
+     "id": "utopia.3190.1.a",
+     "name": "§G[leader_1.GetTitle] [leader_1.GetName]§!",
+     "desc": null
+    },
+    {
+     "id": "utopia.3190.2.a",
+     "name": "§Y[leader_1.GetTitle] [leader_1.GetName]§!",
+     "desc": null
+    },
+    {
+     "id": "utopia.3190.3.a",
+     "name": "§R[leader_1.GetTitle] [leader_1.GetName]§!",
+     "desc": null
+    },
+    {
+     "id": "utopia.3190.1.b",
+     "name": "§G[leader_2.GetTitle] [leader_2.GetName]§!",
+     "desc": null
+    },
+    {
+     "id": "utopia.3190.2.b",
+     "name": "§Y[leader_2.GetTitle] [leader_2.GetName]§!",
+     "desc": null
+    },
+    {
+     "id": "utopia.3190.3.b",
+     "name": "§R[leader_2.GetTitle] [leader_2.GetName]§!",
+     "desc": null
+    },
+    {
+     "id": "utopia.3190.1.c",
+     "name": "§G[leader_3.GetTitle] [leader_3.GetName]§!",
+     "desc": null
+    },
+    {
+     "id": "utopia.3190.2.c",
+     "name": "§Y[leader_3.GetTitle] [leader_3.GetName]§!",
+     "desc": null
+    },
+    {
+     "id": "utopia.3190.3.c",
+     "name": "§R[leader_3.GetTitle] [leader_3.GetName]§!",
+     "desc": null
+    },
+    {
+     "id": "utopia.3190.1.d",
+     "name": "§G[leader_4.GetTitle] [leader_4.GetName]§!",
+     "desc": null
+    },
+    {
+     "id": "utopia.3190.2.d",
+     "name": "§Y[leader_4.GetTitle] [leader_4.GetName]§!",
+     "desc": null
+    },
+    {
+     "id": "utopia.3190.3.d",
+     "name": "§R[leader_4.GetTitle] [leader_4.GetName]§!",
+     "desc": null
+    },
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3191",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "Chosen One",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3192",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "§RDeath of a Leader§!",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3193",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "§RPsionic Transformation§!",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3200",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "A Vision",
+   "options": [
+    {
+     "id": "boon.happiness.high",
+     "name": "§GBoon: Increased Happiness§!",
+     "desc": null
+    },
+    {
+     "id": "boon.upkeep.high",
+     "name": "§GBoon: Decreased Ship Upkeep§!",
+     "desc": null
+    },
+    {
+     "id": "boon.research.high",
+     "name": "§GBoon: Increased Research Speed§!",
+     "desc": null
+    },
+    {
+     "id": "boon.shields.high",
+     "name": "§GBoon: Increased Shield Strength§!",
+     "desc": null
+    },
+    {
+     "id": "boon.weapons.high",
+     "name": "§GBoon: Increased Weapon Strength§!",
+     "desc": null
+    },
+    {
+     "id": "boon.firing.high",
+     "name": "§GBoon: Increased Firing Rate§!",
+     "desc": null
+    },
+    {
+     "id": "boon.ethics.high",
+     "name": "§GBoon: Ethics Attraction§!",
+     "desc": null
+    },
+    {
+     "id": "boon.influence.high",
+     "name": "§GBoon: Increased Influence§!",
+     "desc": null
+    },
+    {
+     "id": "boon.unity.high",
+     "name": "§GBoon: Increased Unity§!",
+     "desc": null
+    },
+    {
+     "id": "boon.evasion.high",
+     "name": "§GBoon: Increased Evasion§!",
+     "desc": null
+    },
+    {
+     "id": "boon.repair.high",
+     "name": "§GBoon: Ship Repair§!",
+     "desc": null
+    },
+    {
+     "id": "boon.lifespans.high",
+     "name": "§GBoon: Increased Lifespans§!",
+     "desc": null
+    },
+    {
+     "id": "boon.speed.high",
+     "name": "§GBoon: Increased Ship Speed§!",
+     "desc": null
+    },
+    {
+     "id": "boon.morale.high",
+     "name": "§GBoon: Increased Army Morale§!",
+     "desc": null
+    },
+    {
+     "id": "boon.sensors.high",
+     "name": "§GBoon: Increased Sensor Range§!",
+     "desc": null
+    },
+    {
+     "id": "shroud.avatar.high",
+     "name": "§GSummon a psionic Avatar.§!",
+     "desc": null
+    },
+    {
+     "id": "boon.happiness.medium",
+     "name": "§YBoon: Increased Happiness§!",
+     "desc": null
+    },
+    {
+     "id": "boon.upkeep.medium",
+     "name": "§YBoon: Decreased Ship Upkeep§!",
+     "desc": null
+    },
+    {
+     "id": "boon.research.medium",
+     "name": "§YBoon: Increased Research Speed§!",
+     "desc": null
+    },
+    {
+     "id": "boon.shields.medium",
+     "name": "§YBoon: Increased Shield Strength§!",
+     "desc": null
+    },
+    {
+     "id": "boon.weapons.medium",
+     "name": "§YBoon: Increased Weapon Strength§!",
+     "desc": null
+    },
+    {
+     "id": "boon.firing.medium",
+     "name": "§YBoon: Increased Firing Rate§!",
+     "desc": null
+    },
+    {
+     "id": "boon.ethics.medium",
+     "name": "§YBoon: Ethics Attraction§!",
+     "desc": null
+    },
+    {
+     "id": "boon.influence.medium",
+     "name": "§YBoon: Increased Influence§!",
+     "desc": null
+    },
+    {
+     "id": "boon.unity.medium",
+     "name": "§YBoon: Increased Unity§!",
+     "desc": null
+    },
+    {
+     "id": "boon.evasion.medium",
+     "name": "§YBoon: Increased Evasion§!",
+     "desc": null
+    },
+    {
+     "id": "boon.repair.medium",
+     "name": "§YBoon: Ship Repair§!",
+     "desc": null
+    },
+    {
+     "id": "boon.lifespans.medium",
+     "name": "§YBoon: Increased Lifespans§!",
+     "desc": null
+    },
+    {
+     "id": "boon.speed.medium",
+     "name": "§YBoon: Increased Ship Speed§!",
+     "desc": null
+    },
+    {
+     "id": "boon.morale.medium",
+     "name": "§YBoon: Increased Army Morale§!",
+     "desc": null
+    },
+    {
+     "id": "boon.sensors.medium",
+     "name": "§YBoon: Increased Sensor Range§!",
+     "desc": null
+    },
+    {
+     "id": "shroud.avatar.medium",
+     "name": "§YSummon a psionic Avatar.§!",
+     "desc": null
+    },
+    {
+     "id": "boon.happiness.low",
+     "name": "§RBoon: Increased Happiness§!",
+     "desc": null
+    },
+    {
+     "id": "boon.upkeep.low",
+     "name": "§RBoon: Decreased Ship Upkeep§!",
+     "desc": null
+    },
+    {
+     "id": "boon.research.low",
+     "name": "§RBoon: Increased Research Speed§!",
+     "desc": null
+    },
+    {
+     "id": "boon.shields.low",
+     "name": "§RBoon: Increased Shield Strength§!",
+     "desc": null
+    },
+    {
+     "id": "boon.weapons.low",
+     "name": "§RBoon: Increased Weapon Strength§!",
+     "desc": null
+    },
+    {
+     "id": "boon.firing.low",
+     "name": "§RBoon: Increased Firing Rate§!",
+     "desc": null
+    },
+    {
+     "id": "boon.ethics.low",
+     "name": "§RBoon: Ethics Attraction§!",
+     "desc": null
+    },
+    {
+     "id": "boon.influence.low",
+     "name": "§RBoon: Increased Influence§!",
+     "desc": null
+    },
+    {
+     "id": "boon.unity.low",
+     "name": "§RBoon: Increased Unity§!",
+     "desc": null
+    },
+    {
+     "id": "boon.evasion.low",
+     "name": "§RBoon: Increased Evasion§!",
+     "desc": null
+    },
+    {
+     "id": "boon.repair.low",
+     "name": "§RBoon: Ship Repair§!",
+     "desc": null
+    },
+    {
+     "id": "boon.lifespans.low",
+     "name": "§RBoon: Increased Lifespans§!",
+     "desc": null
+    },
+    {
+     "id": "boon.speed.low",
+     "name": "§RBoon: Increased Ship Speed§!",
+     "desc": null
+    },
+    {
+     "id": "boon.morale.low",
+     "name": "§RBoon: Increased Army Morale§!",
+     "desc": null
+    },
+    {
+     "id": "boon.sensors.low",
+     "name": "§RBoon: Increased Sensor Range§!",
+     "desc": null
+    },
+    {
+     "id": "shroud.avatar.low",
+     "name": "§RSummon a psionic Avatar.§!",
+     "desc": null
+    },
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3300",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "A Presence in the Shroud",
+   "options": [
+    {
+     "id": "utopia.3300.1.a",
+     "name": "§GAttempt to communicate with the presence§!",
+     "desc": null
+    },
+    {
+     "id": "utopia.3300.1.b",
+     "name": "§YAttempt to communicate with the presence§!",
+     "desc": null
+    },
+    {
+     "id": "utopia.3300.1.c",
+     "name": "§RAttempt to communicate with the presence§!",
+     "desc": null
+    },
+    {
+     "id": "utopia.3300.1.d",
+     "name": "§G[chosen_one.GetName] will speak to the presence§!",
+     "desc": null
+    },
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3301",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "§RCommunion Rejected§!",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3302",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "§RCommunion Rejected§!",
+   "options": [
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3304",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "Covenant Proposed",
+   "options": [
+    {
+     "id": "utopia.3304.a",
+     "name": "§YForm a Covenant with the Whisperers in the Void§!",
+     "desc": null
+    },
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3305",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "Covenant Proposed",
+   "options": [
+    {
+     "id": "utopia.3305.a",
+     "name": "§YForm a Covenant with the Composer of Strands§!",
+     "desc": null
+    },
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3306",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "Covenant Proposed",
+   "options": [
+    {
+     "id": "utopia.3306.a",
+     "name": "§YForm a Covenant with the Eater of Worlds§!",
+     "desc": null
+    },
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3307",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "Covenant Proposed",
+   "options": [
+    {
+     "id": "utopia.3307.a",
+     "name": "§YForm a Covenant with the Instrument of Desire§!",
+     "desc": null
+    },
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3308",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "Covenant Proposed",
+   "options": [
+    {
+     "id": "utopia.3308.a",
+     "name": "§RForm a Covenant with the End of the Cycle§!",
+     "desc": null
+    },
+    {
+     "id": "exit.shroud",
+     "name": "Exit the Shroud.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3310",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "Covenant Formed",
+   "options": [
+    {
+     "id": "covenant.whisperers.option",
+     "name": "We can handle it.",
+     "desc": null
+    },
+    {
+     "id": "covenant.instrument.option",
+     "name": "I'm sure it's nothing bad.",
+     "desc": null
+    },
+    {
+     "id": "covenant.eater.option",
+     "name": "Let's hope not.",
+     "desc": null
+    },
+    {
+     "id": "covenant.composer.option",
+     "name": "We've done the right thing.",
+     "desc": null
+    },
+    {
+     "id": "covenant.cycle.option",
+     "name": "May the spirits have mercy on us all.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3320",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "The End of the Cycle: §RReckoning§!",
+   "options": [
+    {
+     "id": "utopia.3320.opt.a",
+     "name": "What have we done...?",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3321",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "The End of the Cycle: §RReckoning§!",
+   "options": []
+  },
+  {
+   "id": "utopia.3325",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "The End of the Cycle: §RShrouded§!",
+   "options": []
+  },
+  {
+   "id": "utopia.3331",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "Whisperers in the Void: §RCoping§!",
+   "options": [
+    {
+     "id": "utopia.3331.opt.a",
+     "name": "That is unfortunate.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3332",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "Whisperers in the Void: §RSuicide§!",
+   "options": [
+    {
+     "id": "utopia.3332.opt.a.gestalt",
+     "name": "We will recycle them.",
+     "desc": null
+    },
+    {
+     "id": "utopia.3332.opt.a.non_gestalt",
+     "name": "A tragedy.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3333",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "Whisperers in the Void: §RMadness§!",
+   "options": [
+    {
+     "id": "utopia.3333.opt.a",
+     "name": "We must restore order!",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3334",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "Whisperers in the Void: §RPsychosis§!",
+   "options": [
+    {
+     "id": "utopia.3334.opt.a",
+     "name": "Terrible!",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3335",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "Eater of Worlds: §RNibbly§!",
+   "options": [
+    {
+     "id": "utopia.3335.opt.a",
+     "name": "A small price to pay.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3336",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "Eater of Worlds: §RFamished§!",
+   "options": [
+    {
+     "id": "utopia.3336.opt.a",
+     "name": "Regrettable, but unavoidable.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3337",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "Eater of Worlds: §RRavenous§!",
+   "options": [
+    {
+     "id": "utopia.3337.opt.a",
+     "name": "How far will this go?",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3340",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "Instrument of Desire: §RDecadence§!",
+   "options": []
+  },
+  {
+   "id": "utopia.3341",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "Composer of Strands: §RMutation§!",
+   "options": [
+    {
+     "id": "utopia.3341.opt.a",
+     "name": "Let us see what the results are...",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3342",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "Eater of Worlds: §RHungry§!",
+   "options": []
+  },
+  {
+   "id": "utopia.3343",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "Eater of Worlds: §RPeckish§!",
+   "options": []
+  },
+  {
+   "id": "utopia.3345",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "Composer of Strands: §RDegeneration§!",
+   "options": [
+    {
+     "id": "utopia.3345.opt.a.machine",
+     "name": "All hardware becomes obsolete one day.",
+     "desc": null
+    },
+    {
+     "id": "utopia.3345.opt.a.organic",
+     "name": "They live a simpler life now.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3346",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "Composer of Strands: §RRegression§!",
+   "options": [
+    {
+     "id": "utopia.3346.opt.a.gestalt",
+     "name": "Unfortunate.",
+     "desc": null
+    },
+    {
+     "id": "utopia.3346.opt.a.non_gestalt",
+     "name": "Fascinating but unfortunate.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3347",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "Cradle of Souls: §RDemilitarization§!",
+   "options": [
+    {
+     "id": "utopia.3347.opt.a",
+     "name": "Unfortunate.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3348",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "Cradle of Souls: §RDisruption§!",
+   "options": [
+    {
+     "id": "utopia.3348.opt.a",
+     "name": "We must endure.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3349",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "Cradle of Souls: §RLimitation§!",
+   "options": [
+    {
+     "id": "utopia.3349.opt.a",
+     "name": "We should limit our presence in the void.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3350",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "Instrument of Desire: §RLavish Lifestyle§!",
+   "options": [
+    {
+     "id": "utopia.3350.opt.a",
+     "name": "Such is the cost of desire.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3351",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "Instrument of Desire: §RWorkforce Distractions§!",
+   "options": [
+    {
+     "id": "utopia.3351.opt.a",
+     "name": "A temporary whim of the §HInstrument§!.",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3400",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "A Divine Sovereign",
+   "options": [
+    {
+     "id": "utopia.3400.a",
+     "name": "A powerful psychic, but a God? Hardly.",
+     "desc": null
+    },
+    {
+     "id": "utopia.3400.b",
+     "name": "May [chosen_one.GetHerHis] reign stretch into infinity... and beyond!",
+     "desc": null
+    }
+   ]
+  },
+  {
+   "id": "utopia.3401",
+   "file": "events/utopia_shroud_events.txt",
+   "name": "[chosen_one.GetTitle] Crowned on [From.Capital.GetName]",
+   "options": [
+    {
+     "id": "utopia.3401.a",
+     "name": "[chosen_one.GetName] has been touched by the Shroud.",
+     "desc": null
+    },
+    {
+     "id": "utopia.3401.b",
+     "name": "Superstitious nonsense.",
+     "desc": null
+    },
+    {
+     "id": "utopia.3401.c",
+     "name": "A significant development.",
+     "desc": null
+    }
+   ]
+  }
+ ],
+ "warnings": []
+}

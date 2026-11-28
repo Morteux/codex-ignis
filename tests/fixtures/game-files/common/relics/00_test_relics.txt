@@ -1,0 +1,16 @@
+r_test = {
+	portrait = "GFX_relic_test"
+	resources = {
+		category = relics
+		cost = {
+			unity = 3000
+		}
+	}
+	triggered_country_modifier = {
+		potential = {
+			always = yes
+		}
+		country_unity_produces_mult = 0.1
+	}
+	score = 1000
+}

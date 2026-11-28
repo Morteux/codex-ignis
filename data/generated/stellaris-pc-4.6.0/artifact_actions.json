@@ -1,0 +1,367 @@
+{
+ "set": "artifact_actions",
+ "rulesetId": "stellaris-pc-4.6.0",
+ "gameVersion": "Corona Borealis v4.6.0 (3d1a)",
+ "sources": [
+  "common/artifact_actions"
+ ],
+ "count": 27,
+ "items": [
+  {
+   "id": "artifact_arcane_deciphering",
+   "file": "common/artifact_actions/artifact_actions.txt",
+   "name": "Reverse-Engineer Arcane Technology",
+   "desc": "Have some minor artifacts broken down and examined by our scientists, to see what insights they will yield for our own research.",
+   "cost": {
+    "minor_artifacts": 500
+   },
+   "modifier": null,
+   "potential": "has_technology = tech_arcane_deciphering",
+   "allow": "custom_tooltip = {\n\tfail_text = \"requires_arcane_deciphering_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = arcane_deciphering_cooldown\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "artifact_lgate_clue",
+   "file": "common/artifact_actions/artifact_actions.txt",
+   "name": "Discover L-Gate Insight",
+   "desc": "We should be able to piece together more of the mysteries surrounding the L-Gates using these artifacts.",
+   "cost": {
+    "minor_artifacts": 1000
+   },
+   "modifier": null,
+   "potential": "has_country_flag = encountered_first_lgate\nNOT = {\n\thas_country_flag = completed_lcluster_chain\n}\nNOT = {\n\thas_global_flag = l_cluster_opened\n}\nhas_distar = yes",
+   "allow": "NOT = {\n\thas_modifier = artifact_lgate_insight_cooldown\n}",
+   "dlc": [
+    "Distant Stars Story Pack"
+   ]
+  },
+  {
+   "id": "artifact_proclaim_religious_finding",
+   "file": "common/artifact_actions/artifact_actions.txt",
+   "name": "Proclaim Religious Revelation",
+   "desc": "The discovery of artifacts far predating our own civilization has given indisputable proof of our beliefs.",
+   "cost": {
+    "minor_artifacts": 100
+   },
+   "modifier": null,
+   "potential": "is_spiritualist = yes",
+   "allow": "NOT = {\n\thas_modifier = proclaim_religious_finding\n}",
+   "dlc": []
+  },
+  {
+   "id": "artifact_proclaim_superiority",
+   "file": "common/artifact_actions/artifact_actions.txt",
+   "name": "Proclaim Superiority",
+   "desc": "Destroy minor artifacts to show disdain for civilizations better off dead.",
+   "cost": {
+    "minor_artifacts": 100
+   },
+   "modifier": null,
+   "potential": "is_xenophobe = yes",
+   "allow": "NOT = {\n\thas_modifier = proclaim_superiority\n}",
+   "dlc": []
+  },
+  {
+   "id": "artifact_celebrate_diversity",
+   "file": "common/artifact_actions/artifact_actions.txt",
+   "name": "Celebrate Diversity",
+   "desc": "Display some of our minor artifacts to show the diversity of life in the galaxy.",
+   "cost": {
+    "minor_artifacts": 100
+   },
+   "modifier": null,
+   "potential": "is_gestalt = no\nis_xenophobe = no",
+   "allow": "NOT = {\n\thas_modifier = celebrate_diversity\n}",
+   "dlc": []
+  },
+  {
+   "id": "artifact_cultural_study",
+   "file": "common/artifact_actions/artifact_actions.txt",
+   "name": "Museum Exhibits §E(Colony Decision)§!",
+   "desc": "The Send Artifacts to Museum Exhibits decision increases the production of Culture Workers on one of our colonies.",
+   "cost": {
+    "minor_artifacts": 100
+   },
+   "modifier": null,
+   "potential": "is_gestalt = no\nOR = {\n\tis_megacorp = no\n\tis_worker_coop_empire = yes\n}",
+   "allow": "custom_tooltip = {\n\tfail_text = \"artifact_cultural_study_effect\"\n\talways = no\n}",
+   "dlc": []
+  },
+  {
+   "id": "artifact_manager_awards",
+   "file": "common/artifact_actions/artifact_actions.txt",
+   "name": "Performance Competition §E(Colony Decision)§!",
+   "desc": "The Initiate Performance Competition decision increases the production of Executives and Managers on one of our colonies.",
+   "cost": {
+    "minor_artifacts": 100
+   },
+   "modifier": null,
+   "potential": "is_megacorp = yes\nis_worker_coop_empire = no",
+   "allow": "custom_tooltip = {\n\tfail_text = \"artifact_manager_awards_effect\"\n\talways = no\n}",
+   "dlc": []
+  },
+  {
+   "id": "artifact_artifact_relays_hivemind",
+   "file": "common/artifact_actions/artifact_actions.txt",
+   "name": "Artifact Relays §E(Colony Decision)§!",
+   "desc": "The Incorporate Artifact Relays decision improves the communication abilities of our Synapse Drones on one of our colonies.",
+   "cost": {
+    "minor_artifacts": 100
+   },
+   "modifier": null,
+   "potential": "is_hive_empire = yes\nis_wilderness_empire = no",
+   "allow": "custom_tooltip = {\n\tfail_text = \"artifact_artifact_relays_hivemind_effect\"\n\talways = no\n}",
+   "dlc": []
+  },
+  {
+   "id": "artifact_artifact_relays_machine",
+   "file": "common/artifact_actions/artifact_actions.txt",
+   "name": "Artifact Relays §E(Colony Decision)§!",
+   "desc": "The Incorporate Artifact Relays decision improves the communication abilities of our [coordinator.GetNamePlural] on one of our colonies.",
+   "cost": {
+    "minor_artifacts": 100
+   },
+   "modifier": null,
+   "potential": "is_machine_empire = yes",
+   "allow": "custom_tooltip = {\n\tfail_text = \"artifact_artifact_relays_machine_effect\"\n\talways = no\n}",
+   "dlc": []
+  },
+  {
+   "id": "artifact_sanctuary_exhibits",
+   "file": "common/artifact_actions/artifact_actions.txt",
+   "name": "Sanctuary Exhibits §E(Colony Decision)§!",
+   "desc": "The Send Artifacts to Organic Sanctuaries decision entertains the Bio-Trophies on one of our colonies.",
+   "cost": {
+    "minor_artifacts": 100
+   },
+   "modifier": null,
+   "potential": "has_civic = civic_machine_servitor",
+   "allow": "custom_tooltip = {\n\tfail_text = \"artifact_sanctuary_exhibits_effect\"\n\talways = no\n}",
+   "dlc": []
+  },
+  {
+   "id": "artifact_find_military_applications",
+   "file": "common/artifact_actions/artifact_actions.txt",
+   "name": "Find Military Applications",
+   "desc": "Attempt to find military applications for minor artifacts.",
+   "cost": {
+    "minor_artifacts": 150
+   },
+   "modifier": null,
+   "potential": "has_technology = tech_arcane_deciphering",
+   "allow": "custom_tooltip = {\n\tfail_text = \"artifact_find_military_applications_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = artifact_find_applications_cooldown\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "artifact_find_peaceful_applications",
+   "file": "common/artifact_actions/artifact_actions.txt",
+   "name": "Find Peaceful Applications",
+   "desc": "Attempt to find peaceful applications for minor artifacts.",
+   "cost": {
+    "minor_artifacts": 150
+   },
+   "modifier": null,
+   "potential": "has_technology = tech_arcane_deciphering\nis_homicidal = no",
+   "allow": "custom_tooltip = {\n\tfail_text = \"artifact_find_peaceful_applications_no_cooldown\"\n\tNOT = {\n\t\thas_modifier = artifact_find_applications_cooldown\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "artifact_sell_collector",
+   "file": "common/artifact_actions/artifact_actions.txt",
+   "name": "Sell to Private Collectors",
+   "desc": "Put some of our minor artifacts up for auction to private collectors.",
+   "cost": {
+    "minor_artifacts": 50
+   },
+   "modifier": null,
+   "potential": "NAND = {\n\tis_gestalt = yes\n\tis_homicidal = yes\n}\nhas_grand_archive_dlc = no",
+   "allow": "NOT = {\n\thas_modifier = artifact_sell_cooldown\n}\nif = {\n\tlimit = {\n\t\tis_gestalt = yes\n\t}\n\tcustom_tooltip = {\n\t\tfail_text = \"GALACTIC_MARKET_NOT_FOUNDED\"\n\t\thas_global_flag = galactic_market_founded\n\t}\n}\nif = {\n\tlimit = {\n\t\tis_gestalt = yes\n\t}\n\tcustom_tooltip = {\n\t\tfail_text = \"GALACTIC_MARKET_ACCESS\"\n\t\tis_galactic_community_member = yes\n\t}\n}",
+   "dlc": [
+    "Grand Archive"
+   ]
+  },
+  {
+   "id": "artifact_arcane_deciphering_locked",
+   "file": "common/artifact_actions/artifact_actions.txt",
+   "name": "§L??????§!",
+   "desc": "There must be something more we can do with our £minor_artifacts£Minor Artifacts.",
+   "cost": {},
+   "modifier": null,
+   "potential": "NOT = {\n\thas_technology = tech_arcane_deciphering\n}",
+   "allow": "custom_tooltip = {\n\tfail_text = \"artifact_action_locked_failtext\"\n\thas_technology = tech_arcane_deciphering\n}",
+   "dlc": []
+  },
+  {
+   "id": "artifact_find_military_applications_locked",
+   "file": "common/artifact_actions/artifact_actions.txt",
+   "name": "§L??????§!",
+   "desc": "There must be something more we can do with our £minor_artifacts£Minor Artifacts.",
+   "cost": {},
+   "modifier": null,
+   "potential": "NOT = {\n\thas_technology = tech_arcane_deciphering\n}",
+   "allow": "custom_tooltip = {\n\tfail_text = \"artifact_action_locked_failtext\"\n\thas_technology = tech_arcane_deciphering\n}",
+   "dlc": []
+  },
+  {
+   "id": "artifact_find_peaceful_applications_locked",
+   "file": "common/artifact_actions/artifact_actions.txt",
+   "name": "§L??????§!",
+   "desc": "There must be something more we can do with our £minor_artifacts£Minor Artifacts.",
+   "cost": {},
+   "modifier": null,
+   "potential": "NOT = {\n\thas_technology = tech_arcane_deciphering\n}\nis_homicidal = no",
+   "allow": "custom_tooltip = {\n\tfail_text = \"artifact_action_locked_failtext\"\n\thas_technology = tech_arcane_deciphering\n}",
+   "dlc": []
+  },
+  {
+   "id": "artifact_irassian_research",
+   "file": "common/artifact_actions/artifact_actions.txt",
+   "name": "Secrets of the Irassians",
+   "desc": "Delve deeper into the secrets of the Irassians.",
+   "cost": {
+    "minor_artifacts": 750
+   },
+   "modifier": null,
+   "potential": "has_country_flag = irassian_world_found\nNOT = {\n\thas_country_flag = irassian_research_started\n}",
+   "allow": null,
+   "dlc": []
+  },
+  {
+   "id": "artifact_yuht_research",
+   "file": "common/artifact_actions/artifact_actions.txt",
+   "name": "Secrets of the Yuht",
+   "desc": "Delve deeper into the secrets of the Yuht.",
+   "cost": {
+    "minor_artifacts": 750
+   },
+   "modifier": null,
+   "potential": "has_country_flag = yuht_world_found\nNOT = {\n\thas_country_flag = yuht_research_started\n}",
+   "allow": null,
+   "dlc": []
+  },
+  {
+   "id": "artifact_inetian_research",
+   "file": "common/artifact_actions/artifact_actions.txt",
+   "name": "Secrets of the Inetian Traders",
+   "desc": "Delve deeper into the secrets of the Inetian Traders.",
+   "cost": {
+    "minor_artifacts": 750
+   },
+   "modifier": null,
+   "potential": "has_country_flag = completed_inetian_traders_precursor\nNOT = {\n\thas_country_flag = inetian_research_started\n}\nhas_ancrel = yes",
+   "allow": null,
+   "dlc": [
+    "Ancient Relics Story Pack"
+   ]
+  },
+  {
+   "id": "artifact_adakkaria_research",
+   "file": "common/artifact_actions/artifact_actions.txt",
+   "name": "Secrets of the adAkkaria",
+   "desc": "Delve deeper into the secrets of the adAkkaria.",
+   "cost": {
+    "minor_artifacts": 750
+   },
+   "modifier": null,
+   "potential": "has_country_flag = adakkaria_world_found\nNOT = {\n\thas_country_flag = adakkaria_research_started\n}\nhas_ancrel = yes",
+   "allow": null,
+   "dlc": [
+    "Ancient Relics Story Pack"
+   ]
+  },
+  {
+   "id": "artifact_vultaum_research",
+   "file": "common/artifact_actions/artifact_actions.txt",
+   "name": "Secrets of the Vultaum",
+   "desc": "Delve deeper into the secrets of the Vultaum.",
+   "cost": {
+    "minor_artifacts": 750
+   },
+   "modifier": null,
+   "potential": "has_country_flag = vultaum_world_found\nNOT = {\n\thas_country_flag = vultaum_research_started\n}",
+   "allow": null,
+   "dlc": []
+  },
+  {
+   "id": "artifact_cybrex_research",
+   "file": "common/artifact_actions/artifact_actions.txt",
+   "name": "Secrets of the Cybrex",
+   "desc": "Delve deeper into the secrets of the Cybrex.",
+   "cost": {
+    "minor_artifacts": 750
+   },
+   "modifier": null,
+   "potential": "has_country_flag = cybrex_world_found\nNOT = {\n\thas_country_flag = cybrex_research_started\n}",
+   "allow": null,
+   "dlc": []
+  },
+  {
+   "id": "artifact_league_research",
+   "file": "common/artifact_actions/artifact_actions.txt",
+   "name": "Secrets of the First League",
+   "desc": "Delve deeper into the secrets of the First League.",
+   "cost": {
+    "minor_artifacts": 750
+   },
+   "modifier": null,
+   "potential": "OR = {\n\thas_country_flag = league_world_found\n\tany_owned_planet = {\n\t\thas_modifier = first_league_homeworld\n\t}\n}\nNOT = {\n\thas_country_flag = league_research_started\n}",
+   "allow": null,
+   "dlc": []
+  },
+  {
+   "id": "artifact_baol_research",
+   "file": "common/artifact_actions/artifact_actions.txt",
+   "name": "Secrets of the Baol",
+   "desc": "Delve deeper into the secrets of the Baol.",
+   "cost": {
+    "minor_artifacts": 750
+   },
+   "modifier": null,
+   "potential": "has_country_flag = last_baol_system\nNOT = {\n\thas_country_flag = baol_research_started\n}",
+   "allow": null,
+   "dlc": []
+  },
+  {
+   "id": "artifact_zroni_research",
+   "file": "common/artifact_actions/artifact_actions.txt",
+   "name": "Secrets of the Zroni",
+   "desc": "Delve deeper into the secrets of the Zroni.",
+   "cost": {
+    "minor_artifacts": 750
+   },
+   "modifier": null,
+   "potential": "has_country_flag = last_zroni_system\nNOT = {\n\thas_country_flag = zroni_research_started\n}",
+   "allow": null,
+   "dlc": []
+  },
+  {
+   "id": "artifact_precursor_clue",
+   "file": "common/artifact_actions/artifact_actions.txt",
+   "name": "Discover Precursor Insight",
+   "desc": "We should be able to track down the location of a precursor site using these artifacts.",
+   "cost": {
+    "minor_artifacts": 500
+   },
+   "modifier": null,
+   "potential": "is_ai = no\nOR = {\n\tAND = {\n\t\thas_event_chain = \"vultaum_chain\"\n\t\tNOT = {\n\t\t\thas_completed_event_chain_counter = {\n\t\t\t\tevent_chain = vultaum_chain\n\t\t\t\tcounter = vultaum_artifacts\n\t\t\t}\n\t\t}\n\t}\n\tAND = {\n\t\thas_event_chain = \"yuht_chain\"\n\t\tNOT = {\n\t\t\thas_completed_event_chain_counter = {\n\t\t\t\tevent_chain = yuht_chain\n\t\t\t\tcounter = yuht_artifacts\n\t\t\t}\n\t\t}\n\t}\n\tAND = {\n\t\thas_event_chain = \"first_league_chain\"\n\t\tNOT = {\n\t\t\thas_completed_event_chain_counter = {\n\t\t\t\tevent_chain = first_league_chain\n\t\t\t\tcounter = first_league_artifacts\n\t\t\t}\n\t\t}\n\t}\n\tAND = {\n\t\thas_event_chain = \"irassian_chain\"\n\t\tNOT = {\n\t\t\thas_completed_event_chain_counter = {\n\t\t\t\tevent_chain = irassian_chain\n\t\t\t\tcounter = irassian_artifacts\n\t\t\t}\n\t\t}\n\t}\n\tAND = {\n\t\thas_event_chain = \"cybrex_chain\"\n\t\tNOT = {\n\t\t\thas_completed_event_chain_counter = {\n\t\t\t\tevent_chain = cybrex_chain\n\t\t\t\tcounter = cybrex_artifacts\n\t\t\t}\n\t\t}\n\t}\n}",
+   "allow": "NOT = {\n\thas_modifier = artifact_precursor_insight_cooldown\n}\nif = {\n\tlimit = {\n\t\tis_nomadic = no\n\t}\n\tcustom_tooltip = {\n\t\tfail_text = \"artifact_precursor_clue_failtext\"\n\t\thas_accessible_precursor_insight_site = yes\n\t}\n}\nelse = {\n\tcustom_tooltip = {\n\t\tfail_text = \"artifact_precursor_clue_failtext_nomad\"\n\t\thas_accessible_precursor_insight_site = yes\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "artifact_analysis",
+   "file": "common/artifact_actions/artifact_actions.txt",
+   "name": "Artifact Analysis",
+   "desc": "Not all of the artifacts we have collected are as mundane as first suspected. With some critical analysis, we can filter out the more interesting objects.",
+   "cost": {
+    "minor_artifacts": 1
+   },
+   "modifier": null,
+   "potential": "has_grand_archive_dlc = yes",
+   "allow": "if = {\n\tlimit = {\n\t\tcheck_variable = {\n\t\t\twhich = artifact_analysis_usage_count\n\t\t\tvalue >= 5\n\t\t}\n\t}\n\tcustom_tooltip = {\n\t\tfail_text = \"artifact_analysis_max_usages_reached\"\n\t\talways = no\n\t}\n}\nelse = {\n\tcustom_tooltip = {\n\t\tfail_text = \"artifact_analysis_cannot_give_artifact\"\n\t\tOR = {\n\t\t\tcan_artifact_analysis_give_xeno_geology = yes\n\t\t\tcan_artifact_analysis_give_aesthetic_wonder = yes\n\t\t\tcan_artifact_analysis_give_historical_item = yes\n\t\t}\n\t}\n}",
+   "dlc": [
+    "Grand Archive"
+   ]
+  }
+ ],
+ "warnings": []
+}

@@ -1,0 +1,362 @@
+{
+ "set": "agreement_term_values",
+ "rulesetId": "stellaris-pc-4.6.0",
+ "gameVersion": "Corona Borealis v4.6.0 (3d1a)",
+ "sources": [
+  "common/agreement_term_values"
+ ],
+ "count": 50,
+ "items": [
+  {
+   "id": "specialist_none",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": "None",
+   "desc": "The Subject will not have any Specialization.",
+   "term": "specialist_type"
+  },
+  {
+   "id": "specialist_bulwark",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": "Bulwark",
+   "desc": "The Subject will specialize in defensive capabilities, in exchange for weaker resource production.",
+   "term": "specialist_type"
+  },
+  {
+   "id": "specialist_scholarium",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": "Scholarium",
+   "desc": "The Subject will specialize in research, in exchange for weaker military capabilities.",
+   "term": "specialist_type"
+  },
+  {
+   "id": "specialist_prospectorium",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": "Prospectorium",
+   "desc": "The Subject will specialize in mining and strategic resources, in exchange for weaker research production.",
+   "term": "specialist_type"
+  },
+  {
+   "id": "resource_subsidies_basic",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": "Basic",
+   "desc": null,
+   "term": "resource_subsidies"
+  },
+  {
+   "id": "resource_subsidies_advanced",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": "Advanced",
+   "desc": null,
+   "term": "resource_subsidies"
+  },
+  {
+   "id": "resource_subsidies_research",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": "Research",
+   "desc": null,
+   "term": "resource_subsidies"
+  },
+  {
+   "id": "resource_subsidies_strategic",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": "Strategic",
+   "desc": null,
+   "term": "resource_subsidies"
+  },
+  {
+   "id": "resource_subsidies_unity",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": "Unity",
+   "desc": null,
+   "term": "resource_subsidies"
+  },
+  {
+   "id": "joins_overlord_wars_none",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": "None",
+   "desc": "The Subject is not obligated to join the Overlord in any of their wars.",
+   "term": "joins_overlord_wars"
+  },
+  {
+   "id": "joins_overlord_wars_defensive",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": "Defensive",
+   "desc": "The Subject will join the Overlord in their defensive wars.",
+   "term": "joins_overlord_wars"
+  },
+  {
+   "id": "joins_overlord_wars_offensive",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": "Offensive",
+   "desc": "The Subject will join the Overlord in their offensive wars.",
+   "term": "joins_overlord_wars"
+  },
+  {
+   "id": "joins_overlord_wars_all",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": "All",
+   "desc": "The Subject will join the Overlord in all their wars.",
+   "term": "joins_overlord_wars"
+  },
+  {
+   "id": "joins_subject_wars_none",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": "None",
+   "desc": "The Overlord is not obligated to join the Subject in any of their wars.",
+   "term": "joins_subject_wars"
+  },
+  {
+   "id": "joins_subject_wars_defensive",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": "Defensive",
+   "desc": "The Overlord will join the Subject in their defensive wars.",
+   "term": "joins_subject_wars"
+  },
+  {
+   "id": "joins_subject_wars_offensive",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": "Offensive",
+   "desc": "The Overlord will join the Subject in their offensive wars.",
+   "term": "joins_subject_wars"
+  },
+  {
+   "id": "joins_subject_wars_all",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": "All",
+   "desc": "The Overlord will join the Subject in all their wars.",
+   "term": "joins_subject_wars"
+  },
+  {
+   "id": "subject_can_be_integrated",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": "Integration Permitted",
+   "desc": "The Overlord can integrate the Subject into their empire.",
+   "term": "subject_integration"
+  },
+  {
+   "id": "subject_can_not_be_integrated",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": "Integration Prohibited",
+   "desc": "The Overlord cannot integrate the Subject into their empire.",
+   "term": "subject_integration"
+  },
+  {
+   "id": "subject_can_not_do_diplomacy",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": "Limited Diplomacy",
+   "desc": "The Subject may not engage in diplomacy with other Empires, nor vote independently.",
+   "term": "subject_diplomacy"
+  },
+  {
+   "id": "subject_can_do_diplomacy_but_not_vote",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": "Restricted Voting",
+   "desc": "The Subject is free to engage in most diplomacy, but must follow their Overlord's votes in Federations and the Galactic Community.\\n\\nThis will force the Subject to join any §YFederation§! that the Overlord is a member of.\\n\\nIf the Overlord is a member of the §YGalactic Community§!, the Subject will be forced to join it.",
+   "term": "subject_diplomacy"
+  },
+  {
+   "id": "subject_can_do_diplomacy",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": "Independent Diplomacy",
+   "desc": "The Subject is free to engage in most diplomacy with other Empires and vote independently.",
+   "term": "subject_diplomacy"
+  },
+  {
+   "id": "subject_cannot_expand",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": "Expansion Prohibited",
+   "desc": "The Subject may not expand their Empire.",
+   "term": "subject_expand"
+  },
+  {
+   "id": "subject_can_expand_with_tithe",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": "Expansion Regulated",
+   "desc": "The Subject may expand their Empire, but must pay an £influence£ §YInfluence§! tithe to the Overlord when they build an Outpost.",
+   "term": "subject_expand"
+  },
+  {
+   "id": "subject_can_expand",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": "Expansion Permitted",
+   "desc": "The Subject is free to expand their Empire.",
+   "term": "subject_expand"
+  },
+  {
+   "id": "subject_holdings_limit_0",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": "None",
+   "desc": "The Overlord cannot have Holdings on any of the Subject's colonies.",
+   "term": "subject_holdings_limit"
+  },
+  {
+   "id": "subject_holdings_limit_1",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": "1",
+   "desc": "The Overlord can have 1 Holding in total across the Subject's colonies.",
+   "term": "subject_holdings_limit"
+  },
+  {
+   "id": "subject_holdings_limit_2",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": "2",
+   "desc": "The Overlord can have 2 Holdings in total across the Subject's colonies.",
+   "term": "subject_holdings_limit"
+  },
+  {
+   "id": "subject_holdings_limit_3",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": "3",
+   "desc": "The Overlord can have 3 Holdings in total across the Subject's colonies.",
+   "term": "subject_holdings_limit"
+  },
+  {
+   "id": "subject_holdings_limit_4",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": "4",
+   "desc": "The Overlord can have 4 Holdings in total across the Subject's colonies.",
+   "term": "subject_holdings_limit"
+  },
+  {
+   "id": "subject_does_not_get_sensors",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": "Independent Sensors",
+   "desc": "The Subject does not receive any sensor data from the Overlord.",
+   "term": "subject_sensors"
+  },
+  {
+   "id": "subject_gets_sensors",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": "Unified Sensors",
+   "desc": "The Subject receives sensor data from the Overlord.",
+   "term": "subject_sensors"
+  },
+  {
+   "id": "subject_gives_no_evopred_dna",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": "No DNA Tithe",
+   "desc": "The Subject does not send their DNA to the Overlord.",
+   "term": "subject_dna"
+  },
+  {
+   "id": "subject_gives_evopred_dna",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": "DNA Tithe",
+   "desc": "The Subject sends DNA packets to the Overlord.",
+   "term": "subject_dna"
+  },
+  {
+   "id": "subject_ideological_ban",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": "Ideological Ban",
+   "desc": "The Subject may not have an adopted Ideology and will be forced to abandon it if they have one.",
+   "term": "subject_ideology"
+  },
+  {
+   "id": "subject_unified_ideology",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": "Unified Ideology",
+   "desc": "The Subject must adopt the same Ideology as the Overlord.",
+   "term": "subject_ideology"
+  },
+  {
+   "id": "subject_ideological_freedom",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": "Ideological Freedom",
+   "desc": "The Subject is free to adopt, create, and abandon Ideologies.",
+   "term": "subject_ideology"
+  },
+  {
+   "id": "subject_is_not_protectorate",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": null,
+   "desc": null,
+   "term": "protectorate"
+  },
+  {
+   "id": "subject_is_protectorate",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": null,
+   "desc": null,
+   "term": "protectorate"
+  },
+  {
+   "id": "subject_loyalty_effects",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": "Subject",
+   "desc": null,
+   "term": "subject_loyalty"
+  },
+  {
+   "id": "subject_is_xenophobe",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": null,
+   "desc": null,
+   "term": "subject_xenophobe"
+  },
+  {
+   "id": "subject_is_fanatic_xenophobe",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": null,
+   "desc": null,
+   "term": "subject_xenophobe"
+  },
+  {
+   "id": "subject_is_pompous",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": null,
+   "desc": null,
+   "term": "subject_pompous"
+  },
+  {
+   "id": "yes_access",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": null,
+   "desc": null,
+   "term": "has_access"
+  },
+  {
+   "id": "no_access",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": null,
+   "desc": null,
+   "term": "has_access"
+  },
+  {
+   "id": "naval_cap_unmodified",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": "Subject",
+   "desc": null,
+   "term": "naval_capacity"
+  },
+  {
+   "id": "naval_cap_satrapy",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": "Satrapy",
+   "desc": null,
+   "term": "naval_capacity"
+  },
+  {
+   "id": "naval_cap_relic_satrapy",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": null,
+   "desc": null,
+   "term": "naval_capacity"
+  },
+  {
+   "id": "modifiers_eternal_throne",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": "Luminarium",
+   "desc": null,
+   "term": "formless_conditions"
+  },
+  {
+   "id": "modifiers_doctrinal_proxy",
+   "file": "common/agreement_term_values/00_agreement_term_values.txt",
+   "name": null,
+   "desc": null,
+   "term": "doctrinal_proxy_conditions"
+  }
+ ],
+ "warnings": []
+}

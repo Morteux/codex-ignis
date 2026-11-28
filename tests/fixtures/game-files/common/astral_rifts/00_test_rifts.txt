@@ -1,0 +1,5 @@
+rift_test = {
+	name = astral_rift_test
+	event = test.1
+	flags = { can_reward_relic r_test }
+}

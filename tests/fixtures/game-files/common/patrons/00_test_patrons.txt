@@ -1,0 +1,9 @@
+patron_test = {
+	category = great_patron
+	covenant = {
+		name = "COVENANT_TEST"
+	}
+	passive_accord = {
+		name = "ACCORD_TEST"
+	}
+}

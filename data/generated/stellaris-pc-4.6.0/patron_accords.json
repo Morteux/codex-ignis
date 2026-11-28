@@ -1,0 +1,300 @@
+{
+ "set": "patron_accords",
+ "rulesetId": "stellaris-pc-4.6.0",
+ "gameVersion": "Corona Borealis v4.6.0 (3d1a)",
+ "sources": [
+  "common/patrons"
+ ],
+ "count": 36,
+ "items": [
+  {
+   "id": "ACCORD_FRENZY",
+   "file": "common/patrons/patron_types.txt",
+   "name": "Frenzy",
+   "desc": "The Eater of Worlds kindles a frenzied rage within our forces.",
+   "patron": "the_eater_of_worlds",
+   "kind": "passive"
+  },
+  {
+   "id": "ACCORD_HUNGER",
+   "file": "common/patrons/patron_types.txt",
+   "name": "Hunger",
+   "desc": "The Eater of Worlds is ravenous for conflict.",
+   "patron": "the_eater_of_worlds",
+   "kind": "passive"
+  },
+  {
+   "id": "ACCORD_DOOM",
+   "file": "common/patrons/patron_types.txt",
+   "name": "Doom",
+   "desc": "We will unleash the destructive will of the Eater of Worlds upon our enemies.",
+   "patron": "the_eater_of_worlds",
+   "kind": "active"
+  },
+  {
+   "id": "ACCORD_DIGEST",
+   "file": "common/patrons/patron_types.txt",
+   "name": "Digest",
+   "desc": "The limitless appetite of the Eater of Worlds must be sated.",
+   "patron": "the_eater_of_worlds",
+   "kind": "active"
+  },
+  {
+   "id": "ACCORD_CHARITY",
+   "file": "common/patrons/patron_types.txt",
+   "name": "Trust",
+   "desc": "The infectious charity of the Cradle of Souls pulls others closer to our trust.",
+   "patron": "the_cradle_of_souls",
+   "kind": "passive"
+  },
+  {
+   "id": "ACCORD_TRUST",
+   "file": "common/patrons/patron_types.txt",
+   "name": "Vision",
+   "desc": "The Cradle of Souls speaks with many mouths, and we now share its voice.",
+   "patron": "the_cradle_of_souls",
+   "kind": "passive"
+  },
+  {
+   "id": "ACCORD_THOUGHTBOND",
+   "file": "common/patrons/patron_types.txt",
+   "name": "Thoughtbond",
+   "desc": "The Cradle of Souls bestows unprecedented harmony of thought.",
+   "patron": "the_cradle_of_souls",
+   "kind": "active"
+  },
+  {
+   "id": "ACCORD_FAVOR",
+   "file": "common/patrons/patron_types.txt",
+   "name": "Favor",
+   "desc": "The Cradle of Souls measures diplomacy with a heavy power of worth.",
+   "patron": "the_cradle_of_souls",
+   "kind": "active"
+  },
+  {
+   "id": "ACCORD_PROGRESS",
+   "file": "common/patrons/patron_types.txt",
+   "name": "Progress",
+   "desc": "The Instrument of Desire relishes in progress.",
+   "patron": "the_instrument_of_desire",
+   "kind": "passive"
+  },
+  {
+   "id": "ACCORD_BLISS",
+   "file": "common/patrons/patron_types.txt",
+   "name": "Bliss",
+   "desc": "The Instrument of Desire saturates us with a cloying bliss.",
+   "patron": "the_instrument_of_desire",
+   "kind": "passive"
+  },
+  {
+   "id": "ACCORD_ASCENSION",
+   "file": "common/patrons/patron_types.txt",
+   "name": "Ascension",
+   "desc": "The prosperity of the Instrument of Desire is held by no worldly limitations.",
+   "patron": "the_instrument_of_desire",
+   "kind": "active"
+  },
+  {
+   "id": "ACCORD_EXPLOITATION",
+   "file": "common/patrons/patron_types.txt",
+   "name": "Exploitation",
+   "desc": "The Instrument of Desire yearns for more than needs met; it longs for output in overabundance.",
+   "patron": "the_instrument_of_desire",
+   "kind": "active"
+  },
+  {
+   "id": "ACCORD_LIFE",
+   "file": "common/patrons/patron_types.txt",
+   "name": "Growth",
+   "desc": "The Composer of Strands bears fruit, and we yet seed.",
+   "patron": "the_composer_of_strands",
+   "kind": "passive"
+  },
+  {
+   "id": "ACCORD_FERTILITY",
+   "file": "common/patrons/patron_types.txt",
+   "name": "Vigor",
+   "desc": "The Composer of Strands blesses us with fertile influence.",
+   "patron": "the_composer_of_strands",
+   "kind": "passive"
+  },
+  {
+   "id": "ACCORD_TRANSFORMATION",
+   "file": "common/patrons/patron_types.txt",
+   "name": "Transformation",
+   "desc": "The Composer of Strands sculpts worlds to its will.",
+   "patron": "the_composer_of_strands",
+   "kind": "active"
+  },
+  {
+   "id": "ACCORD_GENERATION",
+   "file": "common/patrons/patron_types.txt",
+   "name": "Expansion",
+   "desc": "The will of the Composer of Strands blossoms in our presence.",
+   "patron": "the_composer_of_strands",
+   "kind": "active"
+  },
+  {
+   "id": "ACCORD_KNOWLEDGE",
+   "file": "common/patrons/patron_types.txt",
+   "name": "Knowledge",
+   "desc": "The Whisperers in the Void share their hushed secrets with us.",
+   "patron": "whisperers_in_the_void",
+   "kind": "passive"
+  },
+  {
+   "id": "ACCORD_WISDOM",
+   "file": "common/patrons/patron_types.txt",
+   "name": "Wisdom",
+   "desc": "The Whisperers in the Void contain the knowledge of all domains within the Shroud.",
+   "patron": "whisperers_in_the_void",
+   "kind": "passive"
+  },
+  {
+   "id": "ACCORD_FORESIGHT",
+   "file": "common/patrons/patron_types.txt",
+   "name": "Foresight",
+   "desc": "The Whisperers in the Void echo with timeless knowledge.",
+   "patron": "whisperers_in_the_void",
+   "kind": "active"
+  },
+  {
+   "id": "ACCORD_HINDSIGHT",
+   "file": "common/patrons/patron_types.txt",
+   "name": "Hindsight",
+   "desc": "The Whisperers in the Void hold a codex of worlds from times and spaces unknowable to us. We need only turn one of its pages.",
+   "patron": "whisperers_in_the_void",
+   "kind": "active"
+  },
+  {
+   "id": "ACCORD_CREATION",
+   "file": "common/patrons/patron_types.txt",
+   "name": "Creation",
+   "desc": "In these waning years, the End of the Cycle's grip on this reality strengthens. Whole worlds from other dimensions can be brought into this one, feeding even more into inevitable nothingness.",
+   "patron": "end_of_the_cycle",
+   "kind": "active"
+  },
+  {
+   "id": "ACCORD_ANNIHILATION",
+   "file": "common/patrons/patron_types.txt",
+   "name": "Annihilation",
+   "desc": "Oblivion can never be sated, but its maw lies ever open.",
+   "patron": "end_of_the_cycle",
+   "kind": "active"
+  },
+  {
+   "id": "ACCORD_FRACTALIZATION",
+   "file": "common/patrons/patron_types.txt",
+   "name": "Fractalization",
+   "desc": "The Aura of the End twists portions of our physical reality into the Shroud, granting unexplored volumes with which to spiral outward. Once these threads are established, they remain in place until the End arrives.",
+   "patron": "end_of_the_cycle",
+   "kind": "active"
+  },
+  {
+   "id": "ACCORD_EXTERMINATION",
+   "file": "common/patrons/patron_types.txt",
+   "name": "Extermination",
+   "desc": "The sacrifice of life will appease the End of the Cycle for a time. What is inevitable can only be delayed, never averted.",
+   "patron": "end_of_the_cycle",
+   "kind": "active"
+  },
+  {
+   "id": "ACCORD_DISTORTION",
+   "file": "common/patrons/patron_types.txt",
+   "name": "Distortion",
+   "desc": "The End of the Cycle's influence warps the very fabric of space and time, opening new pathways with which to spread its will.",
+   "patron": "end_of_the_cycle",
+   "kind": "active"
+  },
+  {
+   "id": "ACCORD_DESTRUCTION",
+   "file": "common/patrons/patron_types.txt",
+   "name": "Destruction",
+   "desc": "Homes are temporary; the favor of the End of the Cycle is eternal. The inevitability of nothingness exposes the redundancy of life.",
+   "patron": "end_of_the_cycle",
+   "kind": "active"
+  },
+  {
+   "id": "ACCORD_INTENSIFICATION",
+   "file": "common/patrons/patron_types.txt",
+   "name": "Intensification",
+   "desc": "Nothing can stifle the inevitability of the Aura of the End. With great surge of will, the path to oblivion is laid open for all!",
+   "patron": "end_of_the_cycle",
+   "kind": "active"
+  },
+  {
+   "id": "ACCORD_ERADICATION",
+   "file": "common/patrons/patron_types.txt",
+   "name": "Eradication",
+   "desc": "Those unable to see the necessity of oblivion shall be enlightened with uncompromising force.",
+   "patron": "end_of_the_cycle",
+   "kind": "active"
+  },
+  {
+   "id": "the_animator_of_clay",
+   "file": "common/patrons/patron_types.txt",
+   "name": "Animator of Clay",
+   "desc": "The spark of life is beholden to no vessel.",
+   "patron": "the_animator_of_clay",
+   "kind": "passive"
+  },
+  {
+   "id": "the_outsider",
+   "file": "common/patrons/patron_types.txt",
+   "name": "Outsider",
+   "desc": "What steps out is not who steps in.",
+   "patron": "the_outsider",
+   "kind": "passive"
+  },
+  {
+   "id": "the_endless_tide",
+   "file": "common/patrons/patron_types.txt",
+   "name": "Endless Tide",
+   "desc": "The flood of existence spares nothing.",
+   "patron": "the_endless_tide",
+   "kind": "passive"
+  },
+  {
+   "id": "the_pale_mountain",
+   "file": "common/patrons/patron_types.txt",
+   "name": "Pale Mountain",
+   "desc": "All heights are drawn from the depths.",
+   "patron": "the_pale_mountain",
+   "kind": "passive"
+  },
+  {
+   "id": "the_golden_dream",
+   "file": "common/patrons/patron_types.txt",
+   "name": "Golden Dream",
+   "desc": "The dream shines because the sleeper does not stir.",
+   "patron": "the_golden_dream",
+   "kind": "passive"
+  },
+  {
+   "id": "the_hollow_point",
+   "file": "common/patrons/patron_types.txt",
+   "name": "Hollow Point",
+   "desc": "The point is not the weapon, but the space it leaves behind.",
+   "patron": "the_hollow_point",
+   "kind": "passive"
+  },
+  {
+   "id": "the_vacant_throne",
+   "file": "common/patrons/patron_types.txt",
+   "name": "Vacant Throne",
+   "desc": "The ruler is gone. The rule remains.",
+   "patron": "the_vacant_throne",
+   "kind": "passive"
+  },
+  {
+   "id": "the_black_river",
+   "file": "common/patrons/patron_types.txt",
+   "name": "Black River",
+   "desc": "The course is certain, though the obstacles are not.",
+   "patron": "the_black_river",
+   "kind": "passive"
+  }
+ ],
+ "warnings": []
+}

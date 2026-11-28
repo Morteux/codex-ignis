@@ -3,7 +3,7 @@ perks, traditions, ship components, megastructures, crises, fallen empires and e
 import unittest
 from helpers import TempGame, by_id
 import extract_ascension_perks, extract_crises, extract_events, extract_fallen_empires
-import extract_decisions, extract_resources
+import extract_astral, extract_decisions, extract_relics, extract_resources, extract_shroud, extract_subjects
 import extract_governments, extract_leaders, extract_megastructures, extract_ship_components
 import extract_species_traits, extract_traditions
 
@@ -108,7 +108,7 @@ class Events(unittest.TestCase):
     def test_texts(self):
         with TempGame() as t:
             items = by_id(extract_events.extract(t.game))
-        self.assertEqual(sorted(items), ["test.1", "test_sub.1"])  # hidden and untitled events left out, subfolders read
+        self.assertEqual(sorted(items), ["test.1", "test_shroud.1", "test_sub.1"])  # hidden and untitled events left out, subfolders read
         e = items["test.1"]
         self.assertEqual((e["name"], e["desc"], e["scope"], e["namespace"]), ("A Test Event", "Something happens.", "country_event", "test"))
         self.assertEqual((e["desc_keys"], e["option_keys"]), (["test.1.desc", "test.1.desc_b"], ["test.1.a"]))
@@ -147,6 +147,32 @@ class Decisions(unittest.TestCase):
             r = by_id(extract_resources.extract(t.game))["unity"]
         self.assertEqual((d["name"], d["cost"], d["dlc"]), ("Test Decision", {"unity": 250}, ["Test DLC"]))
         self.assertEqual((r["name"], r["tradable"]), ("Unity", False))
+
+
+class ShroudRiftsRelicsSubjects(unittest.TestCase):
+    def test_relics_and_rifts(self):
+        with TempGame() as t:
+            relics, actions = extract_relics.extract(t.game)
+            rifts = extract_astral.extract(t.game)
+        r = by_id(relics)["r_test"]
+        self.assertEqual((r["name"], r["cost"], r["score"], r["name_file"]), ("Test Relic", {"unity": 3000}, 1000, "new_topics"))
+        self.assertEqual(r["passive"][0]["modifier"], {"country_unity_produces_mult": 0.1})
+        self.assertEqual(by_id(actions)["artifact_test"]["cost"], {"minor_artifacts": 500})
+        rift = by_id(rifts)["rift_test"]
+        self.assertEqual((rift["name"], rift["relic"], rift["event"]), ("Test Rift", "r_test", "test.1"))
+
+    def test_patrons_events_and_agreements(self):
+        with TempGame() as t:
+            patrons, accords, events = extract_shroud.extract(t.game)
+            presets, terms, values, types, perks = extract_subjects.extract(t.game)
+        p = by_id(patrons)["patron_test"]
+        self.assertEqual((p["category"], p["covenant"], p["accords"]), ("great_patron", "COVENANT_TEST", ["ACCORD_TEST"]))
+        self.assertEqual((by_id(accords)["ACCORD_TEST"]["patron"], by_id(accords)["ACCORD_TEST"]["kind"]), ("patron_test", "passive"))
+        self.assertEqual([o["name"] for o in by_id(events)["test_shroud.1"]["options"]], ["Fine."])
+        self.assertEqual(by_id(presets)["preset_test"]["terms"], {"term_test": "term_value_test"})
+        self.assertEqual(by_id(values)["term_value_test"]["term"], "term_test")
+        self.assertEqual(by_id(types)["specialist_test"]["levels"], [{"xp_for_next": 100, "perks": ["perk_test"]}])
+        self.assertTrue(by_id(perks)["perk_test"]["main_perk"])
 
 
 if __name__ == "__main__":

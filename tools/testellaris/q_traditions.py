@@ -107,13 +107,14 @@ def modifier_keys(item):
 
 
 class Content(Pool):
-    def amounts(self, topic, template, key, tier, item, dlc, names, kind):
+    def amounts(self, topic, template, key, tier, item, dlc, names, kind, effects=None):
         """"By how much does X change Y?" for the modifiers of an item that are stated only once."""
+        effects = effects or EFFECTS
         conditional = modifier_keys(dict(item, modifier=None))
         for mod, value in sorted((item.get("modifier") or {}).items()):
-            if mod not in EFFECTS or mod in conditional or not isinstance(value, (int, float)):
+            if mod not in effects or mod in conditional or not isinstance(value, (int, float)):
                 continue
-            es, en, jp, share = EFFECTS[mod]
+            es, en, jp, share = effects[mod]
             values = [v for v in (SHARES if share else FLATS)]
             pool = sorted({(v if value > 0 else -v) for v in values} - {value}, key=lambda v: (abs(v - value), v))[:5]
             qkey = f"{key}.{mod}"

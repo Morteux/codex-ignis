@@ -1,0 +1,8 @@
+artifact_test = {
+	resources = {
+		category = artifact_actions
+		cost = {
+			minor_artifacts = 500
+		}
+	}
+}
