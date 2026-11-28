@@ -99,6 +99,7 @@ node tools/build-tech-links.mjs                                   # y después, 
 python tools/extract/build_origin_order.py                        # orden de los orígenes en el juego para su bingo (js/bingo-origin-order.js)
 python tools/extract/build_bingo_game_items.py                    # casillas de los bingos sacados de los datos del juego (js/bingo-game-items.js y js/i18n-bingo-game.js)
 python tools/extract/build_game_names.py                          # nombres oficiales del juego por clave (js/game-names/<idioma>.js); --check lista los que cambian
+python tools/extract/build_civic_rules.py --report reports/stellaris-pc-4.6.0/civic_rules.md  # requisitos de los principios (js/civic-rules.js) desde potential / possible del juego; --check solo lista los que cambian
 python tools/extract/build_build_times.py                         # tiempos de construcción del simulador (js/build-time-data.js); --check solo lista los que faltan
 python tools/extract/export_ui_icons.py                           # iconos del juego de los conceptos del sitio (estabilidad, vivienda, estratos, mantenimiento…) a StellarisAssets; lista en ICONS.md
 python tools/extract/inventory_assets.py                          # inventario de todas las imágenes 2D del juego por categoría de StellarisAssets (archivos, MB, sprites) y lo que queda fuera

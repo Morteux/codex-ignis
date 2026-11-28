@@ -1,6 +1,6 @@
 # Codex Ignis — pending tasks
 
-> Progreso: **170 / 185 tareas (92%)**
+> Progreso: **171 / 185 tareas (92%)**
 
 Design rules and decisions: `PLANET_SIM_GDD.md` (planet simulator) and `TECH_TREE_GDD.md` (tech tree, sections 30–34), `GAME_FILES_EXTRACTOR.md` (section 25) and `TESTELLARIS_GDD.md` (sections 40–43).
 **Sources:** everything comes from the game files extractor (section 25); the wiki is no longer a source (owner, 2026-11-22). **Translations:** all done at the end, in one go, in section 15, from the localisation the extractor reads; no task before it adds languages or hand-translates game names (new interface texts get es/en/jp keys in `js/i18n.js`, game names in English; Testellaris questions use the official es/en/jp names). Finished phases (P0–P8 incl. P7.10, P16.1–P16.12, P9.1–P9.7, P12.1, P13.7, P17, P18 — edicts audit in GDD §5.1, P10.1 — body types audit in GDD §4.1, P10.2, P10.3, P10.4, P10.5, P10.6 except Wilderness, P10.7, P10.8 — GDD §4.2, P10.9, P10.10 — GDD §4.2, P19.1 — branch offices audit in GDD §5.2, P19.2, P19.3, P19.4, P21 — job swaps, audit in GDD §6.1) are in git history.
@@ -183,7 +183,8 @@ Replaces the wiki as data source (the wiki cannot be scraped automatically). Pyt
   - Prueba manual: run `python tools/extract/extract_ship_sizes.py` and open `data/generated/stellaris-pc-4.6.0/ship_sizes.json`: `mauler_stage_1` (Juvenile Mauler) needs 60 growth, upgrades to `mauler_stage_2` and its section costs 140 food; `DECISIONS_TO_REVIEW.md` (T2533) lists the Giant +3 aura as arkship-only in 4.6.0.
 - [x] **T2534** (P25.34) Simulator living standards and new edicts on 4.6.0 (found in T2529): `js/living-standard-data.js` is still 4.5.4 (4.6.0 changes `living_standard_normal`, `stratified`, `academic_privilege`, `dystopian_society`, `exploited_drone` and adds five); the 12 edicts new in 4.6.0 (ideology broadcasting, Peaceful Prosperity, dutiful sacrifices) are not listed; update the "wiki 4.5.2" notes of edicts and branch offices
   - Prueba manual: open `js/living-standard-data.js`, `js/edict-data.js` and `js/branch-office-data.js`: their headers say the values follow the 4.6.0 game files and why the five new living standards and the 12 new edicts are not listed; in the simulator the living standard and edict cards are the same as before.
-- [ ] **T2535** (P25.35) Civic requirements on 4.6.0 (found in T2530): `js/civic-rules.js` keeps the 4.5.2 wiki requirements (ethics, authorities, incompatible civics) and has no entry for the 11 civics new in 4.6.0; compare them with the `potential` / `possible` of `data/generated/stellaris-pc-4.6.0/civics.json`, switch what differs (old → new in `DECISIONS_TO_REVIEW.md`) and tag `civicRules` with 4.6.0
+- [x] **T2535** (P25.35) Civic requirements on 4.6.0 (found in T2530): `js/civic-rules.js` keeps the 4.5.2 wiki requirements (ethics, authorities, incompatible civics) and has no entry for the 11 civics new in 4.6.0; compare them with the `potential` / `possible` of `data/generated/stellaris-pc-4.6.0/civics.json`, switch what differs (old → new in `DECISIONS_TO_REVIEW.md`) and tag `civicRules` with 4.6.0
+  - Prueba manual: open the simulator, Empire tab: Worker Cooperative is offered only to a Corporate empire with Fanatic Egalitarian, and the new 4.6.0 civics (e.g. Warmongers with Fanatic Militarist) appear in the list; `reports/stellaris-pc-4.6.0/civic_rules.md` lists every old → new requirement.
 
 ## 10 · Special planets
 Source: the 4.5.4 game files through the extractor (section 25); runs after it.

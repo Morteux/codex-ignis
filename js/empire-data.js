@@ -137,7 +137,7 @@ export const AUTHORITIES = [
   { id: "oligarchic", i18nKey: "authorityOligarchic", blurbI18nKey: "authorityOligarchicBlurb", img: "authorities/Auth_oligarchic.png", gestalt: false, excludesEthics: ["fanaticAuthoritarian", "fanaticEgalitarian"] },
   { id: "dictatorial", i18nKey: "authorityDictatorial", blurbI18nKey: "authorityDictatorialBlurb", img: "authorities/Auth_dictatorial.png", gestalt: false, excludesEthics: ["egalitarian"] },
   { id: "imperial", i18nKey: "authorityImperial", blurbI18nKey: "authorityImperialBlurb", img: "authorities/Auth_imperial.png", gestalt: false, excludesEthics: ["egalitarian"] },
-  { id: "corporate", i18nKey: "authorityCorporate", blurbI18nKey: "authorityCorporateBlurb", img: "authorities/Auth_corporate.png", gestalt: false, excludesEthics: ["fanaticAuthoritarian", "fanaticEgalitarian"] },
+  { id: "corporate", i18nKey: "authorityCorporate", blurbI18nKey: "authorityCorporateBlurb", img: "authorities/Auth_corporate.png", gestalt: false, excludesEthics: [] }, // T2535: 4.6.0 auth_corporate only excludes gestalt and the Absolute ethics
   { id: "machineIntelligence", i18nKey: "authorityMachineIntelligence", blurbI18nKey: "authorityMachineIntelligenceBlurb", img: "authorities/Auth_machine_intelligence.png", gestalt: true, excludesEthics: [] },
   { id: "hiveMind", i18nKey: "authorityHiveMind", blurbI18nKey: "authorityHiveMindBlurb", img: "authorities/Auth_hive_mind.png", gestalt: true, excludesEthics: [] }
 ];
@@ -228,7 +228,10 @@ export { CIVIC_REQUIREMENTS };
 const NON_GESTALT_AUTHORITIES = ["democratic", "oligarchic", "dictatorial", "imperial", "corporate"];
 
 function civicGroupMatches(group, selectedEthicIds, authorityId, otherCivicIds) {
-  return group.ethics.some((id) => ethicsSatisfy(selectedEthicIds, id))
+  // T2535: the groups come from the game conditions, which list the fanatic ethic when it is allowed:
+  // ethics match exactly (a fanatic ethic does not count as its base one here).
+  const ethics = [...selectedEthicIds];
+  return group.ethics.some((id) => ethics.includes(id))
     || (authorityId != null && group.authorities.includes(authorityId))
     || (group.civics || []).some((key) => otherCivicIds.includes(key))
     || (group.nonGestalt === true && !ethicsSatisfy(selectedEthicIds, GESTALT_CONSCIOUSNESS.id));

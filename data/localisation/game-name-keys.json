@@ -1,6 +1,6 @@
 {
   "rulesetId": "stellaris-pc-4.6.0",
-  "count": 1051,
+  "count": 1061,
   "keys": {
     "authorityCorporate": "authorities/auth_corporate",
     "authorityDemocratic": "authorities/auth_democratic",
@@ -263,6 +263,7 @@
     "civicCorporateHiredGuns": "civics/civic_corporate_hired_guns",
     "civicCorporateHyperspaceSpecialty": "civics/civic_corporate_hyperspace_specialty",
     "civicCorporateMemoryVault": "civics/civic_memory_vault_corporate",
+    "civicCorporateOpenStarsSovereignty": "civics/civic_corporate_open_stars_sovereignty",
     "civicCorporatePlanetscapers": "civics/civic_environmental_architects_megacorp",
     "civicCorporateRelentlessIndustrialists": "civics/civic_corporate_relentless_industrialists",
     "civicCorporateScavengers": "civics/civic_corporate_scavengers",
@@ -421,6 +422,8 @@
     "civicMachineWorldForgers": "civics/civic_machine_world_forgers",
     "civicMachineZeroWasteProtocols": "civics/civic_machine_zero_waste_protocols",
     "civicMediaConglomerate": "civics/civic_media_conglomerate",
+    "civicMegacityArchitects": "civics/civic_megacity_architects",
+    "civicMegacityArchitectsCorporate": "civics/civic_megacity_architects_corporate",
     "civicMemorialist": "civics/civic_memorialist",
     "civicMemoryVault": "civics/civic_memory_vault",
     "civicMerchantGuilds": "civics/civic_merchant_guilds",
@@ -430,7 +433,10 @@
     "civicNaturalDesign": "civics/civic_natural_design",
     "civicNaturalNeuralNetwork": "civics/civic_hive_natural_neural_network",
     "civicNavalContractors": "civics/civic_naval_contractors",
+    "civicOpenStarsSovereignty": "civics/civic_open_stars_sovereignty",
     "civicParliamentarySystem": "civics/civic_parliamentary_system",
+    "civicPathOfTheSelf": "civics/civic_path_of_the_self",
+    "civicPathOfTheSelfCorporate": "civics/civic_path_of_the_self_corporate",
     "civicPermanentEmployment": "civics/civic_permanent_employment",
     "civicPhilosopherKing": "civics/civic_philosopher_king",
     "civicPlanetscapers": "civics/civic_environmental_architects",
@@ -454,6 +460,8 @@
     "civicShadowCouncil": "civics/civic_shadow_council",
     "civicSharedBurdens": "civics/civic_shared_burden",
     "civicSlaverGuilds": "civics/civic_slaver_guilds",
+    "civicSocialConcord": "civics/civic_social_concord",
+    "civicSocialConcordCorporate": "civics/civic_social_concord_corporate",
     "civicSovereignGuardianship": "civics/civic_sovereign_guardianship",
     "civicStarSeekers": "civics/civic_star_seekers",
     "civicStormDevotion": "civics/civic_storm_callers",
@@ -471,6 +479,8 @@
     "civicTwistedExperimenters": "civics/civic_twisted_experimenters",
     "civicVoidHive": "civics/civic_void_hive",
     "civicVoidReavers": "civics/civic_void_reavers",
+    "civicWarmongers": "civics/civic_warmongers",
+    "civicWarmongersCorporate": "civics/civic_warmongers_corporate",
     "civicWarriorCulture": [
       "civics/civic_warrior_culture",
       "civics/civic_great_khans_vision"

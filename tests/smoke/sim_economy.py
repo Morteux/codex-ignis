@@ -54,15 +54,23 @@ async def run(t):
     check("Mutual Aid disabled without Worker Cooperative", await policy_disabled("Mutual Aid") is True)
 
     # 3. Mutual Aid with Worker Cooperative, then fall back when the civic is removed
-    await ethic("Egalitarian"); await ethic("Pacifist"); await ethic("Materialist")
-    await pg.evaluate("()=>[...document.querySelectorAll('#empire-authority-list button')].find(b=>/Democratic/.test(b.innerText)).click()")
+    # T2535: in 4.6.0 Worker Cooperative needs a Corporate authority and Fanatic Egalitarian
+    await ethic("Fanatic Egalitarian"); await ethic("Pacifist")
+    await pg.evaluate("()=>[...document.querySelectorAll('#empire-authority-list button')].find(b=>/Corporate/.test(b.innerText)).click()")
     await pg.evaluate("()=>[...document.querySelectorAll('#empire-civics-list button')].find(b=>b.innerText.trim()==='Worker Cooperative').click()")
     check("Mutual Aid available with Worker Cooperative", await pick_policy("Mutual Aid"))
+    # T2535: civic requirements from the 4.6.0 potential / possible (new civics included, fanatic ethics matched exactly)
+    cr = await pg.evaluate("""async()=>{const e=await import('./js/empire-data.js');const a=e.civicAvailable;
+        return [a('civicWorkerCoop',['fanaticEgalitarian','pacifist'],'corporate'),a('civicWorkerCoop',['fanaticEgalitarian','pacifist'],'democratic'),a('civicWorkerCoop',['egalitarian','pacifist','materialist'],'corporate'),
+          a('civicWarmongers',['fanaticMilitarist','xenophile'],'democratic'),a('civicWarmongers',['militarist','xenophile','materialist'],'democratic'),a('civicWarmongers',['fanaticMilitarist','xenophile'],'democratic',['civicTankbound']),
+          a('civicWarmongersCorporate',['fanaticMilitarist','xenophile'],'corporate'),a('civicAnglers',['fanaticMaterialist','xenophile'],'democratic'),a('civicAnglers',['gestaltConsciousness'],'machineIntelligence')]}""")
+    check("4.6.0 civic rules: Worker Cooperative corporate + fanatic egalitarian, Warmongers fanatic militarist, Anglers regular", cr == [True, False, False, True, False, False, True, True, False], cr)
     n = await net()
-    # Egalitarian adds +5% specialist efficiency, so the 2 Traders give 16.8 trade (+0.66 living standard trade) before conversion.
-    TM = (16.8 + 0.66) * S
-    check("Mutual Aid: trade 4.2, energy 16.8*0.2 - 6", approx(n["Trade"], 0.25 * TM) and approx(n["Energy Credits"], 0.2 * TM - 6), n)
-    # P17.3: jobs "i" panel lists the current stratum efficiency (Egalitarian +5 % specialist)
+    # Fanatic Egalitarian adds +10% specialist efficiency, so the 2 Traders give 17.6 trade (+0.66 living standard trade) before conversion.
+    TM = (17.6 + 0.66) * S
+    # Corporate adds +10% trade from jobs to the kept trade.
+    check("Mutual Aid: trade 25% x 1.1, energy 20% - 6", approx(n["Trade"], 0.25 * TM * 1.1) and approx(n["Energy Credits"], 0.2 * TM - 6), n)
+    # P17.3: jobs "i" panel lists the current stratum efficiency (Fanatic Egalitarian +10 % specialist)
     await tab("planet")
     await pg.evaluate("()=>document.querySelector('#planet-jobs-info-btn').click()")
     jinfo = await pg.evaluate("()=>{const p=document.querySelector('#planet-jobs-info');return p.hidden?null:p.innerText}")
@@ -71,7 +79,7 @@ async def run(t):
     ethinfo = await pg.evaluate("()=>document.querySelector('#empire-ethics-info').innerText")
     check("empire info: Egalitarian specialist efficiency applied", "Now applied:" in ethinfo and "Egalitarian" in ethinfo, ethinfo)
     await tab("planet")
-    check("jobs info: full staffing and Specialists +5%", bool(jinfo) and "Full staffing" in jinfo and "Specialists +5%" in jinfo, jinfo)
+    check("jobs info: full staffing and Specialists +10%", bool(jinfo) and "Full staffing" in jinfo and "Specialists +10%" in jinfo, jinfo)
     await tab("empire")
     check("Mutual Aid minerals/food/unity", approx(n.get("Minerals"), 0.2 * TM) and approx(n.get("Food"), 2 * S + 0.2 * TM - 4) and approx(n.get("Unity"), 0.075 * TM), n)
     await pg.evaluate("()=>[...document.querySelectorAll('#empire-civics-list button')].find(b=>b.innerText.trim()==='Worker Cooperative').click()")

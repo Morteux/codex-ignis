@@ -122,8 +122,9 @@ async def run(t):
         return await pg.evaluate("()=>[...document.querySelectorAll('.planet-district-card')[3].querySelectorAll('option')].map(o=>[o.value,o.disabled,o.textContent])")
     await pg.evaluate("()=>localStorage.clear()"); await pg.reload(); await pg.wait_for_timeout(500)
     await tab("empire")
-    await ethic("Gestalt Consciousness")
-    await pg.evaluate("()=>[...document.querySelectorAll('#empire-authority-list button')].find(b=>b.innerText.startsWith('Machine Intelligence')).click()")
+    # T2535: in 4.6.0 Anglers / Marine Machines are regular civics (Marine Machines is for machine species), not Machine Intelligence
+    await ethic("Fanatic Materialist"); await ethic("Xenophile")
+    await pg.evaluate("()=>[...document.querySelectorAll('#empire-authority-list button')].find(b=>b.innerText.startsWith('Democratic')).click()")
     await civic_toggle("Anglers / Marine Machines")
     await body("Ocean World")
     ao = {v: (d, txt) for v, d, txt in await agri_opts()}
