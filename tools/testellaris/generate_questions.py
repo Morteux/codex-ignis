@@ -21,6 +21,7 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "extract"))
 import question_bank as qb  # noqa: E402
 import rules  # noqa: E402
+import wiki_checked_460  # noqa: E402
 from pdx.parser import Block, parse  # noqa: E402
 
 LOC_FILES = {"es": "spanish", "en": "english", "jp": "japanese"}
@@ -752,23 +753,49 @@ MODULES_460 = ("q_leaders", "q_traditions", "q_relics", "q_species", "q_ships", 
 RULESETS = {
     "stellaris-pc-4.6.0": (TEMPLATES, MODULES + MODULES_460, "stellaris-pc-4.5.4"),
 }
+# Rulesets whose other copied wiki questions were checked by hand (T4408): {ruleset: checked list}
+WIKI_CHECKED = {"stellaris-pc-4.6.0": wiki_checked_460}
 # Fields of a data item that do not change what a question about it says
 IGNORED_FIELDS = ("icon", "game_order")
 
 
-def wiki_copies(d, from_ruleset):
-    """The wiki questions of the bank of `from_ruleset` that still hold on the data `d` (T4110): they
-    cite a data item (file and key) that is the same in both versions (but for IGNORED_FIELDS), with
-    the same es/en/jp name, and their DLCs exist in `d`. Wiki questions that cite no data item are
-    not copied: nothing tells whether the new version changed them."""
+def rewritten(q, fields):
+    """A copy of the question `q` with the `fields` of a hand-checked rewrite (WIKI_CHECKED, T4408):
+    "text", "explanation" and "dlc" replace the field, "answers" maps an answer index to its new
+    texts, "text_replace" replaces a part of the question text and "source" adds the file and key."""
+    q = json.loads(json.dumps(q))
+    for name in ("text", "explanation", "dlc"):
+        if name in fields:
+            q[name] = json.loads(json.dumps(fields[name]))
+    for i, texts in fields.get("answers", {}).items():
+        for lang, text in texts.items():
+            q["answers"][lang][i] = text
+    for lang, (before, after) in fields.get("text_replace", {}).items():
+        if before not in q["text"][lang]:
+            raise ValueError(f"{q['id']}: {before!r} is not in the {lang} question")
+        q["text"][lang] = q["text"][lang].replace(before, after)
+    q["source"].update(fields.get("source", {}))
+    return q
+
+
+def wiki_copies(d, from_ruleset, checked=None):
+    """The wiki questions of the bank of `from_ruleset` that still hold on the data `d` and whose DLCs
+    exist in it: those that cite a data item (file and key) that is the same in both versions (but for
+    IGNORED_FIELDS), with the same es/en/jp name (T4110), and those of the hand-checked list `checked`
+    (T4408): its HOLDS as they are, its REWRITES with their new fields. The others are not copied:
+    nothing tells whether the new version changed them."""
     path = qb.bank_path(from_ruleset)
     old_dir = f"{qb.ROOT}/data/generated/{from_ruleset}"
     if not os.path.exists(path) or not os.path.isdir(old_dir):
         return []
     old = Data(old_dir)
-    wiki = [q for q in qb.load(path)["questions"] if q["id"].split(".")[1] == qb.WIKI_TEMPLATE
-            and q["source"].get("file") and q["source"].get("key")]
-    cited = {(q["source"]["file"], q["source"]["key"]) for q in wiki}
+    wiki = [q for q in qb.load(path)["questions"] if q["id"].split(".")[1] == qb.WIKI_TEMPLATE]
+    holds = set(checked.HOLDS) if checked else set()
+    rewrites = checked.REWRITES if checked else {}
+    unknown = (holds | set(rewrites)) - {q["id"] for q in wiki}
+    if unknown:
+        raise ValueError(f"checked wiki questions not in the {from_ruleset} bank: {sorted(unknown)}")
+    cited = {(q["source"]["file"], q["source"]["key"]) for q in wiki if q["source"].get("key")}
 
     def index(data):
         out = {}
@@ -784,12 +811,17 @@ def wiki_copies(d, from_ruleset):
     dlcs = {x["name"] for x in d.items("dlc")}
     strip = lambda x: {k: v for k, v in x.items() if k not in IGNORED_FIELDS}
     out = []
-    for q in wiki:
-        key = (q["source"]["file"], q["source"]["key"])
+    def unchanged(q):
+        key = (q["source"].get("file"), q["source"].get("key"))
         if key not in before or key not in after or strip(before[key][1]) != strip(after[key][1]):
-            continue
+            return False
         a, b = before[key][0], after[key][0]
-        if any(old.loc[lang].get(a, {}).get(key[1]) != d.loc[lang].get(b, {}).get(key[1]) for lang in LOC_FILES):
+        return all(old.loc[lang].get(a, {}).get(key[1]) == d.loc[lang].get(b, {}).get(key[1]) for lang in LOC_FILES)
+
+    for q in wiki:
+        if q["id"] in rewrites:
+            q = rewritten(q, rewrites[q["id"]])
+        elif q["id"] not in holds and not unchanged(q):
             continue
         if set(q["dlc"]) <= dlcs:
             out.append(json.loads(json.dumps(q)))
@@ -870,7 +902,7 @@ def generate(data_dir, existing=None, cap=CAP):
     hand = [q for q in (existing or {}).get("questions", []) if q.get("id", "").split(".")[1:2] in kept]
     if wiki_from:  # the wiki questions of this bank are the copies of the older one, made again each run
         own = {q["id"] for q in hand}
-        hand += [q for q in wiki_copies(d, wiki_from) if q["id"] not in own]
+        hand += [q for q in wiki_copies(d, wiki_from, WIKI_CHECKED.get(d.ruleset)) if q["id"] not in own]
     ids = {q["id"] for q in hand}
     questions = [q for q in questions if q["id"] not in ids]
     if wiki_from:  # the banks of RULESETS are balanced by category in every tier (T4110)

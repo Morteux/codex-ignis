@@ -42,11 +42,36 @@ class Bank460Test(BankCase):
         self.assertEqual(self.report["categoryBalance"], [])
 
     def test_wiki_copies_hold_on_460(self):
-        wiki = [q for q in self.bank["questions"] if q["id"].split(".")[1] == qb.WIKI_TEMPLATE]
-        self.assertGreater(len(wiki), 100)
-        self.assertEqual(sorted(q["id"] for q in wiki), sorted(q["id"] for q in gq.wiki_copies(self.d, "stellaris-pc-4.5.4")))
-        for q in wiki:
-            self.assertTrue(q["source"].get("file") and q["source"].get("key"), q["id"])
+        """T4110: the wiki questions whose cited data did not change; T4408: plus the checked list."""
+        checked = gq.WIKI_CHECKED[RULESET]
+        wiki = {q["id"]: q for q in self.bank["questions"] if q["id"].split(".")[1] == qb.WIKI_TEMPLATE}
+        copies = gq.wiki_copies(self.d, "stellaris-pc-4.5.4", checked)
+        self.assertEqual(sorted(wiki), sorted(q["id"] for q in copies))
+        unchanged = {q["id"] for q in gq.wiki_copies(self.d, "stellaris-pc-4.5.4")}
+        listed = [list(checked.HOLDS), list(checked.REWRITES), list(checked.DROPPED)]
+        every = [i for ids in listed for i in ids]
+        self.assertEqual(len(every), len(set(every)), "a question is listed twice")
+        self.assertFalse(unchanged & set(every), "the list is only for questions the data does not decide")
+        self.assertEqual(set(wiki), unchanged | set(checked.HOLDS) | set(checked.REWRITES))
+        old = {q["id"] for q in qb.load(qb.bank_path("stellaris-pc-4.5.4"))["questions"]
+               if q["id"].split(".")[1] == qb.WIKI_TEMPLATE}
+        self.assertEqual(old, unchanged | set(every), "every 4.5.4 wiki question has a verdict")
+        for qid, q in wiki.items():
+            if qid in unchanged:
+                self.assertTrue(q["source"].get("file") and q["source"].get("key"), qid)
+        needle = wiki["crises.wiki.cosmo_days"]
+        self.assertEqual(needle["answers"]["en"][needle["correct"]], "4800")
+        self.assertEqual(needle["source"]["key"], "cosmogenesis_needle")
+
+    def test_rewrite_replaces_only_its_fields(self):
+        q = {"id": "x.wiki.y", "text": {"en": "old name"}, "answers": {"en": ["a", "b"]}, "source": {"kind": "wiki"}}
+        new = gq.rewritten(q, {"answers": {1: {"en": "c"}}, "text_replace": {"en": ("old", "new")},
+                               "source": {"file": "f", "key": "k"}})
+        self.assertEqual((new["text"]["en"], new["answers"]["en"]), ("new name", ["a", "c"]))
+        self.assertEqual(new["source"], {"kind": "wiki", "file": "f", "key": "k"})
+        self.assertEqual(q["answers"]["en"], ["a", "b"])
+        with self.assertRaises(ValueError):
+            gq.rewritten(q, {"text_replace": {"en": ("missing", "x")}})
 
     def test_saved_report_is_current(self):
         with open(rb.report_path(RULESET), encoding="utf-8") as f:

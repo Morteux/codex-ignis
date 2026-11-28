@@ -2,6 +2,17 @@
 
 Decisions Claude took on its own while implementing tasks, pending the owner's review. When the owner confirms or changes one, move it to `PLANET_SIM_GDD.md` (as an owner decision) and remove it from here. Newest first.
 
+## T4408 — The other 4.5.4 wiki questions checked on 4.6.0 (2026-11-29)
+
+The 777 wiki questions T4110 did not copy were checked: 734 are copied as they are, 26 rewritten and 17 left out (`tools/testellaris/wiki_checked_460.py`). The 4.6.0 bank now has 5454 questions, 934 from the wiki, 0 duplicates, ambiguous or copied, the four categories within ±20 % in every tier. The balancing adds 569 fewer generated questions than before (mostly traditions, government and subjects), since the wiki fills those places.
+
+- [ ] **Where each fact was checked**: the extractor output and its localisation first; for what the extractor does not read (defines, events, scripted values, patrons, astral actions, policies' code) the scripts of the installed 4.6.0 game, read only. A rewritten question whose new value comes from a script cites that file and key, so the page says it was checked against the game files; the 734 unchanged ones that cite nothing keep the wiki-only source sentence.
+- [ ] **Left out when the files cannot confirm it** (engine behaviour, interface art, community advice): council penalties of empty positions, envoy limit per patron, how patrons are contacted, leaders outside the capacity, negative trait limit, repeated research weight, golden research card, monthly sell orders, slave price, asteroid belt chance, objects per starting system, tomb world event delay, corvettes against the Reckoning. Put one back in `HOLDS` if you know it still holds.
+- [ ] **Left out because the 4.6.0 files contradict it**: Arcology Project needs one perk less with Megacity Architects (two right answers); raging Behemoths cost opinion before the last level too; a minor patron is met by a distance on the Shroud plane, not at 600 Attunement.
+- [ ] **New values**: Horizon Needle 4800 days (was 2400), Covenant at 700 Attunement (800), level X leader 4375 Unity (4500), Shield Priority 70 % shields (75 %), leader upkeep −25 % is now the Healthcare Program tradition (not Psychological Profiling), astral siphon storage 200 / 400 / 600.
+- [ ] **Rewritten texts (proposals)**: `astral_building`, `astral_scars_start`, `astral_summon_comp` (small and medium ships), `salvage_minimum`, `initial_colony`, `leader_classes`, `msi_debt`, and shorter explanations where a detail could not be confirmed.
+- [ ] **Weaker evidence, copied anyway** — nothing in 4.6.0 contradicts them but no file states them outright; delete any you doubt: first-game basics (research cards, switching research, who surveys, where colony ships go, dismissing the ruler, Unity recruits leaders), community slang and history (`jargon_*`), the habitability confirmation at 70 % (the define only colours the number), experience for level II, the Shroud tab, starbases in pulsar systems, what the Horizon Needle can do, and the details inside some explanations of the ambition questions.
+
 ## T4110 — The 4.6.0 Testellaris bank, the new topics and the version choice (2026-11-29)
 
 The 4.6.0 bank now has every generator of 4.5.4 run on the 4.6.0 data plus four new modules (`q_species`, `q_ships`, `q_crises`, `q_events`): 5263 questions, 0 duplicates, 0 ambiguous, the four categories within ±20 % in every tier. The page offers both versions, 4.6.0 by default. The 4.5.4 bank and its review are unchanged.
