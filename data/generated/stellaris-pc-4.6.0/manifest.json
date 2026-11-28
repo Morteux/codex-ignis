@@ -59,6 +59,11 @@
    "warnings": 0,
    "icons": {}
   },
+  "decisions": {
+   "file": "decisions.json",
+   "count": 127,
+   "warnings": 7
+  },
   "deposits": {
    "file": "deposits.json",
    "count": 592,
@@ -200,6 +205,11 @@
    "icons": {
     "unchanged": 11
    }
+  },
+  "resources": {
+   "file": "resources.json",
+   "count": 27,
+   "warnings": 0
   },
   "ruler_titles": {
    "file": "ruler_titles.json",

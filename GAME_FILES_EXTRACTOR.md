@@ -99,6 +99,8 @@ Python 3.10 or newer; the only dependency is Pillow (icons).
 | `events` (T4110) | `extract_events.py` | `events/**` (every `*_event` with a window and an English title: title, descriptions, option names) | none |
 | `governments`, `ruler_titles`, `councilors` (T4103) | `extract_governments.py` | `common/governments` (government types, the ruler and heir titles they give), `common/governments/councilors` | none |
 | `leader_classes`, `leader_traits` (T4103) | `extract_leaders.py` | `common/leader_classes`, `common/traits` (the traits with a `leader_class`) | none |
+| `decisions` (T4107) | `extract_decisions.py` | `common/decisions` | none |
+| `resources` (T4107) | `extract_resources.py` | `common/strategic_resources` | none |
 | `resources` (icons only, T2525) | `extract_economic_categories.py` | `common/strategic_resources` | `gfx/interface/icons/resources` → `resources/` |
 
 Shared inputs, read by the library for every set:

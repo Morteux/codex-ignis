@@ -2,6 +2,16 @@
 
 Decisions Claude took on its own while implementing tasks, pending the owner's review. When the owner confirms or changes one, move it to `PLANET_SIM_GDD.md` (as an owner decision) and remove it from here. Newest first.
 
+## T4107 — 4.6.0 questions about policies, edicts, decisions, traditions and ascension perks (2026-11-29)
+
+New data sets `decisions` and `resources` of 4.6.0; the 4.6.0 bank gets about 410 questions: the policy and edict templates of 4.5.4, `q_traditions.py` and 12 hand-written ones.
+
+- [ ] **Topics**: traditions and ascension perks go to `traditions` (unity; amounts to engineering, required technologies to physics); decisions and ambitions to `policies`.
+- [ ] **Decisions**: those with `always = no` are left out. Only the resource, political and crime files (base game), the files named after a pack (which gives their DLC) and decisions with a DLC trigger are asked; the special, planet-modifier, caravaneer and Extreme Frontiers files could hide a pack their conditions do not name. Costs are asked only when there is one unconditional cost of one resource.
+- [ ] **Amounts** of perks, traditions and ambitions are the base modifier of the game file, only when no conditional modifier or tradition swap names the same modifier; the explanation says "base effect". Their durations and activation effects are not asked.
+- [ ] **Required technology and previous perks** are read from the lines every empire must meet (also inside `custom_tooltip`), never from OR blocks.
+- [ ] **Draft wording** (es / jp need a native review): the plain effect names of `q_traditions.EFFECTS` (the data has no names of modifiers), "ventaja de ascensión" / "アセンションパーク", "árbol de tradiciones" / "伝統ツリー", "decisión planetaria" / "惑星の決定", "ambición" / "大望".
+
 ## T4103 — 4.6.0 questions about ethics, government, council and leaders (2026-11-29)
 
 New data sets of 4.6.0 (`governments`, `ruler_titles`, `councilors`, `leader_classes`, `leader_traits`) and the new bank `data/testellaris/stellaris-pc-4.6.0/` (about 460 questions: ethics and government templates of 4.5.4, `q_leaders.py` and 16 hand-written ones). The 4.5.4 data and bank are unchanged.

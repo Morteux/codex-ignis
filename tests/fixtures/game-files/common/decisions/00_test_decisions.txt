@@ -1,0 +1,12 @@
+decision_test = {
+	owned_planets_only = yes
+	resources = {
+		category = decisions
+		cost = {
+			unity = 250
+		}
+	}
+	potential = {
+		host_has_dlc = "Test DLC"
+	}
+}

@@ -40,6 +40,7 @@ FIELDS = {
     "governments": [((), ("possible",))],
     "councilors": [((), ("possible",))],
     "leader_traits": [((), ("potential",))],
+    "decisions": [((), ("potential", "allow"))],
 }
 
 

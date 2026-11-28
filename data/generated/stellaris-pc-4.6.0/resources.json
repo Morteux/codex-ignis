@@ -1,0 +1,201 @@
+{
+ "set": "resources",
+ "rulesetId": "stellaris-pc-4.6.0",
+ "gameVersion": "Corona Borealis v4.6.0 (3d1a)",
+ "sources": [
+  "common/strategic_resources"
+ ],
+ "count": 27,
+ "items": [
+  {
+   "id": "energy",
+   "file": "common/strategic_resources/00_strategic_resources.txt",
+   "name": "Energy Credits",
+   "desc": "§t£energy£ §HEnergy Credits§! are stored units of transferrable energy that are essential for all space-faring ['concept_empires'].\\n\\nThey are used for upkeep of ['concept_ships'] and ['concept_buildings'], to clear planetary £blocker£ ['concept_blockers'], and when making deals with others.\\n\\nTo increase:\\n- Build £district£ ['concept_generator_districts']\\n- Build £mining_station£ ['concept_mining_stations'] on energy-rich ['concept_celestial_objects']\\n- Buy on the £market£ ['concept_market']§!\\n\\n§GClick ['concept_energy'] to open the Databank\\nClick £energy£ in the menu to open the ['concept_market']§!",
+   "tradable": true
+  },
+  {
+   "id": "minerals",
+   "file": "common/strategic_resources/00_strategic_resources.txt",
+   "name": "Minerals",
+   "desc": "§t£minerals£ §HMinerals§! cover the basic resources employed in construction.\\n\\nThey are used to construct £building£ ['concept_buildings'] and £mining_station£ £science_ship£ ['concept_civilian_space_stations']. They can also be refined into £alloys£ ['concept_alloys'] or £consumer_goods£ ['concept_consumer_goods'].\\n\\nTo increase:\\n- Build £district£ ['concept_mining_districts']\\n- Build £mining_station£ ['concept_mining_stations'] on mineral-rich ['concept_celestial_objects']\\n- Buy on the £market£ ['concept_market']§!\\n\\n§GClick ['concept_minerals'] to open the Databank\\nClick £minerals£ in the menu to open the ['concept_market']§!",
+   "tradable": true
+  },
+  {
+   "id": "food",
+   "file": "common/strategic_resources/00_strategic_resources.txt",
+   "name": "Food",
+   "desc": "§t[GetConceptFood]§!\\n\\n§GClick ['concept_food'] to open the Databank\\nClick £food£ in the menu to open the ['concept_market']§!",
+   "tradable": true
+  },
+  {
+   "id": "physics_research",
+   "file": "common/strategic_resources/00_strategic_resources.txt",
+   "name": "Physics Research",
+   "desc": "§t£physics£ §HPhysics Research§! is one of the three fields of study, collecting technologies in areas like §HComputing§!, §HField Manipulation§!, and §HParticles§!. \\n\\n§HStored Research§! is received from certain events or when no research is selected. Each month, §HStored Research§! equal to the §HMonthly Gain§! is used, increasing research speed.\\n\\nTo increase:\\n- Utilize certain £job£ ['concept_jobs'], for example from £building£ ['building:building_research_lab_1']\\n- Use £construction_ship£ ['concept_construction_ships'] to build £science_ship£ ['concept_research_stations'] around research-rich ['concept_celestial_objects']§!\\n\\n§GClick ['concept_physics_research'] to open the Databank§!",
+   "tradable": false
+  },
+  {
+   "id": "society_research",
+   "file": "common/strategic_resources/00_strategic_resources.txt",
+   "name": "Society Research",
+   "desc": "§t£society£ §HSociety Research§! is one of the three fields of study, collecting technologies in areas like §HBiology§!, §HStatecraft§!, and §HNew Worlds§!, \\n\\n§HStored Research§! is received from certain events or when no research is selected. Each month, §HStored Research§! equal to the §HMonthly Gain§! is used, increasing research speed.\\n\\nTo increase:\\n- Utilize certain £job£ ['concept_jobs'], for example from £building£ ['building:building_research_lab_1']\\n- Use £construction_ship£ ['concept_construction_ships'] to build £science_ship£ ['concept_research_stations'] around research-rich ['concept_celestial_objects']§!\\n\\n§GClick ['concept_society_research'] to open the Databank§!",
+   "tradable": false
+  },
+  {
+   "id": "engineering_research",
+   "file": "common/strategic_resources/00_strategic_resources.txt",
+   "name": "Engineering Research",
+   "desc": "§t£engineering£ §HEngineering Research§! is one of the three fields of study, collecting technologies in areas like §HIndustry§!, §HPropulsion§!, and §HVoidcraft§!, \\n\\n§HStored Research§! is received from certain events or when no research is selected. Each month, §HStored Research§! equal to the §HMonthly Gain§! is used, increasing research speed.\\n\\nTo increase:\\n- Utilize certain £job£ ['concept_jobs'], for example from £building£ ['building:building_research_lab_1']\\n- Use £construction_ship£ ['concept_construction_ships'] to build £science_ship£ ['concept_research_stations'] around research-rich ['concept_celestial_objects']§!\\n\\n§GClick ['concept_engineering_research'] to open the Databank§!",
+   "tradable": false
+  },
+  {
+   "id": "influence",
+   "file": "common/strategic_resources/00_strategic_resources.txt",
+   "name": "Influence",
+   "desc": "§t[GetConceptInfluence]§!\\n\\n§GClick ['concept_influence'] to open the Databank\\nClick £influence£ in the menu to open ['concept_claims_view']§!",
+   "tradable": false
+  },
+  {
+   "id": "unity",
+   "file": "common/strategic_resources/00_strategic_resources.txt",
+   "name": "Unity",
+   "desc": "§t[GetConceptUnity]§!\\n\\n§GClick ['concept_unity'] to open the Databank\\nClick £unity£ in the menu to open the ['concept_society_management_view']§!",
+   "tradable": false
+  },
+  {
+   "id": "trade",
+   "file": "common/strategic_resources/00_strategic_resources.txt",
+   "name": "Trade",
+   "desc": "§t£trade£ §YTrade§! represents the everyday economic activity, flow of commerce, and logistics capacity within an ['concept_empire'].\\n\\nIt is used for ['concept_ship_upkeep'], ['concept_colony_upkeep'], and to buy other resources.\\n\\nTo increase:\\n- Construct £building£ ['concept_buildings'] with £job£ ['concept_jobs'] that produce £trade£ §YTrade§!\\n- Build £mining_station£ ['concept_mining_stations'] on interstellar trade deposits\\n- Sell resources on the £market£ ['concept_market']§!\\n\\n§GClick ['concept_trade'] to open the Databank\\nClick £trade£ in the menu to open the ['concept_market']§!",
+   "tradable": true
+  },
+  {
+   "id": "consumer_goods",
+   "file": "common/strategic_resources/00_strategic_resources.txt",
+   "name": "Consumer Goods",
+   "desc": "§t[GetConceptConsumerGoods]§!\\n\\n§GClick ['concept_consumer_goods'] to open the Databank\\nClick £consumer_goods£ in the menu to open the ['concept_market']§!",
+   "tradable": true
+  },
+  {
+   "id": "alloys",
+   "file": "common/strategic_resources/00_strategic_resources.txt",
+   "name": "Alloys",
+   "desc": "§t£alloys£ §HAlloys§! are advanced resources with significant military applications.\\n\\nAmong other things, they are used to construct ['concept_civilian_ships'], ['concept_military_ships'], ['concept_starbases'], and ['concept_megastructures'].\\n\\nTo increase:\\n- Build £zone£ §HMixed Industry§! or £zone£ §HHeavy Industry§!\\n- Build £building£ ['building:building_foundry_1']\\n- Buy on the £market£ ['concept_market']§!\\n\\n§GClick ['concept_alloys'] to open the Databank\\nClick £alloys£ in the menu to open the ['concept_market']§!",
+   "tradable": true
+  },
+  {
+   "id": "volatile_motes",
+   "file": "common/strategic_resources/00_strategic_resources.txt",
+   "name": "Volatile Motes",
+   "desc": "These preternatural particles contain a tremendous amount of energy which could be exploited in energy production, as fuel or even as explosives.",
+   "tradable": true
+  },
+  {
+   "id": "exotic_gases",
+   "file": "common/strategic_resources/00_strategic_resources.txt",
+   "name": "Exotic Gases",
+   "desc": "Rare and exotic gases with a variety of different uses, particularly in the operation of advanced energy-based weaponry and force fields. Some of the gases can also be used as starship fuel or even as recreational drugs.",
+   "tradable": true
+  },
+  {
+   "id": "rare_crystals",
+   "file": "common/strategic_resources/00_strategic_resources.txt",
+   "name": "Rare Crystals",
+   "desc": "These crystals have properties that make them extremely effective at focusing laser beams, and they are also a critical component in most advanced electronics. In addition, many cultures treasure them as decorations and adornments.",
+   "tradable": true
+  },
+  {
+   "id": "sr_living_metal",
+   "file": "common/strategic_resources/00_strategic_resources.txt",
+   "name": "Living Metal",
+   "desc": "This inorganic metal shows characteristics usually seen only in biological life forms. It will always attempt to regenerate back into the shape it was stabilized into.",
+   "tradable": true
+  },
+  {
+   "id": "sr_zro",
+   "file": "common/strategic_resources/00_strategic_resources.txt",
+   "name": "Zro",
+   "desc": "An extremely rare aerosol of exotic particles. It has been deposited on a number of worlds through meteor impacts, but its true origin is a mystery. If ingested by psionically-gifted individuals, zro acts as a very potent (and addictive) drug that enhances psionic abilities.",
+   "tradable": true
+  },
+  {
+   "id": "sr_dark_matter",
+   "file": "common/strategic_resources/00_strategic_resources.txt",
+   "name": "Dark Matter",
+   "desc": "This exotic substance has many properties that seemingly defy several natural laws. Harvestable concentrations can only be found near Black Holes or in certain nebulas.",
+   "tradable": true
+  },
+  {
+   "id": "nanites",
+   "file": "common/strategic_resources/00_strategic_resources.txt",
+   "name": "Nanites",
+   "desc": "Simple but powerful nanoactuators, allowing for complex manipulations and experiments of mesoscopic scales.",
+   "tradable": false
+  },
+  {
+   "id": "minor_artifacts",
+   "file": "common/strategic_resources/00_strategic_resources.txt",
+   "name": "Minor Artifacts",
+   "desc": "Minor Artifacts ( £minor_artifacts£ ) represent obscure technology and half-forgotten lore recovered from archaic civilizations, only partially understood by our own science. They are more common than Relics, and can be spent to enact various empire-wide effects.",
+   "tradable": false
+  },
+  {
+   "id": "astral_threads",
+   "file": "common/strategic_resources/00_strategic_resources.txt",
+   "name": "Astral Threads",
+   "desc": "£astral_threads£ Astral Threads are filaments of condensed space-time: the result of dimensional planes colliding with one another. They can be spent to enact various empire-wide effects.",
+   "tradable": false
+  },
+  {
+   "id": "biomass",
+   "file": "common/strategic_resources/00_strategic_resources.txt",
+   "name": "Biomass",
+   "desc": "§t£biomass£ §HBiomass§! is the raw organic potential generated by biological activity across the worlds of ['concept_owned_systems'].\\n\\nIt is used for constructing planetary £building£ ['concept_buildings'] and ['concept_terraforming'] new ['concept_colonies'].\\n\\nTo increase:\\n- Grow more £pop£ ['concept_pops']\\n- Build £building£ ['building:building_cradle_of_rebirth']§!",
+   "tradable": false
+  },
+  {
+   "id": "menace",
+   "file": "common/strategic_resources/00_strategic_resources.txt",
+   "name": "Menace",
+   "desc": "Menace is a measure of our resonance with the calamitous energies of the Shroud.",
+   "tradable": false
+  },
+  {
+   "id": "integrity",
+   "file": "common/strategic_resources/00_strategic_resources.txt",
+   "name": "Valor",
+   "desc": "Valor measures our dedication to safeguard the galaxy against destruction and tyranny.",
+   "tradable": false
+  },
+  {
+   "id": "willpower",
+   "file": "common/strategic_resources/00_strategic_resources.txt",
+   "name": "Willpower",
+   "desc": "As our ideas reshape minds throughout the galaxy, we gain the strength and resolve to realize true galactic utopia.",
+   "tradable": false
+  },
+  {
+   "id": "advanced_logic",
+   "file": "common/strategic_resources/00_strategic_resources.txt",
+   "name": "Advanced Logic",
+   "desc": "Advanced Logic measures our understanding of the universe's deepest secrets.",
+   "tradable": false
+  },
+  {
+   "id": "feral_insight",
+   "file": "common/strategic_resources/00_strategic_resources.txt",
+   "name": "Feral Insight",
+   "desc": "We are studying the feeding and behavioral cycles of mega-organisms.",
+   "tradable": false
+  },
+  {
+   "id": "entropy_crystals",
+   "file": "common/strategic_resources/00_strategic_resources.txt",
+   "name": "Crystallized Entropy",
+   "desc": "This jagged, shimmering matrix of raw energy is somehow stable, just enough to be transported as fuel or embedded into equipment.",
+   "tradable": false
+  }
+ ],
+ "warnings": []
+}

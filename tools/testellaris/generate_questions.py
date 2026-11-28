@@ -47,16 +47,17 @@ TEMPLATE_CATEGORY = {
         "tech_tier", "tech_cost", "tech_highest_cost", "tech_highest_tier", "tech_weight",
         "blocker_time", "blocker_districts", "capital_housing", "capital_job_count",
         "feature_district_amount", "designation_bonus", "holding_loyalty", "holding_loyalty_gain",
+        "perk_amount", "tradition_amount", "ambition_amount", "decision_cost",
     ), "engineering"),
-    **dict.fromkeys(("building_tech", "holding_technology", "ambition_technology", "trait_technology"),
-                    "physics"),
+    **dict.fromkeys(("building_tech", "holding_technology", "ambition_technology", "trait_technology",
+                     "perk_technology", "technology_perk"), "physics"),
     **dict.fromkeys((
         "job_stratum", "living_civic", "living_power", "living_power_most", "living_upkeep_most",
         "edict_ethic", "edict_origin", "edict_authority", "option_ethic", "option_civic",
     ), "society"),
     **dict.fromkeys((
         "civic_dlc", "origin_dlc", "tech_dlc", "edict_dlc", "content_feature", "content_modifier",
-        "patron_gift",
+        "patron_gift", "tree_dlc", "perk_dlc", "decision_dlc",
     ), "unity"),
 }
 
@@ -746,7 +747,7 @@ MODULES = ("q_civics", "q_government", "q_technology", "q_planets", "q_economy",
 # Rulesets whose bank only has some batches, as (templates, modules): the 4.6.0 bank starts with
 # the batches of T4103, T4107 and T4108 on the data sets added for them; T4110 adds the rest.
 RULESETS = {
-    "stellaris-pc-4.6.0": ((gen_ethics,), ("q_government", "q_leaders")),
+    "stellaris-pc-4.6.0": ((gen_ethics,), ("q_government", "q_leaders", "q_policies", "q_traditions")),
 }
 
 

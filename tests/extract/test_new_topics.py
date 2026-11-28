@@ -3,6 +3,7 @@ perks, traditions, ship components, megastructures, crises, fallen empires and e
 import unittest
 from helpers import TempGame, by_id
 import extract_ascension_perks, extract_crises, extract_events, extract_fallen_empires
+import extract_decisions, extract_resources
 import extract_governments, extract_leaders, extract_megastructures, extract_ship_components
 import extract_species_traits, extract_traditions
 
@@ -137,6 +138,15 @@ class Leaders(unittest.TestCase):
         items = by_id(traits)
         self.assertEqual(items["leader_trait_test"]["leader_class"], ["scientist"])
         self.assertNotIn("trait_test_strong", items)
+
+
+class Decisions(unittest.TestCase):
+    def test_cost_dlc_and_resources(self):
+        with TempGame() as t:
+            d = by_id(extract_decisions.extract(t.game))["decision_test"]
+            r = by_id(extract_resources.extract(t.game))["unity"]
+        self.assertEqual((d["name"], d["cost"], d["dlc"]), ("Test Decision", {"unity": 250}, ["Test DLC"]))
+        self.assertEqual((r["name"], r["tradable"]), ("Unity", False))
 
 
 if __name__ == "__main__":

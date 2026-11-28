@@ -23,3 +23,5 @@
  RT_TEST:0 "Test Ruler"
  councilor_test:0 "Test Councilor"
  scientist:0 "Scientist"
+ decision_test:0 "Test Decision"
+ unity:0 "Unity"

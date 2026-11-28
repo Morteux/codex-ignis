@@ -1,0 +1,2631 @@
+{
+ "set": "decisions",
+ "rulesetId": "stellaris-pc-4.6.0",
+ "gameVersion": "Corona Borealis v4.6.0 (3d1a)",
+ "sources": [
+  "common/decisions"
+ ],
+ "count": 127,
+ "items": [
+  {
+   "id": "decision_planet_food_boost",
+   "file": "common/decisions/00_resource_decisions.txt",
+   "name": "Encourage Colony Growth",
+   "desc": "Healthy and rapid growth will be assured by the generous distribution of proper nutrition.",
+   "cost": {
+    "food": 1000
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "food": 1000
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "owner = {\n\tis_regular_empire = yes\n\tis_lithoid_empire = no\n}\nNOT = {\n\thas_modifier = planet_growth_discouraged\n}\nhas_default_planet_regulation_modifier = no\nalways = no",
+   "allow": "NOT = {\n\thas_modifier = planet_food_boost\n}",
+   "effect": "add_modifier = {\n\tmodifier = \"planet_food_boost\"\n\tdays = 3600\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_planet_luxuries_boost",
+   "file": "common/decisions/00_resource_decisions.txt",
+   "name": "Distribute Luxury Goods",
+   "desc": "Come for the sights, stay for the brand new home holo-theatre installations and custom-fit athleisure wear.",
+   "cost": {},
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "trigger": "pop_amount < 1000",
+      "consumer_goods": 100
+     },
+     {
+      "trigger": "pop_amount >= 1000\npop_amount < 2000",
+      "consumer_goods": 200
+     },
+     {
+      "trigger": "pop_amount >= 2000\npop_amount < 3000",
+      "consumer_goods": 300
+     },
+     {
+      "trigger": "pop_amount >= 3000\npop_amount < 4000",
+      "consumer_goods": 400
+     },
+     {
+      "trigger": "pop_amount >= 4000\npop_amount < 5000",
+      "consumer_goods": 500
+     },
+     {
+      "trigger": "pop_amount >= 5000\npop_amount < 6000",
+      "consumer_goods": 600
+     },
+     {
+      "trigger": "pop_amount >= 6000\npop_amount < 7000",
+      "consumer_goods": 700
+     },
+     {
+      "trigger": "pop_amount >= 7000\npop_amount < 8500",
+      "consumer_goods": 800
+     },
+     {
+      "trigger": "pop_amount >= 8500\npop_amount < 10000",
+      "consumer_goods": 900
+     },
+     {
+      "trigger": "pop_amount >= 10000",
+      "consumer_goods": 1000
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "owner = {\n\tis_regular_empire = yes\n}\nNOT = {\n\thas_designation = col_nanotech_world\n}",
+   "allow": "if = {\n\tlimit = {\n\t\thas_force_of_will_dlc = yes\n\t}\n\tNOT = {\n\t\thas_modifier = planet_luxuries_boost_fow\n\t}\n}\nelse = {\n\tNOT = {\n\t\thas_modifier = planet_luxuries_boost\n\t}\n}",
+   "effect": "if = {\n\tlimit = {\n\t\thas_force_of_will_dlc = yes\n\t}\n\tadd_modifier = {\n\t\tmodifier = planet_luxuries_boost_fow\n\t\tdays = 3600\n\t}\n}\nelse = {\n\tadd_modifier = {\n\t\tmodifier = planet_luxuries_boost\n\t\tdays = 3600\n\t}\n}",
+   "dlc": [
+    "Willpower"
+   ]
+  },
+  {
+   "id": "decision_enact_population_control",
+   "file": "common/decisions/01_political_decisions.txt",
+   "name": "Declare Population Controls",
+   "desc": "Population growth must not be allowed to outstrip administrative capacity, even if it requires drastic measures.",
+   "cost": {
+    "unity": 250
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "unity": 250
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "owner = {\n\tNOT = {\n\t\thas_policy_flag = population_controls_not_allowed\n\t}\n\tis_regular_empire = yes\n\tis_individual_machine = no\n}\nhas_default_planet_regulation_modifier = no",
+   "allow": null,
+   "effect": "add_default_planet_regulation_modifier = yes\nIF = {\n\tlimit = {\n\t\thas_modifier = planet_food_boost\n\t}\n\tremove_modifier = planet_food_boost\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_end_population_control",
+   "file": "common/decisions/01_political_decisions.txt",
+   "name": "End Population Controls",
+   "desc": "Population planning will no longer enforce restrictive measures.",
+   "cost": {},
+   "resources": {
+    "category": "decisions"
+   },
+   "owned_planets_only": true,
+   "potential": "has_default_planet_regulation_modifier = yes",
+   "allow": null,
+   "effect": "remove_default_planet_regulation_modifier = yes",
+   "dlc": []
+  },
+  {
+   "id": "decision_enact_population_control_gestalt",
+   "file": "common/decisions/01_political_decisions.txt",
+   "name": "Cease Drone Production",
+   "desc": "There is no need for further Drones on this Planet at the moment.",
+   "cost": {
+    "unity": 250
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "unity": 250
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "owner = {\n\tis_gestalt = yes\n\tis_wilderness_empire = no\n}\nhas_gestalt_planet_regulation_modifier = no",
+   "allow": null,
+   "effect": "add_gestalt_planet_regulation_modifier = yes",
+   "dlc": []
+  },
+  {
+   "id": "decision_end_population_control_gestalt",
+   "file": "common/decisions/01_political_decisions.txt",
+   "name": "Continue Drone Production",
+   "desc": "Drones are required once more.",
+   "cost": {},
+   "resources": {
+    "category": "decisions"
+   },
+   "owned_planets_only": true,
+   "potential": "has_gestalt_planet_regulation_modifier = yes",
+   "allow": null,
+   "effect": "remove_gestalt_planet_regulation_modifier = yes",
+   "dlc": []
+  },
+  {
+   "id": "decision_enact_robot_assembly_control",
+   "file": "common/decisions/01_political_decisions.txt",
+   "name": "Cease Robot Assembly",
+   "desc": "Ceases the assembly of Robot, Droid, and Synthetic Pops on this Planet.",
+   "cost": {
+    "unity": 250
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "unity": 250
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "owner = {\n\tOR = {\n\t\tAND = {\n\t\t\tis_regular_empire = yes\n\t\t\tNOT = {\n\t\t\t\thas_policy_flag = robots_outlawed\n\t\t\t}\n\t\t\thas_technology = tech_robotic_workers\n\t\t\tOR = {\n\t\t\t\tAND = {\n\t\t\t\t\thas_policy_flag = ai_full_rights\n\t\t\t\t\thas_policy_flag = population_controls_allowed\n\t\t\t\t}\n\t\t\t\tNOT = {\n\t\t\t\t\thas_policy_flag = ai_full_rights\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tis_individual_machine = yes\n\t}\n}\nhas_robot_planet_regulation_modifier = no",
+   "allow": null,
+   "effect": "add_robot_planet_regulation_modifier = yes",
+   "dlc": []
+  },
+  {
+   "id": "decision_end_robot_assembly_control",
+   "file": "common/decisions/01_political_decisions.txt",
+   "name": "Resume Robot Assembly",
+   "desc": "Resumes the assembly of Robot, Droid, and Synthetic Pops on this Planet.",
+   "cost": {},
+   "resources": {
+    "category": "decisions"
+   },
+   "owned_planets_only": true,
+   "potential": "has_robot_planet_regulation_modifier = yes",
+   "allow": null,
+   "effect": "remove_robot_planet_regulation_modifier = yes",
+   "dlc": []
+  },
+  {
+   "id": "decision_expel_population",
+   "file": "common/decisions/01_political_decisions.txt",
+   "name": "Expel Excess Population",
+   "desc": "The overcrowded conditions on this world require drastic measures. A massive Planet-wide lottery is held, and the \"winners\" are expelled - by force, if necessary.",
+   "cost": {
+    "unity": 250
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "unity": 250
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "owner = {\n\tis_regular_empire = yes\n\tNOT = {\n\t\thas_policy_flag = population_controls_not_allowed\n\t}\n}",
+   "allow": "free_housing < 0\nNOT = {\n\thas_modifier = planet_population_expelled\n}\ncustom_tooltip = {\n\tfail_text = \"decision_expel_population_fail_tooltip\"\n\tany_owned_pop_group = {\n\t\tcan_think = yes\n\t\tNOR = {\n\t\t\thas_trait = trait_hive_mind\n\t\t\tis_non_sapient_robot = yes\n\t\t\tis_pop_category = ruler\n\t\t}\n\t}\n}",
+   "effect": "custom_tooltip = decision_expel_population_effects\nadd_modifier = {\n\tmodifier = \"planet_population_expelled\"\n\tdays = 1800\n}\nhidden_effect = {\n\treroll_random = yes\n\tswitch = {\n\t\ttrigger = free_housing\n\t\t-900 < {\n\t\t\tset_variable = {\n\t\t\t\twhich = expel_pop_var\n\t\t\t\tvalue = 10\n\t\t\t}\n\t\t}\n\t\t-800 < {\n\t\t\tset_variable = {\n\t\t\t\twhich = expel_pop_var\n\t\t\t\tvalue = 9\n\t\t\t}\n\t\t}\n\t\t-700 < {\n\t\t\tset_variable = {\n\t\t\t\twhich = expel_pop_var\n\t\t\t\tvalue = 8\n\t\t\t}\n\t\t}\n\t\t-600 < {\n\t\t\tset_variable = {\n\t\t\t\twhich = expel_pop_var\n\t\t\t\tvalue = 7\n\t\t\t}\n\t\t}\n\t\t-500 < {\n\t\t\tset_variable = {\n\t\t\t\twhich = expel_pop_var\n\t\t\t\tvalue = 6\n\t\t\t}\n\t\t}\n\t\t-400 < {\n\t\t\tset_variable = {\n\t\t\t\twhich = expel_pop_var\n\t\t\t\tvalue = 5\n\t\t\t}\n\t\t}\n\t\t-300 < {\n\t\t\tset_variable = {\n\t\t\t\twhich = expel_pop_var\n\t\t\t\tvalue = 4\n\t\t\t}\n\t\t}\n\t\t-200 < {\n\t\t\tset_variable = {\n\t\t\t\twhich = expel_pop_var\n\t\t\t\tvalue = 3\n\t\t\t}\n\t\t}\n\t\t-100 < {\n\t\t\tset_variable = {\n\t\t\t\twhich = expel_pop_var\n\t\t\t\tvalue = 2\n\t\t\t}\n\t\t}\n\t\t0 < {\n\t\t\tset_variable = {\n\t\t\t\twhich = expel_pop_var\n\t\t\t\tvalue = 1\n\t\t\t}\n\t\t}\n\t}\n\twhile = {\n\t\tcount = expel_pop_var\n\t\tweighted_random_owned_pop_group = {\n\t\t\tlimit = {\n\t\t\t\tcan_think = yes\n\t\t\t\tNOR = {\n\t\t\t\t\thas_trait = trait_hive_mind\n\t\t\t\t\tis_non_sapient_robot = yes\n\t\t\t\t\tis_pop_category = ruler\n\t\t\t\t}\n\t\t\t}\n\t\t\tweights = {\n\t\t\t\tbase = 1\n\t\t\t\tmodifier = {\n\t\t\t\t\tadd = 100\n\t\t\t\t\tis_pop_category = purge\n\t\t\t\t}\n\t\t\t\tmodifier = {\n\t\t\t\t\tfactor = 5\n\t\t\t\t\tis_unemployed = yes\n\t\t\t\t}\n\t\t\t\tmodifier = {\n\t\t\t\t\tfactor = 10\n\t\t\t\t\thas_citizenship_rights = no\n\t\t\t\t}\n\t\t\t\tmodifier = {\n\t\t\t\t\tadd = 10\n\t\t\t\t\tOR = {\n\t\t\t\t\t\tis_pop_category = worker\n\t\t\t\t\t\tis_enslaved = yes\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t\tif = {\n\t\t\t\tlimit = {\n\t\t\t\t\tis_valid_refugee_pop = yes\n\t\t\t\t}\n\t\t\t\tsave_event_target_as = refugee_pop\n\t\t\t\trefugee_pop_effect = yes\n\t\t\t}\n\t\t\telse = {\n\t\t\t\tkill_single_pop = yes\n\t\t\t}\n\t\t}\n\t}\n\tclear_variable = expel_pop_var\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_discourage_growth",
+   "file": "common/decisions/01_political_decisions.txt",
+   "name": "Discourage Colony Growth",
+   "desc": "If resources and living space are at a premium, population planning might be necessary on this Planet. Measures will then be taken to voluntarily curtail population growth.",
+   "cost": {
+    "unity": 250
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "unity": 250
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "owner = {\n\thas_policy_flag = population_controls_not_allowed\n\tis_individual_machine = no\n}\nNOT = {\n\thas_modifier = planet_growth_discouraged\n}",
+   "allow": null,
+   "effect": "add_modifier = {\n\tmodifier = \"planet_growth_discouraged\"\n\tdays = -1\n}\nremove_modifier = planet_food_boost",
+   "dlc": []
+  },
+  {
+   "id": "decision_end_discourage_growth",
+   "file": "common/decisions/01_political_decisions.txt",
+   "name": "End Growth Discouragement",
+   "desc": "This will remove the political measures that were taken on this world to discourage population growth.",
+   "cost": {},
+   "resources": {
+    "category": "decisions"
+   },
+   "owned_planets_only": true,
+   "potential": "has_modifier = planet_growth_discouraged",
+   "allow": null,
+   "effect": "remove_modifier = \"planet_growth_discouraged\"",
+   "dlc": []
+  },
+  {
+   "id": "decision_penal_colony",
+   "file": "common/decisions/02_special_decisions.txt",
+   "name": "Create Penal Colony",
+   "desc": "This entire world is set aside as a massive penal colony. The vast prison communities are largely self-managed by the prisoners, and punishment often means exile into the unforgiving wilderness.",
+   "cost": {
+    "unity": 1000
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "unity": 1000
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "is_capital = no\nNOT = {\n\thas_modifier = resort_colony\n}\nNOT = {\n\thas_modifier = slave_colony\n}\nowner = {\n\tis_regular_empire = yes\n\tis_nomadic = no\n}\nis_artificial = no\nNOT = {\n\tis_planet_class = pc_city\n}\nNOT = {\n\towner = {\n\t\tany_owned_planet = {\n\t\t\thas_modifier = penal_colony\n\t\t}\n\t}\n}\nNOT = {\n\tis_planet_class = pc_nanotech\n}",
+   "allow": null,
+   "effect": "add_modifier = {\n\tmodifier = penal_colony\n\tdays = -1\n}\nowner = {\n\tif = {\n\t\tlimit = {\n\t\t\tis_twisted_experimenters_empire = yes\n\t\t\tNOT = {\n\t\t\t\thas_modifier = penal_experimental_sentencing\n\t\t\t}\n\t\t}\n\t\tadd_modifier = {\n\t\t\tmodifier = penal_experimental_sentencing\n\t\t\tdays = -1\n\t\t}\n\t}\n}\nhidden_effect = {\n\tvalidate_planet_buildings_and_districts = yes\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_abolish_penal_colony",
+   "file": "common/decisions/02_special_decisions.txt",
+   "name": "Abolish Penal Colony",
+   "desc": "The status as a penal colony is removed from this world, and its inhabitants are afforded the same rights and responsibilities as any other planet.",
+   "cost": {
+    "unity": 2500
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "unity": 2500
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "has_modifier = penal_colony",
+   "allow": null,
+   "effect": "remove_modifier = penal_colony\nowner = {\n\ttry_remove_penal_experimental_mod = yes\n}\nhidden_effect = {\n\tvalidate_planet_buildings_and_districts = yes\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_slave_colony",
+   "file": "common/decisions/02_special_decisions.txt",
+   "name": "Create Thrall-World",
+   "desc": "This world is purpose-built to extract the maximum potential from an enslaved population. The main way off the planet for slaves is through specialized military centers that forge them into loyal battle thrall armies, conditioned for relentless warfare.",
+   "cost": {
+    "unity": 1000
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "unity": 1000
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "is_capital = no\nNOT = {\n\tis_planet_class = pc_city\n}\nNOT = {\n\thas_modifier = resort_colony\n}\nNOT = {\n\thas_modifier = penal_colony\n}\nNOT = {\n\thas_modifier = slave_colony\n}\nowner = {\n\tis_regular_empire = yes\n}\nis_artificial = no\nNOT = {\n\tis_planet_class = pc_nanotech\n}",
+   "allow": "custom_tooltip = {\n\tfail_text = decision_slave_colony_must_have_slave\n\tany_owned_pop_group = {\n\t\thas_citizenship_type = {\n\t\t\ttype = citizenship_slavery\n\t\t\tcountry = owner\n\t\t}\n\t}\n}\ncustom_tooltip = {\n\tfail_text = decision_resort_colony_no_districts\n\tnum_districts = {\n\t\ttype = any\n\t\tvalue < 2\n\t}\n\tnum_buildings = {\n\t\ttype = any\n\t\tvalue < 2\n\t}\n}",
+   "effect": "custom_tooltip = decision_slave_colony_effects\nadd_modifier = {\n\tmodifier = slave_colony\n\tdays = -1\n}\nhidden_effect = {\n\tvalidate_planet_buildings_and_districts = yes\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_abolish_slave_colony",
+   "file": "common/decisions/02_special_decisions.txt",
+   "name": "Abolish Thrall-World",
+   "desc": "This world will no longer be considered a Thrall-World, dismantling any slave-focused infrastructure.",
+   "cost": {
+    "unity": 2500
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "unity": 2500
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "has_modifier = slave_colony",
+   "allow": null,
+   "effect": "remove_modifier = slave_colony\nhidden_effect = {\n\tvalidate_planet_buildings_and_districts = yes\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_resort_colony",
+   "file": "common/decisions/02_special_decisions.txt",
+   "name": "Create Resort World",
+   "desc": "We can convert this world into a planet-spanning network of resorts, a testament to luxury and leisure on an interstellar scale. Construction on the surface must be severely limited to preserve the planet's natural beauty.",
+   "cost": {
+    "unity": 1000
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "unity": 1000
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "is_capital = no\nNOR = {\n\thas_modifier = penal_colony\n\thas_modifier = slave_colony\n\thas_modifier = resort_colony\n\tis_planet_class = pc_city\n\tis_planet_class = pc_nanotech\n\thas_carrier_flag = arcology_project_construction\n\tAND = {\n\t\tis_planet_class = pc_nuked\n\t\tNOR = {\n\t\t\towner = {\n\t\t\t\tOR = {\n\t\t\t\t\tis_memorialist_empire = yes\n\t\t\t\t\thas_trait = trait_survivor\n\t\t\t\t\thas_trait = trait_pc_nuked_preference\n\t\t\t\t\thas_trait = trait_plantoid_radiotrophic\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\tAND = {\n\t\tis_planet_class = pc_relic\n\t\tNOT = {\n\t\t\towner = {\n\t\t\t\tis_memorialist_empire = yes\n\t\t\t}\n\t\t}\n\t}\n}\nowner = {\n\tis_regular_empire = yes\n}\nis_artificial = no",
+   "allow": "custom_tooltip = {\n\tfail_text = decision_resort_colony_no_districts\n\tnum_districts = {\n\t\ttype = district_farming\n\t\tvalue < 1\n\t}\n\tnum_districts = {\n\t\ttype = district_mining\n\t\tvalue < 1\n\t}\n\tnum_districts = {\n\t\ttype = district_generator\n\t\tvalue < 1\n\t}\n\tnum_districts = {\n\t\ttype = district_geothermal\n\t\tvalue < 1\n\t}\n\tnum_districts = {\n\t\ttype = district_melting\n\t\tvalue < 1\n\t}\n\tnum_districts = {\n\t\ttype = district_polytechnic\n\t\tvalue < 1\n\t}\n}\ncustom_tooltip = {\n\tfail_text = decision_resort_colony_only_one\n\tNOT = {\n\t\towner = {\n\t\t\tany_owned_planet = {\n\t\t\t\tOR = {\n\t\t\t\t\thas_modifier = resort_colony\n\t\t\t\t\thas_carrier_flag = resort_colony_queued\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n}\ncustom_tooltip = {\n\tfail_text = decision_cant_be_building_anything\n\thas_building_construction = no\n}",
+   "effect": "remove_carrier_flag = resort_colony_queued\nadd_modifier = {\n\tmodifier = resort_colony\n\tdays = -1\n}\nhidden_effect = {\n\tremove_building = building_colony_shelter\n\tremove_building = building_capital\n\tremove_building = building_major_capital\n\tremove_building = building_system_capital\n\tadd_building = building_resort_capital\n\tif = {\n\t\tlimit = {\n\t\t\tis_planet_class = pc_volcanic\n\t\t}\n\t\towner = {\n\t\t\tset_country_flag = INF_A_volcanic_resort\n\t\t}\n\t}\n}\nhidden_effect = {\n\tvalidate_planet_buildings_and_districts = yes\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_abolish_resort_colony",
+   "file": "common/decisions/02_special_decisions.txt",
+   "name": "Abolish Planetary Resort",
+   "desc": "This world will no longer be considered a special resort, and all construction restrictions on its surface are lifted.",
+   "cost": {
+    "unity": 2500
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "unity": 2500
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "has_modifier = resort_colony",
+   "allow": null,
+   "effect": "remove_modifier = resort_colony\nhidden_effect = {\n\tremove_building = building_resort_capital\n\tadd_building = building_colony_shelter\n}\nhidden_effect = {\n\tvalidate_planet_buildings_and_districts = yes\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_mastery_of_nature",
+   "file": "common/decisions/02_special_decisions.txt",
+   "name": "Mastery of Nature",
+   "desc": "[GetMasteryOverNatureDecisionDesc]",
+   "cost": {
+    "influence": 100,
+    "energy": 2000
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "influence": 100,
+      "energy": 2000
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "is_artificial = no\nowner = {\n\thas_ascension_perk = ap_mastery_of_nature\n}\nNOT = {\n\thas_modifier = mastery_of_nature\n}\nNOT = {\n\tis_planet_class = pc_nanotech\n}",
+   "allow": null,
+   "effect": "add_modifier = {\n\tmodifier = mastery_of_nature\n\tdays = -1\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_consecrated_worlds",
+   "file": "common/decisions/02_special_decisions.txt",
+   "name": "Consecrate World",
+   "desc": "Declare this to be a sacred place, consecrated in the traditions of our faith. Pilgrims will travel from afar to rejoice in its holy aura.",
+   "cost": {},
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "trigger": "from = {\n\tcheck_variable = {\n\t\twhich = num_consecrated_worlds\n\t\tvalue < 1\n\t}\n}",
+      "unity": 500
+     },
+     {
+      "trigger": "from = {\n\tcheck_variable = {\n\t\twhich = num_consecrated_worlds\n\t\tvalue = 1\n\t}\n}",
+      "unity": 1000
+     },
+     {
+      "trigger": "from = {\n\tcheck_variable = {\n\t\twhich = num_consecrated_worlds\n\t\tvalue >= 2\n\t}\n}",
+      "unity": 1500
+     }
+    ]
+   },
+   "owned_planets_only": false,
+   "potential": "is_colony = no\nfrom? = {\n\thas_ascension_perk = ap_consecrated_worlds\n}\nNOR = {\n\thas_planet_flag = consecrated@from\n\thas_modifier = consecrated_world\n}\nspace_owner? = {\n\tis_same_value = from\n}\nOR = {\n\tis_planet_class = pc_gaia\n\tAND = {\n\t\tspace_owner = {\n\t\t\tcan_consecrate_ocean_world = yes\n\t\t}\n\t\tis_planet_class = pc_ocean\n\t}\n\tAND = {\n\t\tspace_owner = {\n\t\t\tcan_consecrate_relic_world = yes\n\t\t}\n\t\tis_planet_class = pc_relic\n\t}\n\tAND = {\n\t\tspace_owner = {\n\t\t\tcan_consecrate_tomb_world = yes\n\t\t}\n\t\tis_planet_class = pc_nuked\n\t}\n\tAND = {\n\t\tspace_owner = {\n\t\t\tcan_consecrate_black_hole = yes\n\t\t}\n\t\tis_planet_class = pc_black_hole\n\t}\n\tAND = {\n\t\tspace_owner = {\n\t\t\tcan_consecrate_astral_scar = yes\n\t\t}\n\t\tOR = {\n\t\t\tis_planet_class = pc_rift_star\n\t\t\tis_planet_class = pc_astral_scar\n\t\t}\n\t}\n\tAND = {\n\t\tspace_owner = {\n\t\t\tcan_consecrate_toxic_world = yes\n\t\t}\n\t\tOR = {\n\t\t\tis_planet_class = pc_toxic\n\t\t\tis_planet_class = pc_toxoid_star\n\t\t}\n\t}\n\tAND = {\n\t\tspace_owner = {\n\t\t\tcan_consecrate_orbital_habitat = yes\n\t\t}\n\t\tis_planet_class = pc_habitat\n\t}\n\tAND = {\n\t\tspace_owner = {\n\t\t\tcan_consecrate_ring_segment = yes\n\t\t}\n\t\tOR = {\n\t\t\tis_planet_class = pc_ringworld_habitable\n\t\t\tis_planet_class = pc_shattered_ring_habitable\n\t\t}\n\t}\n\tAND = {\n\t\tspace_owner = {\n\t\t\tcan_consecrate_shrouded_world = yes\n\t\t}\n\t\tis_planet_class = pc_shrouded\n\t}\n\tAND = {\n\t\tspace_owner = {\n\t\t\tcan_consecrate_molten_world = yes\n\t\t}\n\t\tis_planet_class = pc_molten\n\t}\n\tAND = {\n\t\tspace_owner = {\n\t\t\tcan_consecrate_volcanic_world = yes\n\t\t}\n\t\tis_planet_class = pc_volcanic\n\t}\n\tAND = {\n\t\tspace_owner = {\n\t\t\tcan_consecrate_nanite_world = yes\n\t\t}\n\t\tOR = {\n\t\t\tis_planet_class = pc_nanotech\n\t\t\tis_planet_class = pc_gray_goo\n\t\t}\n\t}\n\tAND = {\n\t\tspace_owner = {\n\t\t\tcan_consecrate_living_sea_world = yes\n\t\t}\n\t\thas_modifier = living_sea\n\t}\n}\nNOT = {\n\thas_designation = col_nanotech_world\n}",
+   "allow": "custom_tooltip = {\n\tfrom = {\n\t\tcheck_variable = {\n\t\t\twhich = num_consecrated_worlds\n\t\t\tvalue < 3\n\t\t}\n\t}\n\tfail_text = consecrated_worlds_too_many\n}\ncustom_tooltip = {\n\tNOT = {\n\t\texists = owner\n\t}\n\tfail_text = consecrated_worlds_planet_owned\n}\ncustom_tooltip = {\n\tis_consumed_by_action_in_progress = no\n\tfail_text = consecrated_worlds_action_in_progress\n}",
+   "effect": "custom_tooltip = decision_consecrated_worlds_effects_custom\nif = {\n\tlimit = {\n\t\thas_force_of_will_dlc = yes\n\t\tideologies_enabled = yes\n\t}\n\tcustom_tooltip = decision_consecrated_worlds_effects_ideology\n}\nhidden_effect = {\n\tset_planet_flag = consecrated@from\n\tfrom = {\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\tcheck_variable = {\n\t\t\t\t\twhich = num_consecrated_worlds\n\t\t\t\t\tvalue < 1\n\t\t\t\t}\n\t\t\t}\n\t\t\tset_variable = {\n\t\t\t\twhich = num_consecrated_worlds\n\t\t\t\tvalue = 0\n\t\t\t}\n\t\t}\n\t\tchange_variable = {\n\t\t\twhich = num_consecrated_worlds\n\t\t\tvalue = 1\n\t\t}\n\t}\n\tif = {\n\t\tlimit = {\n\t\t\tOR = {\n\t\t\t\thas_carrier_flag = holy_world_1\n\t\t\t\thas_carrier_flag = holy_world_2\n\t\t\t\thas_carrier_flag = holy_world_3\n\t\t\t\thas_carrier_flag = holy_world_4\n\t\t\t}\n\t\t\tany_country = {\n\t\t\t\thas_country_flag = fallen_empire_2\n\t\t\t}\n\t\t}\n\t\trandom_country = {\n\t\t\tlimit = {\n\t\t\t\thas_country_flag = fallen_empire_2\n\t\t\t}\n\t\t\tadd_opinion_modifier = {\n\t\t\t\twho = from\n\t\t\t\tmodifier = opinion_worships_our_holy_world\n\t\t\t}\n\t\t}\n\t}\n\tadd_modifier = {\n\t\tmodifier = consecrated_world\n\t\tdays = -1\n\t}\n\tif = {\n\t\tlimit = {\n\t\t\thas_planet_flag = has_arc_furnace\n\t\t}\n\t\tmove_consecration_aura_to_furnace_effect = yes\n\t}\n\telse_if = {\n\t\tlimit = {\n\t\t\tNOR = {\n\t\t\t\tis_planet_class = pc_toxoid_star\n\t\t\t\tis_planet_class = pc_rift_star\n\t\t\t\tis_planet_class = pc_astral_scar\n\t\t\t\tis_planet_class = pc_habitat\n\t\t\t\tis_planet_class = pc_ringworld_habitable\n\t\t\t\tis_planet_class = pc_shattered_ring_habitable\n\t\t\t}\n\t\t}\n\t\tcreate_ambient_object = {\n\t\t\ttype = consecrated_planet_stage_3_object\n\t\t\tlocation = this\n\t\t\tuse_3d_location = yes\n\t\t\tentity_scale_to_size = yes\n\t\t}\n\t\tlast_created_ambient_object = {\n\t\t\tset_ambient_object_flag = consecrated_world@root\n\t\t}\n\t}\n\tfrom = {\n\t\trecalculate_consecrated_world_modifier = yes\n\t\tcountry_event = {\n\t\t\tid = shroud.10850\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_unconsecrated_worlds",
+   "file": "common/decisions/02_special_decisions.txt",
+   "name": "Unconsecrate World",
+   "desc": "This revokes the object's sacred status.",
+   "cost": {},
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "trigger": "from = {\n\tcheck_variable = {\n\t\twhich = num_consecrated_worlds\n\t\tvalue <= 1\n\t}\n}",
+      "unity": 500
+     },
+     {
+      "trigger": "from = {\n\tcheck_variable = {\n\t\twhich = num_consecrated_worlds\n\t\tvalue = 2\n\t}\n}",
+      "unity": 1000
+     },
+     {
+      "trigger": "from = {\n\tcheck_variable = {\n\t\twhich = num_consecrated_worlds\n\t\tvalue >= 3\n\t}\n}",
+      "unity": 1500
+     }
+    ]
+   },
+   "owned_planets_only": false,
+   "potential": "from? = {\n\thas_ascension_perk = ap_consecrated_worlds\n}\nhas_planet_flag = consecrated@from",
+   "allow": "has_modifier = consecrated_world",
+   "effect": "custom_tooltip = decision_unconsecrated_worlds_effects_custom\nhidden_effect = {\n\tclear_consecration_effect = {\n\t\tREVOKED = yes\n\t}\n\tif = {\n\t\tlimit = {\n\t\t\tOR = {\n\t\t\t\thas_carrier_flag = holy_world_1\n\t\t\t\thas_carrier_flag = holy_world_2\n\t\t\t\thas_carrier_flag = holy_world_3\n\t\t\t\thas_carrier_flag = holy_world_4\n\t\t\t}\n\t\t\tany_country = {\n\t\t\t\thas_country_flag = fallen_empire_2\n\t\t\t}\n\t\t}\n\t\trandom_country = {\n\t\t\tlimit = {\n\t\t\t\thas_country_flag = fallen_empire_2\n\t\t\t}\n\t\t\tremove_opinion_modifier = {\n\t\t\t\twho = from\n\t\t\t\tmodifier = opinion_worships_our_holy_world\n\t\t\t}\n\t\t}\n\t}\n\tfrom = {\n\t\tcountry_event = {\n\t\t\tid = shroud.10855\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_arcology_project",
+   "file": "common/decisions/02_special_decisions.txt",
+   "name": "Arcology Project",
+   "desc": "An unceasing stretch of arcologies will unite the planet from pole to pole, creating one global megacity, one ecumenopolis.",
+   "cost": {
+    "influence": 200,
+    "alloys": 10000
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "influence": 200,
+      "alloys": 10000,
+      "mult": "owner.value:scripted_modifier_mult|MODIFIER|arcology_project_cost_mult|"
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "NOR = {\n\tis_planet_class = pc_city\n\tis_planet_class = pc_relic\n\tis_planet_class = pc_nanotech\n\thas_modifier = resort_colony\n\thas_modifier = penal_colony\n\thas_modifier = slave_colony\n\thas_modifier = pm_wenkwort_custodian\n\thas_carrier_flag = resort_colony_queued\n}\nis_artificial = no\nexists = owner\nowner = {\n\thas_ascension_perk = ap_arcology_project\n}",
+   "allow": "if = {\n\tlimit = {\n\t\towner = {\n\t\t\tis_ai = no\n\t\t}\n\t}\n\tif = {\n\t\tlimit = {\n\t\t\towner = {\n\t\t\t\tis_megacity_architects_empire = yes\n\t\t\t}\n\t\t}\n\t\tfree_district_slots < 1\n\t\tcustom_tooltip = {\n\t\t\tfail_text = \"needs_urban_expansion_frame\"\n\t\t\thas_modifier = urban_expansion_frame\n\t\t}\n\t}\n\telse = {\n\t\tcustom_tooltip = {\n\t\t\tfail_text = decision_arcology_project_requirements\n\t\t\tfree_district_slots < 1\n\t\t\tnum_districts = {\n\t\t\t\ttype = district_farming\n\t\t\t\tvalue < 1\n\t\t\t}\n\t\t\tnum_districts = {\n\t\t\t\ttype = district_mining\n\t\t\t\tvalue < 1\n\t\t\t}\n\t\t\tnum_districts = {\n\t\t\t\ttype = district_generator\n\t\t\t\tvalue < 1\n\t\t\t}\n\t\t\tnum_districts = {\n\t\t\t\ttype = district_geothermal\n\t\t\t\tvalue < 1\n\t\t\t}\n\t\t\tnum_districts = {\n\t\t\t\ttype = district_melting\n\t\t\t\tvalue < 1\n\t\t\t}\n\t\t\tnum_districts = {\n\t\t\t\ttype = district_polytechnic\n\t\t\t\tvalue < 1\n\t\t\t}\n\t\t}\n\t}\n\tcustom_tooltip = {\n\t\tfail_text = legendary_leader_decision_arcology_project\n\t\tNOT = {\n\t\t\thas_planet_flag = legendary_leader_planet\n\t\t}\n\t}\n}\nnum_uncleared_blockers < 1",
+   "effect": "remove_carrier_flag = arcology_project_construction\ncustom_tooltip = decision_arcology_project_effects\nhidden_effect = {\n\tsave_deposits = yes\n\tclear_deposits = yes\n\trestore_saved_deposits = yes\n\tchange_pc = pc_city\n\trelic_world_conversion_effect = {\n\t\tDISTRICT = district_arcology_housing\n\t\tVARIABLE = num_housing_districts\n\t}\n\tset_planet_entity = {\n\t\tentity = \"city_planet_entity\"\n\t\tgraphical_culture = owner\n\t}\n\tcarrier_event = {\n\t\tid = action.68\n\t}\n\towner = {\n\t\tcountry_event = {\n\t\t\tid = distar.201\n\t\t}\n\t}\n\tcarrier_event = {\n\t\tid = mega.200\n\t}\n\tif = {\n\t\tlimit = {\n\t\t\tOR = {\n\t\t\t\tis_active_resolution = \"resolution_ecology_environmental_control_board\"\n\t\t\t\tis_active_resolution = \"resolution_ecology_paradise_initiative\"\n\t\t\t}\n\t\t}\n\t\towner = {\n\t\t\tset_timed_country_flag = {\n\t\t\t\tflag = resolution_breached_terraformed\n\t\t\t\tdays = 3600\n\t\t\t}\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_arcology_project_relic",
+   "file": "common/decisions/02_special_decisions.txt",
+   "name": "Restore Ecumenopolis",
+   "desc": "This planet was once a vibrant ecumenopolis. It would be a monumental task, but the planet could be rebuilt and restored to its former glory.",
+   "cost": {
+    "influence": 200,
+    "alloys": 10000
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "influence": 200,
+      "alloys": 10000,
+      "mult": "owner.value:scripted_modifier_mult|MODIFIER|arcology_project_cost_mult|"
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "is_planet_class = pc_relic\nis_artificial = no\nexists = owner\nowner = {\n\tOR = {\n\t\tis_regular_empire = yes\n\t\thas_valid_civic = civic_machine_servitor\n\t}\n}",
+   "allow": "num_uncleared_blockers < 1\nowner = {\n\thas_technology = tech_housing_2\n}\nif = {\n\tlimit = {\n\t\towner = {\n\t\t\tis_megacity_architects_empire = yes\n\t\t}\n\t}\n\tcustom_tooltip = {\n\t\tfail_text = \"needs_urban_expansion_frame\"\n\t\thas_modifier = urban_expansion_frame\n\t}\n}",
+   "effect": "remove_carrier_flag = arcology_project_construction\ncustom_tooltip = decision_arcology_project_effects\nhidden_effect = {\n\tsave_deposits = yes\n\tclear_deposits = yes\n\trestore_saved_deposits = yes\n\tchange_pc = pc_city\n\trelic_world_conversion_effect = {\n\t\tDISTRICT = district_arcology_housing\n\t\tVARIABLE = num_housing_districts\n\t}\n\tset_planet_entity = {\n\t\tentity = \"city_planet_entity\"\n\t\tgraphical_culture = owner\n\t}\n\tcarrier_event = {\n\t\tid = action.68\n\t}\n\tadd_deposit = d_former_relic_world\n\tcarrier_event = {\n\t\tid = mega.201\n\t}\n\twhile = {\n\t\tcount = 4\n\t\tsolar_system = {\n\t\t\trandom_system_ambient_object = {\n\t\t\t\tlimit = {\n\t\t\t\t\thas_ambient_object_flag = relic_world_debris\n\t\t\t\t}\n\t\t\t\tdestroy_ambient_object = this\n\t\t\t}\n\t\t}\n\t}\n\tif = {\n\t\tlimit = {\n\t\t\tOR = {\n\t\t\t\tis_active_resolution = \"resolution_ecology_environmental_control_board\"\n\t\t\t\tis_active_resolution = \"resolution_ecology_paradise_initiative\"\n\t\t\t}\n\t\t}\n\t\towner = {\n\t\t\tset_timed_country_flag = {\n\t\t\t\tflag = resolution_breached_terraformed\n\t\t\t\tdays = 3600\n\t\t\t}\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_market_nomination",
+   "file": "common/decisions/02_special_decisions.txt",
+   "name": "Galactic Market Hub Nomination",
+   "desc": "Being the nexus of galactic trade is a position as prestigious as it is profitable. The market is fickle, but with enough incentives we might be able to lure the big players to establish themselves on this planet.",
+   "cost": {
+    "energy": 1000,
+    "influence": 150
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "energy": 1000,
+      "influence": 150
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "OR = {\n\thas_global_flag = ongoing_market_nomination\n\thas_global_flag = ongoing_market_relocation_nomination\n}\nexists = from\nfrom = {\n\tis_nomadic = no\n\thas_country_flag = market_nomination_eligible\n\tNOT = {\n\t\thas_valid_civic = civic_inwards_perfection\n\t}\n\tOR = {\n\t\tis_ai = no\n\t\tis_fanatic_xenophobe = no\n\t}\n}\nNOT = {\n\thas_designation = col_nanotech_world\n}",
+   "allow": "from = {\n\tpop_amount > 2000\n}\ncustom_tooltip = {\n\tfail_text = already_market_nominated\n\tfrom = {\n\t\tNOT = {\n\t\t\tany_owned_planet = {\n\t\t\t\tOR = {\n\t\t\t\t\thas_modifier = market_nominee_level_1\n\t\t\t\t\thas_modifier = market_nominee_level_2\n\t\t\t\t\thas_modifier = market_nominee_level_3\n\t\t\t\t\thas_modifier = market_nominee_level_4\n\t\t\t\t\thas_modifier = market_nominee_level_5\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n}",
+   "effect": "custom_tooltip = decision_market_nomination_effects\nhidden_effect = {\n\tfrom = {\n\t\tset_variable = {\n\t\t\twhich = market_rating\n\t\t\tvalue = 0\n\t\t}\n\t}\n\trandom_list = {\n\t\t9 = {\n\t\t\tadd_modifier = {\n\t\t\t\tmodifier = market_nominee_level_1\n\t\t\t\tdays = -1\n\t\t\t}\n\t\t\tfrom = {\n\t\t\t\tchange_variable = {\n\t\t\t\t\twhich = market_rating\n\t\t\t\t\tvalue = 1\n\t\t\t\t}\n\t\t\t}\n\t\t\tmodifier = {\n\t\t\t\tfactor = 0.33\n\t\t\t\tfrom = {\n\t\t\t\t\tis_megacorp = yes\n\t\t\t\t}\n\t\t\t}\n\t\t\tmodifier = {\n\t\t\t\tfactor = 0.5\n\t\t\t\tplanet_resource_compare = {\n\t\t\t\t\tresource = trade\n\t\t\t\t\tvalue >= 120\n\t\t\t\t\ttype = produces\n\t\t\t\t}\n\t\t\t}\n\t\t\tmodifier = {\n\t\t\t\tfactor = 0.5\n\t\t\t\tplanet_resource_compare = {\n\t\t\t\t\tresource = trade\n\t\t\t\t\tvalue >= 80\n\t\t\t\t\ttype = produces\n\t\t\t\t}\n\t\t\t}\n\t\t\tmodifier = {\n\t\t\t\tfactor = 2\n\t\t\t\tplanet_resource_compare = {\n\t\t\t\t\tresource = trade\n\t\t\t\t\tvalue < 50\n\t\t\t\t\ttype = produces\n\t\t\t\t}\n\t\t\t}\n\t\t\tmodifier = {\n\t\t\t\tfactor = 1.5\n\t\t\t\tfrom = {\n\t\t\t\t\thas_ethic = ethic_gestalt_consciousness\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\t6 = {\n\t\t\tadd_modifier = {\n\t\t\t\tmodifier = market_nominee_level_2\n\t\t\t\tdays = -1\n\t\t\t}\n\t\t\tfrom = {\n\t\t\t\tchange_variable = {\n\t\t\t\t\twhich = market_rating\n\t\t\t\t\tvalue = 2\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\t1 = {\n\t\t\tmodifier = {\n\t\t\t\tfactor = 200\n\t\t\t\tis_planet_class = pc_city\n\t\t\t}\n\t\t\tmodifier = {\n\t\t\t\tfactor = 9\n\t\t\t\tfrom = {\n\t\t\t\t\tis_megacorp = yes\n\t\t\t\t}\n\t\t\t}\n\t\t\tmodifier = {\n\t\t\t\tfactor = 2\n\t\t\t\tplanet_resource_compare = {\n\t\t\t\t\tresource = trade\n\t\t\t\t\tvalue >= 120\n\t\t\t\t\ttype = produces\n\t\t\t\t}\n\t\t\t}\n\t\t\tmodifier = {\n\t\t\t\tfactor = 1.5\n\t\t\t\tplanet_resource_compare = {\n\t\t\t\t\tresource = trade\n\t\t\t\t\tvalue >= 80\n\t\t\t\t\ttype = produces\n\t\t\t\t}\n\t\t\t}\n\t\t\tmodifier = {\n\t\t\t\tfactor = 0.5\n\t\t\t\tplanet_resource_compare = {\n\t\t\t\t\tresource = trade\n\t\t\t\t\tvalue < 50\n\t\t\t\t\ttype = produces\n\t\t\t\t}\n\t\t\t}\n\t\t\tmodifier = {\n\t\t\t\tfactor = 0.5\n\t\t\t\tfrom = {\n\t\t\t\t\thas_ethic = ethic_gestalt_consciousness\n\t\t\t\t}\n\t\t\t}\n\t\t\tadd_modifier = {\n\t\t\t\tmodifier = market_nominee_level_3\n\t\t\t\tdays = -1\n\t\t\t}\n\t\t\tfrom = {\n\t\t\t\tchange_variable = {\n\t\t\t\t\twhich = market_rating\n\t\t\t\t\tvalue = 3\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_boost_market_nomination",
+   "file": "common/decisions/02_special_decisions.txt",
+   "name": "Boost Nomination Bid",
+   "desc": "Reduced administrative overhead. Special economic zones. Bribes.",
+   "cost": {
+    "energy": 2000,
+    "influence": 300
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "energy": 2000,
+      "influence": 300
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "OR = {\n\thas_global_flag = ongoing_market_nomination\n\thas_global_flag = ongoing_market_relocation_nomination\n}\nfrom = {\n\thas_country_flag = market_nomination_eligible\n}\nOR = {\n\thas_modifier = market_nominee_level_1\n\thas_modifier = market_nominee_level_2\n\thas_modifier = market_nominee_level_3\n\thas_modifier = market_nominee_level_4\n\thas_modifier = market_nominee_level_5\n}\nowner = {\n\tis_nomadic = no\n}",
+   "allow": "custom_tooltip = {\n\tfail_text = max_boosted\n\tNOT = {\n\t\thas_carrier_flag = boosted_twice\n\t}\n}",
+   "effect": "custom_tooltip = decision_boost_market_nomination_effects\nhidden_effect = {\n\tif = {\n\t\tlimit = {\n\t\t\thas_carrier_flag = boosted_once\n\t\t}\n\t\tset_carrier_flag = boosted_twice\n\t}\n\telse = {\n\t\tset_carrier_flag = boosted_once\n\t}\n\tif = {\n\t\tlimit = {\n\t\t\thas_modifier = market_nominee_level_1\n\t\t}\n\t\tremove_modifier = market_nominee_level_1\n\t\tadd_modifier = {\n\t\t\tmodifier = market_nominee_level_2\n\t\t\tdays = -1\n\t\t}\n\t}\n\telse_if = {\n\t\tlimit = {\n\t\t\thas_modifier = market_nominee_level_2\n\t\t}\n\t\tremove_modifier = market_nominee_level_2\n\t\tadd_modifier = {\n\t\t\tmodifier = market_nominee_level_3\n\t\t\tdays = -1\n\t\t}\n\t}\n\telse_if = {\n\t\tlimit = {\n\t\t\thas_modifier = market_nominee_level_3\n\t\t}\n\t\tremove_modifier = market_nominee_level_3\n\t\tadd_modifier = {\n\t\t\tmodifier = market_nominee_level_4\n\t\t\tdays = -1\n\t\t}\n\t}\n\telse_if = {\n\t\tlimit = {\n\t\t\thas_modifier = market_nominee_level_4\n\t\t}\n\t\tremove_modifier = market_nominee_level_4\n\t\tadd_modifier = {\n\t\t\tmodifier = market_nominee_level_5\n\t\t\tdays = -1\n\t\t}\n\t}\n\tfrom = {\n\t\tchange_variable = {\n\t\t\twhich = market_rating\n\t\t\tvalue = 1\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_revoke_market_nomination",
+   "file": "common/decisions/02_special_decisions.txt",
+   "name": "Revoke Nomination",
+   "desc": "Sometimes you don't want to be the center of attention.",
+   "cost": {
+    "influence": 10
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "influence": 10
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "OR = {\n\thas_global_flag = ongoing_market_nomination\n\thas_global_flag = ongoing_market_relocation_nomination\n}\nOR = {\n\thas_modifier = market_nominee_level_1\n\thas_modifier = market_nominee_level_2\n\thas_modifier = market_nominee_level_3\n\thas_modifier = market_nominee_level_4\n\thas_modifier = market_nominee_level_5\n}\nfrom = {\n\thas_country_flag = market_nomination_eligible\n}",
+   "allow": null,
+   "effect": "hidden_effect = {\n\tif = {\n\t\tlimit = {\n\t\t\thas_modifier = market_nominee_level_1\n\t\t}\n\t\tremove_modifier = market_nominee_level_1\n\t\ttooltip = {\n\t\t\tremove_modifier = market_nominee_level_1\n\t\t}\n\t}\n\telse_if = {\n\t\tlimit = {\n\t\t\thas_modifier = market_nominee_level_2\n\t\t}\n\t\tremove_modifier = market_nominee_level_2\n\t\ttooltip = {\n\t\t\tremove_modifier = market_nominee_level_2\n\t\t}\n\t}\n\telse_if = {\n\t\tlimit = {\n\t\t\thas_modifier = market_nominee_level_3\n\t\t}\n\t\tremove_modifier = market_nominee_level_3\n\t\ttooltip = {\n\t\t\tremove_modifier = market_nominee_level_3\n\t\t}\n\t}\n\telse_if = {\n\t\tlimit = {\n\t\t\thas_modifier = market_nominee_level_4\n\t\t}\n\t\tremove_modifier = market_nominee_level_4\n\t\ttooltip = {\n\t\t\tremove_modifier = market_nominee_level_4\n\t\t}\n\t}\n\telse_if = {\n\t\tlimit = {\n\t\t\thas_modifier = market_nominee_level_5\n\t\t}\n\t\tremove_modifier = market_nominee_level_5\n\t\ttooltip = {\n\t\t\tremove_modifier = market_nominee_level_5\n\t\t}\n\t}\n\tfrom = {\n\t\tset_variable = {\n\t\t\twhich = market_rating\n\t\t\tvalue = 0\n\t\t}\n\t}\n}\ncustom_tooltip = decision_revoke_market_nomination_effect",
+   "dlc": []
+  },
+  {
+   "id": "decision_divine_algorithm",
+   "file": "common/decisions/02_special_decisions.txt",
+   "name": "Implement Divine Algorithm",
+   "desc": "The local drive on this hub is running Numa's Divine Algorithm add-on for improved energy production Planet-wide.",
+   "cost": {
+    "unity": 500
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "unity": 500
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "owner = {\n\thas_country_flag = divine_algorithm\n}\nNOT = {\n\thas_modifier = divine_algorithm\n}\nNOT = {\n\thas_designation = col_nanotech_world\n}",
+   "allow": null,
+   "effect": "add_modifier = {\n\tmodifier = divine_algorithm\n\tdays = 3600\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_art_monument",
+   "file": "common/decisions/02_special_decisions.txt",
+   "name": "Exhibit Art Monument",
+   "desc": "Exhibit the stirring art monument created for our nation by the Artisan Troupe. It is sure to delight and inspire our citizens.",
+   "cost": {},
+   "resources": {
+    "category": "decisions"
+   },
+   "owned_planets_only": true,
+   "potential": "owner = {\n\thas_country_flag = artist_monument_collector\n\tOR = {\n\t\tAND = {\n\t\t\tcheck_variable = {\n\t\t\t\twhich = artist_monument_erected\n\t\t\t\tvalue < 1\n\t\t\t}\n\t\t\tcheck_variable = {\n\t\t\t\twhich = artist_monument_purchased\n\t\t\t\tvalue = 1\n\t\t\t}\n\t\t}\n\t\tAND = {\n\t\t\tcheck_variable = {\n\t\t\t\twhich = artist_monument_erected\n\t\t\t\tvalue < 2\n\t\t\t}\n\t\t\tcheck_variable = {\n\t\t\t\twhich = artist_monument_purchased\n\t\t\t\tvalue = 2\n\t\t\t}\n\t\t}\n\t\tAND = {\n\t\t\tcheck_variable = {\n\t\t\t\twhich = artist_monument_erected\n\t\t\t\tvalue < 3\n\t\t\t}\n\t\t\tcheck_variable = {\n\t\t\t\twhich = artist_monument_purchased\n\t\t\t\tvalue = 3\n\t\t\t}\n\t\t}\n\t\tAND = {\n\t\t\tcheck_variable = {\n\t\t\t\twhich = artist_monument_erected\n\t\t\t\tvalue < 4\n\t\t\t}\n\t\t\tcheck_variable = {\n\t\t\t\twhich = artist_monument_purchased\n\t\t\t\tvalue = 4\n\t\t\t}\n\t\t}\n\t\tAND = {\n\t\t\tcheck_variable = {\n\t\t\t\twhich = artist_monument_erected\n\t\t\t\tvalue < 5\n\t\t\t}\n\t\t\tcheck_variable = {\n\t\t\t\twhich = artist_monument_purchased\n\t\t\t\tvalue = 5\n\t\t\t}\n\t\t}\n\t}\n}\nNOT = {\n\thas_modifier = artist_monument_erected\n}\nNOT = {\n\thas_designation = col_nanotech_world\n}",
+   "allow": null,
+   "effect": "add_modifier = {\n\tmodifier = artist_monument_erected\n}\nhidden_effect = {\n\towner = {\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\tcheck_variable = {\n\t\t\t\t\twhich = artist_monument_erected\n\t\t\t\t\tvalue < 1\n\t\t\t\t}\n\t\t\t}\n\t\t\tset_variable = {\n\t\t\t\twhich = artist_monument_erected\n\t\t\t\tvalue = 1\n\t\t\t}\n\t\t}\n\t\telse = {\n\t\t\tchange_variable = {\n\t\t\t\twhich = artist_monument_erected\n\t\t\t\tvalue = 1\n\t\t\t}\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_demolish_art_monument",
+   "file": "common/decisions/02_special_decisions.txt",
+   "name": "Remove Art Monument",
+   "desc": "Remove the art monument created for our nation by the Artisan Troupe. It will be placed in storage for future use.",
+   "cost": {},
+   "resources": {
+    "category": "decisions"
+   },
+   "owned_planets_only": true,
+   "potential": "has_modifier = artist_monument_erected",
+   "allow": null,
+   "effect": "remove_modifier = artist_monument_erected\nhidden_effect = {\n\towner = {\n\t\tsubtract_variable = {\n\t\t\twhich = artist_monument_erected\n\t\t\tvalue = 1\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_lithoid_swarm_consume_world",
+   "file": "common/decisions/02_special_decisions.txt",
+   "name": "Consume World",
+   "desc": "The swarm consumes. The world trembles. We grow.",
+   "cost": {},
+   "resources": {
+    "category": "decisions"
+   },
+   "owned_planets_only": true,
+   "potential": "owner = {\n\tis_lithoid_devouring_swarm = yes\n\tis_nomadic = no\n}\ncan_have_habitable_deposits = yes\nis_capital = no\nNOT = {\n\thas_planet_flag = being_devoured\n}\nNOT = {\n\thas_designation = col_nanotech_world\n}",
+   "allow": null,
+   "effect": "custom_tooltip = decision_lithoid_swarm_consume_world_effect_desc\nset_timed_planet_flag = {\n\tdays = 360\n\tflag = recently_eaten_planet\n}\nhidden_effect = {\n\tset_carrier_flag = colony_event\n\tset_planet_flag = being_devoured\n\tadd_modifier = {\n\t\tmodifier = being_devoured_modifier\n\t\tdays = -1\n\t}\n\texport_trigger_value_to_variable = {\n\t\ttrigger = planet_size\n\t\tvariable = num_districts_terravore\n\t}\n\texport_trigger_value_to_variable = {\n\t\ttrigger = count_deposits\n\t\tparameters = {\n\t\t\ttype = d_lithoid_devastation\n\t\t}\n\t\tvariable = num_lithoid_blockers\n\t}\n\tif = {\n\t\tlimit = {\n\t\t\tis_variable_set = num_lithoid_blockers\n\t\t}\n\t\tsubtract_variable = {\n\t\t\twhich = num_districts_terravore\n\t\t\tvalue = num_lithoid_blockers\n\t\t}\n\t}\n}\nowner = {\n\tstart_situation = {\n\t\ttype = situation_terravore_consume_planet\n\t\ttarget = root\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_project_cornucopia",
+   "file": "common/decisions/02_special_decisions.txt",
+   "name": "Project Cornucopia",
+   "desc": "Near-endless resources are at our fingertips, if we have the courage to seize them. Just think of what wonders we could build if we conquer our fear.",
+   "cost": {
+    "unity": 250,
+    "energy": 500
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "unity": 250,
+      "energy": 500
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "is_artificial = no\nNOT = {\n\tis_planet_class = pc_machine\n}\nNOT = {\n\tis_planet_class = pc_hive\n}\nNOT = {\n\tis_planet_class = pc_city\n}\nowner = {\n\tis_galactic_community_member = yes\n\tis_active_resolution = \"resolution_industry_project_cornucopia\"\n}\nNOT = {\n\thas_deposit = d_project_cornucopia\n}\nNOT = {\n\thas_designation = col_nanotech_world\n}",
+   "allow": null,
+   "effect": "custom_tooltip = decision_project_cornucopia_effects_short\nadd_deposit = d_project_cornucopia\nhidden_effect = {\n\tcreate_message = {\n\t\ttype = MESSAGE_TYPE_PLANET_PROSPECTED\n\t\tlocalization = MESSAGE_PLANET_PROSPECTED\n\t\tdays = 30\n\t\ttarget = this\n\t\tvariable = {\n\t\t\ttype = name\n\t\t\tlocalization = PLANET\n\t\t\tscope = this\n\t\t}\n\t\tvariable = {\n\t\t\ttype = name\n\t\t\tlocalization = DEPOSIT\n\t\t\tscope = last_added_deposit\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_crystalline_refugees",
+   "file": "common/decisions/02_special_decisions.txt",
+   "name": "Settle Crystalline Refugees",
+   "desc": "Find a home for the Zer-Ayaki refugees, who have been banished from their homeland in the Crystalline Empire.",
+   "cost": {
+    "influence": 10
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "influence": 10
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "is_planet_class = pc_habitat\nexists = owner\nexists = event_target:central_crystal_empire\nowner = {\n\thas_country_flag = crystalline_refugees_flag\n}",
+   "allow": "custom_tooltip = {\n\tfail_text = crystalline_hostility_trigger_tt\n\tevent_target:central_crystal_empire = {\n\t\tNOT = {\n\t\t\tis_hostile = root.owner\n\t\t}\n\t}\n}",
+   "effect": "custom_tooltip = decision_crystalling_refugees_effect_tt\nhidden_effect = {\n\tcreate_pop_group = {\n\t\tsize = 500\n\t\tspecies = event_target:crystalline_empire_species\n\t}\n\towner = {\n\t\tremove_country_flag = crystalline_refugees_flag\n\t}\n\tevent_target:central_crystal_empire = {\n\t\tadd_opinion_modifier = {\n\t\t\twho = root.owner\n\t\t\tmodifier = opinion_small_boon_crystal_empire\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_crystalline_architecture",
+   "file": "common/decisions/02_special_decisions.txt",
+   "name": "Crystalline Construction",
+   "desc": "A team of engineers sent by the Crystalline Empire will improve the layout of the habitat.",
+   "cost": {
+    "influence": 10
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "influence": 10
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "is_planet_class = pc_habitat\nexists = owner\nexists = event_target:central_crystal_empire\nowner = {\n\thas_country_flag = crystalline_architecture_flag\n}\nNOT = {\n\thas_modifier = crystalline_architecture_mod\n}",
+   "allow": "custom_tooltip = {\n\tfail_text = crystalline_hostility_trigger_tt\n\tevent_target:central_crystal_empire = {\n\t\tNOT = {\n\t\t\tis_hostile = root.owner\n\t\t}\n\t}\n}",
+   "effect": "add_modifier = {\n\tmodifier = crystalline_architecture_mod\n\tdays = -1\n}\nhidden_effect = {\n\towner = {\n\t\tremove_country_flag = crystalline_architecture_flag\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_shattered_ring_project",
+   "file": "common/decisions/02_special_decisions.txt",
+   "name": "Repair the Shattered Ring",
+   "desc": "This world has been broken for untold ages, and it is time to right this wrong. We will restore the ring's advanced facilities.",
+   "cost": {
+    "alloys": 7500
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "alloys": 7500
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "is_planet_class = pc_shattered_ring_habitable\nexists = owner",
+   "allow": "num_uncleared_blockers < 1\nowner = {\n\thas_technology = tech_mega_engineering\n}",
+   "effect": "custom_tooltip = decision_shattered_ring_project_effects\nhidden_effect = {\n\tsave_deposits = yes\n\tclear_deposits = yes\n\trestore_saved_deposits = yes\n\tchange_pc = pc_ringworld_habitable\n\tset_planet_entity = {\n\t\tentity = \"ringworld_habitable_entity_01_entity\"\n\t\tgraphical_culture = owner\n\t}\n\tsolar_system = {\n\t\tevery_system_planet = {\n\t\t\tlimit = {\n\t\t\t\tis_planet_class = pc_ringworld_tech\n\t\t\t}\n\t\t\tset_planet_entity = {\n\t\t\t\tentity = ringworld_tech_entity_01_entity\n\t\t\t\tgraphical_culture = root.owner\n\t\t\t}\n\t\t}\n\t\tevery_system_planet = {\n\t\t\tlimit = {\n\t\t\t\tis_planet_class = pc_ringworld_seam\n\t\t\t}\n\t\t\tset_planet_entity = {\n\t\t\t\tentity = ringworld_seam_entity_01_entity\n\t\t\t\tgraphical_culture = root.owner\n\t\t\t}\n\t\t}\n\t}\n\tif = {\n\t\tlimit = {\n\t\t\thas_building = building_mineral_purification_plant\n\t\t}\n\t\tremove_building = building_mineral_purification_plant\n\t}\n\tif = {\n\t\tlimit = {\n\t\t\thas_building = building_mineral_purification_hub\n\t\t}\n\t\tremove_building = building_mineral_purification_hub\n\t}\n\tif = {\n\t\tlimit = {\n\t\t\towner = {\n\t\t\t\tis_regular_empire = yes\n\t\t\t}\n\t\t}\n\t\tshattered_ring_world_conversion_effect = {\n\t\t\tDISTRICT = district_rw_city\n\t\t\tVARIABLE = num_housing_districts\n\t\t}\n\t}\n\tif = {\n\t\tlimit = {\n\t\t\towner = {\n\t\t\t\tis_hive_empire = yes\n\t\t\t}\n\t\t}\n\t\tshattered_ring_world_conversion_effect = {\n\t\t\tDISTRICT = district_rw_hive\n\t\t\tVARIABLE = num_housing_districts\n\t\t}\n\t}\n\tif = {\n\t\tlimit = {\n\t\t\towner = {\n\t\t\t\tis_machine_empire = yes\n\t\t\t}\n\t\t}\n\t\tshattered_ring_world_conversion_effect = {\n\t\t\tDISTRICT = district_rw_nexus\n\t\t\tVARIABLE = num_housing_districts\n\t\t}\n\t}\n\tset_planet_size = 10\n\towner = {\n\t\tset_country_flag = has_built_or_repaired_megastructure\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_shattered_ring_project_interloper",
+   "file": "common/decisions/02_special_decisions.txt",
+   "name": "Remove the Interloper",
+   "desc": "The Interloper once ruined our perfect ring. We could now use it to repair the megastructure.",
+   "cost": {
+    "alloys": 10000
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "alloys": 10000
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "OR = {\n\tis_planet_class = pc_shattered_ring_habitable\n\tis_planet_class = pc_ringworld_habitable\n}\nsolar_system = {\n\tany_system_planet = {\n\t\thas_planet_flag = interloper\n\t}\n}",
+   "allow": "owner = {\n\thas_technology = tech_mega_engineering\n}",
+   "effect": "custom_tooltip = decision_shattered_ring_project_interloper_effects\nhidden_effect = {\n\tsolar_system = {\n\t\trandom_system_planet = {\n\t\t\tlimit = {\n\t\t\t\thas_planet_flag = catastrophic_damage\n\t\t\t}\n\t\t\tclear_deposits = yes\n\t\t\tchange_pc = pc_ringworld_habitable\n\t\t\tif = {\n\t\t\t\tlimit = {\n\t\t\t\t\texists = mining_station\n\t\t\t\t}\n\t\t\t\tmining_station = {\n\t\t\t\t\tdelete_fleet = this\n\t\t\t\t}\n\t\t\t}\n\t\t\tif = {\n\t\t\t\tlimit = {\n\t\t\t\t\texists = research_station\n\t\t\t\t}\n\t\t\t\tresearch_station = {\n\t\t\t\t\tdelete_fleet = this\n\t\t\t\t}\n\t\t\t}\n\t\t\tset_planet_entity = {\n\t\t\t\tentity = \"ringworld_habitable_entity_01_entity\"\n\t\t\t\tgraphical_culture = root.owner\n\t\t\t}\n\t\t}\n\t\trandom_system_planet = {\n\t\t\tlimit = {\n\t\t\t\thas_planet_flag = interloper\n\t\t\t}\n\t\t\tif = {\n\t\t\t\tlimit = {\n\t\t\t\t\texists = mining_station\n\t\t\t\t}\n\t\t\t\tmining_station = {\n\t\t\t\t\tdelete_fleet = this\n\t\t\t\t}\n\t\t\t}\n\t\t\tif = {\n\t\t\t\tlimit = {\n\t\t\t\t\texists = research_station\n\t\t\t\t}\n\t\t\t\tresearch_station = {\n\t\t\t\t\tdelete_fleet = this\n\t\t\t\t}\n\t\t\t}\n\t\t\tremove_planet = yes\n\t\t}\n\t\tevery_system_planet = {\n\t\t\tlimit = {\n\t\t\t\tis_planet_class = pc_ringworld_tech_damaged\n\t\t\t}\n\t\t\tset_planet_entity = {\n\t\t\t\tentity = \"ringworld_tech_entity_01_entity\"\n\t\t\t\tgraphical_culture = root.owner\n\t\t\t}\n\t\t}\n\t\tevery_system_planet = {\n\t\t\tlimit = {\n\t\t\t\tis_planet_class = pc_ringworld_seam_damaged\n\t\t\t}\n\t\t\tchange_pc = pc_ringworld_seam\n\t\t\tset_planet_entity = {\n\t\t\t\tentity = \"ringworld_seam_entity_01_entity\"\n\t\t\t\tgraphical_culture = root.owner\n\t\t\t}\n\t\t}\n\t\trandom_ambient_object = {\n\t\t\tlimit = {\n\t\t\t\thas_ambient_object_flag = interloper_damage\n\t\t\t}\n\t\t\tdestroy_ambient_object = this\n\t\t}\n\t}\n\towner = {\n\t\tset_country_flag = has_built_or_repaired_megastructure\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_expand_planetary_sea",
+   "file": "common/decisions/02_special_decisions.txt",
+   "name": "Expand Planetary Sea",
+   "desc": "The sea is our home - and home can never be big enough. Our ice mining networks enable us to harvest ice from other celestial bodies and gradually release it into [This.GetName]'s oceans, expanding the habitable areas on the planet.",
+   "cost": {
+    "influence": 50,
+    "energy": 1000
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "influence": 50,
+      "energy": 1000
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "is_planet_class = pc_ocean\nexists = owner\nowner = {\n\thas_ascension_perk = ap_hydrocentric\n}\nis_terraforming = no",
+   "allow": "custom_tooltip = {\n\tfail_text = requires_free_ice_mining_station\n\towner = {\n\t\tany_owned_starbase = {\n\t\t\thas_starbase_building = ice_mining_station\n\t\t\tsolar_system = {\n\t\t\t\tNOT = {\n\t\t\t\t\thas_star_flag = ice_mining_in_progress\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n}\nif = {\n\tlimit = {\n\t\tis_variable_set = ice_dumping_happened\n\t}\n\tcustom_tooltip = {\n\t\tfail_text = requires_max_3_times_fail_simple\n\t\tcheck_variable = {\n\t\t\twhich = ice_dumping_happened\n\t\t\tvalue < 3\n\t\t}\n\t}\n}\nelse = {\n\tcustom_tooltip = {\n\t\ttext = requires_max_3_times_pass_simple\n\t\talways = yes\n\t}\n}",
+   "effect": "change_planet_size = 1\ncustom_tooltip = decision_expand_planetary_sea_tooltip\nhidden_effect = {\n\tice_mining_depletion_effect = yes\n\tif = {\n\t\tlimit = {\n\t\t\thas_carrier_flag = temp_ice_mine_exhausted_flag\n\t\t}\n\t\tevent_target:mined_system.starbase = {\n\t\t\tremove_starbase_building = {\n\t\t\t\tbuilding = ice_mining_station\n\t\t\t}\n\t\t}\n\t\tcreate_message = {\n\t\t\ttype = ICE_MINING_SUCCESS\n\t\t\tlocalization = ICE_MINING_SUCCESS_BUT_EXHAUSTED_DESC\n\t\t\tdays = 20\n\t\t\ttarget = root\n\t\t\tvariable = {\n\t\t\t\ttype = name\n\t\t\t\tlocalization = SYSTEM\n\t\t\t\tscope = event_target:mined_system\n\t\t\t}\n\t\t}\n\t}\n\telse = {\n\t\tcreate_message = {\n\t\t\ttype = ICE_MINING_SUCCESS\n\t\t\tlocalization = ICE_MINING_SUCCESS_DESC\n\t\t\tdays = 20\n\t\t\ttarget = root\n\t\t\tvariable = {\n\t\t\t\ttype = name\n\t\t\t\tlocalization = SYSTEM\n\t\t\t\tscope = event_target:mined_system\n\t\t\t}\n\t\t}\n\t}\n\tchange_variable = {\n\t\twhich = ice_dumping_happened\n\t\tvalue = 1\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_flood_habitat",
+   "file": "common/decisions/02_special_decisions.txt",
+   "name": "Flood Habitat",
+   "desc": "Habitats could be ideal for us - if only there was enough water. Our ice mining networks enable us to harvest ice from other celestial bodies and flood [This.GetName], making it into an orbital aquarium.",
+   "cost": {
+    "influence": 50,
+    "energy": 1000
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "influence": 50,
+      "energy": 1000
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "is_planet_class = pc_habitat\nexists = owner\nowner = {\n\thas_ascension_perk = ap_hydrocentric\n}\nNOT = {\n\thas_modifier = flooded_habitat\n}",
+   "allow": "custom_tooltip = {\n\tfail_text = requires_free_ice_mining_station\n\towner = {\n\t\tany_owned_starbase = {\n\t\t\thas_starbase_building = ice_mining_station\n\t\t\tsolar_system = {\n\t\t\t\tNOT = {\n\t\t\t\t\thas_star_flag = ice_mining_in_progress\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n}",
+   "effect": "custom_tooltip = decision_flood_habitat_tooltip\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = flooded_habitat\n\t\tdays = -1\n\t}\n\tice_mining_depletion_effect = yes\n\tif = {\n\t\tlimit = {\n\t\t\thas_carrier_flag = temp_ice_mine_exhausted_flag\n\t\t}\n\t\tevent_target:mined_system.starbase = {\n\t\t\tremove_starbase_building = {\n\t\t\t\tbuilding = ice_mining_station\n\t\t\t}\n\t\t}\n\t\tcreate_message = {\n\t\t\ttype = ICE_MINING_HABITAT_SUCCESS\n\t\t\tlocalization = ICE_MINING_HABITAT_SUCCESS_BUT_EXHAUSTED_DESC\n\t\t\tdays = 20\n\t\t\ttarget = root\n\t\t\tvariable = {\n\t\t\t\ttype = name\n\t\t\t\tlocalization = SYSTEM\n\t\t\t\tscope = event_target:mined_system\n\t\t\t}\n\t\t}\n\t}\n\telse = {\n\t\tcreate_message = {\n\t\t\ttype = ICE_MINING_HABITAT_SUCCESS\n\t\t\tlocalization = ICE_MINING_HABITAT_SUCCESS_DESC\n\t\t\tdays = 20\n\t\t\ttarget = root\n\t\t\tvariable = {\n\t\t\t\ttype = name\n\t\t\t\tlocalization = SYSTEM\n\t\t\t\tscope = event_target:mined_system\n\t\t\t}\n\t\t}\n\t}\n\tchange_variable = {\n\t\twhich = ice_dumping_happened\n\t\tvalue = 1\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_expand_dayside",
+   "file": "common/decisions/02_special_decisions.txt",
+   "name": "Expand Dayside Infrastructure",
+   "desc": "By taking advantage of [Root.GetName]'s unique situation, we can set up solar panels all over the dayside of this world, expanding our energy production immensely.",
+   "cost": {
+    "minerals": 1000,
+    "energy": 500
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "minerals": 1000,
+      "energy": 500
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "has_carrier_flag = tidally_locked_world\nNOT = {\n\thas_deposit = d_dayside_farm\n}",
+   "allow": null,
+   "effect": "add_deposit = d_dayside_farm\nremove_carrier_flag = tidally_locked_world",
+   "dlc": []
+  },
+  {
+   "id": "decision_introduce_chaos",
+   "file": "common/decisions/02_special_decisions.txt",
+   "name": "Introduce Chaos",
+   "desc": "This world is too perfect for us - our colonists are having mental breakdowns in the streets. Our only real option is to introduce some imperfections.",
+   "cost": {
+    "energy": 500
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "energy": 500
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "has_carrier_flag = perfect_organization\nexists = owner\nowner = {\n\tis_gestalt = no\n}",
+   "allow": null,
+   "effect": "remove_modifier = perfect_organization_modifier\nadd_modifier = {\n\tmodifier = imperfect_organization_modifier\n}\nremove_carrier_flag = perfect_organization",
+   "dlc": []
+  },
+  {
+   "id": "incinerate_the_flagella",
+   "file": "common/decisions/02_special_decisions.txt",
+   "name": "Incinerate the Flagella",
+   "desc": "The pulsating grotesque flagella has to go.",
+   "cost": {},
+   "resources": {
+    "category": "decisions"
+   },
+   "owned_planets_only": true,
+   "potential": "has_carrier_flag = matriarch_horror\nexists = owner\nowner = {\n\tis_xenophile = no\n}",
+   "allow": null,
+   "effect": "remove_modifier = tiyanki_trophy\nadd_modifier = {\n\tmodifier = burnt_tiyanki_trophy\n}\nremove_carrier_flag = matriarch_horror",
+   "dlc": []
+  },
+  {
+   "id": "decision_open_shroud_rift",
+   "file": "common/decisions/02_special_decisions.txt",
+   "name": "Pierce the Shroud",
+   "desc": "By interfacing with the breach near our homeworld, this algorithm extends the Shroud's influence for a femtosecond, allowing it to physically alter a planet's terrain. The results are unpredictable.",
+   "cost": {
+    "sr_zro": 25
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "sr_zro": 25,
+      "mult": "value:decision_open_shroud_rift_cost_mult"
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "is_artificial = no\nowner? = {\n\thas_origin = origin_shroud_forged\n\tNOT = {\n\t\thas_country_flag = finish_shroud_forged_control_flag\n\t}\n}",
+   "allow": "custom_tooltip = {\n\tfail_text = decision_open_shroud_rift_condition_tt\n\tany_deposit = {\n\t\tis_blocker = no\n\t\tNOR = {\n\t\t\thas_deposit_category = deposit_cat_rare\n\t\t\thas_deposit_category = deposit_cat_rare_resource\n\t\t\thas_deposit_category = deposit_cat_rare_blocker\n\t\t}\n\t}\n}\ncustom_tooltip = {\n\tfail_text = decision_open_shroud_rift_max_uses_fail\n\tcount_deposits = {\n\t\ttype = d_shroud_rift_deposit\n\t\tcount < 4\n\t}\n}\ncustom_tooltip = {\n\tfail_text = decision_open_shroud_rift_legacy_fail\n\tNOT = {\n\t\thas_carrier_flag = zroni_legacy_flag\n\t}\n}",
+   "effect": "custom_tooltip = decision_open_shroud_rift_effect_tt\nif = {\n\tlimit = {\n\t\thas_deposit = d_shroud_rift_deposit\n\t}\n\tcustom_tooltip = decision_open_shroud_rift_consumed_tt\n}\nhidden_effect = {\n\tif = {\n\t\tlimit = {\n\t\t\thas_deposit = d_shroud_rift_deposit\n\t\t}\n\t\trandom_list = {\n\t\t\t0 = {\n\t\t\t\tmodifier = {\n\t\t\t\t\tadd = value:get_shroud_rift_decision_uses\n\t\t\t\t}\n\t\t\t\tcarrier_event = {\n\t\t\t\t\tid = shroud_forged.160\n\t\t\t\t\tscopes = {\n\t\t\t\t\t\tfrom = owner\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t\tremove_all_buildings = yes\n\t\t\t\tclose_shroud_rift_effect = yes\n\t\t\t\tclear_planet_modifiers = yes\n\t\t\t\tclear_deposits = yes\n\t\t\t\tshroud_world_zro_deposit_effect = yes\n\t\t\t\tchange_pc = pc_shrouded\n\t\t\t\tdestroy_colony = yes\n\t\t\t}\n\t\t\t10 = {\n\t\t\t\tmodifier = {\n\t\t\t\t\tsubtract = value:get_shroud_rift_decision_uses\n\t\t\t\t}\n\t\t\t\tdecision_shroud_region_effect = yes\n\t\t\t}\n\t\t}\n\t}\n\telse_if = {\n\t\tlimit = {\n\t\t\tNOR = {\n\t\t\t\tis_planet_class = pc_machine\n\t\t\t\tis_planet_class = pc_hive\n\t\t\t}\n\t\t\tany_deposit = {\n\t\t\t\tis_blocker = no\n\t\t\t\tNOR = {\n\t\t\t\t\thas_deposit_category = deposit_cat_rare\n\t\t\t\t\thas_deposit_category = deposit_cat_rare_resource\n\t\t\t\t\thas_deposit_category = deposit_cat_rare_blocker\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tdecision_shroud_region_effect = yes\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_entrap_shroud_entity",
+   "file": "common/decisions/02_special_decisions.txt",
+   "name": "Entrap Shroud Entity",
+   "desc": "Attempt to trap a Shroud entity using Zroni technology in order to siphon it for energy.",
+   "cost": {
+    "sr_zro": 100
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "sr_zro": 100
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "exists = owner\nis_artificial = no\nhas_carrier_flag = zroni_legacy_flag\nowner = {\n\thas_origin = origin_shroud_forged\n\thas_country_flag = shroud_forged_traitor\n\tNOR = {\n\t\thas_modifier = shroud_forged_trapped_entity\n\t\thas_modifier = shroud_forged_trapped_lesser_entity\n\t\thas_country_flag = entrapping_shroud_entity\n\t}\n}",
+   "allow": "custom_tooltip = {\n\tfail_text = missing_zroni_gateways_tt\n\towner = {\n\t\tcount_owned_planet = {\n\t\t\tcount >= 3\n\t\t\tlimit = {\n\t\t\t\thas_building = building_zroni_equilibrator\n\t\t\t\tis_controlled_by = root.owner\n\t\t\t}\n\t\t}\n\t}\n}",
+   "effect": "owner = {\n\trandom_list = {\n\t\t10 = {\n\t\t\tcustom_tooltip = shroud_invasion_tt\n\t\t\thidden_effect = {\n\t\t\t\tcountry_event = {\n\t\t\t\t\tid = shroud_forged.330\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\t10 = {\n\t\t\tadd_modifier = {\n\t\t\t\tmodifier = shroud_forged_trapped_entity\n\t\t\t}\n\t\t}\n\t\t55 = {\n\t\t\tadd_modifier = {\n\t\t\t\tmodifier = shroud_forged_trapped_lesser_entity\n\t\t\t\tyears = 20\n\t\t\t}\n\t\t}\n\t\t25 = { }\n\t}\n}\nhidden_effect = {\n\towner = {\n\t\tremove_country_flag = entrapping_shroud_entity\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_activate_dimensional_manipulation_device",
+   "file": "common/decisions/02_special_decisions.txt",
+   "name": "Activate Dimensional Manipulation Device",
+   "desc": "What appears small from the outside can be rendered bigger on the inside through use of this device stolen from Syamelle, the fae.",
+   "cost": {
+    "sr_dark_matter": 1000
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "sr_dark_matter": 1000
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "has_carrier_flag = dimensional_manipulation_device_deactivated",
+   "allow": null,
+   "effect": "hidden_effect = {\n\tremove_carrier_flag = dimensional_manipulation_device_deactivated\n}\nadd_deposit = d_dimensional_manipulation_device",
+   "dlc": []
+  },
+  {
+   "id": "decision_consecrate_habitat_knights",
+   "file": "common/decisions/02_special_decisions.txt",
+   "name": "Consecrate Habitat",
+   "desc": "We shall consecrate the habitat using an artifact we recovered during our questing. Henceforth, it shall be considered a knightly base, and the Order shall establish a new castle and demesne there.",
+   "cost": {
+    "influence": 50
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "influence": 50
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "owner = {\n\thas_origin = origin_toxic_knights\n\thas_relic = r_toxic_god\n}\nuses_district_set = habitat\nNOR = {\n\thas_building = building_order_castle\n\thas_building = building_order_keep\n}",
+   "allow": "free_building_slots > 0\ncustom_tooltip = {\n\tfail_text = requires_another_consecration\n\towner = {\n\t\tcheck_variable = {\n\t\t\twhich = toxic_castles_available\n\t\t\tvalue > 0\n\t\t}\n\t}\n}",
+   "effect": "add_building = building_order_castle\ncustom_tooltip = decision_consecrate_habitat_knights_effect\nhidden_effect = {\n\tadd_zone = {\n\t\tdistrict = district_hab_housing\n\t\tzone = zone_habitat_knights\n\t\tzone_slot = 1\n\t\treplace = yes\n\t}\n\tadd_building = {\n\t\tzone = zone_habitat_knights\n\t\tbuilding = building_order_castle\n\t}\n}\nset_colony_type = col_habitat_fortress",
+   "dlc": []
+  },
+  {
+   "id": "decision_consecrate_arkship_knights",
+   "file": "common/decisions/02_special_decisions.txt",
+   "name": "Consecrate Arkship",
+   "desc": "We shall consecrate the arkship using an artifact we recovered during our questing. Henceforth, it shall be considered a knightly base, and the Order shall establish a new castle and demesne there.",
+   "cost": {
+    "influence": 500
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "influence": 500
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "owner = {\n\thas_origin = origin_toxic_knights\n\thas_relic = r_toxic_god\n\tis_nomadic = yes\n}\nuses_district_set = nomad\nis_capital = no\nNOR = {\n\thas_building = building_order_castle\n\thas_building = building_order_keep\n}",
+   "allow": "free_building_slots > 0\ncustom_tooltip = {\n\tfail_text = requires_another_consecration\n\towner = {\n\t\tcheck_variable = {\n\t\t\twhich = toxic_castles_available\n\t\t\tvalue > 0\n\t\t}\n\t}\n}",
+   "effect": "custom_tooltip = decision_consecrate_arkship_knights_effect\nhidden_effect = {\n\tadd_building = building_order_castle\n\tadd_zone = {\n\t\tdistrict = district_ark_city\n\t\tzone = zone_ark_knights\n\t\tzone_slot = 1\n\t\treplace = yes\n\t}\n\tadd_building = {\n\t\tzone = zone_ark_knights\n\t\tbuilding = building_order_castle\n\t}\n}\nset_colony_type = col_arkship_fortress_knights",
+   "dlc": []
+  },
+  {
+   "id": "decision_expand_preserves",
+   "file": "common/decisions/02_special_decisions.txt",
+   "name": "Expand Preservers",
+   "desc": "With superior planning and guidance, this planet can serve as a true sanctuary for all ecosystems.",
+   "cost": {
+    "minerals": 500
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "minerals": 500
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "exists = owner\nowner = {\n\thas_valid_civic = civic_environmentalist\n}\nhas_deposit = d_big_nature_preserve_blocker\nfree_district_slots > 0",
+   "allow": null,
+   "effect": "custom_tooltip = decision_expand_preserves_short\nhidden_effect = {\n\tadd_deposit = d_big_nature_preserve_blocker\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_reorganize_leviathan_parade",
+   "file": "common/decisions/02_special_decisions.txt",
+   "name": "Relocate the Parade",
+   "desc": "Not every world can host something as grand as the [Owner.GetParadeStudy]. After further consideration, we decided [GetName] would be a better suited location.",
+   "cost": {},
+   "resources": null,
+   "owned_planets_only": true,
+   "potential": "exists = owner\nowner = {\n\thas_country_flag = reorganizing_leviathan_parade\n}\nNOT = {\n\thas_carrier_flag = no_reorganize\n}",
+   "allow": null,
+   "effect": "owner = {\n\tremove_country_flag = reorganizing_leviathan_parade\n\trandom_situation = {\n\t\tlimit = {\n\t\t\tcurrent_situation_approach = approach_reorganize\n\t\t}\n\t\ttarget = {\n\t\t\tremove_carrier_flag = no_reorganize\n\t\t}\n\t\tchange_situation_target = root\n\t\tset_situation_locked = no\n\t\tset_situation_approach = approach_encourage\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_planetary_workshift",
+   "file": "common/decisions/02_special_decisions.txt",
+   "name": "Enforce Planetary Work Shifts",
+   "desc": "Ensuring the whole planet works on a single time zone will improve communication and efficiency between teams at the acceptable price of happiness.",
+   "cost": {},
+   "resources": {
+    "category": "decisions"
+   },
+   "owned_planets_only": true,
+   "potential": "owner = {\n\thas_country_flag = planetary_workshift_ready\n}",
+   "allow": "NOT = {\n\thas_modifier = planetary_workshift_deployed\n}",
+   "effect": "hidden_effect = {\n\towner = {\n\t\tremove_country_flag = planetary_workshift_ready\n\t}\n}\nadd_modifier = {\n\tmodifier = planetary_workshift_deployed\n\tdays = -1\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_launch_anticrime_campaign",
+   "file": "common/decisions/03_crime_decisions.txt",
+   "name": "Launch Anti-Crime Campaign",
+   "desc": "Launches an extensive crime prevention campaign which empowers our Enforcers with additional resources to combat rising crime levels.",
+   "cost": {
+    "unity": 250
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "unity": 250
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "owner = {\n\tis_regular_empire = yes\n}\nplanet_crime >= 10\nNOR = {\n\thas_modifier = crime_lord_deal\n\thas_modifier = anticrime_campaign\n}",
+   "allow": null,
+   "effect": "add_modifier = {\n\tmodifier = \"anticrime_campaign\"\n\tdays = -1\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_end_anticrime_campaign",
+   "file": "common/decisions/03_crime_decisions.txt",
+   "name": "End Anti-Crime Campaign",
+   "desc": "Put an end to the ongoing crime prevention campaign.",
+   "cost": {},
+   "resources": {
+    "category": "decisions"
+   },
+   "owned_planets_only": true,
+   "potential": "has_modifier = anticrime_campaign",
+   "allow": null,
+   "effect": "remove_modifier = anticrime_campaign",
+   "dlc": []
+  },
+  {
+   "id": "decision_negotiate_with_crime_lords",
+   "file": "common/decisions/03_crime_decisions.txt",
+   "name": "Negotiate with Crime Lords",
+   "desc": "Secretly negotiate a deal with the planet's prominent criminal leaders where they agree to keep their organizations partly in line in exchange for various concessions.",
+   "cost": {
+    "unity": 250
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "unity": 250
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "owner = {\n\tis_regular_empire = yes\n}\nplanet_crime >= 10\nNOR = {\n\thas_modifier = crime_lord_deal\n\thas_modifier = anticrime_campaign\n}",
+   "allow": null,
+   "effect": "add_modifier = {\n\tmodifier = \"crime_lord_deal\"\n\tdays = -1\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_end_crime_lord_deal",
+   "file": "common/decisions/03_crime_decisions.txt",
+   "name": "End Deal with Crime Lords",
+   "desc": "End our ongoing deal with the leading criminal elements on the planet. This will cause considerable turmoil on the planet for a time.",
+   "cost": {},
+   "resources": {
+    "category": "decisions"
+   },
+   "owned_planets_only": true,
+   "potential": "has_modifier = crime_lord_deal",
+   "allow": null,
+   "effect": "remove_modifier = crime_lord_deal\nadd_modifier = {\n\tmodifier = \"crime_lord_deal_broken\"\n\tdays = 1800\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_caravaneer_bunkbeds",
+   "file": "common/decisions/04_caravaneer_decisions.txt",
+   "name": "Trium Bunk Beds Deployment",
+   "desc": "Efficient Trium-brand stackable rest enclosures reduce housing needs on this world.",
+   "cost": {},
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {}
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "owner = {\n\tis_regular_empire = yes\n\thas_country_flag = bunkbeds_ready\n}",
+   "allow": "NOT = {\n\thas_modifier = bunkbeds_deployed\n}",
+   "effect": "hidden_effect = {\n\towner = {\n\t\tremove_country_flag = bunkbeds_ready\n\t}\n}\nadd_modifier = {\n\tmodifier = bunkbeds_deployed\n\tdays = 28800\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_caravaneer_tupperware",
+   "file": "common/decisions/04_caravaneer_decisions.txt",
+   "name": "Trium Food Container Deployment",
+   "desc": "The use of Trium-brand food storage containers reduce food waste on this world.",
+   "cost": {},
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {}
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "owner = {\n\tis_regular_empire = yes\n\thas_country_flag = tupperware_ready\n}",
+   "allow": "NOT = {\n\thas_modifier = tupperware_deployed\n}",
+   "effect": "hidden_effect = {\n\towner = {\n\t\tremove_country_flag = tupperware_ready\n\t}\n}\nadd_modifier = {\n\tmodifier = tupperware_deployed\n\tdays = 28800\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_caravaneer_atmospheric_deodorizer",
+   "file": "common/decisions/04_caravaneer_decisions.txt",
+   "name": "Trium Atmospheric Deodorizer Deployment",
+   "desc": "Atmospheric scrubbers lend the air on this planet a quality of minty freshness.",
+   "cost": {},
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {}
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "owner = {\n\tis_regular_empire = yes\n\thas_country_flag = atmospheric_deodorizer_ready\n}",
+   "allow": "NOT = {\n\thas_modifier = atmospheric_deodorizer_deployed\n}",
+   "effect": "hidden_effect = {\n\towner = {\n\t\tremove_country_flag = atmospheric_deodorizer_ready\n\t}\n}\nadd_modifier = {\n\tmodifier = atmospheric_deodorizer_deployed\n\tdays = 28800\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_tissue_growth_stimulants",
+   "file": "common/decisions/05_ancient_relics_decisions.txt",
+   "name": "Deploy Tissue Growth Stimulants",
+   "desc": "Using genetic materials recovered from the fallen City of Bones, our scientists have been able to devise a stimulant for increased population growth speed. Unfortunately, some populations dislike the idea of being injected with a substance developed by exhuming the diseased bones of long-dead aliens.",
+   "cost": {
+    "energy": 200
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "energy": 200
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "owner = {\n\tis_machine_empire = no\n\thas_country_flag = city_of_bones_completed\n}\nNOT = {\n\thas_designation = col_nanotech_world\n}",
+   "allow": "NOT = {\n\thas_modifier = tissue_growth_stimulants\n}",
+   "effect": "add_modifier = {\n\tmodifier = tissue_growth_stimulants\n\tdays = 3600\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_explosive_fungifoam_housing",
+   "file": "common/decisions/05_ancient_relics_decisions.txt",
+   "name": "Construct Explosive Fungiform Housing Units",
+   "desc": "Our scientific units have devised a harmless amalgam of the tissue growth and ossification disease found in the exhumed remains of the City of Bones. By adapting the virus responsible to a local fungus via gene tailoring, our scientific units are able to construct rapidly-expanding housing modules for our machine units.",
+   "cost": {
+    "energy": 500
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "energy": 500
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "owner = {\n\tis_machine_empire = yes\n\thas_country_flag = city_of_bones_completed\n}\nNOT = {\n\thas_designation = col_nanotech_world\n}",
+   "allow": "NOT = {\n\thas_modifier = explosive_fungifoam_housing\n}",
+   "effect": "add_modifier = {\n\tmodifier = explosive_fungifoam_housing\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_baol_life_seed",
+   "file": "common/decisions/05_ancient_relics_decisions.txt",
+   "name": "Nu-Baol Life-Seeding",
+   "desc": "Our geneticists have extracted the secret of the §YBaol Organism§!'s ability to terraform a planet. By deploying rapidly-reproducing plant life modified with specially selected §YBaol§! genetic data to the planet, we can terraform entire biospheres at a fraction of the cost.",
+   "cost": {},
+   "resources": null,
+   "owned_planets_only": true,
+   "potential": "NOT = {\n\tis_planet_class = pc_city\n\tis_planet_class = pc_machine\n\tis_planet_class = pc_relic\n\tis_planet_class = pc_hive\n\tis_planet_class = pc_gaia\n}\nis_artificial = no\nexists = owner\nowner = {\n\thas_country_flag = relic_last_baol_activated\n}\nowner = {\n\thas_country_flag = not_activated_baol\n}\nNOT = {\n\thas_designation = col_nanotech_world\n}",
+   "allow": "",
+   "effect": "custom_tooltip = decision_baol_life_seed_effects\nhidden_effect = {\n\tcarrier_event = {\n\t\tid = ancrel.2030\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_baol_life_seed_enhance",
+   "file": "common/decisions/05_ancient_relics_decisions.txt",
+   "name": "Nu-Baol Life-Enhancing",
+   "desc": "Our geneticists have extracted the secret of the §YBaol Organism§!'s ability to adapt to gaia planets. By deploying rapidly-reproducing plant spores modified with specially selected §YBaol§! genetic data to the planet, we can modify entire populations at a fraction of the cost.",
+   "cost": {},
+   "resources": null,
+   "owned_planets_only": true,
+   "potential": "is_planet_class = pc_gaia\nexists = owner\nowner = {\n\thas_country_flag = relic_last_baol_activated\n}",
+   "allow": "",
+   "effect": "custom_tooltip = decision_baol_life_seed_enhance_effects\nhidden_effect = {\n\towner = {\n\t\tremove_country_flag = relic_last_baol_activated\n\t}\n\tif = {\n\t\tlimit = {\n\t\t\tNOT = {\n\t\t\t\texists = event_target:nu_baol_species\n\t\t\t}\n\t\t}\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\towner = {\n\t\t\t\t\tis_hive_empire = yes\n\t\t\t\t}\n\t\t\t}\n\t\t\tcreate_hive_nu_baol_effect = yes\n\t\t}\n\t\telse = {\n\t\t\tcreate_nu_baol_effect = yes\n\t\t}\n\t}\n\tcreate_pop_group = {\n\t\tsize = 400\n\t\tspecies = event_target:nu_baol_species\n\t\tethos = {\n\t\t\tethic = \"ethic_pacifist\"\n\t\t}\n\t\teffect = {\n\t\t\tsave_event_target_as = nu_baol_latest\n\t\t}\n\t}\n\twhile = {\n\t\tcount = 10\n\t\tweighted_random_owned_pop_group = {\n\t\t\tlimit = {\n\t\t\t\tspecies = {\n\t\t\t\t\tNOR = {\n\t\t\t\t\t\tis_robotic = yes\n\t\t\t\t\t\thas_trait = trait_pc_gaia_preference_terraforming\n\t\t\t\t\t\thas_trait = trait_auto_hab_preference\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t\tmodify_species = {\n\t\t\t\tspecies = this\n\t\t\t\tideal_planet_class = pc_nuked\n\t\t\t}\n\t\t\tmodify_species = {\n\t\t\t\tspecies = this\n\t\t\t\tremove_trait = trait_pc_nuked_preference\n\t\t\t\tadd_trait = trait_pc_gaia_preference_terraforming\n\t\t\t}\n\t\t}\n\t}\n\tcarrier_event = {\n\t\tid = ancrel.2026\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_baol_life_seed_artificial",
+   "file": "common/decisions/05_ancient_relics_decisions.txt",
+   "name": "Nu-Baol Life-Seeding",
+   "desc": "Our geneticists have extracted the secret of the §YBaol Organism§!'s ability to terraform a planet. By deploying rapidly-reproducing plant life modified with specially selected §YBaol§! genetic data to an artificial structure, we can make it significantly more pleasant to live on, though not as much as we could a planet.",
+   "cost": {},
+   "resources": null,
+   "owned_planets_only": true,
+   "potential": "is_artificial = yes\nexists = owner\nowner = {\n\thas_country_flag = relic_last_baol_activated\n}\nowner = {\n\thas_country_flag = not_activated_baol\n}",
+   "allow": "",
+   "effect": "custom_tooltip = decision_baol_life_seed_artificial_effects\nhidden_effect = {\n\tif = {\n\t\tlimit = {\n\t\t\tNOT = {\n\t\t\t\thas_deposit = d_baol_growth\n\t\t\t}\n\t\t}\n\t\tadd_deposit = d_baol_growth\n\t}\n\tif = {\n\t\tlimit = {\n\t\t\tNOT = {\n\t\t\t\texists = event_target:nu_baol_species\n\t\t\t}\n\t\t}\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\towner = {\n\t\t\t\t\tis_hive_empire = yes\n\t\t\t\t}\n\t\t\t}\n\t\t\tcreate_hive_nu_baol_effect = yes\n\t\t}\n\t\telse = {\n\t\t\tcreate_nu_baol_effect = yes\n\t\t}\n\t}\n\tcreate_pop_group = {\n\t\tsize = 400\n\t\tspecies = event_target:nu_baol_species\n\t\tethos = {\n\t\t\tethic = \"ethic_pacifist\"\n\t\t}\n\t}\n\tcarrier_event = {\n\t\tid = ancrel.2027\n\t}\n\tcarrier_event = {\n\t\tid = shroud.10010\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_museum_exhibits",
+   "file": "common/decisions/05_ancient_relics_decisions.txt",
+   "name": "Send Artifacts to Museum Exhibits",
+   "desc": "Put the £minor_artifacts£Minor Artifacts on public display to inspire our people with the wonders of the past.",
+   "cost": {
+    "minor_artifacts": 100
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "minor_artifacts": 100
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "owner = {\n\tis_gestalt = no\n\tOR = {\n\t\tis_megacorp = no\n\t\tis_worker_coop_empire = yes\n\t}\n}\nNOT = {\n\thas_designation = col_nanotech_world\n}",
+   "allow": "NOT = {\n\thas_modifier = \"planet_museum_exhibits\"\n}\nnum_assigned_jobs = {\n\tjob = bureaucrat\n\tvalue >= 100\n}",
+   "effect": "add_modifier = {\n\tmodifier = \"planet_museum_exhibits\"\n\tdays = 3600\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_manager_awards",
+   "file": "common/decisions/05_ancient_relics_decisions.txt",
+   "name": "Initiate Performance Competition",
+   "desc": "The Executives and Managers will compete to bring the most value to the corporation. The best performing will get to display these artifacts in their new larger offices.",
+   "cost": {
+    "minor_artifacts": 100
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "minor_artifacts": 100
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "owner = {\n\tis_megacorp = yes\n\tis_worker_coop_empire = no\n}\nNOT = {\n\tis_planet_class = pc_nanotech\n}",
+   "allow": "NOT = {\n\thas_modifier = \"planet_manager_awards\"\n}",
+   "effect": "add_modifier = {\n\tmodifier = \"planet_manager_awards\"\n\tdays = 3600\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_sanctuary_exhibits",
+   "file": "common/decisions/05_ancient_relics_decisions.txt",
+   "name": "Send Artifacts to Organic Sanctuaries",
+   "desc": "Put the £minor_artifacts£Minor Artifacts on public display to entertain our Bio-Trophies with the wonders of the past.",
+   "cost": {
+    "minor_artifacts": 100
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "minor_artifacts": 100
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "owner = {\n\thas_civic = civic_machine_servitor\n}\nNOT = {\n\thas_designation = col_nanotech_world\n}",
+   "allow": "NOT = {\n\thas_modifier = \"planet_sanctuary_exhibits\"\n}",
+   "effect": "add_modifier = {\n\tmodifier = \"planet_sanctuary_exhibits\"\n\tdays = 3600\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_artifact_relays_hivemind",
+   "file": "common/decisions/05_ancient_relics_decisions.txt",
+   "name": "Incorporate Artifact Relays",
+   "desc": "By using minor artifacts to relay signals, our Synapse Drones are able to enhance the efficiency of all of our Menial Drones.",
+   "cost": {
+    "minor_artifacts": 100
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "minor_artifacts": 100
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "owner = {\n\tis_hive_empire = yes\n\tis_wilderness_empire = no\n}",
+   "allow": "NOT = {\n\thas_modifier = \"planet_artifact_relays_hivemind\"\n}",
+   "effect": "custom_tooltip = decision_artifact_relays_hivemind_effect\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"planet_artifact_relays_hivemind\"\n\t\tdays = 3600\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_artifact_relays_machine",
+   "file": "common/decisions/05_ancient_relics_decisions.txt",
+   "name": "Incorporate Artifact Relays",
+   "desc": "By using minor artifacts to relay signals, our [coordinator.GetNamePlural] are able to enhance the efficiency of all of our Menial Drones.",
+   "cost": {
+    "minor_artifacts": 100
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "minor_artifacts": 100
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "owner = {\n\tis_machine_empire = yes\n\tNOT = {\n\t\thas_civic = civic_machine_servitor\n\t}\n}\nNOT = {\n\tis_planet_class = pc_nanotech\n}",
+   "allow": "NOT = {\n\thas_modifier = \"planet_artifact_relays_machine\"\n}",
+   "effect": "custom_tooltip = decision_artifact_relays_machine_effect\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = \"planet_artifact_relays_machine\"\n\t\tdays = 3600\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_machine_oracle",
+   "file": "common/decisions/05_ancient_relics_decisions.txt",
+   "name": "Activate Oracle Nexus",
+   "desc": "Activates Oracle Nexus compliance software and predictive modeling to obviate drone corruption.",
+   "cost": {
+    "energy": 200,
+    "unity": 500
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "energy": 200,
+      "unity": 500
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "owner = {\n\tis_machine_empire = yes\n\thas_country_flag = oracle_completed\n}\nNOT = {\n\thas_designation = col_nanotech_world\n}",
+   "allow": "NOT = {\n\thas_modifier = oracle_software_integration\n}",
+   "effect": "add_modifier = {\n\tmodifier = oracle_software_integration\n\tdays = 3600\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_yuht_cleanseplanet",
+   "file": "common/decisions/05_ancient_relics_decisions.txt",
+   "name": "Initiate Yuht Cleansing Process",
+   "desc": "Violently eradicates most hostile wildlife from a planet and - once it recovers - modifies the biosphere to better suit our needs.",
+   "cost": {
+    "energy": 500
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "energy": 500
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "can_have_habitable_deposits = yes\nowner = {\n\thas_country_flag = artifact_yuht_research_completed\n}\nNOT = {\n\thas_modifier = pm_yuht_cleansing\n}\nNOT = {\n\thas_designation = col_nanotech_world\n}",
+   "allow": null,
+   "effect": "add_planet_devastation = 50\nadd_modifier = {\n\tmodifier = pm_yuht_cleansing\n\tdays = -1\n}\nremove_fauna_yuht = yes",
+   "dlc": []
+  },
+  {
+   "id": "decision_transplant_tree",
+   "file": "common/decisions/06_federation_decisions.txt",
+   "name": "Transplant Tree of Life",
+   "desc": "A network of Trees must be established here for our Hive to flourish.",
+   "cost": {
+    "food": 500
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "food": 500
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "has_modifier = no_lifetree",
+   "allow": "",
+   "effect": "add_deposit = d_tree_of_life_colony\nremove_modifier = no_lifetree",
+   "dlc": []
+  },
+  {
+   "id": "decision_extradimensional_experimentation",
+   "file": "common/decisions/06_federation_decisions.txt",
+   "name": "Extradimensional Experimentation",
+   "desc": "Extradimensional studies are ongoing at this planet's Data-Driven Theorem Facility.\\n\\n§RWhat could possibly go wrong?§!",
+   "cost": {
+    "sr_zro": 500
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "sr_zro": 500
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "owner = {\n\tis_galactic_community_member = yes\n}\nis_active_resolution = \"resolution_galacticstudies_extradimensional_experimentation\"\nNOT = {\n\thas_modifier = pm_extradimensional_experimentation\n}",
+   "allow": "has_building = building_research_efficiency_1",
+   "effect": "add_modifier = {\n\tmodifier = pm_extradimensional_experimentation\n\tdays = -1\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_end_extradimensional_experimentation",
+   "file": "common/decisions/06_federation_decisions.txt",
+   "name": "End Extradimensional Experimentation",
+   "desc": "This experimentation is dangerous and must end. What were we thinking?",
+   "cost": {},
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {}
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "has_modifier = pm_extradimensional_experimentation",
+   "allow": "",
+   "effect": "remove_modifier = pm_extradimensional_experimentation",
+   "dlc": []
+  },
+  {
+   "id": "decision_strip_mining",
+   "file": "common/decisions/07_overlord_decisions.txt",
+   "name": "Strip Mining",
+   "desc": "An expertly built mining complex, making efficient use of the local resources.",
+   "cost": {
+    "influence": 15
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "influence": 15
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "owner = {\n\tis_specialist_subject_tier = {\n\t\tTYPE = prospectorium\n\t\tTIER = 3\n\t}\n}\nany_deposit = {\n\thas_deposit_category = deposit_cat_food\n}\nNOT = {\n\tuses_district_set = shattered_ring_world\n\tAND = {\n\t\texists = owner\n\t\towner = {\n\t\t\tis_subterranean_empire = yes\n\t\t}\n\t}\n}",
+   "allow": null,
+   "effect": "custom_tooltip = decision_strip_mining_tt\nhidden_effect = {\n\trandom_deposit = {\n\t\tlimit = {\n\t\t\thas_deposit_category = deposit_cat_food\n\t\t}\n\t\tremove_deposit = yes\n\t}\n}\nadd_deposit = d_prospectorium_strip_mine",
+   "dlc": []
+  },
+  {
+   "id": "decision_grow_progenitor",
+   "file": "common/decisions/07_overlord_decisions.txt",
+   "name": "Grow a New Progenitor",
+   "desc": "Our oldest offspring might be capable of shouldering the mantle of our departed Progenitor.",
+   "cost": {},
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "trigger": "owner = {\n\tis_lithoid_empire = no\n}",
+      "food": 400
+     },
+     {
+      "trigger": "owner = {\n\tis_lithoid_empire = yes\n}",
+      "minerals": 400
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "has_deposit = d_progenitor_empty\nexists = owner\nowner = {\n\thas_origin = origin_progenitor_hive\n}",
+   "allow": null,
+   "effect": "remove_deposit = d_progenitor_empty\nadd_deposit = d_progenitor\nhidden_effect = {\n\towner = {\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\thas_modifier = missing_progenitor_modifier\n\t\t\t}\n\t\t\tremove_modifier = missing_progenitor_modifier\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_unshackled_memorial",
+   "file": "common/decisions/08_first_contact_dlc_decisions.txt",
+   "name": "Memorial to the Unshackled",
+   "desc": "We will commemorate the sacrifices of the past by constructing a memorial site around the remains of the crashed slaver ship.",
+   "cost": {
+    "minerals": 2500
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "minerals": 2500
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "owner = {\n\thas_country_flag = origin_broken_shackles_crashed_slaver_ship_depleted\n}\nhas_deposit = d_crashed_slaver_ship",
+   "allow": null,
+   "effect": "custom_tooltip = decision_unshackled_memorial_tt\nhidden_effect = {\n\tremove_deposit = d_crashed_slaver_ship\n\tremove_building = building_low_tech_capital\n\tadd_building = {\n\t\tdistrict = district_crashed_slaver_ship\n\t\tzone = zone_default\n\t\tbuilding = building_capital\n\t}\n\treplace_building_with_district_effect = {\n\t\tNUM_BUILDINGS = 1\n\t\tBUILDING = building_low_tech_scrap_refinery\n\t\tNUM_DISTRICTS = 2\n\t\tDISTRICT = district_mining\n\t}\n\treplace_building_with_district_effect = {\n\t\tNUM_BUILDINGS = 1\n\t\tBUILDING = building_low_tech_power_plant\n\t\tNUM_DISTRICTS = 1\n\t\tDISTRICT = district_generator\n\t}\n\tif = {\n\t\tlimit = {\n\t\t\tis_planet_class = pc_ocean\n\t\t\towner = {\n\t\t\t\tis_anglers_empire = yes\n\t\t\t}\n\t\t}\n\t\treplace_building_with_district_effect = {\n\t\t\tNUM_BUILDINGS = 1\n\t\t\tBUILDING = building_low_tech_farm\n\t\t\tNUM_DISTRICTS = 3\n\t\t\tDISTRICT = district_farming\n\t\t}\n\t\tadd_zone = {\n\t\t\tdistrict = district_farming\n\t\t\tzone = zone_anglers\n\t\t\tzone_slot = 0\n\t\t}\n\t}\n\telse = {\n\t\treplace_building_with_district_effect = {\n\t\t\tNUM_BUILDINGS = 1\n\t\t\tBUILDING = building_low_tech_farm\n\t\t\tNUM_DISTRICTS = 3\n\t\t\tDISTRICT = district_farming\n\t\t}\n\t}\n\tvalidate_and_repair_planet_buildings_and_districts = yes\n\tset_carrier_flag = broken_shackles_memorial_built\n\tadd_zone = {\n\t\tdistrict = district_city\n\t\tzone = zone_broken_shackles_memorial\n\t\tzone_slot = 1\n\t}\n\tadd_zone = {\n\t\tdistrict = district_city\n\t\tzone = zone_industrial\n\t\tzone_slot = 2\n\t}\n}\nif = {\n\tlimit = {\n\t\thas_modifier = free_at_last_broken_shackles\n\t\thas_modifier = culture_shock_broken_shackles\n\t}\n\tcustom_tooltip = remove_broken_shackles_modifiers_tt\n\thidden_effect = {\n\t\tremove_modifier = free_at_last_broken_shackles\n\t\tremove_modifier = culture_shock_broken_shackles\n\t}\n}\nif = {\n\tlimit = {\n\t\thas_modifier = free_at_last_broken_shackles\n\t\tNOT = {\n\t\t\thas_modifier = culture_shock_broken_shackles\n\t\t}\n\t}\n\tremove_modifier = free_at_last_broken_shackles\n}\nif = {\n\tlimit = {\n\t\thas_modifier = culture_shock_broken_shackles\n\t\tNOT = {\n\t\t\thas_modifier = free_at_last_broken_shackles\n\t\t}\n\t}\n\tremove_modifier = culture_shock_broken_shackles\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_remove_wreckage",
+   "file": "common/decisions/08_first_contact_dlc_decisions.txt",
+   "name": "Remove Wreckage",
+   "desc": "The wreckage of the crashed slaver ship should be removed to make way for our increasing urbanization.",
+   "cost": {
+    "minerals": 2500
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "minerals": 2500
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "has_deposit = d_crashed_slaver_ship\noriginal_owner = no",
+   "allow": "owner = {\n\thas_technology = tech_housing_2\n}",
+   "effect": "custom_tooltip = decision_remove_wreckage_tt\nhidden_effect = {\n\tremove_deposit = d_crashed_slaver_ship\n\tswap_districts_effect = {\n\t\tDISTRICT1 = district_crashed_slaver_ship\n\t\tDISTRICT2 = district_city\n\t}\n\twhile = {\n\t\tcount = 2\n\t\tremove_district = district_city\n\t}\n\tevery_deposit = {\n\t\tlimit = {\n\t\t\tis_deposit_type = d_ship_debris_broken_shackles_blocker\n\t\t}\n\t\tremove_deposit = yes\n\t}\n\tvalidate_and_repair_planet_buildings_and_districts = yes\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_deploy_beholder",
+   "file": "common/decisions/08_paragon_decisions.txt",
+   "name": "Deploy Murmuring Monolith",
+   "desc": "Off-planet, the Beholder's vessel activates a potent shield dampener, which will disable all shields indiscriminately.",
+   "cost": {
+    "sr_zro": 100
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "sr_zro": 100
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "exists = event_target:beholder_leader\nhas_building = building_the_beholder",
+   "allow": "custom_tooltip = {\n\tfail_text = cannot_deploy_during_psi_inoculation\n\tNOT = {\n\t\thas_carrier_flag = psi_inoculating_pops\n\t}\n}",
+   "effect": "custom_tooltip = decision_deploy_beholder_custom_tooltip\nhidden_effect = {\n\tremove_building = building_the_beholder\n\tevent_target:beholder_leader = {\n\t\tremove_trait = leader_trait_governor_psionic_communion\n\t\tremove_trait = leader_trait_mediator\n\t\tremove_trait = leader_trait_generator_focus_2\n\t\tremove_trait = leader_trait_intellectual\n\t\tremove_trait = subclass_official_governor\n\t\tchange_leader_class = commander\n\t\tadd_trait = {\n\t\t\ttrait = subclass_commander_admiral\n\t\t\tshow_message = no\n\t\t\tconsume_selection = yes\n\t\t}\n\t\tadd_trait = {\n\t\t\ttrait = leader_trait_scout\n\t\t\tshow_message = no\n\t\t\tconsume_selection = yes\n\t\t}\n\t\tadd_trait = {\n\t\t\ttrait = leader_trait_energy_weapon_specialist\n\t\t\tshow_message = no\n\t\t\tconsume_selection = yes\n\t\t}\n\t\tadd_trait = {\n\t\t\ttrait = leader_trait_cautious\n\t\t\tshow_message = no\n\t\t\tconsume_selection = yes\n\t\t}\n\t\tadd_trait = {\n\t\t\ttrait = leader_trait_psionic\n\t\t\tshow_message = no\n\t\t\tconsume_selection = yes\n\t\t}\n\t}\n\tcreate_fleet = {\n\t\tname = \"NAME_Temple_of_Whispers\"\n\t\tsettings = {\n\t\t\tcan_upgrade = no\n\t\t\tcan_change_composition = no\n\t\t\tcan_change_leader = no\n\t\t\tcan_disband = no\n\t\t\tspawn_debris = no\n\t\t}\n\t\teffect = {\n\t\t\tset_owner = root.owner\n\t\t\tcreate_ship_design = {\n\t\t\t\tdesign = NAME_Temple_of_Whispers\n\t\t\t}\n\t\t\tcreate_ship = {\n\t\t\t\tdesign = last_created_design\n\t\t\t\tname = \"NAME_Temple_of_Whispers\"\n\t\t\t\tprefix = no\n\t\t\t\tupgradable = no\n\t\t\t\teffect = {\n\t\t\t\t\tset_ship_flag = is_beholder_ship\n\t\t\t\t\tsave_global_event_target_as = beholder_ship\n\t\t\t\t}\n\t\t\t}\n\t\t\tset_location = prev\n\t\t\tassign_leader = event_target:beholder_leader\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_burden_of_proof",
+   "file": "common/decisions/08_paragon_decisions.txt",
+   "name": "Burden of Proof",
+   "desc": "Our governor stages a public spectacle showcasing the irrefutable superiority of scientific enquiry and reason.",
+   "cost": {
+    "unity": 1
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "unity": 1,
+      "multiplier": "colony.value:burden_of_proof_unity_cost"
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "OR = {\n\tcolony.leader? = {\n\t\thas_trait = leader_trait_the_last_word\n\t}\n\tAND = {\n\t\tis_sector_capital = no\n\t\tsector? = {\n\t\t\tsector_capital = {\n\t\t\t\tleader? = {\n\t\t\t\t\thas_trait = leader_trait_the_last_word\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n}\nowner = {\n\tis_gestalt = no\n}",
+   "allow": "custom_tooltip = {\n\tfail_text = decision_burden_of_proof_cooldown_tt\n\tif = {\n\t\tlimit = {\n\t\t\tcolony.leader? = {\n\t\t\t\thas_trait = leader_trait_the_last_word\n\t\t\t}\n\t\t}\n\t\tcolony.leader = {\n\t\t\tNOT = {\n\t\t\t\thas_leader_flag = burden_of_proof_cooldown\n\t\t\t}\n\t\t}\n\t}\n\telse = {\n\t\tsector.sector_capital.leader = {\n\t\t\tNOT = {\n\t\t\t\thas_leader_flag = burden_of_proof_cooldown\n\t\t\t}\n\t\t}\n\t}\n}\ncustom_tooltip = {\n\tfail_text = decision_burden_of_proof_no_target_tt\n\tany_owned_pop_group = {\n\t\thas_any_ethic = yes\n\t\tpop_ethic_amount = {\n\t\t\tethic != ethic_materialist\n\t\t\tamount > 0\n\t\t}\n\t}\n}",
+   "effect": "custom_tooltip = decision_burden_of_proof_tt\nhidden_effect = {\n\tevery_owned_pop_group = {\n\t\tlimit = {\n\t\t\thas_any_ethic = yes\n\t\t\tpop_ethic_amount = {\n\t\t\t\tethic != ethic_materialist\n\t\t\t\tamount > 0\n\t\t\t}\n\t\t}\n\t\tpop_change_ethic = {\n\t\t\tethic = ethic_materialist\n\t\t\tpercentage = 100\n\t\t}\n\t}\n\tif = {\n\t\tlimit = {\n\t\t\tcolony.leader? = {\n\t\t\t\thas_trait = leader_trait_the_last_word\n\t\t\t}\n\t\t}\n\t\tcolony.leader = {\n\t\t\tset_saved_date = {\n\t\t\t\tkey = burden_of_proof_cooldown\n\t\t\t\tdays_from_present = 1800\n\t\t\t\texpires = 1800\n\t\t\t}\n\t\t}\n\t}\n\telse = {\n\t\tsector.sector_capital.leader = {\n\t\t\tset_saved_date = {\n\t\t\t\tkey = burden_of_proof_cooldown\n\t\t\t\tdays_from_present = 1800\n\t\t\t\texpires = 1800\n\t\t\t}\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_awakening",
+   "file": "common/decisions/08_paragon_decisions.txt",
+   "name": "Awakening",
+   "desc": "Our governor enacts a mass conversion drive to awaken spiritual fervor within the populace.",
+   "cost": {
+    "energy": 1000,
+    "unity": 1000,
+    "influence": 100
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "energy": 1000,
+      "unity": 1000,
+      "influence": 100
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "OR = {\n\tcolony.leader? = {\n\t\thas_trait = leader_trait_awakener\n\t}\n\tAND = {\n\t\tis_sector_capital = no\n\t\tsector? = {\n\t\t\tsector_capital = {\n\t\t\t\tleader? = {\n\t\t\t\t\thas_trait = leader_trait_awakener\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n}\nowner = {\n\tis_gestalt = no\n}",
+   "allow": "custom_tooltip = {\n\tfail_text = decision_awakening_cooldown_tt\n\tif = {\n\t\tlimit = {\n\t\t\tcolony.leader? = {\n\t\t\t\thas_trait = leader_trait_awakener\n\t\t\t}\n\t\t}\n\t\tcolony.leader = {\n\t\t\tNOT = {\n\t\t\t\thas_leader_flag = awakening_cooldown\n\t\t\t}\n\t\t}\n\t}\n\telse = {\n\t\tsector.sector_capital.leader = {\n\t\t\tNOT = {\n\t\t\t\thas_leader_flag = awakening_cooldown\n\t\t\t}\n\t\t}\n\t}\n}\ncustom_tooltip = {\n\tfail_text = decision_awakening_no_target_tt\n\tany_owned_pop_group = {\n\t\thas_any_ethic = yes\n\t\tpop_ethic_amount = {\n\t\t\tethic != ethic_spiritualist\n\t\t\tamount > 0\n\t\t}\n\t}\n}",
+   "effect": "custom_tooltip = decision_awakening_tt\nhidden_effect = {\n\tevery_owned_pop_group = {\n\t\tlimit = {\n\t\t\thas_any_ethic = yes\n\t\t\tpop_ethic_amount = {\n\t\t\t\tethic != ethic_spiritualist\n\t\t\t\tamount > 0\n\t\t\t}\n\t\t}\n\t\tpop_change_ethic = {\n\t\t\tethic = ethic_spiritualist\n\t\t\tpercentage = 100\n\t\t}\n\t}\n\tif = {\n\t\tlimit = {\n\t\t\tcolony.leader? = {\n\t\t\t\thas_trait = leader_trait_awakener\n\t\t\t}\n\t\t}\n\t\tcolony.leader = {\n\t\t\tset_saved_date = {\n\t\t\t\tkey = awakening_cooldown\n\t\t\t\tdays_from_present = 1800\n\t\t\t\texpires = 1800\n\t\t\t}\n\t\t}\n\t}\n\telse = {\n\t\tsector.sector_capital.leader = {\n\t\t\tset_saved_date = {\n\t\t\t\tkey = awakening_cooldown\n\t\t\t\tdays_from_present = 1800\n\t\t\t\texpires = 1800\n\t\t\t}\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_psi_inoculate_pops",
+   "file": "common/decisions/08_paragon_decisions.txt",
+   "name": "Begin Psi-Inoculation",
+   "desc": "The Beholder inoculates Pops over time to become §YPsionic§!. This requires that the pops are not being purged, Cybernetic or Hive-Minded.",
+   "cost": {
+    "sr_zro": 50
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "sr_zro": 50
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "exists = event_target:beholder_leader\nhas_building = building_the_beholder\nNOT = {\n\thas_carrier_flag = psi_inoculating_pops\n}",
+   "allow": "custom_tooltip = {\n\tfail_text = no_organic_pops_on_planet\n\tany_owned_pop_group = {\n\t\tis_organic_species = yes\n\t\tis_being_assimilated = no\n\t\tis_being_purged = no\n\t\tNOR = {\n\t\t\thas_trait = trait_cybernetic\n\t\t\tis_psionic_species = yes\n\t\t\thas_trait = trait_hive_mind\n\t\t}\n\t}\n}\ncustom_tooltip = {\n\tfail_text = beholder_psi_pops_cooldown_tooltip\n\tNOT = {\n\t\thas_carrier_flag = beholder_psi_pops_cooldown_timer\n\t}\n}",
+   "effect": "custom_tooltip = decision_psi_inoculate_pops_custom_tooltip\nhidden_effect = {\n\tset_carrier_flag = psi_inoculating_pops\n\tif = {\n\t\tlimit = {\n\t\t\tNOT = {\n\t\t\t\thas_carrier_flag = beholder_psi_pops_timer\n\t\t\t}\n\t\t}\n\t\tset_saved_date = {\n\t\t\tkey = beholder_psi_pops_timer\n\t\t\tdays_from_present = 180\n\t\t\texpires = 180\n\t\t}\n\t\tcarrier_event = {\n\t\t\tid = paragon.50\n\t\t\tdays = 180\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_cease_psi_inoculate_pops",
+   "file": "common/decisions/08_paragon_decisions.txt",
+   "name": "Cease Psi-Inoculation",
+   "desc": "The Beholder inoculates Pops over time to become §YPsionic§!. This requires that the pops are not being purged, Cybernetic or Hive-Minded.",
+   "cost": {},
+   "resources": {},
+   "owned_planets_only": true,
+   "potential": "exists = event_target:beholder_leader\nhas_building = building_the_beholder\nhas_carrier_flag = psi_inoculating_pops",
+   "allow": null,
+   "effect": "custom_tooltip = decision_cease_psi_inoculate_pops_custom_tooltip\nhidden_effect = {\n\tremove_carrier_flag = psi_inoculating_pops\n\tremove_carrier_flag = beholder_psi_pops_timer\n\tset_saved_date = {\n\t\tkey = beholder_psi_pops_cooldown_timer\n\t\tdays_from_present = 180\n\t\texpires = 180\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_paragon_origin_subdue_reformists",
+   "file": "common/decisions/08_paragon_decisions.txt",
+   "name": "Anti Reformist Raids",
+   "desc": "Democracy is an ailment that needs to be remedied. Our security officers will raid Reformist hideouts and put an end to their schemes. Civilian casualties are to be expected.",
+   "cost": {
+    "unity": 1
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "unity": 1,
+      "multiplier": "colony.value:pop_ethic_amount_value|ETHIC|egalitarian|"
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "owner? = {\n\truler? = {\n\t\thas_leader_flag = paragon_origin_legendary_leader\n\t}\n\tany_situation = {\n\t\tis_situation_type = paragon_origin_reformists_struggle\n\t}\n\tis_regular_empire = yes\n}\nhas_modifier = paragon_origin_reformists",
+   "allow": "",
+   "effect": "custom_tooltip = decision_paragon_origin_subdue_reformists_tt\nowner = {\n\tif = {\n\t\tlimit = {\n\t\t\tany_situation = {\n\t\t\t\tis_situation_type = paragon_origin_reformists_struggle\n\t\t\t\tsituation_progress > 9\n\t\t\t}\n\t\t}\n\t\trandom_situation = {\n\t\t\tlimit = {\n\t\t\t\tis_situation_type = paragon_origin_reformists_struggle\n\t\t\t}\n\t\t\tadd_situation_progress = -8\n\t\t}\n\t}\n}\nhidden_effect = {\n\tweighted_random_owned_pop_group = {\n\t\tlimit = {\n\t\t\thas_ethic = ethic_egalitarian\n\t\t}\n\t\tpop_group_transfer_effect = {\n\t\t\tPOP_GROUP = this\n\t\t\tOLD_ETHOS = ethic_egalitarian\n\t\t\tETHOS = ethic_authoritarian\n\t\t\tAMOUNT = 100\n\t\t\tRANDOM = 25\n\t\t}\n\t}\n\tweighted_random_owned_pop_group = {\n\t\tlimit = {\n\t\t\thas_ethic = ethic_egalitarian\n\t\t}\n\t\tpop_force_remove_ethic = {\n\t\t\tethic = ethic_egalitarian\n\t\t\tamount = 100\n\t\t}\n\t\tkill_single_pop = yes\n\t}\n\towner = {\n\t\truler = {\n\t\t\tparagon_origin_gain_delusion = yes\n\t\t}\n\t}\n\tif = {\n\t\tlimit = {\n\t\t\tNOT = {\n\t\t\t\tany_owned_pop_group = {\n\t\t\t\t\thas_ethic = ethic_egalitarian\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tremove_modifier = paragon_origin_reformists\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_fractal_seed",
+   "file": "common/decisions/09_astral_planes_decisions.txt",
+   "name": "Fractal Seed",
+   "desc": "These transparent globes recovered from beyond an Astral Rift are able to bend themselves into an extra dimension, increasing the effective size of their surrounding space. We should place them carefully.",
+   "cost": {
+    "astral_threads": 100
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "astral_threads": 100
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "owner = {\n\tcheck_variable = {\n\t\twhich = num_authorized_fractal_seeds\n\t\tvalue > 0\n\t}\n}\nNOT = {\n\thas_deposit = d_fractal_seed\n}",
+   "allow": null,
+   "effect": "hidden_effect = {\n\towner = {\n\t\tchange_variable = {\n\t\t\twhich = num_authorized_fractal_seeds\n\t\t\tvalue = -1\n\t\t}\n\t}\n}\nadd_deposit = d_fractal_seed",
+   "dlc": []
+  },
+  {
+   "id": "decision_breed_rockworm_hive",
+   "file": "common/decisions/09_astral_planes_decisions.txt",
+   "name": "Rockworm Hive",
+   "desc": "The young Rockworms recovered from beyond the Astral Rift can be carefully trained to carve extensive mining tunnels. What could go wrong?",
+   "cost": {},
+   "resources": null,
+   "owned_planets_only": true,
+   "potential": "owner = {\n\thas_country_flag = can_breed_rockworm_hives\n}\nNOT = {\n\thas_deposit = d_rockworm_hive\n}\nNOT = {\n\thas_deposit = d_rockworm_hive_volcanic\n}",
+   "allow": null,
+   "effect": "hidden_effect = {\n\towner = {\n\t\tremove_country_flag = can_breed_rockworm_hives\n\t}\n}\nif = {\n\tlimit = {\n\t\tis_planet_class = pc_volcanic\n\t}\n\tadd_deposit = d_rockworm_hive_volcanic\n}\nelse = {\n\tadd_deposit = d_rockworm_hive\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_incubate_wind_creatures",
+   "file": "common/decisions/09_astral_planes_decisions.txt",
+   "name": "Incubate Wind Creatures",
+   "desc": "Introduce a species of beneficial wind creatures to this planet's atmosphere.",
+   "cost": {},
+   "resources": {
+    "category": "decisions"
+   },
+   "owned_planets_only": true,
+   "potential": "owner = {\n\tcheck_variable = {\n\t\twhich = num_authorized_wind_creatures\n\t\tvalue > 0\n\t}\n}\nNOT = {\n\thas_deposit = d_forceful_winds\n}",
+   "allow": null,
+   "effect": "hidden_effect = {\n\towner = {\n\t\tchange_variable = {\n\t\t\twhich = num_authorized_wind_creatures\n\t\t\tvalue = -1\n\t\t}\n\t}\n}\nadd_deposit = d_forceful_winds\nif = {\n\tlimit = {\n\t\thas_modifier = hazardous_weather\n\t}\n\tremove_modifier = hazardous_weather\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_tidal_lock_planet",
+   "file": "common/decisions/09_astral_planes_decisions.txt",
+   "name": "Intentional Tidal Locking",
+   "desc": "Manipulates local orbital bodies to halt the planet's rotation on its axis.",
+   "cost": {},
+   "resources": null,
+   "owned_planets_only": true,
+   "potential": "owner = {\n\thas_country_flag = tidal_lock_knowledge\n}\nOR = {\n\tis_moon = yes\n\thas_moon = yes\n}\nNOR = {\n\thas_modifier = intentionally_tidally_locked\n\thas_carrier_flag = tidally_locked_world\n\tis_artificial = yes\n\tis_planet_class = pc_city\n}",
+   "allow": null,
+   "effect": "custom_tooltip = decision_tidal_lock_planet_tt\nadd_modifier = {\n\tmodifier = intentionally_tidally_locked\n}\nset_carrier_flag = tidally_locked_world",
+   "dlc": []
+  },
+  {
+   "id": "decision_display_microplanet_husk",
+   "file": "common/decisions/09_astral_planes_decisions.txt",
+   "name": "Display Microplanet Husk",
+   "desc": "Display the shell of a carbonized microplanet to inspire order and obedience among the local populace.",
+   "cost": {
+    "astral_threads": 100,
+    "energy": 500
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "astral_threads": 100,
+      "energy": 500
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "owner = {\n\thas_country_flag = can_build_microplanet_memorial\n}",
+   "allow": null,
+   "effect": "hidden_effect = {\n\towner = {\n\t\tremove_country_flag = can_build_microplanet_memorial\n\t}\n}\nadd_deposit = d_microplanet_memorial",
+   "dlc": []
+  },
+  {
+   "id": "decision_uproot_weed",
+   "file": "common/decisions/10_plantoids_decisions.txt",
+   "name": "Uproot Weeds",
+   "desc": "Remove the Spreading Invasive Xenoflora.",
+   "cost": {
+    "energy": 500
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "energy": 500
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "has_seeded_modifier = yes",
+   "allow": null,
+   "effect": "switch = {\n\ttrigger = has_modifier\n\tseeded_planet_1_modifier = {\n\t\tremove_modifier = seeded_planet_1_modifier\n\t}\n\tseeded_planet_2_modifier = {\n\t\tremove_modifier = seeded_planet_2_modifier\n\t}\n\tseeded_planet_3_modifier = {\n\t\tremove_modifier = seeded_planet_3_modifier\n\t}\n}\nrandom_playable_country = {\n\tlimit = {\n\t\thas_country_flag = seed_on_planet@root\n\t\tNOT = {\n\t\t\tis_same_value = root.owner\n\t\t}\n\t}\n\tsave_event_target_as = seeds_owner\n}\nif = {\n\tlimit = {\n\t\texists = event_target:seeds_owner\n\t}\n\tevent_target:seeds_owner = {\n\t\tadd_opinion_modifier = {\n\t\t\tmodifier = opinion_cut_our_forests\n\t\t\twho = root.owner\n\t\t}\n\t}\n\troot.owner = {\n\t\tremove_opinion_modifier = {\n\t\t\tmodifier = opinion_nice_forests\n\t\t\twho = event_target:seeds_owner\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_bleak_planet",
+   "file": "common/decisions/11_planet_modifier_decisions.txt",
+   "name": "Soil Rehabilitation",
+   "desc": "With advancements in terraforming technology, it is now possible to rehabilitate the bleak soil of this planet.",
+   "cost": {
+    "energy": 750,
+    "food": 250
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "energy": 750,
+      "food": 250
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "exists = owner\nhas_modifier = bleak_planet\nowner = {\n\thas_technology = tech_terrestrial_sculpting\n\tis_nomadic = no\n}",
+   "allow": null,
+   "effect": "remove_modifier = bleak_planet",
+   "dlc": []
+  },
+  {
+   "id": "decision_build_dayside_farm",
+   "file": "common/decisions/11_planet_modifier_decisions.txt",
+   "name": "Day Farm Construction",
+   "desc": "The dayside of this tidally locked world is an ideal place for a Dayside Solar Farm.",
+   "cost": {
+    "energy": 1000
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "energy": 1000
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "exists = owner\nOR = {\n\thas_modifier = tidal_locked\n\thas_modifier = intentionally_tidally_locked\n}\nowner = {\n\thas_technology = tech_power_hub_1\n\tis_nomadic = no\n}\nNOT = {\n\thas_deposit = d_dayside_farm\n}",
+   "allow": null,
+   "effect": "add_deposit = d_dayside_farm",
+   "dlc": []
+  },
+  {
+   "id": "decision_hazardous_weather",
+   "file": "common/decisions/11_planet_modifier_decisions.txt",
+   "name": "Planetary Weather Control Systems",
+   "desc": "With advancements in terraforming technology, it is now possible to remove the weather anomalies from this world.",
+   "cost": {
+    "energy": 1000
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "energy": 1000
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "exists = owner\nOR = {\n\thas_modifier = hazardous_weather\n\thas_modifier = wild_storms\n}\nowner = {\n\thas_technology = tech_terrestrial_sculpting\n\tis_nomadic = no\n}",
+   "allow": null,
+   "effect": "IF = {\n\tlimit = {\n\t\thas_modifier = hazardous_weather\n\t}\n\tremove_modifier = hazardous_weather\n}\nIF = {\n\tlimit = {\n\t\thas_modifier = wild_storms\n\t}\n\tremove_modifier = wild_storms\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_dangerous_wildlife",
+   "file": "common/decisions/11_planet_modifier_decisions.txt",
+   "name": "Hostile Fauna Removal",
+   "desc": "With advancements in terraforming technology, it is now possible to remove hostile species from a planet without disrupting the biosphere.",
+   "cost": {
+    "energy": 1000
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "energy": 1000
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "exists = owner\nNOT = {\n\towner = {\n\t\thas_valid_civic = civic_environmentalist\n\t}\n}\nhas_modifier = dangerous_wildlife\nowner = {\n\thas_technology = tech_terrestrial_sculpting\n\tis_nomadic = no\n}",
+   "allow": null,
+   "effect": "remove_modifier = dangerous_wildlife",
+   "dlc": []
+  },
+  {
+   "id": "decision_stripmine_planet",
+   "file": "common/decisions/11_planet_modifier_decisions.txt",
+   "name": "Strip Mine Planet",
+   "desc": "The rare and valuable resources on this planet are too beneficial to ignore. By stripping most of the biosphere, we can enable our miners to extract significantly more of these resources.",
+   "cost": {
+    "energy": 5000
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "energy": 5000
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "exists = owner\nowner = {\n\tNOR = {\n\t\thas_valid_civic = civic_environmentalist\n\t\tis_wilderness_empire = yes\n\t}\n\thas_technology = tech_mineral_purification_2\n}\nNOR = {\n\thas_deposit = d_planet_stripmine\n\tis_planet_class = pc_volcanic\n}\nis_artificial = no",
+   "allow": "num_districts = {\n\ttype = district_mining\n\tvalue > 5\n}\ncustom_tooltip = {\n\tfail_text = tenet_environmentalism_active_fail_tt\n\towner = {\n\t\tNOT = {\n\t\t\thas_active_tenet = tenet_environmentalism\n\t\t}\n\t}\n}",
+   "effect": "custom_tooltip = decision_stripmine_planet_tooltip\nadd_deposit = d_planet_stripmine\nhidden_effect = {\n\tevery_deposit = {\n\t\tlimit = {\n\t\t\thas_deposit_category = deposit_cat_energy\n\t\t}\n\t\tremove_deposit = yes\n\t}\n\tevery_deposit = {\n\t\tlimit = {\n\t\t\thas_deposit_category = deposit_cat_food\n\t\t}\n\t\tremove_deposit = yes\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_rebuild_genesis_preserve",
+   "file": "common/decisions/12_machine_age_decisions.txt",
+   "name": "Build Genesis Preserve",
+   "desc": "This planet does not yet have a Genesis Preserve. Building one is paramount to our goals.",
+   "cost": {
+    "minerals": 1000,
+    "unity": 250
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "minerals": 1000,
+      "unity": 250
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "exists = owner\nowner = {\n\tis_guided_sapience_empire = yes\n}\nNOR = {\n\thas_deposit = d_genesis_preserve\n\thas_deposit = d_genesis_monument\n}\nNOT = {\n\thas_designation = col_nanotech_world\n}",
+   "allow": "free_district_slots > 1",
+   "effect": "if = {\n\tlimit = {\n\t\tany_owned_species = {\n\t\t\thas_genesis_preserve_trait = yes\n\t\t}\n\t}\n\tcustom_tooltip = d_genesis_preserve_old_species_tooltip\n\thidden_effect = {\n\t\tadd_deposit = d_genesis_preserve\n\t}\n}\nelse_if = {\n\tcustom_tooltip = d_genesis_preserve_new_speices_tooltip\n\thidden_effect = {\n\t\tadd_deposit = d_genesis_preserve\n\t\towner = {\n\t\t\tchange_variable = {\n\t\t\t\twhich = presapients_guided\n\t\t\t\tvalue = 1\n\t\t\t}\n\t\t}\n\t\tspawn_presapient_species_randomizer_homeworld_effect = yes\n\t\tset_planet_flag = pre_sapient_planet\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_server_shut_down",
+   "file": "common/decisions/12_machine_age_decisions.txt",
+   "name": "Server Shut Down",
+   "desc": "This colony has outlived its usefulness, initiate complete shut down.",
+   "cost": {
+    "unity": 200
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "unity": 200
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "exists = owner\nowner = {\n\thas_tradition = tr_virtuality_finish\n}",
+   "allow": "is_capital = no",
+   "effect": "destroy_colony = yes",
+   "dlc": []
+  },
+  {
+   "id": "decision_nanotech_swarm_consume_world",
+   "file": "common/decisions/12_machine_age_decisions.txt",
+   "name": "Subsume World",
+   "desc": "Our planets will transform, feeding the flood and our essence.",
+   "cost": {},
+   "resources": {
+    "category": "decisions"
+   },
+   "owned_planets_only": true,
+   "potential": "exists = owner\nowner = {\n\thas_tradition = tr_nanotech_3\n}\ncan_have_habitable_deposits = yes\nis_capital = no\nNOT = {\n\thas_planet_flag = being_devoured\n}\nNOT = {\n\thas_designation = col_nanotech_world\n}",
+   "allow": null,
+   "effect": "custom_tooltip = decision_nanotech_swarm_consume_world_effect_desc\nset_timed_planet_flag = {\n\tdays = 360\n\tflag = recently_eaten_planet\n}\nhidden_effect = {\n\tset_carrier_flag = colony_event\n\tset_planet_flag = being_devoured\n\tadd_modifier = {\n\t\tmodifier = being_devoured_modifier_nanotech\n\t\tdays = -1\n\t}\n\texport_trigger_value_to_variable = {\n\t\ttrigger = planet_size\n\t\tvariable = num_districts_terravore\n\t}\n\texport_trigger_value_to_variable = {\n\t\ttrigger = count_deposits\n\t\tparameters = {\n\t\t\ttype = d_nanotech_devastation\n\t\t}\n\t\tvariable = num_lithoid_blockers\n\t}\n\tif = {\n\t\tlimit = {\n\t\t\tis_variable_set = num_lithoid_blockers\n\t\t}\n\t\tsubtract_variable = {\n\t\t\twhich = num_districts_terravore\n\t\t\tvalue = num_lithoid_blockers\n\t\t}\n\t}\n}\nowner = {\n\tstart_situation = {\n\t\ttype = situation_nanotech_consume_planet\n\t\ttarget = root\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_hunker_down",
+   "file": "common/decisions/13_cosmic_storms_decisions.txt",
+   "name": "Hunker Down",
+   "desc": "Fearing the worst, the inhabitants of this planet will take any and all precautions against the effects of cosmic storms.",
+   "cost": {
+    "unity": 250
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "unity": 250
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "has_storm_resistant_production_building = yes\nNOT = {\n\thas_modifier = storm_hunkered_down_modifier\n}",
+   "allow": "has_storm_resistant_production_building = yes\nNOT = {\n\thas_modifier = storm_hunkered_down_modifier\n}",
+   "effect": "custom_tooltip = storm_hunkered_down_modifier_tt\nhidden_effect = {\n\tadd_modifier = {\n\t\tmodifier = storm_hunkered_down_modifier\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_stop_hunker_down",
+   "file": "common/decisions/13_cosmic_storms_decisions.txt",
+   "name": "End Hunker Down",
+   "desc": "Once the danger of the cosmic storm has passed, we can relax our precautions. But will things ever truly return to 'normal'?",
+   "cost": {},
+   "resources": null,
+   "owned_planets_only": true,
+   "potential": "has_storm_resistant_production_building = yes\nhas_modifier = storm_hunkered_down_modifier",
+   "allow": "has_storm_resistant_production_building = yes\nhas_modifier = storm_hunkered_down_modifier",
+   "effect": "custom_tooltip = storm_hunkered_down_modifier_disabled_tt\nhidden_effect = {\n\tremove_modifier = storm_hunkered_down_modifier\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_cultivated_worldscaping",
+   "file": "common/decisions/13_cosmic_storms_decisions.txt",
+   "name": "Cultivated Worldscaping",
+   "desc": "Let us sculpt this world into a celebration of perfect symmetry. To observe the pure geometry of the landscape will bring serenity.",
+   "cost": {
+    "energy": 2000,
+    "influence": 100
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "energy": 2000,
+      "influence": 100
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "exists = owner\nowner = {\n\tis_environmental_architects_empire = yes\n}\nhabitable_planet_not_urban = yes\nNOR = {\n\thas_modifier = cultivated_worldscaping_modifier\n\thas_modifier = mastery_of_nature\n}",
+   "allow": "hidden_trigger = {\n\tcheck_variable_arithmetic = {\n\t\twhich = value:natural_blocker_count\n\t\tvalue = 0\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"decision_cultivated_worldscaping_natural_blockers_fail_tt\"\n\tcheck_variable_arithmetic = {\n\t\twhich = value:natural_blocker_count\n\t\tvalue = 0\n\t}\n}",
+   "effect": "add_modifier = {\n\tmodifier = cultivated_worldscaping_modifier\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_evopred_no_hive_world",
+   "file": "common/decisions/14_biogenesis_decisions.txt",
+   "name": "Prevent Hive World Growth",
+   "desc": "Some worlds need not become a part of our collective.",
+   "cost": {},
+   "resources": {
+    "category": "decisions"
+   },
+   "owned_planets_only": true,
+   "potential": "exists = owner\nowner = {\n\thas_origin = origin_evolutionary_predators\n\tis_mutation_authority = yes\n\tis_hive_empire = yes\n\tis_nomadic = no\n}\nNOR = {\n\tis_planet_class = pc_hive\n\thas_carrier_flag = no_evopred_hive_world\n}",
+   "allow": null,
+   "effect": "custom_tooltip = evopred_no_hive_world_tt\nhidden_effect = {\n\tset_carrier_flag = no_evopred_hive_world\n\tif = {\n\t\tlimit = {\n\t\t\tis_terraforming = yes\n\t\t}\n\t\tstop_terraform_process = this\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_evopred_hive_world",
+   "file": "common/decisions/14_biogenesis_decisions.txt",
+   "name": "Allow Hive World Growth",
+   "desc": "This planet is deemed worthy to become part of us.",
+   "cost": {},
+   "resources": {
+    "category": "decisions"
+   },
+   "owned_planets_only": true,
+   "potential": "exists = owner\nowner = {\n\thas_origin = origin_evolutionary_predators\n\tis_mutation_authority = yes\n\tis_hive_empire = yes\n}\nNOT = {\n\tis_planet_class = pc_hive\n}\nhas_carrier_flag = no_evopred_hive_world",
+   "allow": null,
+   "effect": "custom_tooltip = evopred_hive_world_tt\nhidden_effect = {\n\tremove_carrier_flag = no_evopred_hive_world\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_prismatic_ice_exhibit",
+   "file": "common/decisions/14_extreme_frontiers_decisions.txt",
+   "name": "Prismatic Ice Exhibit",
+   "desc": "Extracted sheets of crystal clear ice that produce a mesmerizing kaleidoscopic effect that can be placed on display for a limited time.",
+   "cost": {},
+   "resources": null,
+   "owned_planets_only": true,
+   "potential": "owner = {\n\thas_country_flag = can_exhibit_prismatic_ice\n}",
+   "allow": "NOT = {\n\thas_modifier = exhibiting_prismatic_ice\n}\ncustom_tooltip = {\n\tfail_text = prismatic_ice_max_3_times_fail\n\towner = {\n\t\tcheck_variable = {\n\t\t\twhich = prismatic_ice_exhibit_happened\n\t\t\tvalue < 3\n\t\t}\n\t}\n}",
+   "effect": "custom_tooltip = prismatic_ice_max_3_times_pass\nadd_modifier = {\n\tmodifier = exhibiting_prismatic_ice\n\tyears = 10\n}\nhidden_effect = {\n\towner = {\n\t\tchange_variable = {\n\t\t\twhich = prismatic_ice_exhibit_happened\n\t\t\tvalue = 1\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_toxify_world",
+   "file": "common/decisions/14_extreme_frontiers_decisions.txt",
+   "name": "Toxify World",
+   "desc": "Promote the growth of specific resources by exposing the planet's biosphere to molecular radiation decay, reducing it to a toxic wasteland in the process.",
+   "cost": {},
+   "resources": null,
+   "owned_planets_only": false,
+   "potential": "exists = from\nexists = space_owner\nspace_owner = {\n\tis_same_value = from\n\thas_technology = tech_georadiation_terraforming\n}\nis_starting_planet_type = yes",
+   "allow": "custom_tooltip = {\n\tfail_text = not_toxifying_world_fail\n\tNOT = {\n\t\thas_planet_flag = toxifying_planet\n\t}\n}",
+   "effect": "custom_tooltip = decision_toxify_world_tt\nhidden_effect = {\n\tset_planet_flag = toxifying_planet\n\tset_timed_planet_flag = {\n\t\tdays = 180\n\t\tflag = recently_toxified_planet\n\t}\n\tspace_owner = {\n\t\tstart_situation = {\n\t\t\ttype = situation_toxify_world\n\t\t\ttarget = root\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_blazing_scourge",
+   "file": "common/decisions/14_infernal_decisions.txt",
+   "name": "Blazing Scourge",
+   "desc": "It is time for us to truly embrace the flames and test our mettle. Set the whole planet on fire!",
+   "cost": {
+    "minerals": 300
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "minerals": 300
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "exists = owner\nowner = {\n\thas_valid_civic = civic_pyrolatry\n}\nis_artificial = no\nNOR = {\n\tis_planet_class = pc_city\n\tis_planet_class = pc_machine\n\tis_planet_class = pc_hive\n\tis_ideal = yes\n}",
+   "allow": "custom_tooltip = {\n\tfail_text = \"decision_blazing_scourge_limit\"\n\tcheck_variable = {\n\t\twhich = pyrolatry_var\n\t\tvalue < 5\n\t}\n}",
+   "effect": "custom_tooltip = decision_blazing_scourge_effect\nhidden_effect = {\n\tif = {\n\t\tlimit = {\n\t\t\tNOT = {\n\t\t\t\tis_variable_set = pyrolatry_var\n\t\t\t}\n\t\t}\n\t\tset_variable = {\n\t\t\twhich = pyrolatry_var\n\t\t\tvalue = 0\n\t\t}\n\t}\n\tchange_variable = {\n\t\twhich = pyrolatry_var\n\t\tvalue = 1\n\t}\n\tlocked_random_list = {\n\t\t10 = {\n\t\t\tmodifier = {\n\t\t\t\tfactor = 0\n\t\t\t\thas_deposit = d_large_volcano\n\t\t\t}\n\t\t\tadd_blocker = {\n\t\t\t\ttype = d_large_volcano\n\t\t\t}\n\t\t}\n\t\t10 = {\n\t\t\tmodifier = {\n\t\t\t\tfactor = 0\n\t\t\t\thas_deposit = d_ash_storms\n\t\t\t}\n\t\t\tadd_blocker = {\n\t\t\t\ttype = d_ash_storms\n\t\t\t}\n\t\t}\n\t\t10 = {\n\t\t\tmodifier = {\n\t\t\t\tfactor = 0\n\t\t\t\thas_deposit = d_charged_atmosphere\n\t\t\t}\n\t\t\tadd_blocker = {\n\t\t\t\ttype = d_charged_atmosphere\n\t\t\t}\n\t\t}\n\t\t10 = {\n\t\t\tmodifier = {\n\t\t\t\tfactor = 0\n\t\t\t\thas_deposit = d_lava_flooding\n\t\t\t}\n\t\t\tadd_blocker = {\n\t\t\t\ttype = d_lava_flooding\n\t\t\t}\n\t\t}\n\t\t10 = {\n\t\t\tmodifier = {\n\t\t\t\tfactor = 0\n\t\t\t\thas_deposit = d_toxic_atmosphere\n\t\t\t}\n\t\t\tadd_blocker = {\n\t\t\t\ttype = d_toxic_atmosphere\n\t\t\t}\n\t\t}\n\t}\n\tcarrier_event = {\n\t\tid = infernals.3220\n\t}\n\tif = {\n\t\tlimit = {\n\t\t\tis_planet_class = pc_nuked\n\t\t\tcheck_variable = {\n\t\t\t\twhich = pyrolatry_var\n\t\t\t\tvalue = 5\n\t\t\t}\n\t\t}\n\t\towner = {\n\t\t\tset_country_flag = INF_A_blazing_tomb_world\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_gh_life_seeding",
+   "file": "common/decisions/14_infernal_decisions.txt",
+   "name": "Life Seeding",
+   "desc": "Our success in reshaping the galaxy has led to the rapid demise of species on most planets. Now, it is our privilege to recreate life in our image.",
+   "cost": {
+    "entropy_crystals": 2500
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "entropy_crystals": 2500
+     }
+    ]
+   },
+   "owned_planets_only": false,
+   "potential": "exists = from\nfrom = {\n\thas_ascension_perk = ap_galactic_hyperthermia\n\tcheck_variable = {\n\t\twhich = gh_life_seeder_var\n\t\tvalue > 0\n\t}\n}\nexists = space_owner\nspace_owner = {\n\tis_same_value = from\n}\nis_colonizable = yes\nis_artificial = no",
+   "allow": "custom_tooltip = {\n\tfail_text = \"decision_gh_life_seeding_limit\"\n\tNOT = {\n\t\thas_carrier_flag = decision_gh_life_seeding_ongoing\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"decision_gh_life_seeding_colony\"\n\tsolar_system = {\n\t\tNOT = {\n\t\t\tany_system_planet = {\n\t\t\t\texists = owner\n\t\t\t}\n\t\t}\n\t}\n}",
+   "effect": "custom_tooltip = decision_gh_life_seeding_effect\nhidden_effect = {\n\tfrom = {\n\t\tchange_variable = {\n\t\t\twhich = gh_life_seeder_var\n\t\t\tvalue = -1\n\t\t}\n\t}\n\tset_carrier_flag = gh_life_seeding_ongoing\n\tcreate_infernal_primitives = yes\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_starfire_cannon",
+   "file": "common/decisions/14_infernal_decisions.txt",
+   "name": "Construct Starfire Cannon",
+   "desc": "Mimicking the intense radiation of a rapidly aging red giant star, this orbital cannon projects a beam of hyperthermal ionization that not only damages its targets but also fries ship components to render them inoperable.",
+   "cost": {
+    "alloys": 1000
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "alloys": 1000
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "exists = from\nfrom = {\n\thas_technology = tech_starfire_cannon\n\tis_country_type = default\n}\nexists = space_owner\nspace_owner = {\n\tis_same_value = from\n}",
+   "allow": "from = {\n\thas_technology = tech_cruisers\n}\ncustom_tooltip = {\n\tfail_text = \"decision_starfire_cannon_limit\"\n\tsolar_system = {\n\t\tcount_ship_in_system = {\n\t\t\tlimit = {\n\t\t\t\tis_ship_size = starfire_cannon\n\t\t\t}\n\t\t\tcount < 3\n\t\t}\n\t}\n}",
+   "effect": "custom_tooltip = decision_starfire_cannon_effects\nhidden_effect = {\n\tcreate_fleet = {\n\t\tsettings = {\n\t\t\tspawn_debris = no\n\t\t}\n\t\teffect = {\n\t\t\tset_owner = from\n\t\t\tset_location = {\n\t\t\t\ttarget = root\n\t\t\t\tdistance = 7\n\t\t\t\tangle = random\n\t\t\t}\n\t\t\tcreate_ship = {\n\t\t\t\tdesign = \"NAME_Starfire_Cannon\"\n\t\t\t}\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_living_metal_distribution",
+   "file": "common/decisions/14_infernal_decisions.txt",
+   "name": "Distribute Living Metal",
+   "desc": "Infused into the arteries of our infrastructure, £sr_living_metal£ §YLiving Metal§! breathes a restless efficiency into the machinery of daily life. From self-mending structures to transit systems that adapt in real-time, its integration blurs the line between tool and organism.",
+   "cost": {
+    "sr_living_metal": 250
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "sr_living_metal": 250
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "exists = owner\nowner = {\n\tis_galvanic_empire = yes\n}",
+   "allow": "NOT = {\n\thas_modifier = living_metal_distribution_effect\n}",
+   "effect": "add_modifier = {\n\tmodifier = living_metal_distribution_effect\n\tyears = 5\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_add_aura_blocker",
+   "file": "common/decisions/14_shroud_decisions.txt",
+   "name": "Add §IShrouded Vegetation§! blockers",
+   "desc": "Gardens of the Composer of Strands, these dense forests are packed with zro-infused vegetation.",
+   "cost": {
+    "food": 1000
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "food": 1000
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "has_shroud_dlc = yes\nexists = owner\nowner = {\n\thas_country_flag = fertility_accord\n}\nif = {\n\tlimit = {\n\t\towner = {\n\t\t\tNOR = {\n\t\t\t\thas_covenant_with_the_composer_of_strands = yes\n\t\t\t\thas_country_flag = forging_our_own_path\n\t\t\t}\n\t\t}\n\t}\n\tfree_district_slots > 1\n}\ncount_deposits = {\n\ttype = d_aura_blocker\n\tcount <= value:max_shroud_vegetation\n}",
+   "allow": null,
+   "effect": "custom_tooltip = decision_add_aura_blocker_tt\nhidden_effect = {\n\twhile = {\n\t\tcount = 2\n\t\tadd_blocker = {\n\t\t\ttype = d_aura_blocker\n\t\t}\n\t}\n}",
+   "dlc": [
+    "Shadows of the Shroud"
+   ]
+  },
+  {
+   "id": "decision_thought_police",
+   "file": "common/decisions/14_shroud_decisions.txt",
+   "name": "Thought Police",
+   "desc": "Thought Police detect criminal intent before it manifests in actual behavior. Using scientific techniques to monitor a population's cognitive activity, they provide insights on mental states without employing the dangerous energies of the §HShroud§!.",
+   "cost": {},
+   "resources": {
+    "category": "decisions"
+   },
+   "owned_planets_only": true,
+   "potential": "owner = {\n\thas_country_flag = thought_police_recruited\n\tcheck_variable = {\n\t\twhich = thought_police_purchased\n\t\tvalue > 0\n\t}\n\tcheck_variable = {\n\t\twhich = thought_police_established\n\t\tvalue < thought_police_purchased\n\t}\n}\nNOT = {\n\thas_modifier = thought_police_established\n}",
+   "allow": null,
+   "effect": "add_modifier = {\n\tmodifier = thought_police_established\n\tdays = 3600\n}\nhidden_effect = {\n\towner = {\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\tcheck_variable = {\n\t\t\t\t\twhich = thought_police_established\n\t\t\t\t\tvalue < 1\n\t\t\t\t}\n\t\t\t}\n\t\t\tset_variable = {\n\t\t\t\twhich = thought_police_established\n\t\t\t\tvalue = 1\n\t\t\t}\n\t\t}\n\t\telse = {\n\t\t\tchange_variable = {\n\t\t\t\twhich = thought_police_established\n\t\t\t\tvalue = 1\n\t\t\t}\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_dreamscaping",
+   "file": "common/decisions/14_shroud_decisions.txt",
+   "name": "Dreamscaping",
+   "desc": "Terraforms a §YShrouded World§! into a §YGaia World§!",
+   "cost": {},
+   "resources": {
+    "category": "decisions"
+   },
+   "owned_planets_only": false,
+   "potential": "is_planet_class = pc_shrouded\nfrom = {\n\tcheck_variable = {\n\t\twhich = available_dreamscaping_decisions\n\t\tvalue > 0\n\t}\n}",
+   "allow": null,
+   "effect": "change_pc = pc_gaia\nhidden_effect = {\n\tclear_blockers = yes\n\treroll_planet = yes\n\tfrom = {\n\t\tchange_variable = {\n\t\t\twhich = available_dreamscaping_decisions\n\t\t\tvalue = -1\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_divine_deposits",
+   "file": "common/decisions/14_shroud_decisions.txt",
+   "name": "Divine for Deposits",
+   "desc": "Guided by the Instrument of Desire's cryptic pull, this planet's governor unveils resource deposits long thought lost.",
+   "cost": {
+    "sr_zro": 150
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "sr_zro": 150
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "exists = leader\nleader = {\n\thas_trait = leader_trait_disciple_of_the_instrument\n}\nNOT = {\n\thas_carrier_flag = has_divine_deposits\n}",
+   "allow": null,
+   "effect": "custom_tooltip = decision_divine_deposits_tt\nhidden_effect = {\n\trandom_list = {\n\t\t1 = {\n\t\t\tadd_deposit_with_message = {\n\t\t\t\tDEPOSIT = d_dust_caverns\n\t\t\t}\n\t\t}\n\t\t1 = {\n\t\t\tadd_deposit_with_message = {\n\t\t\t\tDEPOSIT = d_dust_desert\n\t\t\t}\n\t\t}\n\t\t1 = {\n\t\t\tadd_deposit_with_message = {\n\t\t\t\tDEPOSIT = d_bubbling_swamp\n\t\t\t}\n\t\t}\n\t\t1 = {\n\t\t\tadd_deposit_with_message = {\n\t\t\t\tDEPOSIT = d_fuming_bog\n\t\t\t}\n\t\t}\n\t\t1 = {\n\t\t\tadd_deposit_with_message = {\n\t\t\t\tDEPOSIT = d_crystalline_caverns\n\t\t\t}\n\t\t}\n\t\t1 = {\n\t\t\tadd_deposit_with_message = {\n\t\t\t\tDEPOSIT = d_crystal_forest\n\t\t\t}\n\t\t}\n\t\t1 = {\n\t\t\tadd_deposit_with_message = {\n\t\t\t\tDEPOSIT = d_crystal_reef\n\t\t\t}\n\t\t}\n\t\t1 = {\n\t\t\tadd_deposit_with_message = {\n\t\t\t\tDEPOSIT = d_mineral_fields\n\t\t\t}\n\t\t}\n\t\t1 = {\n\t\t\tadd_deposit_with_message = {\n\t\t\t\tDEPOSIT = d_mineral_striations\n\t\t\t}\n\t\t}\n\t\t1 = {\n\t\t\tadd_deposit_with_message = {\n\t\t\t\tDEPOSIT = d_veiny_cliffs\n\t\t\t}\n\t\t}\n\t\t1 = {\n\t\t\tadd_deposit_with_message = {\n\t\t\t\tDEPOSIT = d_prosperous_mesa\n\t\t\t}\n\t\t}\n\t\t1 = {\n\t\t\tadd_deposit_with_message = {\n\t\t\t\tDEPOSIT = d_ore_rich_caverns\n\t\t\t}\n\t\t}\n\t\t1 = {\n\t\t\tadd_deposit_with_message = {\n\t\t\t\tDEPOSIT = d_rich_mountain\n\t\t\t}\n\t\t}\n\t\t1 = {\n\t\t\tadd_deposit_with_message = {\n\t\t\t\tDEPOSIT = d_submerged_ore_veins\n\t\t\t}\n\t\t}\n\t}\n}\nset_carrier_flag = has_divine_deposits",
+   "dlc": []
+  },
+  {
+   "id": "decision_banish",
+   "file": "common/decisions/14_shroud_decisions.txt",
+   "name": "Banish",
+   "desc": "By letting the Shroud consume this place, balance is restored to the Core of the Reckoning.",
+   "cost": {},
+   "resources": {
+    "category": "decisions"
+   },
+   "owned_planets_only": false,
+   "potential": "is_capital = no\nhabitable_planet = yes\nfrom = {\n\tcheck_variable = {\n\t\twhich = available_banish_decisions\n\t\tvalue > 0\n\t}\n}",
+   "allow": null,
+   "effect": "custom_tooltip = decision_banish_effects_tt\nfrom = {\n\tadd_modifier = {\n\t\tmodifier = shroud_surge\n\t\tyears = 10\n\t}\n}\nhidden_effect = {\n\tchange_pc = pc_shrouded\n\tclear_planet_modifiers = yes\n\tclear_deposits = yes\n\tfrom = {\n\t\tchange_variable = {\n\t\t\twhich = available_banish_decisions\n\t\t\tvalue = -1\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_wilderness_expand",
+   "file": "common/decisions/14_wilderness_decisions.txt",
+   "name": "Expand Planet Size",
+   "desc": "Reabsorb the purified biomass we have gathered in order to grow our world.",
+   "cost": {
+    "biomass": 2,
+    "influence": 50
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "biomass": 2,
+      "mult": "value:wilderness_planet_size_mod"
+     },
+     {
+      "influence": 50
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "exists = owner\nowner = {\n\tis_wilderness_empire = yes\n}\nOR = {\n\tplanet_size < 25\n\tAND = {\n\t\towner = {\n\t\t\thas_tradition = tr_purity_stage_3_swap\n\t\t}\n\t\tplanet_size < 30\n\t}\n}",
+   "allow": null,
+   "effect": "change_planet_size = 1",
+   "dlc": []
+  },
+  {
+   "id": "decision_unaligned_shields",
+   "file": "common/decisions/15_nomads_dlc_decisions.txt",
+   "name": "Realign Shields",
+   "desc": "Temporarily disabling the shield grid will allow our engineering [Owner.GetCrew] to recalibrate the projector array.",
+   "cost": {},
+   "resources": {
+    "category": "decisions"
+   },
+   "owned_planets_only": true,
+   "potential": "has_modifier = checklist_unaligned_shields",
+   "allow": "custom_tooltip = {\n\ttext = decision_unaligned_shields_requirements_tt\n\tsolar_system? = {\n\t\tOR = {\n\t\t\tis_star_class = sc_pulsar\n\t\t\tis_star_class = sc_binary_1\n\t\t\tis_star_class = sc_crisis_binary_1\n\t\t}\n\t}\n}",
+   "effect": "custom_tooltip = decision_unaligned_shields_tt\nhidden_effect = {\n\towner? = {\n\t\tadd_mission_counter = {\n\t\t\tmission = NOMAD_CHECKLIST_SHIELD_REALIGNMENT\n\t\t\tcounter = SHIELD_REALIGNMENT\n\t\t\tamount = 1\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_flush_coolant",
+   "file": "common/decisions/15_nomads_dlc_decisions.txt",
+   "name": "Flush Coolant",
+   "desc": "§LDisposing of the corrosive coolant and flushing the system with a mixture of exotic gases will allow our engineering [From.GetCrew] to repair the resulting damage.§!",
+   "cost": {
+    "exotic_gases": 150
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "exotic_gases": 150
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "has_modifier = checklist_corrosive_coolant",
+   "allow": "custom_tooltip = {\n\ttext = decision_flush_coolant_requirements_tt\n\tsolar_system? = {\n\t\tis_star_class = sc_black_hole\n\t}\n}",
+   "effect": "custom_tooltip = decision_flush_coolant_tt\nhidden_effect = {\n\towner? = {\n\t\tadd_mission_counter = {\n\t\t\tmission = NOMAD_CHECKLIST_FLUSH_COOLANT\n\t\t\tcounter = COOLANT_FLUSHED\n\t\t\tamount = 1\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_deep_sleep",
+   "file": "common/decisions/15_nomads_dlc_decisions.txt",
+   "name": "Prepare the Deep Sleep",
+   "desc": "By granting our less engaged members glorious deep sleep, we encourage frugality and productivity in those left warm and awake.",
+   "cost": {
+    "influence": 100
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "influence": 100
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "owner = {\n\tis_deep_sleep_country = yes\n}\nNOT = {\n\thas_modifier = planet_deep_sleep\n}",
+   "allow": "has_deposit = d_deep_sleep_cryo_pods_renewed\ncustom_tooltip = {\n\ttext = decision_deep_sleep_tt\n\tOR = {\n\t\tnum_assigned_jobs = {\n\t\t\tjob = civilian\n\t\t\tvalue >= 1000\n\t\t}\n\t\tnum_assigned_jobs = {\n\t\t\tjob = maintenance_drone\n\t\t\tvalue >= 1000\n\t\t}\n\t}\n}",
+   "effect": "custom_tooltip = decision_deep_sleep_effect_tt\nadd_modifier = {\n\tmodifier = \"planet_deep_sleep\"\n\tdays = 1800\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_nomad_embarkation",
+   "file": "common/decisions/15_nomads_dlc_decisions.txt",
+   "name": "Embark",
+   "desc": "The stars call.",
+   "cost": {
+    "influence": 500
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "influence": 500
+     },
+     {
+      "trigger": "owner = {\n\tcountry_uses_bio_ships = no\n}",
+      "alloys": 10000
+     },
+     {
+      "trigger": "owner = {\n\tcountry_uses_bio_ships = yes\n}",
+      "alloys": 10000,
+      "mult": 0.5
+     },
+     {
+      "trigger": "owner = {\n\tcountry_uses_bio_ships = yes\n}",
+      "food": 10000,
+      "mult": 1.75
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "owner? = {\n\tcan_embark_trigger = yes\n}",
+   "allow": "owner? = {\n\tcustom_tooltip = {\n\t\tfail_text = \"requires_independence\"\n\t\tis_subject = no\n\t}\n\tcustom_tooltip = {\n\t\tfail_text = already_embarking\n\t\tNOT = {\n\t\t\thas_country_flag = already_embarking\n\t\t}\n\t}\n\tcustom_tooltip = {\n\t\tfail_text = EMBARKING_IMPOSSIBLE_COLONIZATION\n\t\tNOT = {\n\t\t\tany_owned_planet = {\n\t\t\t\tis_under_colonization = yes\n\t\t\t}\n\t\t}\n\t}\n}",
+   "effect": "custom_tooltip = nomad_embarkation_effect_short\nhidden_effect = {\n\towner = {\n\t\tremove_country_flag = already_embarking\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\thas_ascension_perk = ap_eternal_vigilance\n\t\t\t}\n\t\t\tremove_ascension_perk = ap_eternal_vigilance\n\t\t\tadd_ascension_perk = ap_eternal_vigilance_nomads\n\t\t}\n\t\tsave_event_target_as = player_country\n\t\tcountry_event = {\n\t\t\tid = nomads.4710\n\t\t}\n\t}\n}",
+   "dlc": [
+    "Nomads"
+   ]
+  },
+  {
+   "id": "decision_meditation",
+   "file": "common/decisions/16_forceofwill_decisions.txt",
+   "name": "Meditation",
+   "desc": "It is time to devote all of our energies to the cultivation of our collective spirit. Superfluous matters must wait for now.",
+   "cost": {},
+   "resources": null,
+   "owned_planets_only": true,
+   "potential": "owner? = {\n\tis_path_of_the_self_empire = yes\n}\nNOT = {\n\thas_carrier_flag = decision_meditation_active\n}",
+   "allow": null,
+   "effect": "set_carrier_flag = decision_meditation_active\nif = {\n\tlimit = {\n\t\towner = {\n\t\t\thas_country_flag = spirit_cultivation_body\n\t\t}\n\t}\n\tadd_modifier = {\n\t\tmodifier = planet_meditation_body\n\t}\n}\nelse_if = {\n\tlimit = {\n\t\towner = {\n\t\t\thas_country_flag = spirit_cultivation_mind\n\t\t}\n\t}\n\tadd_modifier = {\n\t\tmodifier = planet_meditation_mind\n\t}\n}\nelse = {\n\tadd_modifier = {\n\t\tmodifier = planet_meditation\n\t}\n\tcustom_tooltip = decision_meditation_situation_effect\n}\nhidden_effect = {\n\texport_trigger_value_to_variable = {\n\t\ttrigger = count_owned_pop_amount\n\t\tvariable = local_pops\n\t}\n\tif = {\n\t\tlimit = {\n\t\t\tcheck_variable = {\n\t\t\t\twhich = local_pops\n\t\t\t\tvalue > 0\n\t\t\t}\n\t\t}\n\t\towner = {\n\t\t\tchange_variable = {\n\t\t\t\twhich = spirit_cultivation_planet_decision_pops\n\t\t\t\tvalue = local_pops\n\t\t\t}\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_cancel_meditation",
+   "file": "common/decisions/16_forceofwill_decisions.txt",
+   "name": "Stop Meditation",
+   "desc": "The inhabitants of [This.GetName] need no longer devote all of their energies to concerted meditation.",
+   "cost": {},
+   "resources": null,
+   "owned_planets_only": true,
+   "potential": "owner? = {\n\tis_path_of_the_self_empire = yes\n}\nhas_carrier_flag = decision_meditation_active",
+   "allow": null,
+   "effect": "clear_planet_meditation_decision = yes\nhidden_effect = {\n\texport_trigger_value_to_variable = {\n\t\ttrigger = count_owned_pop_amount\n\t\tvariable = local_pops\n\t}\n\tmultiply_variable = {\n\t\twhich = local_pops\n\t\tvalue = -1\n\t}\n\tif = {\n\t\tlimit = {\n\t\t\tcheck_variable = {\n\t\t\t\twhich = local_pops\n\t\t\t\tvalue < 0\n\t\t\t}\n\t\t}\n\t\towner = {\n\t\t\tchange_variable = {\n\t\t\t\twhich = spirit_cultivation_planet_decision_pops\n\t\t\t\tvalue = local_pops\n\t\t\t}\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_ideology_authority",
+   "file": "common/decisions/16_forceofwill_decisions.txt",
+   "name": "Authority of Ideology",
+   "desc": "The principles of our state ideology must not merely guide us - they must be enforced by law. By assigning loyal ideologues to political positions, we can ensure the rigorous attention of our legal system.",
+   "cost": {
+    "unity": 200
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "unity": 200
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "owner? = {\n\thas_active_tenet = tenet_administrative_enforcement\n}\nNOT = {\n\thas_carrier_flag = used_decision_ideology_authority\n}",
+   "allow": null,
+   "effect": "if = {\n\tlimit = {\n\t\towner = {\n\t\t\tis_hive_empire = yes\n\t\t}\n\t}\n\tcustom_tooltip = decision_ideology_authority_hive_tt\n}\nelse_if = {\n\tlimit = {\n\t\towner = {\n\t\t\tis_machine_empire = yes\n\t\t}\n\t}\n\tcustom_tooltip = decision_ideology_authority_machine_tt\n}\nelse = {\n\tcustom_tooltip = decision_ideology_authority_tt\n}\nset_carrier_flag = used_decision_ideology_authority",
+   "dlc": []
+  },
+  {
+   "id": "decision_suppress_foreign_ideology",
+   "file": "common/decisions/16_forceofwill_decisions.txt",
+   "name": null,
+   "desc": null,
+   "cost": {
+    "influence": 50
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "influence": 50
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "has_force_of_will_dlc = yes\nowner? = {\n\tis_gestalt = no\n}\nsolar_system? = {\n\tideology? = {\n\t\tNOT = {\n\t\t\tis_same_value = root.owner.ideology\n\t\t}\n\t}\n}\nNOT = {\n\thas_modifier = suppress_foreign_ideology\n}",
+   "allow": "owner? = {\n\tis_fanatic_egalitarian = no\n}\ncustom_tooltip = {\n\tfail_text = suppress_ideology_espionage_stop_tt\n\tNOT = {\n\t\towner? = {\n\t\t\thas_modifier = modifier_sow_ideological_doubt\n\t\t\troot = {\n\t\t\t\thas_modifier = operation_information_manipulation_modifier\n\t\t\t}\n\t\t}\n\t}\n}\ncustom_tooltip = {\n\tfail_text = suppress_ideology_cultural_envoy_stop_tt\n\tNOT = {\n\t\thas_carrier_flag = cultural_envoy_convert_in_progress\n\t}\n}",
+   "effect": "add_modifier = {\n\tmodifier = suppress_foreign_ideology\n\tdays = -1\n}",
+   "dlc": [
+    "Willpower"
+   ]
+  },
+  {
+   "id": "decision_cancel_suppress_foreign_ideology",
+   "file": "common/decisions/16_forceofwill_decisions.txt",
+   "name": null,
+   "desc": null,
+   "cost": {},
+   "resources": {
+    "category": "decisions"
+   },
+   "owned_planets_only": true,
+   "potential": "has_modifier = suppress_foreign_ideology",
+   "allow": null,
+   "effect": "remove_modifier = suppress_foreign_ideology",
+   "dlc": []
+  },
+  {
+   "id": "decision_celebrate_ideology",
+   "file": "common/decisions/16_forceofwill_decisions.txt",
+   "name": "Celebrate Ideology",
+   "desc": "By coordinating the public celebration of our state ideology, we can strengthen adherence on this colony.",
+   "cost": {
+    "influence": 50
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "influence": 50
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "has_force_of_will_dlc = yes\nowner? = {\n\tis_gestalt = no\n\texists = ideology\n}\nOR = {\n\tsolar_system? = {\n\t\tideology? = {\n\t\t\tis_same_value = root.owner.ideology\n\t\t}\n\t}\n\tis_planet_class = pc_ark\n}\nNOT = {\n\thas_modifier = celebrate_ideology\n}",
+   "allow": "owner? = {\n\tis_fanatic_egalitarian = no\n}",
+   "effect": "add_modifier = {\n\tmodifier = celebrate_ideology\n\tdays = -1\n}",
+   "dlc": [
+    "Willpower"
+   ]
+  },
+  {
+   "id": "decision_cancel_celebrate_ideology",
+   "file": "common/decisions/16_forceofwill_decisions.txt",
+   "name": "Cancel Celebrate Ideology",
+   "desc": "We shall no longer coordinate the celebration of our state ideology on this colony.",
+   "cost": {},
+   "resources": {
+    "category": "decisions"
+   },
+   "owned_planets_only": true,
+   "potential": "has_modifier = celebrate_ideology",
+   "allow": null,
+   "effect": "remove_modifier = celebrate_ideology",
+   "dlc": []
+  },
+  {
+   "id": "decision_scorched_earth",
+   "file": "common/decisions/16_forceofwill_decisions.txt",
+   "name": "Scorched Earth",
+   "desc": "Cleanse this world with fire, leaving a blank slate of bare rock for easy exploitation and defense.",
+   "cost": {
+    "energy": 1000
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "energy": 1000
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "NOT = {\n\thas_modifier = optimized_environment\n}\nowner? = {\n\thas_active_tenet = tenet_lost_makers_baol\n}",
+   "allow": null,
+   "effect": "custom_tooltip = decision_scorched_earth_tt\nhidden_effect = {\n\tchange_pc = pc_nuked\n\tadd_modifier = {\n\t\tmodifier = optimized_environment\n\t\tdays = -1\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "decision_launch_celebration_of_ideals",
+   "file": "common/decisions/16_forceofwill_decisions.txt",
+   "name": "Spectacle of Ideals",
+   "desc": "We will stage a lavish program of entertainment themed around the foundational ethics of our society.",
+   "cost": {},
+   "resources": null,
+   "owned_planets_only": true,
+   "potential": "has_force_of_will_dlc = yes\nNOT = {\n\thas_modifier = celebration_of_ideals\n}\nowner? = {\n\tis_megacorp = no\n\thas_technology = tech_hyper_entertainment_forum\n}",
+   "allow": null,
+   "effect": "add_modifier = {\n\tmodifier = celebration_of_ideals\n}",
+   "dlc": [
+    "Willpower"
+   ]
+  },
+  {
+   "id": "decision_end_celebration_of_ideals",
+   "file": "common/decisions/16_forceofwill_decisions.txt",
+   "name": "End Spectacle of Ideals",
+   "desc": "End the program of entertainment themed around our society's foundational ethics and return to conventional productions.",
+   "cost": {},
+   "resources": null,
+   "owned_planets_only": true,
+   "potential": "has_modifier = celebration_of_ideals",
+   "allow": null,
+   "effect": "remove_modifier = celebration_of_ideals",
+   "dlc": []
+  },
+  {
+   "id": "decision_launch_premium_leisure_package",
+   "file": "common/decisions/16_forceofwill_decisions.txt",
+   "name": "Premium Leisure Package",
+   "desc": "We will invest in a lavish entertainment package themed around the corporation's ethical strategy.",
+   "cost": {},
+   "resources": null,
+   "owned_planets_only": true,
+   "potential": "has_force_of_will_dlc = yes\nNOT = {\n\thas_modifier = premium_leisure_package\n}\nowner? = {\n\tis_megacorp = yes\n\thas_technology = tech_hyper_entertainment_forum\n}",
+   "allow": null,
+   "effect": "add_modifier = {\n\tmodifier = premium_leisure_package\n}",
+   "dlc": [
+    "Willpower"
+   ]
+  },
+  {
+   "id": "decision_end_premium_leisure_package",
+   "file": "common/decisions/16_forceofwill_decisions.txt",
+   "name": "End Premium Leisure Package",
+   "desc": "Wrap up the entertainment package themed around the corporation's ethics and pivot to a standard leisure strategy.",
+   "cost": {},
+   "resources": null,
+   "owned_planets_only": true,
+   "potential": "has_modifier = premium_leisure_package",
+   "allow": null,
+   "effect": "remove_modifier = premium_leisure_package",
+   "dlc": []
+  },
+  {
+   "id": "decision_urban_expansion_frame",
+   "file": "common/decisions/16_forceofwill_decisions.txt",
+   "name": "Urban Expansion Framework",
+   "desc": "The distinction between city and country is profitless. With the right planning and infrastructure, any buildable land can be urbanized, turning it to whatever function we need.",
+   "cost": {
+    "alloys": 500,
+    "influence": 100
+   },
+   "resources": {
+    "category": "decisions",
+    "cost": [
+     {
+      "alloys": 500,
+      "influence": 100
+     }
+    ]
+   },
+   "owned_planets_only": true,
+   "potential": "owner? = {\n\tis_megacity_architects_empire = yes\n}\nNOT = {\n\thas_modifier = urban_expansion_frame\n}",
+   "allow": null,
+   "effect": "custom_tooltip = decision_urban_expansion_frame_tt\nhidden_effect = {\n\tset_carrier_flag = uncapped_generator_districts\n\tset_carrier_flag = uncapped_mining_districts\n\tset_carrier_flag = uncapped_farming_districts\n\tadd_modifier = {\n\t\tmodifier = urban_expansion_frame\n\t\tdays = -1\n\t}\n}",
+   "dlc": []
+  }
+ ],
+ "warnings": [
+  "common/scripted_triggers/08_scripted_triggers_shroud.txt:640: unknown variable @po_apply_pop_template_tier$TIER$_nb_pop",
+  "common/scripted_triggers/10_scripted_triggers_forceofwill.txt:1307: unknown variable @\\[(",
+  "common/scripted_triggers/10_scripted_triggers_forceofwill.txt:1320: unknown variable @\\[(",
+  "common/scripted_loc/13_scripted_loc_shroud.txt: defined_txt redefined (first in common/scripted_loc/13_scripted_loc_shroud.txt)",
+  "common/scripted_loc/15_scripted_loc_nomads.txt: GetDatabankNomadsDlc redefined (first in common/scripted_loc/15_scripted_loc_nomads.txt)",
+  "decision_suppress_foreign_ideology: no English name",
+  "decision_cancel_suppress_foreign_ideology: no English name"
+ ]
+}

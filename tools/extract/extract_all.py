@@ -35,6 +35,8 @@ EXTRACTORS = {
     "events": ["events"],
     "governments": ["governments", "ruler_titles", "councilors"],
     "leaders": ["leader_classes", "leader_traits"],
+    "decisions": ["decisions"],
+    "resources": ["resources"],
 }
 
 
