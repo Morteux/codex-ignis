@@ -154,6 +154,10 @@ Owner's decision of 2026-11-26: every question belongs to one thematic **categor
 - **Balance rule (owner):** the four categories end with a roughly balanced number of questions, **overall and in every tier**: each category within **±20 % of the average of the four** in that scope (`review_bank.CATEGORY_TOLERANCE`). `review_bank.py` prints the category × tier table and flags every category outside the target, with how many questions it would still need to enter it **only adding questions** (one at a time to the smallest category of the scope until it is balanced; the needs of one scope assume the other categories stay as they are). The bank is balanced by adding questions to the thin categories (extractor data or wiki), never by deleting good ones from the big ones.
 - **Page:** each question shows its category (name and colour) above the text and in the failed questions; the start screen lists the four categories with their colour, what they ask and how many questions each has with the current DLC filter, all checked by default and remembered in `localStorage` (`testellaris-categories-off`), with "All" and "None"; with none checked the game cannot start.
 
+### 5.5 The 4.6.0 bank
+
+Owner's decision of 2026-11-28 (T4103, T4107, T4108, T4110): the questions of the data sets extracted from 4.6.0 go in a new bank, `data/testellaris/stellaris-pc-4.6.0/questions.json`; the 4.5.4 bank stays as it is. `generate_questions.RULESETS` lists the templates and modules each such bank has (the others run only on 4.5.4 until T4110 adds them): `python tools/testellaris/generate_questions.py --data data/generated/stellaris-pc-4.6.0`. The page keeps loading the 4.5.4 bank until T4110 adds the version choice.
+
 ## 6. Languages
 
 - Interface: es/en/jp in a new area `js/i18n-testellaris.js` of `js/i18n.js`, with the same keys in the three languages (checked by the i18n smoke tests).

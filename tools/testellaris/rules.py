@@ -18,6 +18,9 @@ REGULAR_AUTHORITIES = ("auth_democratic", "auth_oligarchic", "auth_dictatorial",
 PLAYER_AUTHORITIES = REGULAR_AUTHORITIES + ("auth_corporate", "auth_hive_mind", "auth_machine_intelligence")
 GESTALT = "ethic_gestalt_consciousness"
 ETHIC_POINTS = 3
+# 4.6.0 (Willpower): the Absolute ethics are reached during a game, never picked by a new empire
+ABSOLUTE_PREFIX = "ethic_absolute_"
+DISPLAY_KEYS = ("text", "show_at_empire_creation")  # tooltip texts and display flags, not conditions
 
 
 class Rules:
@@ -32,7 +35,7 @@ class Rules:
 
 def _clause(rules, key, block):
     for k, _, v in block.entries:
-        if k == "text":
+        if k in DISPLAY_KEYS:
             continue
         if k == "value" and not isinstance(v, Block):
             rules.need[key].append({str(v)})
@@ -41,7 +44,7 @@ def _clause(rules, key, block):
             for kk, _, vv in v.entries:
                 if kk == "value" and not isinstance(vv, Block):
                     values.add(str(vv))
-                elif kk != "text":
+                elif kk not in DISPLAY_KEYS:
                     return False
             if k == "OR":
                 rules.need[key].append(values)
@@ -93,7 +96,7 @@ def read(item, fields=("potential", "possible")):
 
 def ethic_combinations(ethics):
     """Every legal set of ethics of a player empire: gestalt alone, or 3 points on different axes."""
-    regular = [e for e in ethics if e["id"] != GESTALT]
+    regular = [e for e in ethics if e["id"] != GESTALT and not e["id"].startswith(ABSOLUTE_PREFIX)]
     out = [frozenset([GESTALT])]
     for n in range(1, ETHIC_POINTS + 1):
         for combo in itertools.combinations(regular, n):

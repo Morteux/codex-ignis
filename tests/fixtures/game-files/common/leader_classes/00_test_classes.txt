@@ -1,0 +1,5 @@
+scientist = {
+	name = scientist
+	can_govern_planet = yes
+	leader_capacity = 3
+}

@@ -1,0 +1,13 @@
+gov_test = {
+	ruler_title = RT_TEST
+	ruler_title_female = RT_TEST_FEMALE
+
+	possible = {
+		is_imperial_authority = yes
+		has_valid_civic = civic_test_one
+	}
+
+	weight = {
+		base = 5
+	}
+}

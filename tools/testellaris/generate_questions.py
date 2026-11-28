@@ -20,6 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "extract"))
 import question_bank as qb  # noqa: E402
+import rules  # noqa: E402
 from pdx.parser import Block, parse  # noqa: E402
 
 LOC_FILES = {"es": "spanish", "en": "english", "jp": "japanese"}
@@ -47,7 +48,8 @@ TEMPLATE_CATEGORY = {
         "blocker_time", "blocker_districts", "capital_housing", "capital_job_count",
         "feature_district_amount", "designation_bonus", "holding_loyalty", "holding_loyalty_gain",
     ), "engineering"),
-    **dict.fromkeys(("building_tech", "holding_technology", "ambition_technology"), "physics"),
+    **dict.fromkeys(("building_tech", "holding_technology", "ambition_technology", "trait_technology"),
+                    "physics"),
     **dict.fromkeys((
         "job_stratum", "living_civic", "living_power", "living_power_most", "living_upkeep_most",
         "edict_ethic", "edict_origin", "edict_authority", "option_ethic", "option_civic",
@@ -547,7 +549,9 @@ CIVIC_FIELDS = ("potential", "possible", "playable")
 
 
 def regular_ethics(d):
-    return {e["id"]: e for e in d.items("ethics") if e["id"] != "ethic_gestalt_consciousness"}
+    """The ethics a new empire picks on an axis: no gestalt, and none of the Absolute ones of 4.6.0."""
+    return {e["id"]: e for e in d.items("ethics")
+            if e["id"] != "ethic_gestalt_consciousness" and not e["id"].startswith(rules.ABSOLUTE_PREFIX)}
 
 
 def gen_ethics(b):
@@ -739,6 +743,11 @@ def gen_civics(b):
 TEMPLATES = (gen_technologies, gen_buildings, gen_ethics, gen_civics)
 # One module per batch of section 41, each with `generate(builder)` and `CAPS` ({template: cap})
 MODULES = ("q_civics", "q_government", "q_technology", "q_planets", "q_economy", "q_policies", "q_shroud")
+# Rulesets whose bank only has some batches, as (templates, modules): the 4.6.0 bank starts with
+# the batches of T4103, T4107 and T4108 on the data sets added for them; T4110 adds the rest.
+RULESETS = {
+    "stellaris-pc-4.6.0": ((gen_ethics,), ("q_government", "q_leaders")),
+}
 
 
 # ---------------------------------------------------------------- bank
@@ -759,10 +768,11 @@ def capped(questions, cap, caps=None):
 def generate(data_dir, existing=None, cap=CAP):
     d = Data(data_dir)
     b = Builder(d)
-    for fn in TEMPLATES:
+    templates, modules = RULESETS.get(d.ruleset, (TEMPLATES, MODULES))
+    for fn in templates:
         fn(b)
     caps = {}
-    for name in MODULES:
+    for name in modules:
         module = importlib.import_module(name)
         module.generate(b)
         caps.update(module.CAPS)

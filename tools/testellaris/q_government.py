@@ -22,7 +22,9 @@ class Government:
     def __init__(self, b):
         self.b, self.d = b, b.d
         self.empires = rl.Empires(b.d)
-        self.ethics = {e["id"]: e for e in b.d.items("ethics") if b.d.name("ethics", e["id"])}
+        # only what a new empire can pick: not the Absolute ethics of 4.6.0
+        self.ethics = {e["id"]: e for e in b.d.items("ethics")
+                       if b.d.name("ethics", e["id"]) and not e["id"].startswith(rl.ABSOLUTE_PREFIX)}
         self.regular = {k: v for k, v in self.ethics.items() if k != rl.GESTALT}
         self.auths = {a: b.d.by_id("authorities")[a] for a in rl.PLAYER_AUTHORITIES if b.d.name("authorities", a)}
 

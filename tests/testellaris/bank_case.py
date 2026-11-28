@@ -12,10 +12,12 @@ DATA = f"{ROOT}/data/generated/{qb.DEFAULT_RULESET}"
 
 
 class BankCase(unittest.TestCase):
+    ruleset = qb.DEFAULT_RULESET  # the 4.6.0 test cases set theirs
+
     @classmethod
     def setUpClass(cls):
-        cls.bank = qb.load(qb.bank_path())
-        cls.d = gq.Data(DATA)
+        cls.bank = qb.load(qb.bank_path(cls.ruleset))
+        cls.d = gq.Data(f"{ROOT}/data/generated/{cls.ruleset}")
         cls._ids = {}
 
     def questions(self, template, at_least=1):

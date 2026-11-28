@@ -37,6 +37,9 @@ FIELDS = {
     "menace_perks": [((), ("potential",))],
     "fallen_empires": [((), ("possible", "weight_modifier"))],
     "events": [((), ("trigger", "pre_triggers"))],
+    "governments": [((), ("possible",))],
+    "councilors": [((), ("possible",))],
+    "leader_traits": [((), ("potential",))],
 }
 
 

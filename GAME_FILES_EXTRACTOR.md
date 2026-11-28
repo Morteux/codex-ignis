@@ -97,6 +97,8 @@ Python 3.10 or newer; the only dependency is Pillow (icons).
 | `crisis_paths`, `crisis_levels`, `menace_perks`, `crisis_objectives` (T4110) | `extract_crises.py` | `common/crisis_paths`, `common/crisis_levels`, `common/menace_perks`, `common/crisis_objectives` | none |
 | `fallen_empires` (T4110) | `extract_fallen_empires.py` | `common/fallen_empires` (authority, ethics, civics, origin and traits of `create_country_effect`) | none |
 | `events` (T4110) | `extract_events.py` | `events/**` (every `*_event` with a window and an English title: title, descriptions, option names) | none |
+| `governments`, `ruler_titles`, `councilors` (T4103) | `extract_governments.py` | `common/governments` (government types, the ruler and heir titles they give), `common/governments/councilors` | none |
+| `leader_classes`, `leader_traits` (T4103) | `extract_leaders.py` | `common/leader_classes`, `common/traits` (the traits with a `leader_class`) | none |
 | `resources` (icons only, T2525) | `extract_economic_categories.py` | `common/strategic_resources` | `gfx/interface/icons/resources` → `resources/` |
 
 Shared inputs, read by the library for every set:

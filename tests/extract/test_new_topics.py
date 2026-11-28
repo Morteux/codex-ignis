@@ -3,7 +3,8 @@ perks, traditions, ship components, megastructures, crises, fallen empires and e
 import unittest
 from helpers import TempGame, by_id
 import extract_ascension_perks, extract_crises, extract_events, extract_fallen_empires
-import extract_megastructures, extract_ship_components, extract_species_traits, extract_traditions
+import extract_governments, extract_leaders, extract_megastructures, extract_ship_components
+import extract_species_traits, extract_traditions
 
 
 class SpeciesTraits(unittest.TestCase):
@@ -112,6 +113,30 @@ class Events(unittest.TestCase):
         self.assertEqual((e["desc_keys"], e["option_keys"]), (["test.1.desc", "test.1.desc_b"], ["test.1.a"]))
         self.assertEqual((e["is_triggered_only"], e["dlc"]), (True, ["Test DLC"]))
         self.assertEqual(items["test_sub.1"]["scope"], "carrier_event")
+
+
+class Governments(unittest.TestCase):
+    def test_types_titles_and_council(self):
+        with TempGame() as t:
+            governments, titles, councilors = extract_governments.extract(t.game)
+        g = by_id(governments)["gov_test"]
+        self.assertEqual((g["name"], g["ruler_title"], g["weight"]), ("Test Rule", "RT_TEST", 5))
+        self.assertIn("has_valid_civic = civic_test_one", g["possible"])
+        self.assertEqual(by_id(titles)["RT_TEST"]["name"], "Test Ruler")
+        self.assertIn("RT_TEST_FEMALE: ruler title without an English name", governments.warnings)
+        c = by_id(councilors)["councilor_test"]
+        self.assertEqual((c["name"], c["civic"], c["leader_class"]), ("Test Councilor", "civic_test_one", ["scientist"]))
+
+
+class Leaders(unittest.TestCase):
+    def test_classes_and_leader_traits(self):
+        with TempGame() as t:
+            classes, traits = extract_leaders.extract(t.game)
+        item = by_id(classes)["scientist"]
+        self.assertEqual((item["name"], item["leader_capacity"]), ("Scientist", 3))
+        items = by_id(traits)
+        self.assertEqual(items["leader_trait_test"]["leader_class"], ["scientist"])
+        self.assertNotIn("trait_test_strong", items)
 
 
 if __name__ == "__main__":

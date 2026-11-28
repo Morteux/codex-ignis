@@ -1,0 +1,882 @@
+{
+ "set": "ruler_titles",
+ "rulesetId": "stellaris-pc-4.6.0",
+ "gameVersion": "Corona Borealis v4.6.0 (3d1a)",
+ "sources": [
+  "common/governments"
+ ],
+ "count": 145,
+ "items": [
+  {
+   "id": "RT_EMPEROR",
+   "file": "common/governments/00_ai_governments.txt",
+   "name": "Emperor",
+   "desc": null
+  },
+  {
+   "id": "RT_EMPRESS",
+   "file": "common/governments/00_ai_governments.txt",
+   "name": "Empress",
+   "desc": null
+  },
+  {
+   "id": "RT_CUSTODIAN",
+   "file": "common/governments/00_ai_governments.txt",
+   "name": "Custodian",
+   "desc": null
+  },
+  {
+   "id": "RT_ERROR",
+   "file": "common/governments/00_ai_governments.txt",
+   "name": "<ERROR>",
+   "desc": null
+  },
+  {
+   "id": "RT_INCOMPLETE_OVERMIND",
+   "file": "common/governments/00_ai_governments.txt",
+   "name": "Incomplete Overmind",
+   "desc": null
+  },
+  {
+   "id": "RT_HIVE_MIND",
+   "file": "common/governments/00_ai_governments.txt",
+   "name": "Hive Mind",
+   "desc": null
+  },
+  {
+   "id": "RT_KING",
+   "file": "common/governments/00_ai_governments.txt",
+   "name": "King",
+   "desc": null
+  },
+  {
+   "id": "RT_QUEEN",
+   "file": "common/governments/00_ai_governments.txt",
+   "name": "Queen",
+   "desc": null
+  },
+  {
+   "id": "RT_SECRETARY",
+   "file": "common/governments/00_ai_governments.txt",
+   "name": "Secretary",
+   "desc": null
+  },
+  {
+   "id": "RT_SECRETARY_FEMALE",
+   "file": "common/governments/00_ai_governments.txt",
+   "name": "Secretary",
+   "desc": null
+  },
+  {
+   "id": "RT_HIGH_CURATOR",
+   "file": "common/governments/00_ai_governments.txt",
+   "name": "High Curator",
+   "desc": null
+  },
+  {
+   "id": "RT_HIGH_TRADER",
+   "file": "common/governments/00_ai_governments.txt",
+   "name": "High Trader",
+   "desc": null
+  },
+  {
+   "id": "RT_HIGH_ARTIST",
+   "file": "common/governments/00_ai_governments.txt",
+   "name": "Headmaster",
+   "desc": null
+  },
+  {
+   "id": "RT_RELUCTANT_EMISSARY",
+   "file": "common/governments/00_ai_governments.txt",
+   "name": "Reluctant Emissary",
+   "desc": null
+  },
+  {
+   "id": "RT_GREAT_KHAN",
+   "file": "common/governments/00_ai_governments.txt",
+   "name": "Great Khan",
+   "desc": null
+  },
+  {
+   "id": "RT_KHAN",
+   "file": "common/governments/00_ai_governments.txt",
+   "name": "Khan",
+   "desc": null
+  },
+  {
+   "id": "RT_GRAND_MASTER",
+   "file": "common/governments/00_ai_governments.txt",
+   "name": "Grand Master",
+   "desc": null
+  },
+  {
+   "id": "RT_CORE_DIRECTIVE",
+   "file": "common/governments/00_ai_governments.txt",
+   "name": "Core Directive",
+   "desc": null
+  },
+  {
+   "id": "RT_HIGH_ADMIRAL",
+   "file": "common/governments/00_ai_governments.txt",
+   "name": "High Admiral",
+   "desc": null
+  },
+  {
+   "id": "RT_PRINCIPAL_ENGINEER",
+   "file": "common/governments/00_ai_governments.txt",
+   "name": "Principal Engineer",
+   "desc": null
+  },
+  {
+   "id": "RT_ELDER",
+   "file": "common/governments/00_ai_governments.txt",
+   "name": "Elder",
+   "desc": null
+  },
+  {
+   "id": "RT_UNPLUGGED_ASSIMILATOR",
+   "file": "common/governments/00_ai_governments.txt",
+   "name": "Nexus",
+   "desc": null
+  },
+  {
+   "id": "RT_ETERNAL_CHAMPION",
+   "file": "common/governments/00_ai_governments.txt",
+   "name": "Smith of Legends",
+   "desc": null
+  },
+  {
+   "id": "RT_PRESIDENT",
+   "file": "common/governments/01_authority_governments.txt",
+   "name": "President",
+   "desc": null
+  },
+  {
+   "id": "RT_PRESIDENT_FEMALE",
+   "file": "common/governments/01_authority_governments.txt",
+   "name": "President",
+   "desc": null
+  },
+  {
+   "id": "RT_HIGH_COMMISSIONER",
+   "file": "common/governments/01_authority_governments.txt",
+   "name": "High Commissioner",
+   "desc": null
+  },
+  {
+   "id": "RT_HIGH_COMMISSIONER_FEMALE",
+   "file": "common/governments/01_authority_governments.txt",
+   "name": "High Commissioner",
+   "desc": null
+  },
+  {
+   "id": "RT_EXECUTOR",
+   "file": "common/governments/01_authority_governments.txt",
+   "name": "Executor",
+   "desc": null
+  },
+  {
+   "id": "RT_EXECUTOR_FEMALE",
+   "file": "common/governments/01_authority_governments.txt",
+   "name": "Executor",
+   "desc": null
+  },
+  {
+   "id": "HT_CROWN_PRINCE",
+   "file": "common/governments/01_authority_governments.txt",
+   "name": "Crown Prince",
+   "desc": null
+  },
+  {
+   "id": "HT_CROWN_PRINCESS",
+   "file": "common/governments/01_authority_governments.txt",
+   "name": "Crown Princess",
+   "desc": null
+  },
+  {
+   "id": "RT_HIVE_MIND_FEMALE",
+   "file": "common/governments/01_authority_governments.txt",
+   "name": "Hive Mind",
+   "desc": null
+  },
+  {
+   "id": "RT_CPU",
+   "file": "common/governments/01_authority_governments.txt",
+   "name": "Central Processing Unit",
+   "desc": null
+  },
+  {
+   "id": "RT_CEO",
+   "file": "common/governments/01_authority_governments.txt",
+   "name": "Chief Executive Officer",
+   "desc": null
+  },
+  {
+   "id": "RT_CEO_FEMALE",
+   "file": "common/governments/01_authority_governments.txt",
+   "name": "Chief Executive Officer",
+   "desc": null
+  },
+  {
+   "id": "RT_WILDERNESS",
+   "file": "common/governments/01_authority_governments.txt",
+   "name": "Wilderness",
+   "desc": null
+  },
+  {
+   "id": "RT_WILDERNESS_FEMALE",
+   "file": "common/governments/01_authority_governments.txt",
+   "name": "Wilderness",
+   "desc": null
+  },
+  {
+   "id": "RT_REVERED_ELDER",
+   "file": "common/governments/02_ethic_governments.txt",
+   "name": "Revered Elder",
+   "desc": null
+  },
+  {
+   "id": "RT_REVERED_ELDER_FEMALE",
+   "file": "common/governments/02_ethic_governments.txt",
+   "name": "Revered Elder",
+   "desc": null
+  },
+  {
+   "id": "RT_CHIEF_PRECENTOR",
+   "file": "common/governments/02_ethic_governments.txt",
+   "name": "Chief Precentor",
+   "desc": null
+  },
+  {
+   "id": "RT_CHIEF_PRECENTOR_FEMALE",
+   "file": "common/governments/02_ethic_governments.txt",
+   "name": "Chief Precentor",
+   "desc": null
+  },
+  {
+   "id": "RT_PATRIARCH",
+   "file": "common/governments/02_ethic_governments.txt",
+   "name": "Patriarch",
+   "desc": null
+  },
+  {
+   "id": "RT_MATRIARCH",
+   "file": "common/governments/02_ethic_governments.txt",
+   "name": "Matriarch",
+   "desc": null
+  },
+  {
+   "id": "RT_ARCHPROPHET",
+   "file": "common/governments/02_ethic_governments.txt",
+   "name": "Archprophet",
+   "desc": null
+  },
+  {
+   "id": "RT_ARCHPROPHETESS",
+   "file": "common/governments/02_ethic_governments.txt",
+   "name": "Archprophetess",
+   "desc": null
+  },
+  {
+   "id": "HT_PRIEST",
+   "file": "common/governments/02_ethic_governments.txt",
+   "name": "High Priest",
+   "desc": null
+  },
+  {
+   "id": "HT_PRIESTESS",
+   "file": "common/governments/02_ethic_governments.txt",
+   "name": "High Priestess",
+   "desc": null
+  },
+  {
+   "id": "RT_CHANCELLOR",
+   "file": "common/governments/02_ethic_governments.txt",
+   "name": "Chancellor",
+   "desc": null
+  },
+  {
+   "id": "RT_CHANCELLOR_FEMALE",
+   "file": "common/governments/02_ethic_governments.txt",
+   "name": "Chancellor",
+   "desc": null
+  },
+  {
+   "id": "RT_CHAIRMAN",
+   "file": "common/governments/02_ethic_governments.txt",
+   "name": "Chairman",
+   "desc": null
+  },
+  {
+   "id": "RT_CHAIRWOMAN",
+   "file": "common/governments/02_ethic_governments.txt",
+   "name": "Chairwoman",
+   "desc": null
+  },
+  {
+   "id": "RT_PRIMARCH",
+   "file": "common/governments/02_ethic_governments.txt",
+   "name": "Primarch",
+   "desc": null
+  },
+  {
+   "id": "RT_PRIMARCH_FEMALE",
+   "file": "common/governments/02_ethic_governments.txt",
+   "name": "Primarch",
+   "desc": null
+  },
+  {
+   "id": "RT_OVERLORD",
+   "file": "common/governments/02_ethic_governments.txt",
+   "name": "Overlord",
+   "desc": null
+  },
+  {
+   "id": "RT_OVERLORD_FEMALE",
+   "file": "common/governments/02_ethic_governments.txt",
+   "name": "Overlord",
+   "desc": null
+  },
+  {
+   "id": "HT_DEPUTY_OVERLORD",
+   "file": "common/governments/02_ethic_governments.txt",
+   "name": "Deputy Overlord",
+   "desc": null
+  },
+  {
+   "id": "HT_DEPUTY_OVERLORD_FEMALE",
+   "file": "common/governments/02_ethic_governments.txt",
+   "name": "Deputy Overlord",
+   "desc": null
+  },
+  {
+   "id": "RT_GRAND_MARSHAL",
+   "file": "common/governments/02_ethic_governments.txt",
+   "name": "Grand Marshal",
+   "desc": null
+  },
+  {
+   "id": "RT_GRAND_MARSHAL_FEMALE",
+   "file": "common/governments/02_ethic_governments.txt",
+   "name": "Grand Marshal",
+   "desc": null
+  },
+  {
+   "id": "RT_ARCHON",
+   "file": "common/governments/02_ethic_governments.txt",
+   "name": "Archon",
+   "desc": null
+  },
+  {
+   "id": "RT_ARCHON_FEMALE",
+   "file": "common/governments/02_ethic_governments.txt",
+   "name": "Archon",
+   "desc": null
+  },
+  {
+   "id": "RT_COMMISSARY_GENERAL",
+   "file": "common/governments/02_ethic_governments.txt",
+   "name": "Commissary-General",
+   "desc": null
+  },
+  {
+   "id": "RT_COMMISSARY_GENERAL_FEMALE",
+   "file": "common/governments/02_ethic_governments.txt",
+   "name": "Commissary-General",
+   "desc": null
+  },
+  {
+   "id": "RT_PRIME_MINISTER",
+   "file": "common/governments/02_ethic_governments.txt",
+   "name": "Prime Minister",
+   "desc": null
+  },
+  {
+   "id": "RT_PRIME_MINISTER_FEMALE",
+   "file": "common/governments/02_ethic_governments.txt",
+   "name": "Prime Minister",
+   "desc": null
+  },
+  {
+   "id": "RT_COORDINATOR",
+   "file": "common/governments/02_ethic_governments.txt",
+   "name": "Coordinator",
+   "desc": null
+  },
+  {
+   "id": "RT_COORDINATOR_FEMALE",
+   "file": "common/governments/02_ethic_governments.txt",
+   "name": "Coordinator",
+   "desc": null
+  },
+  {
+   "id": "RT_SERENE_PROTECTOR",
+   "file": "common/governments/02_ethic_governments.txt",
+   "name": "Serene Protector",
+   "desc": null
+  },
+  {
+   "id": "RT_SERENE_PROTECTOR_FEMALE",
+   "file": "common/governments/02_ethic_governments.txt",
+   "name": "Serene Protector",
+   "desc": null
+  },
+  {
+   "id": "RT_GOD_EMPEROR",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "God-Emperor",
+   "desc": null
+  },
+  {
+   "id": "RT_GOD_EMPRESS",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "God-Empress",
+   "desc": null
+  },
+  {
+   "id": "HT_SAINT",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Saint",
+   "desc": null
+  },
+  {
+   "id": "HT_SAINT_FEMALE",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Saint",
+   "desc": null
+  },
+  {
+   "id": "RT_HIGH_INQUISITOR",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "High Inquisitor",
+   "desc": null
+  },
+  {
+   "id": "RT_HIGH_INQUISITOR_FEMALE",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "High Inquisitor",
+   "desc": null
+  },
+  {
+   "id": "RT_HALLOWED_COMPTROLLER",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Hallowed Comptroller",
+   "desc": null
+  },
+  {
+   "id": "RT_HALLOWED_COMPTROLLER_FEMALE",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Hallowed Comptroller",
+   "desc": null
+  },
+  {
+   "id": "RT_IMPERATOR",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Imperator",
+   "desc": null
+  },
+  {
+   "id": "RT_IMPERATRIX",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Imperatrix",
+   "desc": null
+  },
+  {
+   "id": "RT_WARLORD",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Warlord",
+   "desc": null
+  },
+  {
+   "id": "RT_WARLORD_FEMALE",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Warlord",
+   "desc": null
+  },
+  {
+   "id": "RT_CLAN_SPEAKER",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Clan Speaker",
+   "desc": null
+  },
+  {
+   "id": "RT_CLAN_SPEAKER_FEMALE",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Clan Speaker",
+   "desc": null
+  },
+  {
+   "id": "RT_STRATEGOS",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Strategos",
+   "desc": null
+  },
+  {
+   "id": "RT_STRATEGOS_FEMALE",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Strategos",
+   "desc": null
+  },
+  {
+   "id": "RT_CONSUL",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Consul",
+   "desc": null
+  },
+  {
+   "id": "RT_CONSUL_FEMALE",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Consul",
+   "desc": null
+  },
+  {
+   "id": "RT_CELESTIAL_EMPEROR",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Celestial Emperor",
+   "desc": null
+  },
+  {
+   "id": "RT_CELESTIAL_EMPRESS",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Celestial Empress",
+   "desc": null
+  },
+  {
+   "id": "RT_FIRST_SPEAKER",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "First Speaker",
+   "desc": null
+  },
+  {
+   "id": "RT_FIRST_SPEAKER_FEMALE",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "First Speaker",
+   "desc": null
+  },
+  {
+   "id": "RT_DIRECTOR_GENERAL",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Director-General",
+   "desc": null
+  },
+  {
+   "id": "RT_DIRECTOR_GENERAL_FEMALE",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Director-General",
+   "desc": null
+  },
+  {
+   "id": "RT_OVERSEER",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Overseer",
+   "desc": null
+  },
+  {
+   "id": "RT_OVERSEER_FEMALE",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Overseer",
+   "desc": null
+  },
+  {
+   "id": "RT_PRIMUS",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Primus",
+   "desc": null
+  },
+  {
+   "id": "RT_PRIMUS_FEMALE",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Primus",
+   "desc": null
+  },
+  {
+   "id": "HT_SECUNDUS",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Secundus",
+   "desc": null
+  },
+  {
+   "id": "HT_SECUNDUS_FEMALE",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Secundus",
+   "desc": null
+  },
+  {
+   "id": "RT_HIGH_KING",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "High King",
+   "desc": null
+  },
+  {
+   "id": "RT_HIGH_QUEEN",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "High Queen",
+   "desc": null
+  },
+  {
+   "id": "RT_LINK",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Primary Link",
+   "desc": null
+  },
+  {
+   "id": "RT_HUB",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Control Hub",
+   "desc": null
+  },
+  {
+   "id": "RT_PRESIDING_SPEAKING",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Presiding Speaker",
+   "desc": null
+  },
+  {
+   "id": "HT_RAIDER",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Raider",
+   "desc": null
+  },
+  {
+   "id": "RT_DREAD_CARDINAL",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Dread Cardinal",
+   "desc": null
+  },
+  {
+   "id": "RT_DEATH_MONARCH",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Death-King",
+   "desc": null
+  },
+  {
+   "id": "RT_DEATH_MONARCH_FEMALE",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Death-Queen",
+   "desc": null
+  },
+  {
+   "id": "HT_DEATH_PRINCE",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Death-Prince",
+   "desc": null
+  },
+  {
+   "id": "HT_DEATH_PRINCESS",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Death-Princess",
+   "desc": null
+  },
+  {
+   "id": "RT_BLOODLORD",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Bloodlord",
+   "desc": null
+  },
+  {
+   "id": "RT_BLOODLADY",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Bloodlady",
+   "desc": null
+  },
+  {
+   "id": "HT_BLOODPRINCE",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Blood Prince",
+   "desc": null
+  },
+  {
+   "id": "HT_BLOODPRINCESS",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Blood Princess",
+   "desc": null
+  },
+  {
+   "id": "RT_GRAVE_ADMINISTRATOR",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Grave Administrator",
+   "desc": null
+  },
+  {
+   "id": "RT_DEFENSIVE_UNION",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "High Shield",
+   "desc": null
+  },
+  {
+   "id": "HT_DEFENSIVE_UNION",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Guardian",
+   "desc": null
+  },
+  {
+   "id": "RT_DIMENSIONAL_COVENANT",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "First Ascendant",
+   "desc": null
+  },
+  {
+   "id": "HT_DIMENSIONAL_COVENANT",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Second Ascendant",
+   "desc": null
+  },
+  {
+   "id": "RT_PAR",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Parasitic Mind",
+   "desc": null
+  },
+  {
+   "id": "RT_SUPERVISORY",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Supervisory Node",
+   "desc": null
+  },
+  {
+   "id": "RT_CONDUIT",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Main Conduit",
+   "desc": null
+  },
+  {
+   "id": "RT_PRIME_JUSTICIAR",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Prime Justiciar",
+   "desc": null
+  },
+  {
+   "id": "RT_PRIME_JUSTICIAR_FEMALE",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Prime Justiciar",
+   "desc": null
+  },
+  {
+   "id": "RT_GRAND_ARBITER",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Grand Arbiter",
+   "desc": null
+  },
+  {
+   "id": "RT_GRAND_ARBITER_FEMALE",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Grand Arbiter",
+   "desc": null
+  },
+  {
+   "id": "RT_LORD_PURIFIER",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Lord Purifier",
+   "desc": null
+  },
+  {
+   "id": "RT_LADY_PURIFIER",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Lady Purifier",
+   "desc": null
+  },
+  {
+   "id": "RT_HIGH_EXECUTIONER",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "High Executioner",
+   "desc": null
+  },
+  {
+   "id": "RT_HIGH_EXECUTIONER_FEMALE",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "High Executioner",
+   "desc": null
+  },
+  {
+   "id": "HT_SENIOR_EXECUTIONER",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Senior Executioner",
+   "desc": null
+  },
+  {
+   "id": "HT_SENIOR_EXECUTIONER_FEMALE",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Senior Executioner",
+   "desc": null
+  },
+  {
+   "id": "RT_CORE",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Command Core",
+   "desc": null
+  },
+  {
+   "id": "RT_OLIGARCH",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Oligarch",
+   "desc": null
+  },
+  {
+   "id": "RT_ORACLE",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Oracle",
+   "desc": null
+  },
+  {
+   "id": "RT_GAL_EMPEROR",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Galactic Emperor",
+   "desc": null
+  },
+  {
+   "id": "RT_GAL_EMPRESS",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Galactic Empress",
+   "desc": null
+  },
+  {
+   "id": "RT_GALACTIC_OVERMIND",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Galactic Overmind",
+   "desc": null
+  },
+  {
+   "id": "RT_GALACTIC_INTELLIGENCE",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Galactic Intelligence",
+   "desc": null
+  },
+  {
+   "id": "RT_IMP_EXECUTIVE",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Imperial Executive",
+   "desc": null
+  },
+  {
+   "id": "HT_IMP_VICE_EXECUTIVE",
+   "file": "common/governments/03_civic_governments.txt",
+   "name": "Imperial Vice Executive",
+   "desc": null
+  },
+  {
+   "id": "RT_CENTRAL_AGGREGATOR",
+   "file": "common/governments/04_machine_age_governments.txt",
+   "name": "Central Aggregator",
+   "desc": null
+  },
+  {
+   "id": "RT_NEURAL_CHORUS",
+   "file": "common/governments/04_machine_age_governments.txt",
+   "name": "Voice of the Chorus",
+   "desc": null
+  },
+  {
+   "id": "RT_ELDER_SPEAKER",
+   "file": "common/governments/05_cosmic_storms_governments.txt",
+   "name": "Elder Speaker",
+   "desc": null
+  },
+  {
+   "id": "RT_ELDER_SPEAKER_FEMALE",
+   "file": "common/governments/05_cosmic_storms_governments.txt",
+   "name": "Elder Speaker",
+   "desc": null
+  }
+ ],
+ "warnings": []
+}

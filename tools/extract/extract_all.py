@@ -33,6 +33,8 @@ EXTRACTORS = {
     "crises": ["crisis_paths", "crisis_levels", "menace_perks", "crisis_objectives"],
     "fallen_empires": ["fallen_empires"],
     "events": ["events"],
+    "governments": ["governments", "ruler_titles", "councilors"],
+    "leaders": ["leader_classes", "leader_traits"],
 }
 
 

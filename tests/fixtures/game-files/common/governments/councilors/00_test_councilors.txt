@@ -1,0 +1,7 @@
+councilor_test = {
+	civic = civic_test_one
+	leader_class = { scientist }
+	modifier = {
+		all_technology_research_speed = 0.02
+	}
+}

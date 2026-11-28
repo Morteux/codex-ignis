@@ -1,7 +1,7 @@
 {
  "rulesetId": "stellaris-pc-4.6.0",
  "gameVersion": "Corona Borealis v4.6.0 (3d1a)",
- "date": "2026-11-28",
+ "date": "2026-11-29",
  "sets": {
   "ascension_perks": {
    "file": "ascension_perks.json",
@@ -35,6 +35,11 @@
     "kept_larger": 193,
     "unchanged": 79
    }
+  },
+  "councilors": {
+   "file": "councilors.json",
+   "count": 189,
+   "warnings": 0
   },
   "crisis_levels": {
    "file": "crisis_levels.json",
@@ -121,6 +126,11 @@
    "warnings": 1,
    "icons": {}
   },
+  "governments": {
+   "file": "governments.json",
+   "count": 170,
+   "warnings": 5
+  },
   "jobs": {
    "file": "jobs.json",
    "count": 369,
@@ -128,6 +138,16 @@
    "icons": {
     "unchanged": 228
    }
+  },
+  "leader_classes": {
+   "file": "leader_classes.json",
+   "count": 4,
+   "warnings": 234
+  },
+  "leader_traits": {
+   "file": "leader_traits.json",
+   "count": 797,
+   "warnings": 0
   },
   "living_standards": {
    "file": "living_standards.json",
@@ -180,6 +200,11 @@
    "icons": {
     "unchanged": 11
    }
+  },
+  "ruler_titles": {
+   "file": "ruler_titles.json",
+   "count": 145,
+   "warnings": 0
   },
   "ship_components": {
    "file": "ship_components.json",
@@ -243,12 +268,5 @@
     "unchanged": 55
    }
   }
- },
- "icons": {
-  "new": 0,
-  "replaced": 0,
-  "unchanged": 3109,
-  "kept_larger": 202,
-  "missing": 0
  }
 }

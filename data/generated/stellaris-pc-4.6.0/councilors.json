@@ -1,0 +1,3576 @@
+{
+ "set": "councilors",
+ "rulesetId": "stellaris-pc-4.6.0",
+ "gameVersion": "Corona Borealis v4.6.0 (3d1a)",
+ "sources": [
+  "common/governments/councilors"
+ ],
+ "count": 189,
+ "items": [
+  {
+   "id": "councilor_ruler_democratic",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Ruler",
+   "desc": "",
+   "civic": null,
+   "leader_class": [
+    "official",
+    "commander",
+    "scientist"
+   ],
+   "modifier": {
+    "pop_factions_produces_mult": 0.02,
+    "country_edict_fund_add": 5
+   },
+   "triggered_modifier": [
+    {
+     "potential": "exists = this\nis_nomadic = yes",
+     "modifier": {
+      "commercial_pacts_upkeep_mult": -0.05,
+      "waystation_pacts_upkeep_mult": -0.05
+     }
+    },
+    {
+     "potential": "exists = this\nhas_active_tenet = tenet_supreme_will",
+     "modifier": {
+      "planet_jobs_upkeep_mult": 1,
+      "_text": "mult = modifier:tenet_supreme_upkeep_mult"
+     }
+    }
+   ],
+   "is_enclave_councilor": false,
+   "possible": "always = no",
+   "dlc": []
+  },
+  {
+   "id": "councilor_ruler_oligarchic",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Ruler",
+   "desc": "",
+   "civic": null,
+   "leader_class": [
+    "official",
+    "commander",
+    "scientist"
+   ],
+   "modifier": {
+    "councilor_exp_gain": 0.05,
+    "country_edict_fund_add": 5
+   },
+   "triggered_modifier": [
+    {
+     "potential": "exists = this\nis_nomadic = yes",
+     "modifier": {
+      "commercial_pacts_upkeep_mult": -0.05,
+      "waystation_pacts_upkeep_mult": -0.05
+     }
+    },
+    {
+     "potential": "exists = this\nhas_active_tenet = tenet_supreme_will",
+     "modifier": {
+      "planet_jobs_upkeep_mult": 1,
+      "_text": "mult = modifier:tenet_supreme_upkeep_mult"
+     }
+    }
+   ],
+   "is_enclave_councilor": false,
+   "possible": "always = no",
+   "dlc": []
+  },
+  {
+   "id": "councilor_ruler_dictatorial",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Ruler",
+   "desc": "",
+   "civic": null,
+   "leader_class": [
+    "official",
+    "commander",
+    "scientist"
+   ],
+   "modifier": {
+    "pop_amenities_usage_mult": -0.02,
+    "country_edict_fund_add": 10
+   },
+   "triggered_modifier": [
+    {
+     "potential": "exists = this\nis_nomadic = yes",
+     "modifier": {
+      "commercial_pacts_upkeep_mult": -0.05,
+      "waystation_pacts_upkeep_mult": -0.05
+     }
+    },
+    {
+     "potential": "exists = this\nhas_active_tenet = tenet_supreme_will",
+     "modifier": {
+      "planet_jobs_upkeep_mult": 1,
+      "_text": "mult = modifier:tenet_supreme_upkeep_mult"
+     }
+    }
+   ],
+   "is_enclave_councilor": false,
+   "possible": "always = no",
+   "dlc": []
+  },
+  {
+   "id": "councilor_ruler_imperial",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Ruler",
+   "desc": "",
+   "civic": null,
+   "leader_class": [
+    "official",
+    "commander",
+    "scientist"
+   ],
+   "modifier": {
+    "country_power_projection_influence_produces_add": 0.25,
+    "country_edict_fund_add": 5
+   },
+   "triggered_modifier": [
+    {
+     "potential": "exists = this\nis_nomadic = yes",
+     "modifier": {
+      "commercial_pacts_upkeep_mult": -0.05,
+      "waystation_pacts_upkeep_mult": -0.05
+     }
+    },
+    {
+     "potential": "exists = this\nhas_active_tenet = tenet_supreme_will",
+     "modifier": {
+      "planet_jobs_upkeep_mult": 1,
+      "_text": "mult = modifier:tenet_supreme_upkeep_mult"
+     }
+    }
+   ],
+   "is_enclave_councilor": false,
+   "possible": "always = no",
+   "dlc": []
+  },
+  {
+   "id": "councilor_ruler_hive_mind",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Ruler",
+   "desc": "",
+   "civic": null,
+   "leader_class": [
+    "official",
+    "commander",
+    "scientist"
+   ],
+   "modifier": {
+    "country_unity_produces_mult": 0.02,
+    "country_edict_fund_add": 5
+   },
+   "triggered_modifier": [
+    {
+     "potential": "exists = this\nis_nomadic = yes",
+     "modifier": {
+      "commercial_pacts_upkeep_mult": -0.05,
+      "waystation_pacts_upkeep_mult": -0.05
+     }
+    }
+   ],
+   "is_enclave_councilor": false,
+   "possible": "always = no",
+   "dlc": []
+  },
+  {
+   "id": "councilor_ruler_machine_intelligence",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Ruler",
+   "desc": "",
+   "civic": null,
+   "leader_class": [
+    "official",
+    "commander",
+    "scientist"
+   ],
+   "modifier": {
+    "empire_size_pops_mult": -0.01,
+    "planet_amenities_no_happiness_add": 500,
+    "country_edict_fund_add": 5
+   },
+   "triggered_modifier": [
+    {
+     "potential": "exists = this\nis_nomadic = yes",
+     "modifier": {
+      "commercial_pacts_upkeep_mult": -0.05,
+      "waystation_pacts_upkeep_mult": -0.05
+     }
+    }
+   ],
+   "is_enclave_councilor": false,
+   "possible": "always = no",
+   "dlc": []
+  },
+  {
+   "id": "councilor_ruler_corporate",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Ruler",
+   "desc": "",
+   "civic": null,
+   "leader_class": [
+    "official",
+    "commander",
+    "scientist"
+   ],
+   "modifier": {
+    "branch_office_value_mult": 0.02,
+    "country_edict_fund_add": 5
+   },
+   "triggered_modifier": [
+    {
+     "potential": "exists = this\nis_nomadic = yes",
+     "modifier": {
+      "commercial_pacts_upkeep_mult": -0.05,
+      "waystation_pacts_upkeep_mult": -0.05
+     }
+    },
+    {
+     "potential": "exists = this\nhas_active_tenet = tenet_supreme_will",
+     "modifier": {
+      "planet_jobs_upkeep_mult": 1,
+      "_text": "mult = modifier:tenet_supreme_upkeep_mult"
+     }
+    }
+   ],
+   "is_enclave_councilor": false,
+   "possible": "always = no",
+   "dlc": []
+  },
+  {
+   "id": "councilor_research",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Head of Research",
+   "desc": "The $TITLE$ is in charge of all technology research.",
+   "civic": null,
+   "leader_class": [
+    "scientist"
+   ],
+   "modifier": {
+    "all_technology_research_speed": 0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": "is_gestalt = no\nis_nomadic = no",
+   "dlc": []
+  },
+  {
+   "id": "councilor_research_nomadic",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Science Officer",
+   "desc": "The $TITLE$ is in charge of all technology research.",
+   "civic": null,
+   "leader_class": [
+    "scientist"
+   ],
+   "modifier": {
+    "all_technology_research_speed": 0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": "is_gestalt = no\nis_nomadic = yes",
+   "dlc": []
+  },
+  {
+   "id": "councilor_defense",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Minister of Defense",
+   "desc": "The $TITLE$ is in charge of military administration.",
+   "civic": null,
+   "leader_class": [
+    "commander"
+   ],
+   "modifier": {
+    "ships_upkeep_mult": -0.02,
+    "armies_upkeep_mult": -0.02,
+    "starbases_upkeep_mult": -0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": "is_gestalt = no\nis_nomadic = no",
+   "dlc": []
+  },
+  {
+   "id": "councilor_defense_nomadic",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Tactical Commander",
+   "desc": "The $TITLE$ is in charge of military administration.",
+   "civic": null,
+   "leader_class": [
+    "commander"
+   ],
+   "modifier": {
+    "ships_upkeep_mult": -0.02,
+    "armies_upkeep_mult": -0.02,
+    "ship_speed_mult": 0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": "is_gestalt = no\nis_nomadic = yes",
+   "dlc": []
+  },
+  {
+   "id": "councilor_state",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Minister of State",
+   "desc": "The $TITLE$ is in charge of diplomatic affairs.",
+   "civic": null,
+   "leader_class": [
+    "official"
+   ],
+   "modifier": {
+    "envoy_improve_relations_mult": 0.02,
+    "envoy_harm_relations_mult": 0.02,
+    "first_contact_speed_mult": 0.02,
+    "spy_network_daily_value_mult": 0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": "blocks_minister_of_state = no\nis_gestalt = no\nis_nomadic = no",
+   "dlc": []
+  },
+  {
+   "id": "councilor_state_nomadic",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Fleet Ambassador",
+   "desc": "The $TITLE$ is in charge of diplomatic affairs.",
+   "civic": null,
+   "leader_class": [
+    "official"
+   ],
+   "modifier": {
+    "envoy_improve_relations_mult": 0.02,
+    "envoy_harm_relations_mult": 0.02,
+    "first_contact_speed_mult": 0.02,
+    "spy_network_daily_value_mult": 0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": "blocks_minister_of_state = no\nis_gestalt = no\nis_nomadic = yes",
+   "dlc": []
+  },
+  {
+   "id": "councilor_ruler_imperial_cyber",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Imperial Ruler",
+   "desc": "[Owner.Ruler.GetName] is the current [Owner.Ruler.GetTitle].",
+   "civic": null,
+   "leader_class": [
+    "official",
+    "commander",
+    "scientist"
+   ],
+   "modifier": {
+    "planet_jobs_ruler_produces_mult": 0.1,
+    "country_edict_fund_add": 5
+   },
+   "triggered_modifier": [
+    {
+     "potential": "exists = this\nis_nomadic = yes",
+     "modifier": {
+      "commercial_pacts_upkeep_mult": -0.05,
+      "waystation_pacts_upkeep_mult": -0.05
+     }
+    },
+    {
+     "potential": "exists = this\nhas_active_tenet = tenet_supreme_will",
+     "modifier": {
+      "planet_jobs_upkeep_mult": 1,
+      "_text": "mult = modifier:tenet_supreme_upkeep_mult"
+     }
+    }
+   ],
+   "is_enclave_councilor": false,
+   "possible": "always = no",
+   "dlc": []
+  },
+  {
+   "id": "councilor_ruler_imperial_synth",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Imperial Ruler",
+   "desc": "[Owner.Ruler.GetName] is the current [Owner.Ruler.GetTitle].",
+   "civic": null,
+   "leader_class": [
+    "official",
+    "commander",
+    "scientist"
+   ],
+   "modifier": {
+    "country_unity_produces_mult": 0.02,
+    "country_edict_fund_add": 5
+   },
+   "triggered_modifier": [
+    {
+     "potential": "exists = this\nis_nomadic = yes",
+     "modifier": {
+      "commercial_pacts_upkeep_mult": -0.05,
+      "waystation_pacts_upkeep_mult": -0.05
+     }
+    },
+    {
+     "potential": "exists = this\nhas_active_tenet = tenet_supreme_will",
+     "modifier": {
+      "planet_jobs_upkeep_mult": 1,
+      "_text": "mult = modifier:tenet_supreme_upkeep_mult"
+     }
+    }
+   ],
+   "is_enclave_councilor": false,
+   "possible": "always = no",
+   "dlc": []
+  },
+  {
+   "id": "councilor_agrarian_idyll",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Elder Farmer",
+   "desc": "The $TITLE$ oversees farming traditions and practices.",
+   "civic": "civic_agrarian_idyll",
+   "leader_class": [
+    "commander",
+    "official"
+   ],
+   "modifier": {
+    "planet_farmers_produces_mult": 0.05
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_anglers",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Minister of the Seas",
+   "desc": "The $TITLE$ is in charge of sea conservation and harvesting.",
+   "civic": "civic_anglers",
+   "leader_class": [
+    "official"
+   ],
+   "modifier": {
+    "planet_farmers_food_produces_mult": 0.02,
+    "planet_artisans_consumer_goods_produces_mult": 0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_machine_anglers",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Minister of the Seas",
+   "desc": "The $TITLE$ is in charge of sea conservation and harvesting.",
+   "civic": "civic_machine_anglers",
+   "leader_class": [
+    "official"
+   ],
+   "modifier": {
+    "planet_farmers_food_produces_mult": 0.02,
+    "planet_artisans_consumer_goods_produces_mult": 0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_aristocratic_elite",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Lord Steward",
+   "desc": "The $TITLE$ upholds the status and comforts of the ruling class.",
+   "civic": "civic_aristocratic_elite",
+   "leader_class": [
+    "commander",
+    "scientist",
+    "official"
+   ],
+   "modifier": {
+    "planet_jobs_ruler_produces_mult": 0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_ascensionists",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Minister of Ascension",
+   "desc": "The $TITLE$ leads the pursuit of perfection.",
+   "civic": "civic_ascensionists",
+   "leader_class": [
+    "official"
+   ],
+   "modifier": {
+    "country_unity_produces_mult": 0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_barbaric_despoilers",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Raid Planner",
+   "desc": "The $TITLE$ is tasked with devising brutal and quick raiding strategies.",
+   "civic": "civic_barbaric_despoilers",
+   "leader_class": [
+    "commander"
+   ],
+   "modifier": {
+    "ship_orbital_bombardment_mult": 0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_beacon_of_liberty",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Protector of Liberty",
+   "desc": "The $TITLE$ is a champion of freedom.",
+   "civic": "civic_beacon_of_liberty",
+   "leader_class": [
+    "commander"
+   ],
+   "modifier": {
+    "pop_ethic_egalitarian_attraction_mult": 0.075
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_byzantine_bureaucracy",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Administrative Coordinator",
+   "desc": "The $TITLE$ is in charge of coordinating the efforts of all administrative departments.",
+   "civic": "civic_byzantine_bureaucracy",
+   "leader_class": [
+    "official"
+   ],
+   "modifier": {
+    "planet_bureaucrats_upkeep_mult": -0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_catalytic_processing",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Principal Catalyst",
+   "desc": "The $TITLE$ oversees augmentation of catalytic raw materials.",
+   "civic": "civic_catalytic_processing",
+   "leader_class": [
+    "scientist"
+   ],
+   "modifier": {
+    "planet_metallurgists_produces_mult": 0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_citizen_service",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Chief of Service",
+   "desc": "The $TITLE$ is in charge of army training and reinforcement.",
+   "civic": "civic_citizen_service",
+   "leader_class": [
+    "commander"
+   ],
+   "modifier": {
+    "army_starting_experience_add": 25,
+    "armies_upkeep_mult": -0.015
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_corporate_dominion",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Chief Trade Officer",
+   "desc": "The $TITLE$ is in charge of administering trade and financial deals.",
+   "civic": "civic_corporate_dominion",
+   "leader_class": [
+    "official"
+   ],
+   "modifier": {},
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_corvee_system",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Employment Commissioner",
+   "desc": "The $TITLE$ oversees the distribution of labor assignments.",
+   "civic": "civic_corvee_system",
+   "leader_class": [
+    "commander"
+   ],
+   "modifier": {
+    "planet_jobs_worker_produces_mult": 0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_crafters",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Master Crafter",
+   "desc": "The $TITLE$ oversees craftsmanship in military applications.",
+   "civic": "civic_crafters",
+   "leader_class": [
+    "official"
+   ],
+   "modifier": {
+    "ship_armor_mult": 0.01
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_crusader_spirit",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Lord Commander",
+   "desc": "The $TITLE$ is responsible for leading the armies of the righteous and planning battle tactics.",
+   "civic": "civic_crusader_spirit",
+   "leader_class": [
+    "commander"
+   ],
+   "modifier": {
+    "ship_fire_rate_mult": 0.01,
+    "army_damage_mult": 0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_cutthroat_politics",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Prime Speaker",
+   "desc": "The $TITLE$ will stop at nothing to achieve results.",
+   "civic": "civic_cutthroat_politics",
+   "leader_class": [
+    "official"
+   ],
+   "modifier": {
+    "pop_factions_produces_mult": 0.03
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_death_cult",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Apostle of Death",
+   "desc": "The $TITLE$ presides over sacrificial rituals.",
+   "civic": "civic_death_cult",
+   "leader_class": [
+    "official"
+   ],
+   "modifier": null,
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_diplomatic_corps",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "High Ambassador",
+   "desc": "The $TITLE$ ensures foreign dignitaries are treated with appropriate respect and dignity.",
+   "civic": "civic_diplomatic_corps",
+   "leader_class": [
+    "official"
+   ],
+   "modifier": {
+    "country_trust_cap_add": 5
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_distinguished_admiralty",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Lord High Admiral",
+   "desc": "The $TITLE$ is the ceremonial head of the navy, upholding its high standards.",
+   "civic": "civic_distinguished_admiralty",
+   "leader_class": [
+    "commander"
+   ],
+   "modifier": {
+    "ship_starting_experience_add": 50,
+    "country_naval_cap_mult": 0.01
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_eager_explorers",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Minister of Exploration",
+   "desc": "The $TITLE$ is in charge of special studies and expeditions.",
+   "civic": "civic_eager_explorers",
+   "leader_class": [
+    "scientist"
+   ],
+   "modifier": {
+    "ship_anomaly_research_speed_mult": 0.05,
+    "ship_archaeological_site_excavation_speed_mult": 0.05,
+    "ship_ftl_jumpdrive_range_mult": 0.03
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_efficient_bureaucracy",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Superintendent",
+   "desc": "The $TITLE$ is in charge of streamlining all administrative processes.",
+   "civic": "civic_efficient_bureaucracy",
+   "leader_class": [
+    "official"
+   ],
+   "modifier": {
+    "planet_bureaucrats_produces_mult": 0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_environmentalist",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "First Warden",
+   "desc": "The $TITLE$ protects the environment and those living in harmony with it.",
+   "civic": "civic_environmentalist",
+   "leader_class": [
+    "scientist"
+   ],
+   "modifier": {
+    "pop_amenities_usage_mult": -0.015
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_exalted_priesthood",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Archpriest",
+   "desc": "The $TITLE$ presides over the religious council and guards against heresy.",
+   "civic": "civic_exalted_priesthood",
+   "leader_class": [
+    "official"
+   ],
+   "modifier": {
+    "planet_bureaucrats_upkeep_mult": -0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_fanatic_purifiers",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Minister of War Production",
+   "desc": "The $TITLE$ ensures resources are available to sustain military operations.",
+   "civic": "civic_fanatic_purifiers",
+   "leader_class": [
+    "commander",
+    "official"
+   ],
+   "modifier": {
+    "country_alloys_produces_mult": 0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_feudal_realm",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Chief Herald of Arms",
+   "desc": "The $TITLE$ oversees the distribution of power and titles among subjects.",
+   "civic": "civic_feudal_realm",
+   "leader_class": [
+    "commander"
+   ],
+   "modifier": {
+    "subjects_unity_produces_add": 5
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_free_haven",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Integration Facilitator",
+   "desc": "The $TITLE$ is in charge of integration and employment of new citizens.",
+   "civic": "civic_free_haven",
+   "leader_class": [
+    "official"
+   ],
+   "modifier": {
+    "empire_size_districts_mult": -0.035,
+    "planet_districts_upkeep_mult": -0.03
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_functional_architecture",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Master Architect",
+   "desc": "The $TITLE$ ensures simplicity and lean practices are upheld and valued.",
+   "civic": "civic_functional_architecture",
+   "leader_class": [
+    "official"
+   ],
+   "modifier": {
+    "planet_building_build_speed_mult": 0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_idealistic_foundation",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Tribune of Rights",
+   "desc": "The $TITLE$ protects the rights of citizens, building trust in society and government.",
+   "civic": "civic_idealistic_foundation",
+   "leader_class": [
+    "official"
+   ],
+   "modifier": {
+    "pop_amenities_usage_mult": -0.015
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_idyllic_bloom",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Bloom Herald",
+   "desc": "The $TITLE$ oversees all Gaia Seeder initiatives.",
+   "civic": "civic_idyllic_bloom",
+   "leader_class": [
+    "scientist"
+   ],
+   "modifier": null,
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_imperial_cult",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Prime Herald",
+   "desc": "The $TITLE$ is in charge of our spiritual narrative.",
+   "civic": "civic_imperial_cult",
+   "leader_class": [
+    "official"
+   ],
+   "modifier": {
+    "planet_bureaucrats_produces_mult": 0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_inwards_perfection",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Commander of the Watch",
+   "desc": "The $TITLE$ is in charge of the vigilant watch protecting our borders.",
+   "civic": "civic_inwards_perfection",
+   "leader_class": [
+    "commander"
+   ],
+   "modifier": {
+    "shipclass_military_station_damage_mult": 0.03,
+    "shipclass_military_station_hull_mult": 0.03
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_memorialist",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "High Curator",
+   "desc": "The $TITLE$ oversees the Memorial Sanctuaries.",
+   "civic": "civic_memorialist",
+   "leader_class": [
+    "official"
+   ],
+   "modifier": {
+    "country_unity_produces_mult": 0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_memory_vaults",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Keeper of the Vaults",
+   "desc": "The $TITLE$ is responsible for maintaining vast archives of knowledge stored deep in vaults, and distributing this knowledge to those who seek it.",
+   "civic": "civic_memory_vault",
+   "leader_class": [
+    "scientist"
+   ],
+   "modifier": {
+    "leaders_upkeep_mult": -0.02,
+    "leaders_cost_mult": -0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_merchant_guilds",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Director of Trade",
+   "desc": "The $TITLE$ is responsible for generating trade.",
+   "civic": "civic_merchant_guilds",
+   "leader_class": [
+    "official"
+   ],
+   "modifier": {
+    "planet_politicians_trade_produces_mult": 0.03
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_meritocracy",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Principal Instructor",
+   "desc": "The $TITLE$ oversees training and development for all important leaders.",
+   "civic": "civic_meritocracy",
+   "leader_class": [
+    "commander",
+    "scientist",
+    "official"
+   ],
+   "modifier": {
+    "species_leader_exp_gain": 0.025
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_mining_guilds",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Chairman of Mines",
+   "desc": "The $TITLE$ represents the mining guilds, whose influence helps to maintain order.",
+   "civic": "civic_mining_guilds",
+   "leader_class": [
+    "official"
+   ],
+   "modifier": null,
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_nationalistic_zeal",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Standard Bearer",
+   "desc": "The $TITLE$ is the champion and pride of our society.",
+   "civic": "civic_nationalistic_zeal",
+   "leader_class": [
+    "commander"
+   ],
+   "modifier": {
+    "country_naval_cap_mult": 0.015
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_parliamentary_system",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Speaker of Parliament",
+   "desc": "The $TITLE$ ensures our parliament is focusing on the most relevant issues.",
+   "civic": "civic_parliamentary_system",
+   "leader_class": [
+    "official"
+   ],
+   "modifier": {
+    "council_agenda_progress_speed": 0.03
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_philosopher_king",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Lord Chancellor",
+   "desc": "The $TITLE$ serves to advise the council in all matters.",
+   "civic": "civic_philosopher_king",
+   "leader_class": [
+    "commander",
+    "scientist",
+    "official"
+   ],
+   "modifier": {
+    "councilor_exp_gain": 0.03
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_pleasure_seekers",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Minister of Extravagance",
+   "desc": "The $TITLE$ wields a substantial budget for keeping the privileged lavishly entertained.",
+   "civic": "civic_pleasure_seekers",
+   "leader_class": [
+    "commander",
+    "scientist",
+    "official"
+   ],
+   "modifier": {
+    "pop_cat_ruler_happiness": 0.04
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_police_state",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Chief of Secret Police",
+   "desc": "The $TITLE$ ensures any internal threats or dissidents within our society are swiftly dealt with.",
+   "civic": "civic_police_state",
+   "leader_class": [
+    "commander"
+   ],
+   "modifier": {
+    "pop_government_ethic_attraction": 0.02,
+    "enforcer_jobs_bonus_workforce_mult": 0.01
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_pompous_purists",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Grand Marshal",
+   "desc": "The $TITLE$ is a ceremonial position for impressing alien dignitaries.",
+   "civic": "civic_pompous_purists",
+   "leader_class": [
+    "commander"
+   ],
+   "modifier": {
+    "diplo_weight_mult": 0.025
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_reanimated_armies",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Master Necromancer",
+   "desc": "The $TITLE$ guards the secret arts and ordains new necromancers.",
+   "civic": "civic_reanimated_armies",
+   "leader_class": [
+    "commander",
+    "scientist"
+   ],
+   "modifier": {
+    "planet_soldiers_produces_mult": 0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_relentless_industrialists",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Chief Extraction Officer",
+   "desc": "The $TITLE$ will exploit anyone and anything to ensure industrial expansion.",
+   "civic": "civic_relentless_industrialists",
+   "leader_class": [
+    "commander",
+    "official"
+   ],
+   "modifier": {
+    "planet_miners_minerals_produces_mult": 0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_scavengers",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Master Scrapper",
+   "desc": "The $TITLE$ is in charge of refining the salvaging process of scavenged ships.",
+   "civic": "civic_scavengers",
+   "leader_class": [
+    "commander",
+    "scientist"
+   ],
+   "modifier": {
+    "salvage_chance_add": 0.01
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_shadow_council",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Shadow Councilor",
+   "desc": "Officially, the $TITLE$ is merely an observer, but may have a hidden agenda.",
+   "civic": "civic_shadow_council",
+   "leader_class": [
+    "commander",
+    "scientist",
+    "official"
+   ],
+   "modifier": {
+    "pop_category_rulers_upkeep_mult": -0.04
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_shared_burden",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Head Arbiter",
+   "desc": "The $TITLE$ makes sure any grievances are settled promptly.",
+   "civic": "civic_shared_burden",
+   "leader_class": [
+    "commander",
+    "official"
+   ],
+   "modifier": {
+    "planet_jobs_worker_produces_mult": 0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_slaver_guilds",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Labor Magistrate",
+   "desc": "The $TITLE$ oversees the treatment of slaves, to prevent unnecessary violence.",
+   "civic": "civic_slaver_guilds",
+   "leader_class": [
+    "commander",
+    "official"
+   ],
+   "modifier": {
+    "pop_slave_happiness": 0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_technocracy",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Senior Science Director",
+   "desc": "The $TITLE$ ensures fundamental research is promoted and shared between departments.",
+   "civic": "civic_technocracy",
+   "leader_class": [
+    "scientist"
+   ],
+   "modifier": {
+    "planet_biologists_physics_research_produces_add": 0.05,
+    "planet_biologists_consumer_goods_upkeep_add": 0.1,
+    "planet_engineers_society_research_produces_add": 0.05,
+    "planet_engineers_consumer_goods_upkeep_add": 0.1,
+    "planet_physicists_engineering_research_produces_add": 0.05,
+    "planet_physicists_consumer_goods_upkeep_add": 0.1
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_toxic_baths",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Warden of the Baths",
+   "desc": "The $TITLE$ promotes the importance and benefits of the bathing rituals.",
+   "civic": "civic_toxic_baths",
+   "leader_class": [
+    "scientist",
+    "official"
+   ],
+   "modifier": null,
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_toxic_baths_individual_machine",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Terminal Overseer",
+   "desc": "The $TITLE$ regulates the use of the Basins.",
+   "civic": "civic_toxic_baths_individual_machine",
+   "leader_class": [
+    "scientist",
+    "official"
+   ],
+   "modifier": null,
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_corporate_toxic_baths_individual_machine",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Terminal Overseer",
+   "desc": "The $TITLE$ regulates the use of the Basins.",
+   "civic": "civic_corporate_toxic_baths_individual_machine",
+   "leader_class": [
+    "scientist",
+    "official"
+   ],
+   "modifier": null,
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_warrior_culture",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Arbiter of Duels",
+   "desc": "The $TITLE$ is responsible for maintaining dueling etiquette, and overseeing the correct execution of warfare protocols.",
+   "civic": "civic_warrior_culture",
+   "leader_class": [
+    "commander"
+   ],
+   "modifier": {
+    "pop_entertainer_bonus_workforce_mult": 0.01
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_heroic_tales",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Grand Storyteller",
+   "desc": "Stories from the past contain much wisdom. Grand Storytellers inspire the population with traditional heroic tales.",
+   "civic": "civic_heroic_tales",
+   "leader_class": [
+    "commander",
+    "official",
+    "scientist"
+   ],
+   "modifier": {
+    "pop_government_ethic_attraction": 0.02,
+    "species_leader_exp_gain": 0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_dystopian_society",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Primary Overseer",
+   "desc": "The Primary Overseer seeks out corruption and extinguishes it before it can spread.",
+   "civic": "civic_dystopian_society",
+   "leader_class": [
+    "official",
+    "commander"
+   ],
+   "modifier": {
+    "pop_cat_ruler_happiness": 0.01,
+    "pop_dystopian_enforcer_bonus_workforce_mult": 0.01
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_selective_kinship",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Speaker for the Kin",
+   "desc": "The $TITLE$ amplifies the voice of our rightful citizenry.",
+   "civic": "civic_selective_kinship",
+   "leader_class": [
+    "official"
+   ],
+   "modifier": {
+    "citizen_pop_political_power": 0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_civic_guided_sapience",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Master of Guidance",
+   "desc": "The Master of Guidance oversees the complex task of our pre-sapient based research and uplifting programs.",
+   "civic": "civic_guided_sapience",
+   "leader_class": [
+    "scientist",
+    "official"
+   ],
+   "modifier": {
+    "category_biology_research_speed_mult": 0.05
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_head_flight_operations",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Hyperlane Controller",
+   "desc": "The Hyperlane Controller is in charge of coordinating hyperjumps, Making sure they are fast and efficient.",
+   "civic": "civic_flight_schools",
+   "leader_class": [
+    "commander"
+   ],
+   "modifier": {
+    "ship_windup_mult": -0.03,
+    "strike_craft_regeneration_mult": 0.01
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_memory_vault_corporate",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Dealer of Knowledge",
+   "desc": "Dealers of Knowledge are responsible for maintaining the vast vault archives. They distribute the knowledge to those who are willing to pay for it.",
+   "civic": "civic_memory_vault_corporate",
+   "leader_class": [
+    "scientist"
+   ],
+   "modifier": {
+    "leaders_upkeep_mult": -0.02,
+    "leaders_cost_mult": -0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_crusader_spirit_corporate",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Privateer Acquisition Officer",
+   "desc": "Acquisition Officers are constantly headhunting for promising privateers and those with plundering experience who could expand our operations.",
+   "civic": "civic_crusader_spirit_corporate",
+   "leader_class": [
+    "commander"
+   ],
+   "modifier": {
+    "ship_fire_rate_mult": 0.01
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_task_delegation_corporate",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Chief Posting Officer",
+   "desc": "The Chief Posting Officer is responsible for the efficient handling of all delegation assignments.",
+   "civic": "civic_task_delegation_corporate",
+   "leader_class": [
+    "official"
+   ],
+   "modifier": {
+    "pop_cat_specialist_happiness": 0.01,
+    "pop_cat_specialist_political_power": 0.05
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_private_healthcare_corporate",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Pharmaceutical Executive",
+   "desc": "The Pharmaceutical Executive is the representative for all healthcare corporations.",
+   "civic": "civic_private_healthcare_corporate",
+   "leader_class": [
+    "official",
+    "scientist"
+   ],
+   "modifier": {
+    "logistic_growth_mult": 0.01,
+    "pop_environment_tolerance": 0.01
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_brand_loyalty",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Brand Manager",
+   "desc": "The $TITLE$ is responsible for cultivating brand loyalty across all borders.",
+   "civic": "civic_brand_loyalty",
+   "leader_class": [
+    "official"
+   ],
+   "modifier": {
+    "branch_office_value_mult": 0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_corporate_anglers",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Chief Marine Officer",
+   "desc": "The $TITLE$ is responsible for seaborn productivity.",
+   "civic": "civic_corporate_anglers",
+   "leader_class": [
+    "official"
+   ],
+   "modifier": {
+    "planet_farmers_trade_produces_mult": 0.02,
+    "planet_artisans_trade_produces_mult": 0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_corporate_machine_anglers",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Chief Marine Officer",
+   "desc": "The $TITLE$ is responsible for seaborn productivity.",
+   "civic": "civic_corporate_machine_anglers",
+   "leader_class": [
+    "official"
+   ],
+   "modifier": {
+    "planet_farmers_trade_produces_mult": 0.02,
+    "planet_artisans_trade_produces_mult": 0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_corporate_ascensionists",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Chief Ascension Officer",
+   "desc": "The $TITLE$ leads the pursuit of perfection.",
+   "civic": "civic_corporate_ascensionists",
+   "leader_class": [
+    "official"
+   ],
+   "modifier": {
+    "country_unity_produces_mult": 0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_corporate_catalytic_processing",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Chief Catalyst Officer",
+   "desc": "The $TITLE$ oversees augmentation of catalytic raw materials.",
+   "civic": "civic_corporate_catalytic_processing",
+   "leader_class": [
+    "scientist"
+   ],
+   "modifier": {
+    "planet_jobs_food_upkeep_mult": -0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_corporate_crafters",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Master Crafter",
+   "desc": "The $TITLE$ oversees craftsmanship in military applications.",
+   "civic": "civic_corporate_crafters",
+   "leader_class": [
+    "official"
+   ],
+   "modifier": {
+    "ship_armor_mult": 0.01
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_corporate_hedonism",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Chief Morale Officer",
+   "desc": "The $TITLE$ ensures that extra benefits are available to those willing to pay.",
+   "civic": "civic_corporate_hedonism",
+   "leader_class": [
+    "commander",
+    "scientist",
+    "official"
+   ],
+   "modifier": {
+    "pop_entertainer_bonus_workforce_mult": 0.01
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_corporate_scavengers",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Master Scrapper",
+   "desc": "The $TITLE$ is in charge of refining the salvaging process of scavenged ships.",
+   "civic": "civic_corporate_scavengers",
+   "leader_class": [
+    "commander",
+    "scientist"
+   ],
+   "modifier": {
+    "salvage_chance_add": 0.01
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_corporate_relentless_industrialists",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Chief Extraction Officer",
+   "desc": "The $TITLE$ will exploit anyone and anything to ensure industrial expansion.",
+   "civic": "civic_corporate_relentless_industrialists",
+   "leader_class": [
+    "commander",
+    "official"
+   ],
+   "modifier": {
+    "planet_miners_minerals_produces_mult": 0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_corporate_toxic_baths",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Mutagenic Aesthetician",
+   "desc": "The $TITLE$ promotes the importance and benefits of the bathing rituals.",
+   "civic": "civic_corporate_toxic_baths",
+   "leader_class": [
+    "scientist",
+    "official"
+   ],
+   "modifier": null,
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_criminal_heritage",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Syndication Agency Officer",
+   "desc": "The $TITLE$ ensures employees of external branch offices are properly trained in their field.",
+   "civic": "civic_criminal_heritage",
+   "leader_class": [
+    "commander"
+   ],
+   "modifier": null,
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_franchising",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Franchise Development Officer",
+   "desc": "The $TITLE$ is responsible for expansion into new locations and markets.",
+   "civic": "civic_franchising",
+   "leader_class": [
+    "commander",
+    "official"
+   ],
+   "modifier": {
+    "empire_size_branch_office_mult": -0.05
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_death_cult_corporate",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Chief Executive Executioner",
+   "desc": "The $TITLE$ presides over sacrificial rituals.",
+   "civic": "civic_death_cult_corporate",
+   "leader_class": [
+    "official"
+   ],
+   "modifier": null,
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_free_traders",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Chief Trade Officer",
+   "desc": "The $TITLE$ supervises trade with other empires.",
+   "civic": "civic_free_traders",
+   "leader_class": [
+    "official"
+   ],
+   "modifier": {
+    "commercial_pact_mult": 0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_gospel_of_the_masses",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Executive High Priest",
+   "desc": "The $TITLE$ is in charge of spreading the gospel.",
+   "civic": "civic_gospel_of_the_masses",
+   "leader_class": [
+    "official"
+   ],
+   "modifier": null,
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_indentured_assets",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Assets Appropriation Officer",
+   "desc": "The $TITLE$ ensures efficiency in the trade of indentured assets.",
+   "civic": "civic_indentured_assets",
+   "leader_class": [
+    "commander"
+   ],
+   "modifier": null,
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_media_conglomerate",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Chief Marketing Officer",
+   "desc": "The $TITLE$ runs promotional campaigns for the government.",
+   "civic": "civic_media_conglomerate",
+   "leader_class": [
+    "official"
+   ],
+   "modifier": {
+    "pop_government_ethic_attraction": 0.05,
+    "pop_ethics_shift_speed_mult": 0.05
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_naval_contractors",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Naval Procurement Officer",
+   "desc": "The $TITLE$ negotiates contracts for the navy.",
+   "civic": "civic_naval_contractors",
+   "leader_class": [
+    "commander"
+   ],
+   "modifier": {
+    "starbase_shipyard_build_speed_mult": 0.01
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_permanent_employment",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Workforce Assignment Manager",
+   "desc": "The $TITLE$ commissions and oversees new workers.",
+   "civic": "civic_permanent_employment",
+   "leader_class": [
+    "official"
+   ],
+   "modifier": {
+    "bonus_pop_growth_mult": 0.01
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_private_military_companies",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Public Security Chief",
+   "desc": "The $TITLE$ maintains civilian order via private military organizations.",
+   "civic": "civic_private_military_companies",
+   "leader_class": [
+    "commander"
+   ],
+   "modifier": null,
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_private_prospectors",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Expansion Coordinator",
+   "desc": "The $TITLE$ coordinates expansion efforts when claiming new systems.",
+   "civic": "civic_private_prospectors",
+   "leader_class": [
+    "commander",
+    "official"
+   ],
+   "modifier": {
+    "starbase_outpost_cost_mult": -0.02,
+    "country_starbase_influence_cost_mult": -0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_privatized_exploration",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Orbital Development Officer",
+   "desc": "The $TITLE$ is in charge of constructing and maintaining orbital stations.",
+   "civic": "civic_privatized_exploration",
+   "leader_class": [
+    "official"
+   ],
+   "modifier": {
+    "starbase_modules_cost_mult": -0.025,
+    "starbase_buildings_cost_mult": -0.025,
+    "stations_cost_mult": -0.025
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_public_relations_specialists",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Exopublic Relations Officer",
+   "desc": "The $TITLE$ is responsible for improving our public image on the galactic stage.",
+   "civic": "civic_public_relations_specialists",
+   "leader_class": [
+    "commander"
+   ],
+   "modifier": {
+    "envoy_improve_relations_mult": 0.05
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_ruthless_competition",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Chief of Staff",
+   "desc": "The $TITLE$ thrives under pressure and will stop at nothing to prove their worth.",
+   "civic": "civic_ruthless_competition",
+   "leader_class": [
+    "scientist"
+   ],
+   "modifier": {
+    "leaders_upkeep_mult": -0.02,
+    "leaders_cost_mult": -0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_trading_posts",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Trade Logistics Coordinator",
+   "desc": "The $TITLE$ is in charge of coordinating trade route scheduling to optimize capacity.",
+   "civic": "civic_trading_posts",
+   "leader_class": [
+    "commander"
+   ],
+   "modifier": {
+    "sm_trading_hubs_trade_produces_add": 0.5
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_worker_coop",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "General Secretary of Unions",
+   "desc": "The democratically-appointed $TITLE$ ensures clear and concise communication between executive committees and our worker members.",
+   "civic": "civic_worker_coop",
+   "leader_class": [
+    "commander",
+    "official"
+   ],
+   "modifier": {
+    "planet_bureaucrats_trade_produces_mult": 0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_civic_guided_sapience_corperate",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Director of Guidance",
+   "desc": "The Director of Guidance manages the multifaceted responsibilities inherent to our pioneering pre-sapient research and uplifting initiatives.",
+   "civic": "civic_corporate_guided_sapience",
+   "leader_class": [
+    "scientist",
+    "official"
+   ],
+   "modifier": {
+    "category_biology_research_speed_mult": 0.05
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_flight_director",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Flight Operations Director",
+   "desc": "The Flight Operations Director is responsible for coordinating the usage of spacecraft to maximize trade potential.",
+   "civic": "civic_corporate_flight_schools",
+   "leader_class": [
+    "commander"
+   ],
+   "modifier": null,
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_gestalt_growth",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Growth Node",
+   "desc": "The $TITLE$ is where important decisions are made regarding the collective.",
+   "civic": null,
+   "leader_class": [
+    "official"
+   ],
+   "modifier": {
+    "bonus_pop_growth_mult": 0.03,
+    "planet_pop_assembly_mult": 0.03
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": "is_gestalt = yes",
+   "dlc": []
+  },
+  {
+   "id": "councilor_gestalt_cognitive",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Cognitive Node",
+   "desc": "The $TITLE$ is where we develop our understanding of the world around us.",
+   "civic": null,
+   "leader_class": [
+    "scientist"
+   ],
+   "modifier": {
+    "all_technology_research_speed": 0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": "is_gestalt = yes",
+   "dlc": []
+  },
+  {
+   "id": "councilor_gestalt_legion",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Legion Node",
+   "desc": "The $TITLE$ is where decisions concerning galactic expansion are made.",
+   "civic": null,
+   "leader_class": [
+    "commander"
+   ],
+   "modifier": {
+    "country_base_influence_produces_add": 0.1
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": "is_gestalt = yes",
+   "dlc": []
+  },
+  {
+   "id": "councilor_gestalt_regulatory",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Regulatory Node",
+   "desc": "The $TITLE$ is where we counter the emergence of deviant consciousnesses.",
+   "civic": null,
+   "leader_class": [
+    "official"
+   ],
+   "modifier": {
+    "planet_crime_no_happiness_add": -3
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": "is_gestalt = yes",
+   "dlc": []
+  },
+  {
+   "id": "councilor_psionic_sovereign",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Divine Conduit",
+   "desc": "First channeled by the Psi Corps, the $TITLE$ provides a conduit for the Chosen One's vast psionic potential.",
+   "civic": "civic_psionic_sovereign",
+   "leader_class": [
+    "commander",
+    "official",
+    "scientist"
+   ],
+   "modifier": null,
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_galactic_sovereign",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Watcher of the Imperium",
+   "desc": "The $TITLE$ maintains operatives throughout the Galactic Imperium, monitoring any suspicious behavior.",
+   "civic": "civic_galactic_sovereign",
+   "leader_class": [
+    "commander"
+   ],
+   "modifier": {
+    "add_base_country_intel": 2.5,
+    "spy_network_daily_value_mult": 0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_galactic_sovereign_megacorp",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "Watcher of the Imperium",
+   "desc": "The $TITLE$ maintains operatives throughout the Galactic Imperium, monitoring any suspicious behavior.",
+   "civic": "civic_galactic_sovereign_megacorp",
+   "leader_class": [
+    "commander"
+   ],
+   "modifier": {
+    "add_base_country_intel": 2.5,
+    "spy_network_daily_value_mult": 0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_diadochi",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "",
+   "desc": "",
+   "civic": "civic_diadochi",
+   "leader_class": [
+    "commander"
+   ],
+   "modifier": {
+    "country_war_exhaustion_mult": -0.025,
+    "country_claim_influence_cost_mult": -0.025
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_great_khans_legacy",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "",
+   "desc": "",
+   "civic": "civic_great_khans_legacy",
+   "leader_class": [
+    "commander"
+   ],
+   "modifier": {
+    "ship_starting_experience_add": 50,
+    "army_starting_experience_add": 50
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_revanchist_fervor",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "",
+   "desc": "",
+   "civic": "civic_revanchist_fervor",
+   "leader_class": [
+    "commander"
+   ],
+   "modifier": {
+    "country_war_exhaustion_mult": -0.05
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_ancient_caches_of_technology",
+   "file": "common/governments/councilors/00_councilors.txt",
+   "name": "",
+   "desc": "",
+   "civic": "civic_ancient_caches_of_technology",
+   "leader_class": [
+    "scientist"
+   ],
+   "modifier": {
+    "ship_weapon_damage": 0.05
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_hyperspace_specialty",
+   "file": "common/governments/councilors/01_astral_planes_councilors.txt",
+   "name": "Hyperlane Supervisor",
+   "desc": "The $TITLE$ helps ensure the safety and security of our interstellar logistics network.",
+   "civic": "civic_hyperspace_specialty",
+   "leader_class": [
+    "scientist",
+    "commander"
+   ],
+   "modifier": null,
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_dimensional_worship",
+   "file": "common/governments/councilors/01_astral_planes_councilors.txt",
+   "name": "Astral Minister",
+   "desc": "The $TITLE$ unify our priesthood under a single guiding vision in order to better serve our people.",
+   "civic": "civic_dimensional_worship",
+   "leader_class": [
+    "official",
+    "scientist"
+   ],
+   "modifier": {
+    "country_astral_threads_produces_mult": 0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_dark_consortium",
+   "file": "common/governments/councilors/01_astral_planes_councilors.txt",
+   "name": "Shadow Weaver",
+   "desc": "The $TITLE$'s duties lie in accounting for each and every unit of dark matter, ensuring not a single particle is wasted.",
+   "civic": "civic_dark_consortium",
+   "leader_class": [
+    "official",
+    "scientist"
+   ],
+   "modifier": {
+    "station_researchers_sr_dark_matter_produces_mult": 0.2
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_sovereign_guardianship",
+   "file": "common/governments/councilors/01_astral_planes_councilors.txt",
+   "name": "First Citadel",
+   "desc": "A highly regarded expert at protecting our homeland, the $TITLE$ is responsible for the safety and maintenance for all of our fortifications.",
+   "civic": "civic_sovereign_guardianship",
+   "leader_class": [
+    "commander"
+   ],
+   "modifier": {
+    "army_defense_damage_mult": 0.1,
+    "shipclass_starbase_hull_mult": 0.05,
+    "shipclass_starbase_armor_mult": 0.05,
+    "ship_friendly_territory_shield_mult": 0.05,
+    "ship_friendly_territory_fire_rate_mult": 0.05,
+    "ship_friendly_territory_accuracy_mult": 0.05
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_hyperspace_specialty_corporate",
+   "file": "common/governments/councilors/01_astral_planes_councilors.txt",
+   "name": "Hyperlane Supervisor",
+   "desc": "The $TITLE$ helps ensure the safety and security of our interstellar logistics network.",
+   "civic": "civic_corporate_hyperspace_specialty",
+   "leader_class": [
+    "scientist",
+    "commander"
+   ],
+   "modifier": null,
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_dimensional_worship_corporate",
+   "file": "common/governments/councilors/01_astral_planes_councilors.txt",
+   "name": "Astral Minister",
+   "desc": "The $TITLE$ unify our priesthood under a single guiding vision in order to better serve our people.",
+   "civic": "civic_corporate_dimensional_worship",
+   "leader_class": [
+    "official",
+    "scientist"
+   ],
+   "modifier": {
+    "country_astral_threads_produces_mult": 0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_dark_consortium_corporate",
+   "file": "common/governments/councilors/01_astral_planes_councilors.txt",
+   "name": "Shadow Broker",
+   "desc": "The $TITLE$'s duties lie in accounting for each and every unit of dark matter, ensuring not a single particle is wasted.",
+   "civic": "civic_corporate_dark_consortium",
+   "leader_class": [
+    "official",
+    "scientist"
+   ],
+   "modifier": {
+    "station_researchers_sr_dark_matter_produces_mult": 0.2
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_sovereign_guardianship_corporate",
+   "file": "common/governments/councilors/01_astral_planes_councilors.txt",
+   "name": "Secretary of Defense",
+   "desc": "A highly regarded expert at protecting our homeland, the $TITLE$ is responsible for the accounting and logistics for all of our fortifications.",
+   "civic": "civic_corporate_sovereign_guardianship",
+   "leader_class": [
+    "commander"
+   ],
+   "modifier": {
+    "army_defense_damage_mult": 0.1,
+    "shipclass_starbase_hull_mult": 0.05,
+    "shipclass_starbase_armor_mult": 0.05,
+    "ship_friendly_territory_shield_mult": 0.05,
+    "ship_friendly_territory_fire_rate_mult": 0.05,
+    "ship_friendly_territory_accuracy_mult": 0.05
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_shroudwalker_teacher",
+   "file": "common/governments/councilors/02_enclave_councilors.txt",
+   "name": "Shroudwalker Teacher",
+   "desc": "An adept of the [shroudwalker_enclave_country.GetName] serves on the council, instructing in the ways of the Shroud.",
+   "civic": null,
+   "leader_class": [
+    "official"
+   ],
+   "modifier": {
+    "category_psionics_draw_chance_mult": 0.05,
+    "country_unity_produces_mult": 0.01
+   },
+   "triggered_modifier": [
+    {
+     "potential": "has_shroud_dlc = no",
+     "modifier": {
+      "shroud_delve_cost": -0.02
+     }
+    },
+    {
+     "potential": "has_shroud_dlc = yes",
+     "modifier": {
+      "shroud_delve_cooldown": -0.05
+     }
+    }
+   ],
+   "is_enclave_councilor": true,
+   "possible": "any_owned_leader = {\n\thas_trait = leader_trait_shroudwalker\n}",
+   "dlc": []
+  },
+  {
+   "id": "councilor_master_salvager",
+   "file": "common/governments/councilors/02_enclave_councilors.txt",
+   "name": "Master Salvager",
+   "desc": "An experienced technician from the Salvager Enclave ensures battlefield debris is put to efficient use.",
+   "civic": null,
+   "leader_class": [
+    "scientist"
+   ],
+   "modifier": {
+    "scavenge_debris_mult": 0.1,
+    "ship_friendly_territory_armor_mult": 0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": true,
+   "possible": "any_owned_leader = {\n\thas_trait = leader_trait_master_salvager\n}",
+   "dlc": []
+  },
+  {
+   "id": "councilor_curator_archivist",
+   "file": "common/governments/councilors/02_enclave_councilors.txt",
+   "name": "Curator Archivist",
+   "desc": "An archivist from the Curator Order serves on the council, sharing the accumulated knowledge of eons.",
+   "civic": null,
+   "leader_class": [
+    "scientist"
+   ],
+   "modifier": {
+    "researcher_jobs_bonus_workforce_mult": 0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": true,
+   "possible": "any_owned_leader = {\n\thas_trait = leader_trait_curator\n}",
+   "dlc": []
+  },
+  {
+   "id": "councilor_enclave_trader",
+   "file": "common/governments/councilors/02_enclave_councilors.txt",
+   "name": "Trader Liaison",
+   "desc": "A liaison from one of the three hubs of galactic commerce sits on the council, granting insider information on brokerages across the galaxy.",
+   "civic": null,
+   "leader_class": [
+    "official"
+   ],
+   "modifier": {
+    "country_trade_produces_mult": 0.02,
+    "country_trade_fee": -0.01
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": true,
+   "possible": "any_owned_leader = {\n\tOR = {\n\t\thas_trait = leader_trait_xuracorp_liaison\n\t\thas_trait = leader_trait_riggan_liaison\n\t\thas_trait = leader_trait_muutagan_liaison\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "councilor_mindwarden",
+   "file": "common/governments/councilors/02_enclave_councilors.txt",
+   "name": "Thought Warden",
+   "desc": "The $TITLE$ is the highest authority in staunching the blight of psionic hostility and criminal thoughts.",
+   "civic": null,
+   "leader_class": [
+    "commander"
+   ],
+   "modifier": {
+    "country_unity_produces_mult": 0.01,
+    "planet_crime_add": -1,
+    "psionic_aura_resistance_mult": 0.05
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": true,
+   "possible": "any_owned_leader = {\n\thas_leader_flag = mindwarden_commander\n}",
+   "dlc": []
+  },
+  {
+   "id": "councilor_augmentation_bazaars",
+   "file": "common/governments/councilors/02_machine_age_councilors.txt",
+   "name": "Implant Impresario",
+   "desc": "The $TITLE$ oversees both product development as well as the distribution of implants to Augmentation Bazaars and Offworld Implant Hubs across the galaxy.",
+   "civic": "civic_augmentation_bazaars",
+   "leader_class": [
+    "official",
+    "scientist"
+   ],
+   "modifier": {
+    "planet_traders_produces_mult": 0.01
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_natural_design",
+   "file": "common/governments/councilors/02_machine_age_councilors.txt",
+   "name": "Grand Genomicist",
+   "desc": "The $TITLE$ oversees the robust medical and governmental systems that safeguard nature's ideal genetic code.",
+   "civic": "civic_natural_design",
+   "leader_class": [
+    "official",
+    "scientist"
+   ],
+   "modifier": {
+    "pop_citizen_happiness": 0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_individual_machine_predictive_analysis",
+   "file": "common/governments/councilors/02_machine_age_councilors.txt",
+   "name": "Methodology Lead Analyst",
+   "desc": "The Methodology Lead Analyst spearheads our efforts in analyzing research methodologies to ensure we follow only the most promising leads.",
+   "civic": "civic_individual_machine_predictive_analysis",
+   "leader_class": [
+    "scientist"
+   ],
+   "modifier": {
+    "planet_researchers_upkeep_mult": -0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_individual_machine_warbots",
+   "file": "common/governments/councilors/02_machine_age_councilors.txt",
+   "name": "Combat Logistician",
+   "desc": "The Combat Logistician plans and manages supply chains, ensuring seamless support for our combat operations anywhere they unfold.",
+   "civic": "civic_individual_machine_warbots",
+   "leader_class": [
+    "commander"
+   ],
+   "modifier": {
+    "armies_upkeep_mult": -0.05
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_individual_machine_replication",
+   "file": "common/governments/councilors/02_machine_age_councilors.txt",
+   "name": "Replication Coordination Officer",
+   "desc": "The $TITLE$ ensures that all assembly happens safely and regulated.",
+   "civic": "civic_individual_machine_replication",
+   "leader_class": [
+    "official",
+    "scientist"
+   ],
+   "modifier": {
+    "planet_pop_assemblers_upkeep_mult": -0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_astrometeorology",
+   "file": "common/governments/councilors/03_cosmic_storms_councilors.txt",
+   "name": "Prime Forecaster",
+   "desc": "The $TITLE$ oversees all space weather initiatives.",
+   "civic": "civic_astrometeorology",
+   "leader_class": [
+    "scientist"
+   ],
+   "modifier": {
+    "planet_physicists_produces_mult": 0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_astrometeorology_megacorp",
+   "file": "common/governments/councilors/03_cosmic_storms_councilors.txt",
+   "name": "Chief Executive Forecaster",
+   "desc": "It is the $TITLE$'s responsibility to seek out the most profitable environmental effects.",
+   "civic": "civic_astrometeorology_megacorp",
+   "leader_class": [
+    "scientist"
+   ],
+   "modifier": {
+    "planet_physicists_produces_mult": 0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_storm_callers",
+   "file": "common/governments/councilors/03_cosmic_storms_councilors.txt",
+   "name": "Grand Herald of Storms",
+   "desc": "The $TITLE$ performs the most crucial and sophisticated elements of our devotion.",
+   "civic": "civic_storm_callers",
+   "leader_class": [
+    "scientist"
+   ],
+   "modifier": {
+    "planet_buildings_storm_tech_upkeep_mult": -0.05
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_storm_callers_megacorp",
+   "file": "common/governments/councilors/03_cosmic_storms_councilors.txt",
+   "name": "Grand Host of Storms",
+   "desc": "The grandest shows require the greatest of hosts.",
+   "civic": "civic_storm_callers_megacorp",
+   "leader_class": [
+    "scientist"
+   ],
+   "modifier": {
+    "planet_buildings_storm_tech_upkeep_mult": -0.05
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_environmental_architects",
+   "file": "common/governments/councilors/03_cosmic_storms_councilors.txt",
+   "name": "First Planetscaper",
+   "desc": "The $TITLE$ takes the raw material of a colony and sculpts it into a home.",
+   "civic": "civic_environmental_architects",
+   "leader_class": [
+    "scientist"
+   ],
+   "modifier": {
+    "deposit_blockers_cost_mult": -0.02,
+    "planet_jobs_worker_produces_mult": 0.01
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_environmental_architects_megacorp",
+   "file": "common/governments/councilors/03_cosmic_storms_councilors.txt",
+   "name": "Chief Geoscaping Officer",
+   "desc": "The $TITLE$ is responsible for all employee habitability initiatives.",
+   "civic": "civic_environmental_architects_megacorp",
+   "leader_class": [
+    "scientist"
+   ],
+   "modifier": {
+    "deposit_blockers_cost_mult": -0.02,
+    "planet_jobs_worker_produces_mult": 0.01
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_galactic_curators",
+   "file": "common/governments/councilors/04_grand_archive_councilors.txt",
+   "name": "Supreme Curator",
+   "desc": "The $TITLE$ is in charge of overseeing the preservation quality of all Specimens.",
+   "civic": "civic_galactic_curators",
+   "leader_class": [
+    "official",
+    "scientist"
+   ],
+   "modifier": {
+    "pop_entertainer_bonus_workforce_mult": 0.01
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_corporate_galactic_curators",
+   "file": "common/governments/councilors/04_grand_archive_councilors.txt",
+   "name": "Curation Officer",
+   "desc": "The $TITLE$ is in charge of managing the exhibition and sale of Specimens.",
+   "civic": "civic_corporate_galactic_curators",
+   "leader_class": [
+    "official",
+    "scientist"
+   ],
+   "modifier": {
+    "pop_entertainer_bonus_workforce_mult": 0.01
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_beastmasters",
+   "file": "common/governments/councilors/04_grand_archive_councilors.txt",
+   "name": "Beastlord",
+   "desc": "The $TITLE$ is a highly specialized and prestigious role, primarily focused on the management and strategic deployment of Space Fauna Ships.",
+   "civic": "civic_beastmasters",
+   "leader_class": [
+    "commander",
+    "scientist"
+   ],
+   "modifier": {
+    "space_fauna_ship_speed_mult": 0.02,
+    "space_fauna_ship_damage_mult": 0.03
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_corporate_beastmasters",
+   "file": "common/governments/councilors/04_grand_archive_councilors.txt",
+   "name": "Head Rancher",
+   "desc": "The $TITLE$ ensures the health and continual replenishment of Space Fauna Ships. This dynamic role demands a unique blend of expertise in logistics, ecology, and animal husbandry.",
+   "civic": "civic_corporate_beastmasters",
+   "leader_class": [
+    "official",
+    "scientist"
+   ],
+   "modifier": {
+    "space_fauna_growth_rate_mult": 0.02,
+    "space_fauna_culling_reward_mult": 0.03
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_head_treasure_hunter",
+   "file": "common/governments/councilors/04_grand_archive_councilors.txt",
+   "name": "Head Treasure Hunter",
+   "desc": "The $TITLE$ carefully analyzes the §YCelestial Chart§! to track down hidden caches and appraise valuable artifacts.",
+   "civic": null,
+   "leader_class": [
+    "scientist",
+    "commander"
+   ],
+   "modifier": {
+    "treasure_trove_reward_mult": 0.1,
+    "planet_treasure_gatherers_produces_mult": 0.05,
+    "country_base_energy_produces_add": 5
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": "has_country_flag = unlocks_head_treasure_hunter_council\nis_megacorp = no",
+   "dlc": []
+  },
+  {
+   "id": "councilor_corporate_head_treasure_hunter",
+   "file": "common/governments/councilors/04_grand_archive_councilors.txt",
+   "name": "Head Treasure Hunter",
+   "desc": "The $TITLE$ carefully analyzes the §YCelestial Chart§! to track down hidden caches and appraise valuable artifacts.",
+   "civic": null,
+   "leader_class": [
+    "scientist",
+    "commander"
+   ],
+   "modifier": {
+    "treasure_trove_reward_mult": 0.1,
+    "planet_treasure_gatherers_produces_mult": 0.05,
+    "country_base_energy_produces_add": 5
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": "has_country_flag = unlocks_head_treasure_hunter_council\nis_megacorp = yes",
+   "dlc": []
+  },
+  {
+   "id": "councilor_genetic_identification",
+   "file": "common/governments/councilors/05_biogenesis_councilors.txt",
+   "name": "Indexor",
+   "desc": "The $TITLE$ is responsible for maintaining and safekeeping the Genetic Index, ensuring a smooth and efficient bureaucracy.",
+   "civic": "civic_genetic_identification",
+   "leader_class": [
+    "scientist",
+    "official",
+    "commander"
+   ],
+   "modifier": {
+    "category_biology_research_speed_mult": 0.025,
+    "planet_bureaucrats_upkeep_mult": -0.015
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_corporate_genetic_identification",
+   "file": "common/governments/councilors/05_biogenesis_councilors.txt",
+   "name": "Sequence Broker",
+   "desc": "Tasked with assessing access requests and monetization plans, the $TITLE$ can retrieve the genetic identification of any given individual.",
+   "civic": "civic_corporate_genetic_identification",
+   "leader_class": [
+    "scientist",
+    "official",
+    "commander"
+   ],
+   "modifier": {
+    "category_biology_research_speed_mult": 0.025,
+    "planet_bureaucrats_upkeep_mult": -0.015
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_crowdsourcing",
+   "file": "common/governments/councilors/05_biogenesis_councilors.txt",
+   "name": "Innovation Coordinator",
+   "desc": "The $TITLE$ is tasked with overseeing the fair use of patents and creating research incentives aligned with the government's technological focuses.",
+   "civic": "civic_crowdsourcing",
+   "leader_class": [
+    "scientist"
+   ],
+   "modifier": {
+    "pop_factions_produces_mult": 0.04,
+    "pop_government_ethic_attraction": -0.01
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_corporate_crowdsourcing",
+   "file": "common/governments/councilors/05_biogenesis_councilors.txt",
+   "name": "Umpire of Ideas",
+   "desc": "Not all projects are worth investing into, and it is the duty of the $TITLE$ to assess their marketability and profitability.",
+   "civic": "civic_corporate_crowdsourcing",
+   "leader_class": [
+    "scientist"
+   ],
+   "modifier": {
+    "pop_factions_produces_mult": 0.04,
+    "pop_government_ethic_attraction": -0.01
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_head_of_education",
+   "file": "common/governments/councilors/05_biogenesis_councilors.txt",
+   "name": "Head of Education",
+   "desc": "The $TITLE$ is entrusted to equip every citizen with the knowledge necessary to not only do their work, but to navigate the complexities of life itself. Good pedagogy promotes a flourishing society.",
+   "civic": "civic_civil_education",
+   "leader_class": [
+    "scientist",
+    "official"
+   ],
+   "modifier": {
+    "planet_jobs_upkeep_mult": -0.005
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_warden_of_the_citadel",
+   "file": "common/governments/councilors/05_biogenesis_councilors.txt",
+   "name": "Warden of the Citadel",
+   "desc": "The $TITLE$ is our stalwart guardian, tasked with fortifying defenses, overseeing military readiness, and ensuring civilization stands unbroken against any threat.",
+   "civic": null,
+   "leader_class": [
+    "commander"
+   ],
+   "modifier": {
+    "starbases_upkeep_mult": -0.05,
+    "ship_friendly_territory_armor_mult": 0.01,
+    "shipsize_starbase_deep_space_citadel_1_hull_mult": 0.02,
+    "shipsize_starbase_deep_space_citadel_2_hull_mult": 0.02,
+    "shipsize_starbase_deep_space_citadel_3_hull_mult": 0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": "has_country_flag = unlocks_warden_of_the_citadel",
+   "dlc": []
+  },
+  {
+   "id": "councilor_infernal_scorcher",
+   "file": "common/governments/councilors/06_infernals_councilors.txt",
+   "name": "Prime Scorcher",
+   "desc": "The $TITLE$ fires up the armed forces, maintaining commitment to military efforts.",
+   "civic": "civic_scorched_earth",
+   "leader_class": [
+    "commander"
+   ],
+   "modifier": {
+    "country_war_exhaustion_mult": -0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_thermal_engineer",
+   "file": "common/governments/councilors/06_infernals_councilors.txt",
+   "name": "Thermal Engineer",
+   "desc": "The $TITLE$ can solve the technical challenges encountered when constructing infrastructure in an exceptionally hot environment.",
+   "civic": "civic_world_forgers",
+   "leader_class": [
+    "official",
+    "scientist"
+   ],
+   "modifier": {
+    "category_industry_research_speed_mult": 0.02,
+    "planet_mentors_upkeep_mult": -0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_corporate_thermal_engineer",
+   "file": "common/governments/councilors/06_infernals_councilors.txt",
+   "name": "Chief Thermal Engineer",
+   "desc": "For the right payment, a $TITLE$ can solve the technical challenges encountered when constructing infrastructure in an exceptionally hot environment.",
+   "civic": "civic_corporate_world_forgers",
+   "leader_class": [
+    "official",
+    "scientist"
+   ],
+   "modifier": {
+    "category_industry_research_speed_mult": 0.02,
+    "planet_mentors_upkeep_mult": -0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_pyromanic_priest",
+   "file": "common/governments/councilors/06_infernals_councilors.txt",
+   "name": "Pyromanic Priest",
+   "desc": "The $TITLE$ instills a love of hardship, reducing decadent consumption.",
+   "civic": "civic_pyrolatry",
+   "leader_class": [
+    "official",
+    "commander",
+    "scientist"
+   ],
+   "modifier": {
+    "planet_pops_upkeep_mult": -0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_imbuement_officer",
+   "file": "common/governments/councilors/06_infernals_councilors.txt",
+   "name": "Mimetic Overseer",
+   "desc": "The $TITLE$ leverages an expertise in dynamic solids to assist in physics and engineering research.",
+   "civic": "civic_galvanic_symbiosis",
+   "leader_class": [
+    "official",
+    "scientist"
+   ],
+   "modifier": {
+    "planet_jobs_physics_research_produces_mult": 0.01,
+    "planet_jobs_engineering_research_produces_mult": 0.01
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_corporate_imbuement_officer",
+   "file": "common/governments/councilors/06_infernals_councilors.txt",
+   "name": "Mimetic Agency Officer",
+   "desc": "The $TITLE$ coordinates between stakeholders to facilitate physics and engineering research.",
+   "civic": "civic_corporate_galvanic_symbiosis",
+   "leader_class": [
+    "official",
+    "scientist"
+   ],
+   "modifier": {
+    "planet_jobs_physics_research_produces_mult": 0.01,
+    "planet_jobs_engineering_research_produces_mult": 0.01
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_energy_curator",
+   "file": "common/governments/councilors/06_shroud_councilors.txt",
+   "name": "Energy Curator",
+   "desc": "The $TITLE$ is responsible for the proper allocation of energy collected from the general population. Careful balance is required in order to prevent inefficiency at the lowest levels of society.",
+   "civic": "civic_entropy_drinkers",
+   "leader_class": [
+    "commander",
+    "scientist",
+    "official"
+   ],
+   "modifier": {
+    "species_leader_exp_gain": 0.03
+   },
+   "triggered_modifier": [
+    {
+     "potential": null,
+     "modifier": {
+      "country_energy_produces_mult": 0.0002,
+      "_text": "multiplier = value:count_owned_pop_mult\nfix_key = per_owned_pop\nshould_mult_desc = no"
+     }
+    }
+   ],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_chief_medium",
+   "file": "common/governments/councilors/06_shroud_councilors.txt",
+   "name": "Chief Medium",
+   "desc": "The $TITLE$ is the supreme spiritual authority of the empire, who advocates for the needs of state mystics and promotes the use of divination in all spheres of life.",
+   "civic": "civic_superstitious_beliefs",
+   "leader_class": [
+    "commander",
+    "scientist",
+    "official"
+   ],
+   "modifier": {
+    "planet_bureaucrats_upkeep_mult": -0.0313,
+    "council_agenda_progress_speed": 0.013,
+    "cycle_negative_effects_bonus_mult": -0.13
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_experimentation_overseer",
+   "file": "common/governments/councilors/06_shroud_councilors.txt",
+   "name": "Experimentation Overseer",
+   "desc": "The $TITLE$ ensures that research institutions adhere to regulations, helping prolong the usefulness of live test subjects.",
+   "civic": "civic_twisted_experimenters",
+   "leader_class": [
+    "commander",
+    "scientist",
+    "official"
+   ],
+   "modifier": {
+    "planet_test_subjects_produces_mult": 0.02,
+    "experimental_testing_test_subjects_death": -0.03
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_secret_societies",
+   "file": "common/governments/councilors/06_shroud_councilors.txt",
+   "name": "Conspirator Liaison",
+   "desc": "The $TITLE$ secretly manages various political aspects of the empire, but carries the official title of Deputy Coordinator.",
+   "civic": "civic_secret_societies",
+   "leader_class": [
+    "scientist",
+    "official",
+    "commander"
+   ],
+   "modifier": {
+    "add_base_country_intel": 1,
+    "diplo_weight_mult": 0.01,
+    "espionage_operation_speed_mult": 0.025
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_chosen",
+   "file": "common/governments/councilors/06_shroud_councilors.txt",
+   "name": "Shroudspeaker",
+   "desc": "The $TITLE$ guides the work of our Priests by attuning closely to the sensations from within the Shroud.",
+   "civic": "civic_chosen",
+   "leader_class": [
+    "official"
+   ],
+   "modifier": {
+    "planet_bureaucrats_produces_mult": 0.01
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_grand_vessel",
+   "file": "common/governments/councilors/06_shroud_councilors.txt",
+   "name": "Grand Vessel",
+   "desc": "The $TITLE$ is responsible for maximizing the efficiency of our automated facilities, and is given the privilege of occupying one of the largest containment units in our society.",
+   "civic": "civic_tankbound",
+   "leader_class": [
+    "scientist",
+    "official"
+   ],
+   "modifier": {
+    "bonus_automated_workforce_mult": 0.01
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_executive_thrall_manager",
+   "file": "common/governments/councilors/06_shroud_councilors.txt",
+   "name": "Executive Thrall Manager",
+   "desc": "The $TITLE$ is responsible for the proper allocation of metabolism collected from willing interns. These energies can be put to better use in the higher levels of business management.",
+   "civic": "civic_entropy_drinkers_corporate",
+   "leader_class": [
+    "commander",
+    "scientist",
+    "official"
+   ],
+   "modifier": {
+    "species_leader_exp_gain": 0.03
+   },
+   "triggered_modifier": [
+    {
+     "potential": null,
+     "modifier": {
+      "planet_jobs_trade_produces_mult": 0.0002,
+      "_text": "multiplier = value:count_owned_pop_mult\nfix_key = per_owned_pop\nshould_mult_desc = no"
+     }
+    }
+   ],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_secret_societies_corporate",
+   "file": "common/governments/councilors/06_shroud_councilors.txt",
+   "name": "Manipulator Liaison",
+   "desc": "The $TITLE$ secretly manages various political aspects of the empire, but carries the official title of Assistant Coordinator.",
+   "civic": "civic_secret_societies_corporate",
+   "leader_class": [
+    "scientist",
+    "official",
+    "commander"
+   ],
+   "modifier": {
+    "add_base_country_intel": 1,
+    "diplo_weight_mult": 0.01,
+    "espionage_operation_speed_mult": 0.025
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_executive_astrologist",
+   "file": "common/governments/councilors/06_shroud_councilors.txt",
+   "name": "Executive Astrologist",
+   "desc": "The $TITLE$ works to unify spiritual practices throughout the empire, cutting visionary inefficiencies and accelerating fortuitous outcomes as the stars allow.",
+   "civic": "civic_corporate_superstitious_beliefs",
+   "leader_class": [
+    "commander",
+    "scientist",
+    "official"
+   ],
+   "modifier": {
+    "planet_bureaucrats_upkeep_mult": -0.0313,
+    "council_agenda_progress_speed": 0.013,
+    "cycle_positive_effects_bonus_mult": 0.13
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_test_marketer",
+   "file": "common/governments/councilors/06_shroud_councilors.txt",
+   "name": "Test Marketer",
+   "desc": "The $TITLE$ ensures that research centers adhere to corporate policies, enhancing the productivity of live test subjects.",
+   "civic": "civic_twisted_experimenters_corporate",
+   "leader_class": [
+    "commander",
+    "scientist",
+    "official"
+   ],
+   "modifier": {
+    "planet_test_subjects_produces_mult": 0.02,
+    "experimental_testing_test_subjects_death": -0.03
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_chosen_corporate",
+   "file": "common/governments/councilors/06_shroud_councilors.txt",
+   "name": "Grand Preacher",
+   "desc": "The $TITLE$ ensures the evangelical work of our Priests serves the best interests of our economy.",
+   "civic": "civic_corporate_chosen",
+   "leader_class": [
+    "official"
+   ],
+   "modifier": {
+    "planet_bureaucrats_produces_mult": 0.01
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_executive_vessel",
+   "file": "common/governments/councilors/06_shroud_councilors.txt",
+   "name": "Executive Vessel",
+   "desc": "The $TITLE$ is responsible for maximizing the profits of our automated facilities, and is given the privilege of occupying one of the largest executive containment suites in our society.",
+   "civic": "civic_tankbound_corporate",
+   "leader_class": [
+    "scientist",
+    "official"
+   ],
+   "modifier": {
+    "bonus_automated_workforce_mult": 0.01
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_ruler_imperial_transcendent",
+   "file": "common/governments/councilors/06_shroud_councilors.txt",
+   "name": "Imperial Ruler",
+   "desc": "[Owner.Ruler.GetName] is the current [Owner.Ruler.GetTitle].",
+   "civic": null,
+   "leader_class": [
+    "official",
+    "commander",
+    "scientist"
+   ],
+   "modifier": {
+    "psionic_aura_effectiveness_mult": 0.03
+   },
+   "triggered_modifier": [
+    {
+     "potential": "exists = this\nis_nomadic = yes",
+     "modifier": {
+      "commercial_pacts_upkeep_mult": -0.05,
+      "waystation_pacts_upkeep_mult": -0.05
+     }
+    },
+    {
+     "potential": "exists = this\nhas_active_tenet = tenet_supreme_will",
+     "modifier": {
+      "planet_jobs_upkeep_mult": 1,
+      "_text": "mult = modifier:tenet_supreme_upkeep_mult"
+     }
+    }
+   ],
+   "is_enclave_councilor": false,
+   "possible": "always = no",
+   "dlc": []
+  },
+  {
+   "id": "councilor_waystation_bosun",
+   "file": "common/governments/councilors/08_nomads_councilors.txt",
+   "name": "Waystations Bosun",
+   "desc": "The Bosun monitors even the most remote waystation, coordinating with independent traders to make sure the stations are all well supplied.",
+   "civic": "civic_caravan_masters",
+   "leader_class": [
+    "official"
+   ],
+   "modifier": {
+    "starbase_collected_system_resources_mult": 0.02,
+    "shipsize_nomads_constructor_stockpile_capacity_mult": 0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_deep_sleep",
+   "file": "common/governments/councilors/08_nomads_councilors.txt",
+   "name": "Director of Cryonics",
+   "desc": "The Director of Cryonics is a lonely job, having to stay awake during the long journeys only waking up those that the society need.",
+   "civic": "civic_deep_sleep",
+   "leader_class": [
+    "official"
+   ],
+   "modifier": {
+    "leader_lifespan_add": 2
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_master_gunner",
+   "file": "common/governments/councilors/08_nomads_councilors.txt",
+   "name": "Master Gunner",
+   "desc": "Dedicated to the defense of outposts, master gunners ensure they are well stocked with explosive, projectiles, and a general assortment of murderous implements.",
+   "civic": "civic_void_reavers",
+   "leader_class": [
+    "commander",
+    "official"
+   ],
+   "modifier": {
+    "shipclass_starbase_hull_mult": 0.05,
+    "shipclass_starbase_damage_mult": 0.05
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_star_seekers",
+   "file": "common/governments/councilors/08_nomads_councilors.txt",
+   "name": "Finder of Stars",
+   "desc": "It is the $TITLE$ who guides our arkships through the void, across the cosmos, towards a thousand destinies.",
+   "civic": "civic_star_seekers",
+   "leader_class": [
+    "scientist",
+    "commander"
+   ],
+   "modifier": {
+    "science_ship_survey_speed": 0.02,
+    "ship_speed_mult": 0.015
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_paymaster",
+   "file": "common/governments/councilors/08_nomads_councilors.txt",
+   "name": "Paymaster",
+   "desc": "There is nothing more crucial than pay management in a mercenary fleet.",
+   "civic": "civic_hired_guns",
+   "leader_class": [
+    "commander",
+    "official"
+   ],
+   "modifier": {
+    "ship_military_upkeep_mult": -0.005,
+    "ship_orbital_bombardment_army_damage_mult": 0.025
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_waystation_quota_auditor",
+   "file": "common/governments/councilors/08_nomads_councilors.txt",
+   "name": "Waystations Quota Auditor",
+   "desc": "Waystation managers know better than to attract the attention of the Auditor, and will bring out the best in their employees to make sure quotas are always met.",
+   "civic": "civic_caravan_masters_corporate",
+   "leader_class": [
+    "official"
+   ],
+   "modifier": {
+    "starbase_collected_system_resources_mult": 0.02,
+    "shipsize_nomads_constructor_stockpile_capacity_mult": 0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_corporate_deep_sleep",
+   "file": "common/governments/councilors/08_nomads_councilors.txt",
+   "name": "Chief Hibernation Officer",
+   "desc": "Armed with their predictive algorithms and worker efficiency values the CHO optimizes the cyrogenics of the employees.",
+   "civic": "civic_corporate_deep_sleep",
+   "leader_class": [
+    "official"
+   ],
+   "modifier": {
+    "planet_pops_upkeep_mult": -0.015
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_asset_security_manager",
+   "file": "common/governments/councilors/08_nomads_councilors.txt",
+   "name": "Asset Security Manager",
+   "desc": "The optimization of personnel remuneration is key to balancing the accounts. With a generous allowance for goods and materials liberated while in active duty, of course.",
+   "civic": "civic_corporate_hired_guns",
+   "leader_class": [
+    "commander",
+    "official"
+   ],
+   "modifier": {
+    "ship_military_upkeep_mult": -0.0075
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_corporate_star_seekers",
+   "file": "common/governments/councilors/08_nomads_councilors.txt",
+   "name": "Deputy Exploration Officer",
+   "desc": "The $TITLE$ is the curator of all new experiences, incorporating our latest findings into our ever changing catalogue of activities",
+   "civic": "civic_corporate_star_seekers",
+   "leader_class": [
+    "scientist",
+    "commander"
+   ],
+   "modifier": {
+    "science_ship_survey_speed": 0.02,
+    "ship_speed_mult": 0.015
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_minister_of_integration",
+   "file": "common/governments/councilors/09_forceofwill_councilors.txt",
+   "name": "Minister of Integration",
+   "desc": "The $TITLE$ is responsible for interspecies cohesion within our society, ensuring that our colonies are all the more liveable for their diversity.",
+   "civic": "civic_open_stars_sovereignty",
+   "leader_class": [
+    "official",
+    "scientist"
+   ],
+   "modifier": null,
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_civic_path_of_the_self",
+   "file": "common/governments/councilors/09_forceofwill_councilors.txt",
+   "name": "High Guru",
+   "desc": "The $TITLE$ guides our journey along the path to full enlightenment.",
+   "civic": "civic_path_of_the_self",
+   "leader_class": [
+    "official"
+   ],
+   "modifier": {
+    "planet_pops_upkeep_mult": -0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_civic_warmongers",
+   "file": "common/governments/councilors/09_forceofwill_councilors.txt",
+   "name": "Chief of Personnel",
+   "desc": "The $TITLE$ is responsible for the wellbeing and cohesion of our rank and file, ensuring that our soldiers can operate at the highest levels of effectiveness.",
+   "civic": "civic_warmongers",
+   "leader_class": [
+    "official",
+    "commander"
+   ],
+   "modifier": {
+    "pop_soldier_bonus_workforce_mult": 0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_civic_megacity_architects",
+   "file": "common/governments/councilors/09_forceofwill_councilors.txt",
+   "name": "Prime Cityscaper",
+   "desc": "The $TITLE$ is responsible for city planning. Under their oversight, government bureaucracy should not merely oversee the expansion of our cities, but encourage it.",
+   "civic": "civic_megacity_architects",
+   "leader_class": [
+    "official",
+    "scientist"
+   ],
+   "modifier": {
+    "arcology_project_cost_mult": -0.04,
+    "planet_districts_upkeep_mult": -0.04
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_civic_social_concord",
+   "file": "common/governments/councilors/09_forceofwill_councilors.txt",
+   "name": "First Mediator",
+   "desc": "It is the duty of the $TITLE$ to promote harmonious relations with foreign states, and to ensure the peaceful conduct of our offworld affairs.",
+   "civic": "civic_social_concord",
+   "leader_class": [
+    "official"
+   ],
+   "modifier": {
+    "starbase_upgrade_cost_mult": -0.02,
+    "envoy_improve_relations_mult": 0.04
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_executive_of_demographics",
+   "file": "common/governments/councilors/09_forceofwill_councilors.txt",
+   "name": "Executive of Demographics",
+   "desc": "The $TITLE$ is a key stakeholder in our economic growth, promoting the value proposition of our colonies for all species.",
+   "civic": "civic_corporate_open_stars_sovereignty",
+   "leader_class": [
+    "official"
+   ],
+   "modifier": null,
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_civic_path_of_the_self_corporate",
+   "file": "common/governments/councilors/09_forceofwill_councilors.txt",
+   "name": "Senior Enlightenment Strategist",
+   "desc": "The $TITLE$ keeps us ahead of the competition in the field of spiritual cultivation.",
+   "civic": "civic_path_of_the_self_corporate",
+   "leader_class": [
+    "official"
+   ],
+   "modifier": {
+    "planet_pops_upkeep_mult": -0.02
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_civic_warmongers_corporate",
+   "file": "common/governments/councilors/09_forceofwill_councilors.txt",
+   "name": "Head of Logistics",
+   "desc": "The $TITLE$ ensures that incentivizing benefits are provided to the higher ranks of our military command, which are proven to increase success in the field.",
+   "civic": "civic_warmongers_corporate",
+   "leader_class": [
+    "official",
+    "commander"
+   ],
+   "modifier": null,
+   "triggered_modifier": [
+    {
+     "potential": null,
+     "modifier": {
+      "planet_soldiers_trade_produces_add": 0.2
+     }
+    }
+   ],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_civic_megacity_architects_corporate",
+   "file": "common/governments/councilors/09_forceofwill_councilors.txt",
+   "name": "Skyline Designer",
+   "desc": "The $TITLE$ ensures our urban expansion operations achieve maximum efficiency and shareholder value.",
+   "civic": "civic_megacity_architects_corporate",
+   "leader_class": [
+    "official",
+    "scientist"
+   ],
+   "modifier": {
+    "arcology_project_cost_mult": -0.04,
+    "planet_districts_upkeep_mult": -0.04
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "councilor_civic_social_concord_corporate",
+   "file": "common/governments/councilors/09_forceofwill_councilors.txt",
+   "name": "Chief Negotiator",
+   "desc": "The $TITLE$ ensures frictionless expansion into galactic markets by deconflicting our relationships with foreign states.",
+   "civic": "civic_social_concord_corporate",
+   "leader_class": [
+    "official"
+   ],
+   "modifier": {
+    "starbase_upgrade_cost_mult": -0.02,
+    "envoy_improve_relations_mult": 0.04
+   },
+   "triggered_modifier": [],
+   "is_enclave_councilor": false,
+   "possible": null,
+   "dlc": []
+  }
+ ],
+ "warnings": []
+}
