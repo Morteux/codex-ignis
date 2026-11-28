@@ -2,12 +2,13 @@
 import json, os
 from smoke.common import check, ROOT
 
-RULESET = "stellaris-pc-4.5.4"
+RULESET = "stellaris-pc-4.6.0"  # the default game version of the page (T4110)
+OLD_RULESET = "stellaris-pc-4.5.4"
 PAGE = "file://" + ROOT + "/testellaris.html"
 
 
-def load_bank():
-    with open(os.path.join(ROOT, "data", "testellaris", RULESET, "questions.json"), encoding="utf-8") as f:
+def load_bank(ruleset=RULESET):
+    with open(os.path.join(ROOT, "data", "testellaris", ruleset, "questions.json"), encoding="utf-8") as f:
         return json.load(f)["questions"]
 
 
@@ -66,6 +67,7 @@ async def run(t):
     jp = await pg.evaluate("()=>[document.documentElement.lang,document.querySelector('.tq-dlc-group-title').textContent,document.querySelector('#tq-available').textContent]")
     check("testellaris: the start screen follows the language (jp)", jp[0] == "ja" and jp[1] == "拡張パック" and str(len(bank)) in jp[2], jp)
     await pg.click(".lang-btn[data-lang=en]")
+    await version_checks(pg, bank)
     await category_checks(pg, bank)
     await engine_checks(pg)
     await game_checks(pg, {q["id"]: q for q in bank})
@@ -124,6 +126,49 @@ async def icon_checks(pg, bank):
     check("testellaris (T2609): the icons and their tooltips follow the language (es: mantenimiento, jp: 階層 / 維持費)",
           len(es) == 1 and es[0]["next"].startswith("mantenimient") and es[0]["title"] == "Mantenimiento"
           and [(i["c"], i["next"][:2]) for i in jp] == [("worker", "階層"), ("popUpkeep", "維持")] and jp[0]["title"] == "労働者階層", (es, jp))
+
+
+# T4110: the game version of the questions, 4.6.0 by default; each version has its bank and its hall of fame board
+VERSION_JS = """()=>{const s=document.querySelector('#tq-version');return {options:[...s.options].map(o=>[o.value,o.textContent]),value:s.value,
+  label:document.querySelector('label[for=tq-version]').textContent,available:document.querySelector('#tq-available').textContent,
+  top:[...document.querySelectorAll('#tq-top-list .tq-top-name')].map(n=>n.textContent)}}"""
+VERSION_SOURCE_JS = """async()=>{const m=await import('./js/testellaris.js');return [m.currentRuleset(),m.sourceText({source:{file:'common/x.txt',key:'k'}},'en')]}"""
+
+
+async def wait_count(pg, n):
+    await pg.wait_for_function("(n)=>document.querySelector('#tq-available').textContent.includes(n+' (per tier')", arg=n, timeout=20000)
+
+
+async def version_checks(pg, bank):
+    old = load_bank(OLD_RULESET)
+    boards = {RULESET: [{"name": "New", "score": 900, "maxTier": 2, "answered": 8, "correct": 7, "dlcs": 27, "rulesetId": RULESET, "date": "2026-11-29T10:00:00Z"}],
+              OLD_RULESET: [{"name": "Old", "score": 800, "maxTier": 2, "answered": 8, "correct": 6, "dlcs": 27, "rulesetId": OLD_RULESET, "date": "2026-11-20T10:00:00Z"}]}
+    await pg.evaluate("(b)=>{localStorage.setItem('testellaris-top10',JSON.stringify(b));localStorage.removeItem('testellaris-version')}", boards)
+    await pg.reload()
+    await wait_count(pg, len(bank))
+    await pg.wait_for_function("()=>document.querySelectorAll('#tq-top-list .tq-top-name').length>0", timeout=10000)
+    v = await pg.evaluate(VERSION_JS)
+    check("testellaris version (T4110): a Game version choice with 4.6.0 (latest, the default) and 4.5.4; the 4.6.0 bank and its own top 10 are shown",
+          v["options"] == [[RULESET, "Stellaris 4.6.0 (latest)"], [OLD_RULESET, "Stellaris 4.5.4"]] and v["value"] == RULESET and v["label"] == "Game version"
+          and ("%d (per tier" % len(bank)) in v["available"] and v["top"] == ["New"], v)
+    await pg.select_option("#tq-version", OLD_RULESET)
+    await wait_count(pg, len(old))
+    await pg.wait_for_function("()=>[...document.querySelectorAll('#tq-top-list .tq-top-name')].map(n=>n.textContent).join()==='Old'", timeout=10000)
+    v = await pg.evaluate(VERSION_JS)
+    src = await pg.evaluate(VERSION_SOURCE_JS)
+    check("testellaris version (T4110): choosing 4.5.4 loads the 4.5.4 bank, its own hall of fame board and sources that name 4.5.4",
+          ("%d (per tier" % len(old)) in v["available"] and v["top"] == ["Old"] and src == [OLD_RULESET, "Taken from the game files of Stellaris 4.5.4. File: common/x.txt · key: k"], (v, src))
+    await pg.reload()
+    await wait_count(pg, len(old))
+    v = await pg.evaluate(VERSION_JS)
+    check("testellaris version (T4110): the version choice is remembered in localStorage", v["value"] == OLD_RULESET, v["value"])
+    await pg.click(".lang-btn[data-lang=jp]")
+    jp = await pg.evaluate(VERSION_JS)
+    check("testellaris version (T4110): the choice follows the language (jp)", jp["label"] == "ゲームのバージョン" and jp["options"][0][1] == "Stellaris 4.6.0（最新）", jp)
+    await pg.click(".lang-btn[data-lang=en]")
+    await pg.select_option("#tq-version", RULESET)
+    await wait_count(pg, len(bank))
+    await pg.evaluate("()=>localStorage.removeItem('testellaris-top10')")
 
 
 # T4403: thematic categories on the start screen, remembered, and drawn evenly by the engine
@@ -533,9 +578,9 @@ def source_parts_en(q):
         detail.append("File: %s · key: %s" % (src["file"], src["key"]))
     if src.get("kind") == "wiki":
         text = "Taken from the Stellaris Wiki (4.5.2), article “%s”" % src["article"]
-        text += ", and checked against the game files of Stellaris 4.5.4." if src.get("file") else "."
+        text += ", and checked against the game files of Stellaris 4.6.0." if src.get("file") else "."
     else:
-        text = "Taken from the game files of Stellaris 4.5.4."
+        text = "Taken from the game files of Stellaris 4.6.0."
     return text, " · ".join(detail)
 
 
@@ -556,11 +601,11 @@ SOURCE_JS = """async()=>{const m=await import('./js/testellaris.js');const w={so
 
 async def game_checks(pg, by_id):
     texts = await pg.evaluate(SOURCE_JS)
-    check("testellaris page (T4503): the source is a sentence (game files of Stellaris 4.5.4, or the Stellaris Wiki 4.5.2 and its article) and then the section, file and key, in every language",
+    check("testellaris page (T4503): the source is a sentence (game files of Stellaris 4.6.0, the version chosen, or the Stellaris Wiki 4.5.2 and its article) and then the section, file and key, in every language",
           texts[:6] == ["Taken from the Stellaris Wiki (4.5.2), article “Ambition”. Section: Galactic Nemesis", "Sacada de la wiki de Stellaris (4.5.2), artículo «Ambition». Sección: Galactic Nemesis",
-                        "Stellaris Wiki（4.5.2）の記事「Ambition」より。 節：Galactic Nemesis", "Taken from the game files of Stellaris 4.5.4. File: common/x.txt · key: k",
-                        "Sacada de los archivos del juego de Stellaris 4.5.4. Archivo: common/x.txt · clave: k", "Stellaris 4.5.4のゲームファイルより。 ファイル：common/x.txt・キー：k"]
-          and texts[6] == {"text": "Taken from the Stellaris Wiki (4.5.2), article “Astral threads”, and checked against the game files of Stellaris 4.5.4.",
+                        "Stellaris Wiki（4.5.2）の記事「Ambition」より。 節：Galactic Nemesis", "Taken from the game files of Stellaris 4.6.0. File: common/x.txt · key: k",
+                        "Sacada de los archivos del juego de Stellaris 4.6.0. Archivo: common/x.txt · clave: k", "Stellaris 4.6.0のゲームファイルより。 ファイル：common/x.txt・キー：k"]
+          and texts[6] == {"text": "Taken from the Stellaris Wiki (4.5.2), article “Astral threads”, and checked against the game files of Stellaris 4.6.0.",
                            "detail": "Section: Astral actions · File: common/technology/00_phys_tech.txt · key: tech_wormhole_stabilization"}, texts)
     small = {k: {"answers": v["answers"], "correct": v["correct"]} for k, v in by_id.items()}
     await pg.evaluate("()=>localStorage.removeItem('testellaris-recent')")

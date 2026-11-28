@@ -21,8 +21,17 @@ import {
     canUseLifeline, useFifty, useSkip, useShield, useRecycle, LIFELINE_CATEGORY, summary, COMPLETION_BONUS_PER_LIFE,
 } from "./testellaris-engine.js";
 
-export const RULESET_ID = "stellaris-pc-4.5.4";
-const BANK_URL = `data/testellaris/${RULESET_ID}/questions.json`;
+/**
+ * Game versions with a question bank (T4110), newest first: each has its own bank
+ * (data/testellaris/<rulesetId>/questions.json) and its own hall of fame board. The newest is the
+ * default; the player's choice is remembered.
+ */
+export const RULESETS = ["stellaris-pc-4.6.0", "stellaris-pc-4.5.4"];
+export const DEFAULT_RULESET = RULESETS[0];
+const VERSION_STORAGE_KEY = "testellaris-version";
+const bankUrl = (rulesetId) => `data/testellaris/${rulesetId}/questions.json`;
+/** Game version of a ruleset id (the id without its prefix). */
+export const versionOf = (rulesetId) => rulesetId.replace(/^stellaris-pc-/, "");
 /** Unchecked DLC names (so a DLC added later starts checked), GDD §4. */
 const DLC_STORAGE_KEY = "testellaris-dlc-off";
 /** Unchecked categories (T4403), remembered like the DLC filter. */
@@ -53,7 +62,9 @@ const feedbackEl = el("tq-feedback");
 const announceEl = el("tq-announce");
 
 let lang = getLang();
-let bank = null; // { rulesetId, questions } once loaded
+let rulesetId = DEFAULT_RULESET; // the chosen game version (set from localStorage at start-up)
+let bank = null; // { rulesetId, questions } of the chosen version once loaded
+const banks = new Map(); // rulesetId → loaded bank
 let questionsById = new Map();
 let loadFailed = false;
 let game = null; // the game in play or just ended (js/testellaris-engine.js)
@@ -68,8 +79,8 @@ export function format(text, values) {
     return text.replace(/\{(\w+)\}/g, (match, name) => (name in values ? values[name] : match));
 }
 
-/** Game version of the bank (the ruleset id without its prefix) and version of the local wiki copy (GDD §5.3). */
-export const GAME_VERSION = RULESET_ID.replace(/^stellaris-pc-/, "");
+/** The chosen game version (ruleset id) and version of the local wiki copy (GDD §5.3). */
+export const currentRuleset = () => rulesetId;
 export const WIKI_VERSION = "4.5.2";
 
 /**
@@ -81,7 +92,7 @@ export function sourceParts(question, lang) {
     const source = question.source;
     const wiki = source.kind === "wiki";
     const sentenceKey = wiki ? (source.file ? "tqSourceWikiChecked" : "tqSourceWiki") : "tqSourceGame";
-    const text = format(t(lang, sentenceKey), { article: source.article, game: GAME_VERSION, wiki: WIKI_VERSION });
+    const text = format(t(lang, sentenceKey), { article: source.article, game: versionOf(question.rulesetId || rulesetId), wiki: WIKI_VERSION });
     const details = [];
     if (wiki) details.push(format(t(lang, "tqSourceSection"), { section: source.section }));
     if (source.file) details.push(format(t(lang, "tqSourceFile"), { file: source.file, key: source.key }));
@@ -311,7 +322,10 @@ function renderTop(prefix = "tq-top") {
 async function refreshTop() {
     board = null;
     renderTop();
-    board = await loadBoard(RULESET_ID);
+    const asked = rulesetId;
+    const loaded = await loadBoard(asked);
+    if (asked !== rulesetId) return; // the version changed meanwhile: its own board is loading
+    board = loaded;
     renderTop();
 }
 
@@ -330,6 +344,7 @@ function startGame() {
     if (!playableQuestions().length) return;
     game = createGame(playableQuestions(), { recent: readStorage(RECENT_STORAGE_KEY, []) });
     game.dlcCount = checkedDlcs().size; // shown next to the score in the top 10 (GDD §4)
+    game.rulesetId = rulesetId; // the board the score goes to (T4110)
     endState = { offer: false, saved: null, error: null };
     el("tq-name").value = "";
     showScreen("game");
@@ -542,7 +557,7 @@ function showEnd() {
 /** Loads the top 10 for the end screen and offers the name input when the score enters it (GDD §7.1). */
 async function loadEndBoard() {
     const ended = game;
-    const loaded = await loadBoard(RULESET_ID);
+    const loaded = await loadBoard(ended.rulesetId);
     if (ended !== game) return; // a new game started meanwhile
     board = loaded;
     endState.offer = !endState.saved && qualifies(board.entries, { ...entryOf(game), date: new Date().toISOString() });
@@ -554,7 +569,7 @@ async function loadEndBoard() {
 function entryOf(ended) {
     const result = summary(ended);
     const correctByTier = TIERS.map((tier) => ended.history.filter((item) => item.correct && item.tier === tier).length);
-    return { score: result.score, maxTier: result.maxTier, answered: result.answered, correct: result.correct, correctByTier, dlcs: ended.dlcCount, rulesetId: RULESET_ID };
+    return { score: result.score, maxTier: result.maxTier, answered: result.answered, correct: result.correct, correctByTier, dlcs: ended.dlcCount, rulesetId: ended.rulesetId };
 }
 
 function renderNameForm() {
@@ -688,18 +703,61 @@ function getJson(url) {
     });
 }
 
+/** Loads the bank of the chosen version (once per version) and shows its counts. */
 async function loadBank() {
+    const asked = rulesetId;
+    bank = null;
+    loadFailed = false;
+    availableEl.textContent = t(lang, "tqLoading");
+    startButton.disabled = true;
+    renderCategories();
     try {
-        bank = await getJson(BANK_URL);
+        if (!banks.has(asked)) {
+            const loaded = await getJson(bankUrl(asked));
+            loaded.questions.forEach((question) => { question.rulesetId = loaded.rulesetId; }); // its source names its version
+            banks.set(asked, loaded);
+        }
+        if (asked !== rulesetId) return; // another version was chosen meanwhile
+        bank = banks.get(asked);
         questionsById = new Map(bank.questions.map((question) => [question.id, question]));
     } catch (error) {
+        if (asked !== rulesetId) return;
         loadFailed = true;
         console.warn("Testellaris: question bank not loaded", error);
     }
     renderAvailable();
 }
 
+/** The game version choice (T4110): one option per bank, newest first and checked by default. */
+function buildVersionChoice() {
+    const stored = readStorage(VERSION_STORAGE_KEY, DEFAULT_RULESET);
+    rulesetId = RULESETS.includes(stored) ? stored : DEFAULT_RULESET;
+    const select = el("tq-version");
+    select.replaceChildren(...RULESETS.map((id) => {
+        const option = document.createElement("option");
+        option.value = id;
+        return option;
+    }));
+    select.value = rulesetId;
+    renderVersionChoice();
+    select.addEventListener("change", () => {
+        rulesetId = RULESETS.includes(select.value) ? select.value : DEFAULT_RULESET;
+        writeStorage(VERSION_STORAGE_KEY, rulesetId);
+        renderVersionChoice();
+        loadBank();
+        refreshTop();
+    });
+}
+
+function renderVersionChoice() {
+    for (const option of el("tq-version").options) {
+        const key = option.value === DEFAULT_RULESET ? "tqVersionLatest" : "tqVersionOption";
+        option.textContent = format(t(lang, key), { version: versionOf(option.value) });
+    }
+}
+
 applyPageTranslations();
+buildVersionChoice();
 buildDlcFilter();
 buildCategoryFilter();
 renderCategories();
@@ -720,6 +778,7 @@ el("tq-name-form").addEventListener("submit", saveName);
 el("tq-name").addEventListener("input", () => { endState.error = null; renderNameForm(); });
 onLanguageChange((next) => {
     lang = next;
+    renderVersionChoice();
     renderAvailable();
     renderTop();
     if (game && !screens.game.hidden) renderGame();

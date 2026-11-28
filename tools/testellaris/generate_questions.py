@@ -48,17 +48,17 @@ TEMPLATE_CATEGORY = {
         "blocker_time", "blocker_districts", "capital_housing", "capital_job_count",
         "feature_district_amount", "designation_bonus", "holding_loyalty", "holding_loyalty_gain",
         "perk_amount", "tradition_amount", "ambition_amount", "decision_cost", "relic_amount", "relic_score",
-        "action_cost",
+        "action_cost", "species_cost", "species_amount", "menace_amount", "level_currency",
     ), "engineering"),
     **dict.fromkeys(("building_tech", "holding_technology", "ambition_technology", "trait_technology",
-                     "perk_technology", "technology_perk"), "physics"),
+                     "perk_technology", "technology_perk", "component_tech", "mega_tech", "weapon_kind"), "physics"),
     **dict.fromkeys((
         "job_stratum", "living_civic", "living_power", "living_power_most", "living_upkeep_most",
         "edict_ethic", "edict_origin", "edict_authority", "option_ethic", "option_civic",
     ), "society"),
     **dict.fromkeys((
         "civic_dlc", "origin_dlc", "tech_dlc", "edict_dlc", "content_feature", "content_modifier",
-        "patron_gift", "tree_dlc", "perk_dlc", "decision_dlc",
+        "patron_gift", "tree_dlc", "perk_dlc", "decision_dlc", "species_dlc", "event_dlc",
     ), "unity"),
 }
 
@@ -745,33 +745,119 @@ def gen_civics(b):
 TEMPLATES = (gen_technologies, gen_buildings, gen_ethics, gen_civics)
 # One module per batch of section 41, each with `generate(builder)` and `CAPS` ({template: cap})
 MODULES = ("q_civics", "q_government", "q_technology", "q_planets", "q_economy", "q_policies", "q_shroud")
-# Rulesets whose bank only has some batches, as (templates, modules): the 4.6.0 bank starts with
-# the batches of T4103, T4107 and T4108 on the data sets added for them; T4110 adds the rest.
+# Modules that need the data sets first extracted from 4.6.0 (T4103, T4107, T4108, T4110)
+MODULES_460 = ("q_leaders", "q_traditions", "q_relics", "q_species", "q_ships", "q_crises", "q_events")
+# Rulesets with their own (templates, modules, ruleset whose wiki questions are copied when the data
+# they were checked against did not change, T4110); the others run TEMPLATES and MODULES only.
 RULESETS = {
-    "stellaris-pc-4.6.0": ((gen_ethics,), ("q_government", "q_leaders", "q_policies", "q_traditions",
-                                           "q_shroud", "q_relics")),
+    "stellaris-pc-4.6.0": (TEMPLATES, MODULES + MODULES_460, "stellaris-pc-4.5.4"),
 }
+# Fields of a data item that do not change what a question about it says
+IGNORED_FIELDS = ("icon", "game_order")
+
+
+def wiki_copies(d, from_ruleset):
+    """The wiki questions of the bank of `from_ruleset` that still hold on the data `d` (T4110): they
+    cite a data item (file and key) that is the same in both versions (but for IGNORED_FIELDS), with
+    the same es/en/jp name, and their DLCs exist in `d`. Wiki questions that cite no data item are
+    not copied: nothing tells whether the new version changed them."""
+    path = qb.bank_path(from_ruleset)
+    old_dir = f"{qb.ROOT}/data/generated/{from_ruleset}"
+    if not os.path.exists(path) or not os.path.isdir(old_dir):
+        return []
+    old = Data(old_dir)
+    wiki = [q for q in qb.load(path)["questions"] if q["id"].split(".")[1] == qb.WIKI_TEMPLATE
+            and q["source"].get("file") and q["source"].get("key")]
+    cited = {(q["source"]["file"], q["source"]["key"]) for q in wiki}
+
+    def index(data):
+        out = {}
+        for name in old.manifest["sets"]:
+            if not os.path.exists(f"{data.folder}/{name}.json"):
+                continue
+            for x in data.items(name):
+                if (x.get("file"), x.get("id")) in cited:
+                    out.setdefault((x["file"], x["id"]), (name, x))
+        return out
+
+    before, after = index(old), index(d)
+    dlcs = {x["name"] for x in d.items("dlc")}
+    strip = lambda x: {k: v for k, v in x.items() if k not in IGNORED_FIELDS}
+    out = []
+    for q in wiki:
+        key = (q["source"]["file"], q["source"]["key"])
+        if key not in before or key not in after or strip(before[key][1]) != strip(after[key][1]):
+            continue
+        a, b = before[key][0], after[key][0]
+        if any(old.loc[lang].get(a, {}).get(key[1]) != d.loc[lang].get(b, {}).get(key[1]) for lang in LOC_FILES):
+            continue
+        if set(q["dlc"]) <= dlcs:
+            out.append(json.loads(json.dumps(q)))
+    return out
 
 
 # ---------------------------------------------------------------- bank
 
 def capped(questions, cap, caps=None):
-    """At most `cap` questions per (template, tier), or the lower cap of the template in `caps`,
-    chosen by the hash of their id (stable). `cap` 0 keeps everything."""
+    """At most `cap` questions per (template, tier), or the lower cap of the template in `caps` (a
+    number, or {tier: number} for the tiers it limits), chosen by the hash of their id (stable).
+    `cap` 0 keeps everything."""
     groups = {}
     for q in questions:
         groups.setdefault((q["id"].split(".")[1], q["tier"]), []).append(q)
     out = []
     for key in sorted(groups):
-        limit = min(cap, (caps or {}).get(key[0], cap))
+        own = (caps or {}).get(key[0], cap)
+        limit = min(cap, own.get(key[1], cap) if isinstance(own, dict) else own)
         out += sorted(groups[key], key=lambda q: _hash(q["id"]))[:limit] if cap else groups[key]
+    return out
+
+
+def balanced(every, chosen, fixed=(), tolerance=None):
+    """`chosen` plus questions of `every` not yet in it, added one at a time to the smallest category
+    of each tier until the four categories are within `tolerance` of their average (GDD §5.4, only
+    adding questions, T4110). `fixed` (hand-written and wiki questions) count but are not added. The
+    added question is the next one, by the hash of its id, of the template with the fewest questions
+    of that category in the tier, so no template fills a tier. A category with nothing left is
+    skipped and the next smallest gets the question, while it is below the average."""
+    import review_bank  # noqa: PLC0415 — only the banks that are balanced need it
+    tolerance = review_bank.CATEGORY_TOLERANCE if tolerance is None else tolerance
+    out = list(chosen)
+    ids = {q["id"] for q in out}
+    for tier in qb.TIERS:
+        counts = {c: 0 for c in qb.CATEGORIES}
+        per_template = {}
+        for q in list(out) + list(fixed):
+            if q["tier"] == tier:
+                counts[q["category"]] += 1
+                key = (q["category"], q["id"].split(".")[1])
+                per_template[key] = per_template.get(key, 0) + 1
+        left = {}
+        for q in sorted(every, key=lambda q: _hash(q["id"])):
+            if q["tier"] == tier and q["id"] not in ids:
+                left.setdefault(q["category"], {}).setdefault(q["id"].split(".")[1], []).append(q)
+        done = set()  # categories with nothing left to add in this tier
+        while sum(counts.values()) and not review_bank.within(counts, tolerance) and len(done) < len(counts):
+            smallest = min((c for c in counts if c not in done), key=lambda c: (counts[c], c))
+            pools = {t: qs for t, qs in left.get(smallest, {}).items() if qs}
+            if not pools:
+                done.add(smallest)
+                continue
+            if counts[smallest] >= sum(counts.values()) / len(counts):
+                break  # only categories above the average are left: adding would not help
+            template = min(pools, key=lambda t: (per_template.get((smallest, t), 0), t))
+            q = pools[template].pop(0)
+            out.append(q)
+            ids.add(q["id"])
+            counts[smallest] += 1
+            per_template[(smallest, template)] = per_template.get((smallest, template), 0) + 1
     return out
 
 
 def generate(data_dir, existing=None, cap=CAP):
     d = Data(data_dir)
     b = Builder(d)
-    templates, modules = RULESETS.get(d.ruleset, (TEMPLATES, MODULES))
+    templates, modules, wiki_from = RULESETS.get(d.ruleset, (TEMPLATES, MODULES, None))
     for fn in templates:
         fn(b)
     caps = {}
@@ -780,9 +866,16 @@ def generate(data_dir, existing=None, cap=CAP):
         module.generate(b)
         caps.update(module.CAPS)
     questions = capped(b.out, cap, caps)
-    hand = [q for q in (existing or {}).get("questions", []) if q.get("id", "").split(".")[1:2] in (["hand"], [qb.WIKI_TEMPLATE])]
+    kept = (["hand"],) if wiki_from else (["hand"], [qb.WIKI_TEMPLATE])
+    hand = [q for q in (existing or {}).get("questions", []) if q.get("id", "").split(".")[1:2] in kept]
+    if wiki_from:  # the wiki questions of this bank are the copies of the older one, made again each run
+        own = {q["id"] for q in hand}
+        hand += [q for q in wiki_copies(d, wiki_from) if q["id"] not in own]
     ids = {q["id"] for q in hand}
-    questions = sorted(hand + [q for q in questions if q["id"] not in ids], key=lambda q: q["id"])
+    questions = [q for q in questions if q["id"] not in ids]
+    if wiki_from:  # the banks of RULESETS are balanced by category in every tier (T4110)
+        questions = balanced([q for q in b.out if q["id"] not in ids], questions, hand)
+    questions = sorted(hand + questions, key=lambda q: q["id"])
     return {
         "rulesetId": d.ruleset,
         "gameVersion": d.manifest.get("gameVersion"),

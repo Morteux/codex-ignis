@@ -20,8 +20,10 @@ whole and reports what a player would notice:
   text, answer or explanation that repeats COPY_WORDS words in a row of the article is reported as
   copied (questions are written in our own words, GDD §5.3).
 
-Run `python tools/testellaris/review_bank.py [bank.json] [--json report.json]`; it prints the count
-report and exits with 1 when it finds duplicates, ambiguous or copied questions.
+Run `python tools/testellaris/review_bank.py [bank.json] [--json report.json]`; without a bank it
+reviews every bank of data/testellaris (4.5.4 and 4.6.0, T4110) and writes the review.json next to
+each one. It prints the count report and exits with 1 when it finds duplicates, ambiguous or copied
+questions.
 """
 import argparse, collections, json, os, re, sys, unicodedata
 
@@ -259,6 +261,12 @@ def report_path(ruleset_id=qb.DEFAULT_RULESET):
     return f"{qb.ROOT}/data/testellaris/{ruleset_id}/review.json"
 
 
+def bank_rulesets():
+    """Ruleset ids of every bank in data/testellaris (one folder per game version, T4110)."""
+    root = f"{qb.ROOT}/data/testellaris"
+    return sorted(r for r in os.listdir(root) if os.path.isfile(f"{root}/{r}/questions.json"))
+
+
 def dumps(r):
     return json.dumps(r, ensure_ascii=False, indent=1) + "\n"
 
@@ -266,18 +274,25 @@ def dumps(r):
 def main(argv=None):
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("bank", nargs="?", default=qb.bank_path())
-    ap.add_argument("--json", help="where to write the report (default: review.json next to the default bank)")
+    ap.add_argument("bank", nargs="?", help="bank file (default: every bank of data/testellaris, one per game version)")
+    ap.add_argument("--json", help="where to write the report (default: review.json next to each bank of data/testellaris)")
     ap.add_argument("--no-write", action="store_true", help="only print the report")
     args = ap.parse_args(argv)
-    r = report(qb.load(args.bank))
-    print_report(r)
-    out = args.json or (report_path(r["rulesetId"]) if args.bank == qb.bank_path() else None)
-    if out and not args.no_write:
-        with open(out, "w", encoding="utf-8", newline="\n") as f:
-            f.write(dumps(r))
-        print(f"report written to {out}")
-    return 1 if r["duplicates"] or r["ambiguous"] or r["copied"] else 0
+    banks = [args.bank] if args.bank else [qb.bank_path(r) for r in bank_rulesets()]
+    failed = 0
+    for n, path in enumerate(banks):
+        if n:
+            print()
+        r = report(qb.load(path))
+        print_report(r)
+        own = os.path.abspath(path) == os.path.abspath(qb.bank_path(r["rulesetId"]))
+        out = args.json or (report_path(r["rulesetId"]) if own else None)
+        if out and not args.no_write:
+            with open(out, "w", encoding="utf-8", newline="\n") as f:
+                f.write(dumps(r))
+            print(f"report written to {out}")
+        failed |= bool(r["duplicates"] or r["ambiguous"] or r["copied"])
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":

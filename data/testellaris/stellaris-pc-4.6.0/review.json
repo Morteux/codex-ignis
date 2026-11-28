@@ -1,0 +1,518 @@
+{
+ "rulesetId": "stellaris-pc-4.6.0",
+ "count": 5263,
+ "tiers": {
+  "1": 590,
+  "2": 827,
+  "3": 1046,
+  "4": 1830,
+  "5": 970
+ },
+ "baseGameTiers": {
+  "1": 459,
+  "2": 575,
+  "3": 520,
+  "4": 952,
+  "5": 439
+ },
+ "topics": {
+  "origins": {
+   "total": 163,
+   "tiers": [
+    23,
+    93,
+    31,
+    4,
+    12
+   ]
+  },
+  "civics": {
+   "total": 283,
+   "tiers": [
+    27,
+    77,
+    101,
+    40,
+    38
+   ]
+  },
+  "ethics": {
+   "total": 100,
+   "tiers": [
+    44,
+    21,
+    35,
+    0,
+    0
+   ]
+  },
+  "government": {
+   "total": 363,
+   "tiers": [
+    5,
+    51,
+    50,
+    189,
+    68
+   ]
+  },
+  "leaders": {
+   "total": 182,
+   "tiers": [
+    24,
+    20,
+    13,
+    114,
+    11
+   ]
+  },
+  "technology": {
+   "total": 1005,
+   "tiers": [
+    53,
+    136,
+    144,
+    412,
+    260
+   ]
+  },
+  "planets": {
+   "total": 398,
+   "tiers": [
+    125,
+    44,
+    91,
+    112,
+    26
+   ]
+  },
+  "economy": {
+   "total": 497,
+   "tiers": [
+    77,
+    124,
+    135,
+    103,
+    58
+   ]
+  },
+  "policies": {
+   "total": 275,
+   "tiers": [
+    36,
+    68,
+    83,
+    73,
+    15
+   ]
+  },
+  "traditions": {
+   "total": 263,
+   "tiers": [
+    70,
+    69,
+    64,
+    33,
+    27
+   ]
+  },
+  "shroud": {
+   "total": 155,
+   "tiers": [
+    0,
+    9,
+    12,
+    55,
+    79
+   ]
+  },
+  "subjects": {
+   "total": 166,
+   "tiers": [
+    15,
+    12,
+    43,
+    79,
+    17
+   ]
+  },
+  "modifiers": {
+   "total": 55,
+   "tiers": [
+    0,
+    0,
+    0,
+    30,
+    25
+   ]
+  },
+  "species": {
+   "total": 250,
+   "tiers": [
+    40,
+    11,
+    73,
+    53,
+    73
+   ]
+  },
+  "ships": {
+   "total": 251,
+   "tiers": [
+    0,
+    25,
+    74,
+    105,
+    47
+   ]
+  },
+  "megastructures": {
+   "total": 78,
+   "tiers": [
+    0,
+    5,
+    22,
+    37,
+    14
+   ]
+  },
+  "crises": {
+   "total": 203,
+   "tiers": [
+    0,
+    0,
+    8,
+    122,
+    73
+   ]
+  },
+  "fallen_empires": {
+   "total": 11,
+   "tiers": [
+    0,
+    2,
+    5,
+    4,
+    0
+   ]
+  },
+  "events": {
+   "total": 315,
+   "tiers": [
+    0,
+    0,
+    23,
+    181,
+    111
+   ]
+  },
+  "astral": {
+   "total": 61,
+   "tiers": [
+    0,
+    23,
+    7,
+    28,
+    3
+   ]
+  },
+  "artifacts": {
+   "total": 189,
+   "tiers": [
+    51,
+    37,
+    32,
+    56,
+    13
+   ]
+  }
+ },
+ "templates": {
+  "accord_kind": 17,
+  "accord_patron": 28,
+  "action_cost": 12,
+  "ambition_amount": 5,
+  "ambition_effect": 5,
+  "ambition_technology": 4,
+  "archaeotech": 18,
+  "authority_ethic": 8,
+  "authority_feature": 7,
+  "authority_not_playable": 1,
+  "authority_term": 3,
+  "authority_variant": 34,
+  "authority_variant_base": 34,
+  "blocker_districts": 15,
+  "blocker_time": 15,
+  "branch_office": 35,
+  "branch_office_criminal": 11,
+  "branch_office_job": 25,
+  "branch_office_requirement": 4,
+  "building_base_cost": 5,
+  "building_base_upkeep": 4,
+  "building_days": 15,
+  "building_job": 40,
+  "building_slowest": 20,
+  "building_tech": 93,
+  "building_upgrade": 40,
+  "capital_housing": 15,
+  "capital_job": 15,
+  "capital_job_count": 14,
+  "choice_event": 20,
+  "civic_authority": 21,
+  "civic_combo": 40,
+  "civic_corporate_version": 20,
+  "civic_council": 30,
+  "civic_dlc": 40,
+  "civic_ethic_forbidden": 10,
+  "civic_ethic_required": 32,
+  "civic_gov": 29,
+  "civic_group": 45,
+  "civic_incompatible": 25,
+  "civic_kind": 12,
+  "civic_not_playable": 38,
+  "component_power": 8,
+  "component_tech": 42,
+  "component_upgrade": 52,
+  "content_feature": 26,
+  "content_modifier": 80,
+  "council_civic": 12,
+  "council_class": 30,
+  "decision_cost": 20,
+  "decision_dlc": 8,
+  "decision_resource": 15,
+  "designation_bonus": 15,
+  "designation_job": 20,
+  "designation_world": 9,
+  "district_job": 12,
+  "edict_authority": 9,
+  "edict_cost": 20,
+  "edict_dlc": 9,
+  "edict_ethic": 6,
+  "edict_lock": 15,
+  "edict_origin": 2,
+  "edict_same_resource": 25,
+  "edict_wartime": 5,
+  "ethic_authority": 14,
+  "ethic_authority_civic": 28,
+  "ethic_civic_forbidden": 20,
+  "ethic_combination": 20,
+  "ethic_combination_illegal": 20,
+  "ethic_opposite": 8,
+  "ethic_origin_forbidden": 15,
+  "ethic_points": 17,
+  "event_choice": 25,
+  "event_dlc": 25,
+  "event_option": 126,
+  "fe_authority": 2,
+  "fe_civic": 4,
+  "fe_ethic": 5,
+  "feature_blocker": 110,
+  "feature_district": 25,
+  "feature_district_amount": 20,
+  "feature_world": 20,
+  "gov_authority": 19,
+  "gov_civic": 15,
+  "gov_ethic": 10,
+  "gov_title": 47,
+  "hand": 53,
+  "holding": 27,
+  "holding_job": 17,
+  "holding_loyalty": 15,
+  "holding_loyalty_gain": 3,
+  "holding_overlord": 8,
+  "holding_technology": 2,
+  "is_action": 18,
+  "is_decision": 36,
+  "is_mega": 18,
+  "is_perk": 40,
+  "is_relic": 51,
+  "is_rift": 22,
+  "is_species_trait": 20,
+  "is_tree": 28,
+  "job_base_output": 11,
+  "job_base_upkeep": 7,
+  "job_most_output": 20,
+  "job_same_output": 31,
+  "job_same_upkeep": 20,
+  "job_stratum": 26,
+  "level_currency": 10,
+  "living_civic": 2,
+  "living_power": 40,
+  "living_power_most": 28,
+  "living_upkeep_most": 20,
+  "mega_amount": 20,
+  "mega_next": 24,
+  "mega_tech": 2,
+  "mega_time": 8,
+  "mega_upkeep": 6,
+  "menace_amount": 10,
+  "menace_level": 46,
+  "menace_path": 80,
+  "modifier_amount": 25,
+  "modifier_raises": 30,
+  "modifier_world": 20,
+  "objective_path": 33,
+  "option_civic": 3,
+  "option_ethic": 12,
+  "option_event": 125,
+  "option_policy": 37,
+  "origin_authority": 5,
+  "origin_combo": 1,
+  "origin_dlc": 48,
+  "origin_ethic_forbidden": 9,
+  "origin_ethic_required": 6,
+  "origin_incompatible_civic": 25,
+  "origin_kind": 7,
+  "origin_not_playable": 11,
+  "origin_start_planet": 9,
+  "path_currency": 6,
+  "patron_accord": 16,
+  "patron_gift": 4,
+  "patron_rank": 14,
+  "perk_amount": 20,
+  "perk_count": 12,
+  "perk_dlc": 15,
+  "perk_technology": 6,
+  "policy_option": 37,
+  "preset_option": 20,
+  "preset_term": 30,
+  "relic_amount": 24,
+  "relic_effect": 20,
+  "relic_rift": 7,
+  "relic_score": 12,
+  "rift_relic": 7,
+  "species_amount": 38,
+  "species_archetype": 20,
+  "species_cost": 50,
+  "species_dlc": 15,
+  "species_negative": 16,
+  "species_not_initial": 63,
+  "species_opposite": 28,
+  "subclass_class": 12,
+  "subclass_of": 12,
+  "tech_chain": 46,
+  "tech_cost": 80,
+  "tech_dangerous": 20,
+  "tech_dlc": 97,
+  "tech_for_blocker": 11,
+  "tech_for_district": 5,
+  "tech_for_edict": 9,
+  "tech_highest_cost": 20,
+  "tech_highest_tier": 54,
+  "tech_limited_levels": 5,
+  "tech_not_needed": 46,
+  "tech_prerequisite": 126,
+  "tech_rare": 46,
+  "tech_same_area": 91,
+  "tech_starting": 13,
+  "tech_tier": 200,
+  "tech_two_prerequisites": 21,
+  "tech_unlocks": 55,
+  "tech_unlocks_building": 40,
+  "tech_weight": 20,
+  "technology_perk": 6,
+  "title_gov": 29,
+  "tradition_amount": 15,
+  "tradition_in": 20,
+  "trait_class": 50,
+  "trait_destiny": 30,
+  "trait_negative": 10,
+  "trait_opposite": 29,
+  "trait_technology": 3,
+  "tree_dlc": 12,
+  "tree_of": 79,
+  "weapon_damage": 12,
+  "weapon_kind": 107,
+  "weapon_range": 30,
+  "wiki": 174,
+  "world_climate": 9,
+  "zone_job": 25
+ },
+ "correctPosition": [
+  1291,
+  1349,
+  1295,
+  1328
+ ],
+ "dlcQuestions": 2318,
+ "categories": {
+  "engineering": {
+   "total": 1430,
+   "tiers": [
+    138,
+    207,
+    245,
+    549,
+    291
+   ]
+  },
+  "physics": {
+   "total": 1269,
+   "tiers": [
+    138,
+    206,
+    271,
+    427,
+    227
+   ]
+  },
+  "society": {
+   "total": 1363,
+   "tiers": [
+    177,
+    248,
+    285,
+    427,
+    226
+   ]
+  },
+  "unity": {
+   "total": 1201,
+   "tiers": [
+    137,
+    166,
+    245,
+    427,
+    226
+   ]
+  }
+ },
+ "categoryTolerance": 0.2,
+ "categoryBalance": [],
+ "wiki": {
+  "count": 174,
+  "tiers": {
+   "1": 27,
+   "2": 18,
+   "3": 8,
+   "4": 78,
+   "5": 43
+  },
+  "topics": {
+   "astral": 2,
+   "crises": 4,
+   "events": 53,
+   "leaders": 33,
+   "origins": 42,
+   "planets": 39,
+   "shroud": 1
+  },
+  "dlcQuestions": 114,
+  "checkedAgainstData": 174
+ },
+ "duplicates": [],
+ "ambiguous": [],
+ "copied": [],
+ "warnings": [
+  "topic fallen_empires has 11 questions",
+  "topic astral has no questions in tier 1",
+  "topic crises has no questions in tier 1, 2",
+  "topic ethics has no questions in tier 4, 5",
+  "topic events has no questions in tier 1, 2",
+  "topic fallen_empires has no questions in tier 1, 5",
+  "topic megastructures has no questions in tier 1",
+  "topic modifiers has no questions in tier 1, 2, 3",
+  "topic ships has no questions in tier 1",
+  "topic shroud has no questions in tier 1"
+ ]
+}

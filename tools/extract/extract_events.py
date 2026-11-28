@@ -1,9 +1,10 @@
 """Event texts of events/ (T4110): id, scope, title, descriptions and option names of every event that
-has a window (hidden events are left out):
+has a window (hidden events are left out); `options` holds the option keys with their English names, so
+the localisation files get the option names in every language:
 python tools/extract/extract_events.py [--game DIR] [--icons [DIR]]"""
 from pdx.output import DataSet, main
 from pdx.parser import Block
-from pdx.text import cond, dlc
+from pdx.text import cond, dlc, loc
 
 
 def is_event_type(key):
@@ -64,6 +65,7 @@ def extract(game):
             "title_keys": titles,
             "desc_keys": descs,
             "option_keys": options,
+            "options": [{"id": k, **loc(game, k)} for k in options],
             "is_triggered_only": e.get("is_triggered_only") is True,
             "picture": e.get("picture") if not isinstance(e.get("picture"), Block) else None,
             "trigger": cond(e.get("trigger")),

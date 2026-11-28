@@ -53,6 +53,13 @@
             <li data-i18n="tqRule4">Sin límite de tiempo. Teclas 1–4 o A–D para responder, Intro para seguir.</li>
           </ul>
 
+          <!-- Game version of the questions (T4110): options built by js/testellaris.js, newest first. -->
+          <div class="tq-version">
+            <label class="tq-heading" for="tq-version" data-i18n="tqVersionHeading">Versión del juego</label>
+            <select class="tq-version-select" id="tq-version" aria-describedby="tq-version-intro"></select>
+            <p class="tq-note" id="tq-version-intro" data-i18n="tqVersionIntro">Las preguntas y el salón de la fama son los de esa versión de Stellaris.</p>
+          </div>
+
           <fieldset class="tq-dlc" id="tq-dlc" aria-describedby="tq-dlc-intro">
             <legend class="tq-heading" data-i18n="tqDlcHeading">DLC</legend>
             <p class="tq-note" id="tq-dlc-intro" data-i18n="tqDlcIntro">Solo salen preguntas de los DLC marcados (las del juego base salen siempre).</p>

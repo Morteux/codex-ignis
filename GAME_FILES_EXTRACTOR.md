@@ -96,7 +96,7 @@ Python 3.10 or newer; the only dependency is Pillow (icons).
 | `megastructures` (T4110) | `extract_megastructures.py` | `common/megastructures` (every stage) | the `portrait` sprite → `megastructures/` (new) |
 | `crisis_paths`, `crisis_levels`, `menace_perks`, `crisis_objectives` (T4110) | `extract_crises.py` | `common/crisis_paths`, `common/crisis_levels`, `common/menace_perks`, `common/crisis_objectives` | none |
 | `fallen_empires` (T4110) | `extract_fallen_empires.py` | `common/fallen_empires` (authority, ethics, civics, origin and traits of `create_country_effect`) | none |
-| `events` (T4110) | `extract_events.py` | `events/**` (every `*_event` with a window and an English title: title, descriptions, option names) | none |
+| `events` (T4110) | `extract_events.py` | `events/**` (every `*_event` with a window and an English title: title, descriptions, option names; `options` holds each option key with its name, so the localisation files have the option names in every language, T4110) | none |
 | `governments`, `ruler_titles`, `councilors` (T4103) | `extract_governments.py` | `common/governments` (government types, the ruler and heir titles they give), `common/governments/councilors` | none |
 | `leader_classes`, `leader_traits` (T4103) | `extract_leaders.py` | `common/leader_classes`, `common/traits` (the traits with a `leader_class`) | none |
 | `decisions` (T4107) | `extract_decisions.py` | `common/decisions` | none |

@@ -112,6 +112,7 @@ class Events(unittest.TestCase):
         e = items["test.1"]
         self.assertEqual((e["name"], e["desc"], e["scope"], e["namespace"]), ("A Test Event", "Something happens.", "country_event", "test"))
         self.assertEqual((e["desc_keys"], e["option_keys"]), (["test.1.desc", "test.1.desc_b"], ["test.1.a"]))
+        self.assertEqual([(o["id"], o["name"]) for o in e["options"]], [("test.1.a", "Fine.")])
         self.assertEqual((e["is_triggered_only"], e["dlc"]), (True, ["Test DLC"]))
         self.assertEqual(items["test_sub.1"]["scope"], "carrier_event")
 

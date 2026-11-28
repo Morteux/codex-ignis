@@ -147,8 +147,7 @@
   "events": {
    "file": "events.json",
    "count": 7223,
-   "warnings": 0,
-   "icons": {}
+   "warnings": 5
   },
   "fallen_empires": {
    "file": "fallen_empires.json",

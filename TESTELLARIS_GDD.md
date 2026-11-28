@@ -156,7 +156,13 @@ Owner's decision of 2026-11-26: every question belongs to one thematic **categor
 
 ### 5.5 The 4.6.0 bank
 
-Owner's decision of 2026-11-28 (T4103, T4107, T4108, T4110): the questions of the data sets extracted from 4.6.0 go in a new bank, `data/testellaris/stellaris-pc-4.6.0/questions.json`; the 4.5.4 bank stays as it is. `generate_questions.RULESETS` lists the templates and modules each such bank has (the others run only on 4.5.4 until T4110 adds them): `python tools/testellaris/generate_questions.py --data data/generated/stellaris-pc-4.6.0`. The page keeps loading the 4.5.4 bank until T4110 adds the version choice.
+Owner's decision of 2026-11-28 (T4103, T4107, T4108, T4110): the questions of the data sets extracted from 4.6.0 go in a new bank, `data/testellaris/stellaris-pc-4.6.0/questions.json`; the 4.5.4 bank stays as it is. `python tools/testellaris/generate_questions.py --data data/generated/stellaris-pc-4.6.0` builds it (T4110, proposals in `DECISIONS_TO_REVIEW.md`):
+
+- **Every generator** of 4.5.4 (`TEMPLATES` and `MODULES`) runs on the 4.6.0 data, plus the modules of the data sets first extracted from 4.6.0 (`MODULES_460`): `q_leaders`, `q_traditions`, `q_relics` and the new topics of T4110, `q_species` (species traits: points, opposites, negative traits, organic or robotic, DLC, modifier amounts and the traits only gained during a game), `q_ships` (ship components: technology, upgrade, damage type, range, damage, power, armor / shield / hull; megastructures: technology, next stage, build days, cost, upkeep, modifier amounts), `q_crises` (crisis and ambition paths, named after their ascension perk: path of a menace perk or objective, level of a perk, currency of a path and how much each level needs; fallen empire ethics, civics and authority) and `q_events` (which choice an event offers, in which event a choice is made, which DLC adds an event; crisis files go to the topic `crises`, fallen empire files to `fallen_empires`). `generate_questions.RULESETS` names them.
+- **Wiki questions** of the 4.5.4 bank are copied when they cite a data item (file and key) that is the same in 4.6.0 (apart from its icon and game order) with the same es/en/jp name, and their DLCs exist (`generate_questions.wiki_copies`, made again on every run). Wiki questions that cite no data item are not copied: nothing tells whether 4.6.0 changed them.
+- **Balance (§5.4)**: after the caps of each template, `generate_questions.balanced` adds questions one at a time to the smallest category of each tier (from the template with the fewest questions of that category in the tier) until the four categories are within ±20 % of their average; a few new templates have per-tier caps (`CAPS` may give `{tier: cap}`) so that no category outgrows the others.
+- **Page**: a *Game version* choice on the start screen (`#tq-version`), one option per bank, newest first; 4.6.0 is the default and the choice is remembered (`testellaris-version`). Each version loads its bank and has its own hall of fame board (§7.1: the ruleset id of the bank); the source sentence names the version of the question's bank.
+- `python tools/testellaris/review_bank.py` reviews both banks and writes `review.json` next to each one.
 
 ## 6. Languages
 
@@ -171,7 +177,7 @@ Owner's decision of 2026-11-28 (T4103, T4107, T4108, T4110): the questions of th
 - One shared **top 10**, no accounts (owner). Each entry: name, score, tier reached, questions answered, correct answers, DLCs checked (§4), ruleset and date.
 - **Name:** 1 to **10 characters** (owner), counted as user-perceived characters, so 10 Japanese characters are allowed as well as 10 Latin ones. Trimmed, NFC-normalised, inner spaces collapsed. Allowed: letters and digits of any script, space, `-`, `_` and `.` **(proposal)**; no control or invisible characters, no emoji **(proposal)**.
 - A score is offered to the hall of fame only if it enters the current top 10; the game asks for the name on the end screen (T4206). Names are not unique.
-- **(Proposal)** One board per ruleset: when the bank moves to a new game version the old board is kept read-only and a new one starts.
+- **(Proposal)** One board per ruleset: when the bank moves to a new game version the old board is kept read-only and a new one starts. Since T4110 the page offers both versions (§5.5), each with its own board, so the 4.5.4 board stays playable.
 
 ### 7.2 Backend (owner decision, section 43)
 
@@ -191,7 +197,7 @@ The game runs in the browser, so a determined player can always forge a score; t
 
 ## 8. Page (section 42)
 
-1. **Start screen:** title, short rules, DLC filter (§4), categories (§5.4), Start button, the top 10.
+1. **Start screen:** title, short rules, game version (§5.5), DLC filter (§4), categories (§5.4), Start button, the top 10 of that version.
 2. **Question screen:** tier and its name, question number, score, lives (3 icons with text), the three lifelines (used ones disabled), the category (§5.4), the question (and its icon), four answer buttons, Give up. Layout (owner, T4501):
    - The panel background is tinted with the category colour (and its border takes it), besides the category label.
    - The four answers in a **2 × 2 grid**, also on phones from 360 px wide; below that they stack in one column.
