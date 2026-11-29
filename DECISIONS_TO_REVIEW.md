@@ -2,6 +2,12 @@
 
 Decisions Claude took on its own while implementing tasks, pending the owner's review. When the owner confirms or changes one, move it to `PLANET_SIM_GDD.md` (as an owner decision) and remove it from here. Newest first.
 
+## T2706 — StellarisAssets site paginated (2026-11-29)
+
+- [ ] **Default 30 per page** on a first visit; the choice is kept in `localStorage` (`stellarisAssets.pageSize`), and a `size` in the URL wins over it (and is stored).
+- [ ] **Changing the size keeps the first item of the page in view** (page 2 of 30 → page 4 of 10) instead of going back to page 1; the sort, the search and the folder do go back to page 1.
+- [ ] **No lazy loading**: the cards of the page load at once (at most 100 images), the other pages have no `<img>` at all. The URL is updated with `replaceState` (no history entry per page); a page past the end shows the last one.
+
 ## T4408 — The other 4.5.4 wiki questions checked on 4.6.0 (2026-11-29)
 
 The 777 wiki questions T4110 did not copy were checked: 734 are copied as they are, 26 rewritten and 17 left out (`tools/testellaris/wiki_checked_460.py`). The 4.6.0 bank now has 5454 questions, 934 from the wiki, 0 duplicates, ambiguous or copied, the four categories within ±20 % in every tier. The balancing adds 569 fewer generated questions than before (mostly traditions, government and subjects), since the wiki fills those places.
