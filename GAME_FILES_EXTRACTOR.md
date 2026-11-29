@@ -183,6 +183,7 @@ Goal: every 2D image of the game in StellarisAssets, sorted in folders and index
 | `key_icons/` | `gfx/keyicons` | 72 | 0.1 | 72 |
 | `dlc_thumbnails/` | `dlc/<dlc>/thumbnail.png` | 33 | 3 | 33 |
 | `wallpapers/` | `wallpaper/` | 8 | 5 | 8 |
+| `interface/exe_icon.png` (T4602, added after this inventory: not in the totals) | `gfx/exe_icon.bmp`, the game's own icon (48×48) | 1 | 0.007 | 1 |
 | **included** | | **15 099** | **1 705** | **18 286** |
 | left out: species portrait layers | `gfx/models/portraits` | 3 221 | 1 517 | (T2705) |
 | left out: 3D textures | `gfx/models` (ships, planets, effects, 3D UI scenes), `gfx/map`, `gfx/particles`, `gfx/FX`, `gfx/worldgfx`, `gfx/arrows` | 4 944 | 15 834 | — |

@@ -2,6 +2,11 @@
 
 Decisions Claude took on its own while implementing tasks, pending the owner's review. When the owner confirms or changes one, move it to `PLANET_SIM_GDD.md` (as an owner decision) and remove it from here. Newest first.
 
+## T4602 — Placeholder of the DLC cells without icon (2026-11-29)
+
+- [ ] **The game's own icon** (`gfx/exe_icon.bmp`, the square planet-and-ship icon, exported as `interface/exe_icon.png`) rather than the logo (`interface/main/game_logo.png`), a wide wordmark that would be a thin strip in a square cell. The icon is only 48×48, so it looks soft when scaled up to the cell (about twice on screen, more in the PNG); the logo is the sharp alternative.
+- [ ] **Same look as the other cells**: grey until marked, no extra frame or label saying it is a placeholder. The export rules now include that one file of `gfx/` (category `interface`).
+
 ## T4601 — Smaller ethics bingo (2026-11-29)
 
 - [ ] **Sizes**: ethics cells go from 90 px to 64 px on screen (about 51 px on mobile) and the PNG draws their icons at 80 px (was 130) in square cells, 500 px of board instead of 750. The other bingos are unchanged: those that show names only as a tooltip on screen (principles, authorities, technologies) still write them in their PNG.

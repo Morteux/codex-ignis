@@ -11,6 +11,7 @@
  *     layout: { type, ... },         // see below
  *     png: { cellImage, names },     // optional, PNG only: icon size in px (130) and whether the
  *                                    // names are written under the icons (true)
+ *     placeholder: "folder/x.png",   // optional: icon of the cells without their own (img: null)
  *     items: [...]                   // the cells
  *   }
  *
@@ -26,8 +27,9 @@
  *
  * Each item: { img, i18nKey, id?, variantKey?, tags?, dlc? }
  * - img: path inside the StellarisAssets API, relative to STELLARIS_ASSETS_BASE
- *   (js/asset-config.js), or null when there is no icon yet: the cell keeps a fixed-size empty slot.
- *   The images are always served from the API, never locally.
+ *   (js/asset-config.js), or null when there is no icon: the cell shows the `placeholder` of its
+ *   bingo, else it keeps a fixed-size empty slot. The images are always served from the API, never
+ *   locally.
  * - i18nKey: text key of the name, with the same key in es/en/jp (js/i18n*.js).
  * - id: identity of the cell inside its bingo (marks, `order`, `cells`); defaults to i18nKey.
  *   Needed when the identity must not depend on the name (e.g. two cells with the same name).
@@ -233,7 +235,7 @@ export const BINGOS = [
   },
   {
     // T3502: DLCs installed with the game (dlc.json of the extractor, T2519), expansions first;
-    // the cosmetic packs have no icon in the game and keep a reserved empty slot (img: null).
+    // the cosmetic packs have no icon in the game (img: null) and show the game's own icon (T4602).
     id: "dlc",
     titleKey: "bingoTypeDlc",
     descriptionKey: "bingoDlcDescription",
@@ -241,6 +243,7 @@ export const BINGOS = [
     iconSize: 90,
     showNames: true,
     layout: { type: "grid", columns: 8 },
+    placeholder: "interface/exe_icon.png",
     items: DLC_BINGO
   }
 ];

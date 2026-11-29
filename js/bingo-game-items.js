@@ -170,7 +170,7 @@ export const TECH_BINGO = [
   {"id": "tech_fe_assembly_1", "img": "technologies/tech_fe_assembly_1.png", "i18nKey": "bingoTech_tech_fe_assembly_1", "tags": ["dangerous", "engineering"], "dlc": null, "frame": "dangerous"},
   {"id": "tech_fe_assembly_2", "img": "technologies/tech_fe_assembly_2.png", "i18nKey": "bingoTech_tech_fe_assembly_2", "tags": ["dangerous", "engineering"], "dlc": null, "frame": "dangerous"},
 ];
-// T3502: DLCs installed with the game, by category and release order; img null = no icon in the game (reserved slot).
+// T3502: DLCs installed with the game, by category and release order; img null = no icon in the game (placeholder of the bingo).
 export const DLC_BINGO = [
   {"id": "dlc014", "img": "dlc/utopia_big.png", "i18nKey": "bingoDlc_dlc014", "tags": ["expansion"], "dlc": "Utopia"},
   {"id": "dlc017", "img": "dlc/apocalypse_big.png", "i18nKey": "bingoDlc_dlc017", "tags": ["expansion"], "dlc": "Apocalypse"},

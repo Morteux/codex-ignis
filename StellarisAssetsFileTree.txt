@@ -10727,6 +10727,7 @@ StellarisAssets/
 │   ├── cursor.png
 │   ├── default_ime_composition_background.png
 │   ├── dummy_3d_advisor_window.png
+│   ├── exe_icon.png
 │   ├── horizontal_fade.png
 │   ├── matchmaking_entry_1.png
 │   ├── matchmaking_entry_2.png

@@ -40,6 +40,7 @@ OTHER_FOLDERS = [
     ("gfx/portraits", "portraits", False),
     ("gfx/keyicons", "key_icons", False),
     ("wallpaper", "wallpapers", False),
+    ("gfx/exe_icon.bmp", "interface", False),  # the game's own icon (T4602, placeholder of the DLC bingo)
 ]
 
 # Left out (game folder → reason). Anything not included nor listed here is "other".

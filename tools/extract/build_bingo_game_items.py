@@ -15,8 +15,9 @@ T3502 (DLC): every DLC of dlc.json installed with the game (the ones with a cate
 dlc/<folder>; the store-only extras such as the soundtrack are not), by category (expansions,
 story packs, species packs, cosmetic packs) and in release order (dlc id) inside each one. Icon:
 the big DLC icon of interface/dlc_icons.gfx (every gameplay DLC has it; some have no small one),
-else the small one, else null (reserved empty slot: the cosmetic packs have none). The game has
-no localised DLC names (only Nomads, in English), so every language uses the dlc_info name.
+else the small one, else null (the cosmetic packs have none: the page shows the placeholder icon
+of the bingo, js/bingo-data.js). The game has no localised DLC names (only Nomads, in English), so
+every language uses the dlc_info name.
 """
 import argparse, json, os, sys
 
@@ -109,7 +110,7 @@ def build(data_dir):
     item_lines += ["  " + json.dumps(item, ensure_ascii=False, separators=(", ", ": ")) + "," for item in techs]
     item_lines.append("];")
     item_lines += [
-        "// T3502: DLCs installed with the game, by category and release order; img null = no icon in the game (reserved slot).",
+        "// T3502: DLCs installed with the game, by category and release order; img null = no icon in the game (placeholder of the bingo).",
         "export const DLC_BINGO = [",
     ]
     item_lines += ["  " + json.dumps(item, ensure_ascii=False, separators=(", ", ": ")) + "," for item in dlcs]

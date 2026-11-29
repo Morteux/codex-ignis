@@ -76,7 +76,8 @@ function layoutCells(bingo) {
  * Builds one bingo cell (button with its icon). With `showNames` the name is visible under the
  * icon; otherwise it is only the native tooltip ("title") and the "aria-label". In both cases
  * the text stays in ".bingo-card-title", which buildBingoCanvas() writes on the PNG. An item
- * without image (img: null) keeps an empty slot of the same size.
+ * without image (img: null) shows the `placeholder` icon of its bingo (data-placeholder on the
+ * card), or keeps an empty slot of the same size when the bingo has none.
  */
 function buildCard(bingo, item, position) {
     const card = document.createElement("button");
@@ -100,13 +101,16 @@ function buildCard(bingo, item, position) {
     card.title = name;
     card.setAttribute("aria-label", name);
 
+    const image = item.img || bingo.placeholder;
+    if (!item.img && image) card.dataset.placeholder = "true";
+
     let icon;
-    if (item.img) {
+    if (image) {
         icon = document.createElement("img");
         // CORS request, so the remote icons do not taint the canvas of the PNG download.
         icon.crossOrigin = "anonymous";
         icon.addEventListener("error", () => card.classList.add("is-image-missing"));
-        icon.src = `${IMAGE_BASE}${item.img}`;
+        icon.src = `${IMAGE_BASE}${image}`;
         icon.alt = "";
         icon.loading = "lazy";
     } else {

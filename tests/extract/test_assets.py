@@ -20,6 +20,9 @@ class Classify(unittest.TestCase):
         self.assertEqual(classify("flags/human/flag_human_1.tga")[0], "flags")
         self.assertEqual(classify("gfx/portraits/city_sets/x.dds")[0], "portraits")
         self.assertEqual(classify("dlc/dlc014_utopia/thumbnail.png")[0], "dlc_thumbnails")
+        # the game's own icon, the only other file of gfx/ that is exported (T4602)
+        self.assertEqual(classify("gfx/exe_icon.bmp"), ("interface", "gfx/exe_icon.bmp", False))
+        self.assertIsNone(classify("gfx/lenscolor.dds")[0])
 
     def test_left_out(self):
         for path in ["gfx/models/ships/x_diffuse.dds", "gfx/models/portraits/human/x.dds", "gfx/map/x.dds",
