@@ -69,12 +69,33 @@ function civicTags(img) {
 /** i18n key of an ethic id of js/ethic-wheel.js ("fanaticXenophile" -> "ethicFanaticXenophile"). */
 const ethicKey = (id) => `ethic${id[0].toUpperCase()}${id.slice(1)}`;
 
-/** Ethics (P24.3): the 17 ethics of the wheel, at their in-game wheel position. */
-const ETHIC_BINGO = Object.keys(ETHIC_WHEEL).map((id) => ({
-  img: ETHIC_ICONS[id],
-  i18nKey: ethicKey(id),
-  tags: id === "gestaltConsciousness" ? ["gestalt"] : id.startsWith("fanatic") ? ["fanatic"] : []
-}));
+/**
+ * Ethics (P24.3): the 17 ethics of the wheel, at their in-game wheel position, plus the eight
+ * Absolute ethics of 4.6.0 (T2532, owner 2026-11-29: an outer ring beyond the fanatic ethics).
+ * The 5×5 wheel of js/ethic-wheel.js (shared with the simulator) moves one cell inwards into a
+ * 7×7 grid; each Absolute ethic sits on the ring outside, on the same axis as its fanatic ethic.
+ */
+const ETHIC_ABSOLUTE_ICONS = {
+  absoluteSpiritualist: "ethics/Absolute_spiritualist.png", absoluteMilitarist: "ethics/Absolute_militarist.png",
+  absoluteXenophobe: "ethics/Absolute_xenophobe.png", absoluteAuthoritarian: "ethics/Absolute_authoritarian.png",
+  absoluteEgalitarian: "ethics/Absolute_egalitarian.png", absoluteXenophile: "ethics/Absolute_xenophile.png",
+  absolutePacifist: "ethics/Absolute_pacifist.png", absoluteMaterialist: "ethics/Absolute_materialist.png"
+};
+const ETHIC_BINGO_CENTRE = 4;
+const ETHIC_BINGO_CELLS = {};
+for (const [id, [row, column]] of Object.entries(ETHIC_WHEEL)) {
+  const cell = [row + 1, column + 1];
+  ETHIC_BINGO_CELLS[id] = cell;
+  if (id.startsWith("fanatic")) {
+    // [2, 2] -> [1, 1], [2, 4] -> [1, 4], [4, 6] -> [4, 7]...: one more step out along the axis.
+    const out = (value) => value + Math.sign(value - ETHIC_BINGO_CENTRE);
+    ETHIC_BINGO_CELLS[`absolute${id.slice("fanatic".length)}`] = [out(cell[0]), out(cell[1])];
+  }
+}
+const ethicIcon = (id) => ETHIC_ICONS[id] || ETHIC_ABSOLUTE_ICONS[id];
+const ethicTags = (id) =>
+  id === "gestaltConsciousness" ? ["gestalt"] : id.startsWith("fanatic") ? ["fanatic"] : id.startsWith("absolute") ? ["absolute"] : [];
+const ETHIC_BINGO = Object.keys(ETHIC_BINGO_CELLS).map((id) => ({ img: ethicIcon(id), i18nKey: ethicKey(id), tags: ethicTags(id) }));
 
 /**
  * Authorities (P24.4): one cell per icon of authorities/ (75). The 10 base authorities first,
@@ -204,9 +225,9 @@ export const BINGOS = [
     png: { cellImage: 80, names: false },
     layout: {
       type: "shape",
-      rows: 5,
-      columns: 5,
-      cells: Object.fromEntries(Object.entries(ETHIC_WHEEL).map(([id, position]) => [ethicKey(id), position]))
+      rows: 7,
+      columns: 7,
+      cells: Object.fromEntries(Object.entries(ETHIC_BINGO_CELLS).map(([id, position]) => [ethicKey(id), position]))
     },
     items: ETHIC_BINGO
   },

@@ -323,6 +323,15 @@ export const strings = {
         ethicAuthoritarian: "Autoritario",
         ethicFanaticAuthoritarian: "Autoritario fanático",
         ethicGestaltConsciousness: "Consciencia gestalt",
+        // Absolute ethics of 4.6.0 (ethics bingo outer ring, T2532); official names from js/game-names/
+        ethicAbsoluteAuthoritarian: "Absolute Authoritarian",
+        ethicAbsoluteEgalitarian: "Absolute Egalitarian",
+        ethicAbsoluteXenophobe: "Absolute Xenophobe",
+        ethicAbsoluteXenophile: "Absolute Xenophile",
+        ethicAbsoluteMilitarist: "Absolute Militarist",
+        ethicAbsolutePacifist: "Absolute Pacifist",
+        ethicAbsoluteSpiritualist: "Absolute Spiritualist",
+        ethicAbsoluteMaterialist: "Absolute Materialist",
 
         // Authorities (simulator empire tab and authorities bingo)
         authorityDemocratic: "Democrática",
@@ -651,6 +660,15 @@ export const strings = {
         ethicAuthoritarian: "Authoritarian",
         ethicFanaticAuthoritarian: "Fanatic Authoritarian",
         ethicGestaltConsciousness: "Gestalt Consciousness",
+        // Absolute ethics of 4.6.0 (ethics bingo outer ring, T2532); official names from js/game-names/
+        ethicAbsoluteAuthoritarian: "Absolute Authoritarian",
+        ethicAbsoluteEgalitarian: "Absolute Egalitarian",
+        ethicAbsoluteXenophobe: "Absolute Xenophobe",
+        ethicAbsoluteXenophile: "Absolute Xenophile",
+        ethicAbsoluteMilitarist: "Absolute Militarist",
+        ethicAbsolutePacifist: "Absolute Pacifist",
+        ethicAbsoluteSpiritualist: "Absolute Spiritualist",
+        ethicAbsoluteMaterialist: "Absolute Materialist",
 
         // Authorities (simulator empire tab and authorities bingo)
         authorityDemocratic: "Democratic",
@@ -979,6 +997,15 @@ export const strings = {
         ethicAuthoritarian: "権威主義",
         ethicFanaticAuthoritarian: "熱狂的権威主義",
         ethicGestaltConsciousness: "ゲシュタルト意識",
+        // Absolute ethics of 4.6.0 (ethics bingo outer ring, T2532); official names from js/game-names/
+        ethicAbsoluteAuthoritarian: "Absolute Authoritarian",
+        ethicAbsoluteEgalitarian: "Absolute Egalitarian",
+        ethicAbsoluteXenophobe: "Absolute Xenophobe",
+        ethicAbsoluteXenophile: "Absolute Xenophile",
+        ethicAbsoluteMilitarist: "Absolute Militarist",
+        ethicAbsolutePacifist: "Absolute Pacifist",
+        ethicAbsoluteSpiritualist: "Absolute Spiritualist",
+        ethicAbsoluteMaterialist: "Absolute Materialist",
 
         // Authorities (simulator empire tab and authorities bingo)
         authorityDemocratic: "民主制",

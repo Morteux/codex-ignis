@@ -1,6 +1,6 @@
 {
   "rulesetId": "stellaris-pc-4.6.0",
-  "count": 1061,
+  "count": 1069,
   "keys": {
     "authorityCorporate": "authorities/auth_corporate",
     "authorityDemocratic": "authorities/auth_democratic",
@@ -595,6 +595,14 @@
     "edictThoughtPreEmption": "edicts/thought_enforcement_gestalt",
     "edictTrackingImplants": "edicts/tracking_implants",
     "edictVenerationOfSaints": "edicts/veneration_of_saints",
+    "ethicAbsoluteAuthoritarian": "ethics/ethic_absolute_authoritarian",
+    "ethicAbsoluteEgalitarian": "ethics/ethic_absolute_egalitarian",
+    "ethicAbsoluteMaterialist": "ethics/ethic_absolute_materialist",
+    "ethicAbsoluteMilitarist": "ethics/ethic_absolute_militarist",
+    "ethicAbsolutePacifist": "ethics/ethic_absolute_pacifist",
+    "ethicAbsoluteSpiritualist": "ethics/ethic_absolute_spiritualist",
+    "ethicAbsoluteXenophile": "ethics/ethic_absolute_xenophile",
+    "ethicAbsoluteXenophobe": "ethics/ethic_absolute_xenophobe",
     "ethicAuthoritarian": "ethics/ethic_authoritarian",
     "ethicEgalitarian": "ethics/ethic_egalitarian",
     "ethicFanaticAuthoritarian": "ethics/ethic_fanatic_authoritarian",
