@@ -2,6 +2,11 @@
 
 Decisions Claude took on its own while implementing tasks, pending the owner's review. When the owner confirms or changes one, move it to `PLANET_SIM_GDD.md` (as an owner decision) and remove it from here. Newest first.
 
+## T2532 — Absolute ethics in the ethics bingo (2026-11-29)
+- [ ] **Outer ring of a 7×7 grid** (owner's choice: outer ring): the 5×5 wheel of `js/ethic-wheel.js` moves one cell inwards and each Absolute ethic sits one cell further out on the axis of its fanatic ethic, so the corners and the middle of each side of the ring hold them; the other cells of the ring stay empty. The simulator's wheel (`ETHIC_WHEEL`) is not changed.
+- [ ] **Names**: the official names of `ethic_absolute_*` in every language, linked in `tools/extract/game_name_overrides.json`; the hand-written texts of `js/i18n-empire-names.js` are the English ones in es/en/jp (as T1306).
+- [ ] **`jobLogisticDrone` left out of the regenerated `js/game-names/`**: running `build_game_names.py` now also links `jobLogisticDrone` → `jobs/logistics_drone`, which `tests/i18n-audit.mjs` flags against `js/ui-texts/ru.js` and `zh.js`; it was left out of this change (not related to the bingo) and is a new task.
+
 ## T1407 — Edict effects compared with the 4.6.0 game modifiers (2026-11-29)
 
 `report_differences.py` now compares the edict effects of `js/edict-data.js` with the `modifier` block of the 4.6.0 edicts (`reports/stellaris-pc-4.6.0/edicts.md`, field `modifiers.*`), as T2530 did for designations and policies. Values switched (old → new):
@@ -1136,8 +1141,3 @@ Every rule marked **(proposal)** in `TESTELLARIS_GDD.md`:
 - [ ] **Untyped "+1 Research"** of Science Director / Noble Researcher / Tech Visionary / Technophant read as +1 of each research type.
 - [ ] **"Job swaps not applied" list** includes a swap when every unmet condition involves an unmodelled one, even if a modelled alternative exists in the same "one of" (e.g. Science Director shows the Quantum Innovation Nexus while Technocracy is not chosen).
 - [ ] **Civic job bonuses not modelled** (Catalytic Processing on Artificers / Pearl Divers, robotic founder species): listed as not modelled.
-
-## P25.32 — Absolute ethics in the ethics bingo (2026-11-29)
-- [ ] **Outer ring of a 7×7 grid** (owner's choice: outer ring): the 5×5 wheel of `js/ethic-wheel.js` moves one cell inwards and each Absolute ethic sits one cell further out on the axis of its fanatic ethic, so the corners and the middle of each side of the ring hold them; the other cells of the ring stay empty. The simulator's wheel (`ETHIC_WHEEL`) is not changed.
-- [ ] **Names**: the official names of `ethic_absolute_*` in every language, linked in `tools/extract/game_name_overrides.json`; the hand-written texts of `js/i18n-empire-names.js` are the English ones in es/en/jp (as T1306).
-- [ ] **`jobLogisticDrone` left out of the regenerated `js/game-names/`**: running `build_game_names.py` now also links `jobLogisticDrone` → `jobs/logistics_drone`, which `tests/i18n-audit.mjs` flags against `js/ui-texts/ru.js` and `zh.js`; it was left out of this change (not related to the bingo) and is a new task.
