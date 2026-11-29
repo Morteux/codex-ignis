@@ -2,6 +2,14 @@
 
 Decisions Claude took on its own while implementing tasks, pending the owner's review. When the owner confirms or changes one, move it to `PLANET_SIM_GDD.md` (as an owner decision) and remove it from here. Newest first.
 
+## T1403 — Verification statuses after the final review (2026-11-29)
+
+`js/data-version.js` (the `game-data-verified` status already existed):
+
+- [ ] **game-data-verified on 4.6.0**: buildings, capital buildings, districts, jobs, job swaps, body type rules, designations, ethics, authorities, civic rules, branch offices, planet modifiers, planetary features and policies (reviewed in T1402 / T2530, no difference left but the documented ones; the trade policy conversions are scripted values the report does not compare, kept from the 4.5.2 wiki review). Resources and celestial types move from the 4.5.2 tag to 4.6.0 (every resource and planet class is in the 4.6.0 files; English name Savannah → Savanna, the game's).
+- [ ] **Not verified**: edicts stay `wiki-verified` (their cost and upkeep equal 4.6.0, but their effects are not compared with the game modifiers: new task T1407); stacking rules stay `unverified` on 4.5.2 (how the engine stacks modifiers is not in the game files).
+- [ ] **Tech tree**: the 4.6.0 data file is `game-data-verified` too (in `js/data-version.js` and `js/tech-versions.js`), because it is a fresh build of the 4.6.0 extractor output, as T1406 did for 4.5.4; the page reads "verified against the game files".
+
 ## T1402 — Final review of the simulator values against the 4.6.0 game files (2026-11-29)
 
 Source: `extract_all.py` on the installed game (Corona Borealis v4.6.0 (3d1a), T1401) and the regenerated `reports/stellaris-pc-4.6.0/`. Values switched (old → new):

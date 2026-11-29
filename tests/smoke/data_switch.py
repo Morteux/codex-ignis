@@ -208,3 +208,12 @@ async def run(t):
             jobs_left[s.id] = [d[0] for d in rd.compare("jobs", s, g) if d[0] == "name"]
     check("final review (T1402): Logistic Drone and Noble Scientist carry their 4.6.0 English names",
           jobs_left == {"logistic_drone": [], "noble_researcher": []}, jobs_left)
+
+    # T1403: after the final review every simulator collection is verified against the 4.6.0 game files, but the
+    # edicts (effects not compared yet: T1407) and the stacking rules (engine behaviour, not in the game files).
+    st = json.loads(subprocess.run(["node", "--input-type=module", "-e",
+        "import * as v from './js/data-version.js'; console.log(JSON.stringify(Object.fromEntries(Object.entries(v.DATA_COLLECTIONS).map(([k,c])=>[k,[c.verification,c.rulesetId]]))))"],
+        cwd=ROOT, capture_output=True, text=True, check=True).stdout)
+    odd = {k: v for k, v in st.items() if v != ["game-data-verified", RULESET]}
+    check("verification (T1403): every collection is game-data-verified on 4.6.0 but edicts (wiki-verified) and stacking rules (unverified)",
+          odd == {"edicts": ["wiki-verified", RULESET], "stackingRules": ["unverified", "stellaris-pc-4.5.2"]}, odd)

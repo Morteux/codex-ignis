@@ -112,18 +112,18 @@ async def run(t):
 
     # T3006: the technologies collection is registered with its own version, outside the simulator summary;
     # T1406: verified against the game files, in data-version.js and in js/tech-versions.js
-    # T2526: 4.6.0 is current and unverified (T3302 procedure); 4.5.4 keeps its T1406 verification
+    # T2526: 4.6.0 is current; 4.5.4 keeps its T1406 verification. T1403: 4.6.0 verified against the game files too
     ver = node_json("import {TECH_VERSIONS as T, currentTechVersion as c} from './js/tech-versions.js'; console.log(JSON.stringify({v:c().verification,id:c().id,all:T.map(x=>[x.id,x.verification])}))")
-    check("tech tree data (T1406, T2526): the current tech version is 4.6.0 (unverified) and 4.5.4 stays game-data-verified",
-          ver.get("id") == "stellaris-pc-4.6.0" and ver.get("v") == "unverified"
-          and ver.get("all") == [["stellaris-pc-4.5.4", "game-data-verified"], ["stellaris-pc-4.6.0", "unverified"]], ver)
+    check("tech tree data (T1406, T2526, T1403): the current tech version is 4.6.0 and both versions are game-data-verified",
+          ver.get("id") == "stellaris-pc-4.6.0" and ver.get("v") == "game-data-verified"
+          and ver.get("all") == [["stellaris-pc-4.5.4", "game-data-verified"], ["stellaris-pc-4.6.0", "game-data-verified"]], ver)
     reg = node_json("import * as v from './js/data-version.js'; import {TECH_DATA as d} from './%s'; const c=v.DATA_COLLECTIONS.technologies||{};"
                     "const sim=Object.values(v.DATA_COLLECTIONS).filter(x=>!x.tool).length;"
                     "console.log(JSON.stringify({file:c.file,status:c.verification,rule:c.rulesetId===d.rulesetId,tool:c.tool,"
                     "simCount:Object.values(v.verificationSummary()).reduce((a,b)=>a+b,0),sim,tech:v.verificationSummary('tech-tree')}))" % real)
-    check("tech tree data: technologies registered in data-version.js as the current 4.6.0 file (unverified), not counted in the simulator summary",
-          reg.get("file") == real and reg.get("status") == "unverified" and reg.get("rule") and reg.get("tool") == "tech-tree"
-          and reg.get("simCount") == reg.get("sim") and reg.get("tech") == {"unverified": 1}, reg)
+    check("tech tree data: technologies registered in data-version.js as the current 4.6.0 file (game-data-verified, T1403), not counted in the simulator summary",
+          reg.get("file") == real and reg.get("status") == "game-data-verified" and reg.get("rule") and reg.get("tool") == "tech-tree"
+          and reg.get("simCount") == reg.get("sim") and reg.get("tech") == {"game-data-verified": 1}, reg)
 
     # T3003: reserved icon slot — fixed-size frame, lazy image, a missing file leaves it empty with no layout shift
     pg = await t.ctx.new_page()
@@ -236,7 +236,7 @@ async def page_checks(t):
     check("tech tree window (T3602): as wide as the page and much taller: 85 % of the viewport (765 px at 900), at least 24rem (384 px) and at most 64rem (1024 px)",
           abs(sizes[900][0] - 765) <= 2 and sizes[400][0] == 384 and sizes[1600][0] == 1024 and all(v[1] == v[2] for v in sizes.values()), sizes)
     check("tech tree page: data version visible (4.6.0, game version, verification state)",
-          "stellaris-pc-4.6.0" in shell["version"] and "Corona Borealis v4.6.0" in shell["version"] and "unverified" in shell["version"], shell["version"])
+          "stellaris-pc-4.6.0" in shell["version"] and "Corona Borealis v4.6.0" in shell["version"] and "verified against the game files" in shell["version"], shell["version"])
     bsc, tur = "https://bloodstainedcrow.github.io/stellaris-tech-tree/", "https://turanar.github.io/stellaris-tech-tree/index.html"
     check("tech tree page: credits section links both inspirations; the footer mentions BloodStainedCrow and links the credits",
           bsc in shell["credits"] and tur in shell["credits"] and bsc in shell["footer"] and shell["footerCredits"], shell)

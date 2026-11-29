@@ -20,10 +20,11 @@
  * datos no se tocan y el estado de verificación vive en un único sitio.
  *
  * Estados de verificación (VERIFICATION):
- *  - unverified: transcrito de la wiki (páginas de 4.3/4.4), pendiente de
- *    la revisión final contra 4.5.2 (fase P14). Estado inicial de TODO.
+ *  - unverified: transcrito de la wiki (páginas de 4.3/4.4) o no comprobable
+ *    con los archivos del juego (reglas de apilado). Estado inicial de TODO.
  *  - wiki-verified: revisado contra la wiki de 4.5.2.
- *  - game-data-verified: revisado contra los archivos del juego.
+ *  - game-data-verified: revisado contra los archivos del juego (T1403: los
+ *    de la 4.6.0, con reports/stellaris-pc-4.6.0/ y tests/smoke/data_switch.py).
  *  - approximated: valor aproximado/estimado, no exacto.
  *  - unsupported: mecánica reconocida pero no modelada.
  *
@@ -105,65 +106,74 @@ export const DATA_COLLECTIONS = {
   buildings: {
     file: "js/planet-data.js",
     // T2523: values switched to the 4.6.0 game files (reports/stellaris-pc-4.6.0/); the wiki pages stay as the
-    // source of what the game files do not give (texts, modelling notes). Not reviewed yet (section 14).
+    // source of what the game files do not give (texts, modelling notes). T1403: reviewed against them in T1402
+    // (the report differences left are modelling choices, DECISIONS_TO_REVIEW.md).
     rulesetId: "stellaris-pc-4.6.0",
     sources: [...gameFiles460(["common/buildings"]), ...["Buildings", "Resource_buildings", "Industry_buildings", "Research_buildings", "Unity_buildings"].map((page) => WIKI + page)],
-    verification: VERIFICATION.UNVERIFIED
+    verification: VERIFICATION.GAME_DATA_VERIFIED
   },
   capitalBuildings: {
     file: "js/planet-data.js",
     // T2523: values switched to the 4.6.0 game files (reports/stellaris-pc-4.6.0/); the wiki pages stay as the
-    // source of what the game files do not give (texts, modelling notes). Not reviewed yet (section 14).
+    // source of what the game files do not give (texts, modelling notes). T1403: reviewed against them in T1402
+    // (the report differences left are modelling choices, DECISIONS_TO_REVIEW.md).
     rulesetId: "stellaris-pc-4.6.0",
     sources: [...gameFiles460(["common/buildings"]), WIKI + "Capital_building"],
-    verification: VERIFICATION.UNVERIFIED
+    verification: VERIFICATION.GAME_DATA_VERIFIED
   },
   districts: {
     file: "js/planet-data.js",
     // T2523: values switched to the 4.6.0 game files (reports/stellaris-pc-4.6.0/); the wiki pages stay as the
-    // source of what the game files do not give (texts, modelling notes). Not reviewed yet (section 14).
+    // source of what the game files do not give (texts, modelling notes). T1403: reviewed against them in T1402
+    // (the report differences left are modelling choices, DECISIONS_TO_REVIEW.md).
     rulesetId: "stellaris-pc-4.6.0",
     sources: [...gameFiles460(["common/districts", "common/zones"]), WIKI + "Districts", WIKI + "District_specialization"],
-    verification: VERIFICATION.UNVERIFIED
+    verification: VERIFICATION.GAME_DATA_VERIFIED
   },
   jobs: {
     file: "js/planet-data.js",
     // T2523: values switched to the 4.6.0 game files (reports/stellaris-pc-4.6.0/); the wiki pages stay as the
-    // source of what the game files do not give (texts, modelling notes). Not reviewed yet (section 14).
+    // source of what the game files do not give (texts, modelling notes). T1403: reviewed against them in T1402
+    // (the report differences left are modelling choices, DECISIONS_TO_REVIEW.md).
     rulesetId: "stellaris-pc-4.6.0",
     sources: [...gameFiles460(["common/pop_jobs"]), WIKI + "Jobs"],
-    verification: VERIFICATION.UNVERIFIED
+    verification: VERIFICATION.GAME_DATA_VERIFIED
   },
   resources: {
     file: "js/planet-data.js",
-    // T2530: names and icons of the 4.5.2 wiki, not compared with the game files.
-    rulesetId: "stellaris-pc-4.5.2",
-    sources: [WIKI + "Resources"],
-    verification: VERIFICATION.UNVERIFIED
+    // T2530: names and icons of the 4.5.2 wiki. T1403: every simulator resource is a 4.6.0 resource
+    // (common/strategic_resources, Zro = sr_zro; amenities are a planet value), checked in T1402; the names are the
+    // simulator's short forms (Energy, Physics...).
+    rulesetId: "stellaris-pc-4.6.0",
+    sources: [...gameFiles460(["common/strategic_resources"]), WIKI + "Resources"],
+    verification: VERIFICATION.GAME_DATA_VERIFIED
   },
   designations: {
     file: "js/designation-data.js",
     // T2530: effects compared with the 4.6.0 game files (report_differences.py, modifiers) and switched where they
     // differed (DECISIONS_TO_REVIEW.md); the wiki pages stay as the source of texts and modelling notes.
+    // T1403: reviewed in T1402 (no difference left but the documented ones).
     rulesetId: "stellaris-pc-4.6.0",
     sources: [...gameFiles460(["common/colony_types", "common/static_modifiers"]), WIKI + "Designation"],
-    verification: VERIFICATION.UNVERIFIED
+    verification: VERIFICATION.GAME_DATA_VERIFIED
   },
   ethics: {
     file: "js/empire-data.js",
     // T2523: values switched to the 4.6.0 game files (reports/stellaris-pc-4.6.0/); the wiki pages stay as the
-    // source of what the game files do not give (texts, modelling notes). Not reviewed yet (section 14).
+    // source of what the game files do not give (texts, modelling notes). T1403: reviewed against them in T1402
+    // (the report differences left are modelling choices, DECISIONS_TO_REVIEW.md).
     rulesetId: "stellaris-pc-4.6.0",
     sources: [...gameFiles460(["common/ethics"]), WIKI + "Ethics"],
-    verification: VERIFICATION.UNVERIFIED
+    verification: VERIFICATION.GAME_DATA_VERIFIED
   },
   authorities: {
     file: "js/empire-data.js",
     // T2530: effects compared with the 4.6.0 game files (report_differences.py, modifiers) and switched where they
     // differed (DECISIONS_TO_REVIEW.md); the wiki pages stay as the source of texts and modelling notes.
+    // T1403: reviewed in T1402 (no difference left but the documented ones).
     rulesetId: "stellaris-pc-4.6.0",
     sources: [...gameFiles460(["common/governments/authorities"]), WIKI + "Government"],
-    verification: VERIFICATION.UNVERIFIED
+    verification: VERIFICATION.GAME_DATA_VERIFIED
   },
   civicRules: {
     file: "js/civic-rules.js",
@@ -172,47 +182,56 @@ export const DATA_COLLECTIONS = {
     // fallback of the civics without game conditions. The simulator models no civic effect.
     rulesetId: "stellaris-pc-4.6.0",
     sources: [...gameFiles460(["common/governments/civics"]), ...["Civics", "Hive_mind_civics", "Machine_intelligence_civics", "Corporate_civics"].map((page) => WIKI + page)],
-    verification: VERIFICATION.UNVERIFIED
+    verification: VERIFICATION.GAME_DATA_VERIFIED
   },
   policies: {
     file: "js/policy-data.js",
     // T2530: effects compared with the 4.6.0 game files (report_differences.py, modifiers) and switched where they
     // differed (DECISIONS_TO_REVIEW.md); the wiki pages stay as the source of texts and modelling notes.
+    // T1403: reviewed in T1402 (no difference left but the documented ones).
     rulesetId: "stellaris-pc-4.6.0",
     sources: [...gameFiles460(["common/policies"]), WIKI + "Economic_policies", WIKI + "Diplomatic_policies"],
     // P16.10: tasas de cambio y efectos revisados contra las páginas 4.5.2; los requisitos de tradición/federación/origen siguen sin modelarse (ver policy-data.js).
-    verification: VERIFICATION.WIKI_VERIFIED
+    // T1403: game-data-verified: their modifiers equal the 4.6.0 policies (T2530, T1402); the trade conversions are
+    // scripted values the report does not compare (kept from the 4.5.2 wiki review).
+    verification: VERIFICATION.GAME_DATA_VERIFIED
   },
   edicts: {
     file: "js/edict-data.js",
     // T2523: values switched to the 4.6.0 game files (reports/stellaris-pc-4.6.0/); the wiki pages stay as the
-    // source of what the game files do not give (texts, modelling notes). Not reviewed yet (section 14).
+    // source of what the game files do not give (texts, modelling notes). T1403: reviewed against them in T1402
+    // (the report differences left are modelling choices, DECISIONS_TO_REVIEW.md).
     rulesetId: "stellaris-pc-4.6.0",
     sources: [...gameFiles460(["common/edicts"]), WIKI + "Edicts"],
     // P18: valores transcritos de la página 4.5.2; las decisiones de modelado (tradiciones cumplidas, % de felicidad como puntos) se revisan en P14.
+    // T1403: cost and upkeep equal the 4.6.0 edicts (T1402), but their effects are not compared with the game
+    // modifiers yet (new task T1407), so the collection stays wiki-verified.
     verification: VERIFICATION.WIKI_VERIFIED
   },
   branchOffices: {
     file: "js/branch-office-data.js",
     // P19.1: branch office buildings placed by another (corporate) empire, slots per capital tier.
     // T2523: values switched to the 4.6.0 game files (reports/stellaris-pc-4.6.0/); the wiki pages stay as the
-    // source of what the game files do not give (texts, modelling notes). Not reviewed yet (section 14).
+    // source of what the game files do not give (texts, modelling notes). T1403: reviewed against them in T1402
+    // (the report differences left are modelling choices, DECISIONS_TO_REVIEW.md).
     rulesetId: "stellaris-pc-4.6.0",
     sources: [...gameFiles460(["common/buildings"]), WIKI + "Holdings", WIKI + "Capital_building"],
-    verification: VERIFICATION.UNVERIFIED
+    verification: VERIFICATION.GAME_DATA_VERIFIED
   },
   jobSwaps: {
     file: "js/job-swap-data.js",
     // P21.1: every job swap of the Jobs page (base job, conditions, weight, output, stacked output changes).
     // T2523: values switched to the 4.6.0 game files (reports/stellaris-pc-4.6.0/); the wiki pages stay as the
-    // source of what the game files do not give (texts, modelling notes). Not reviewed yet (section 14).
+    // source of what the game files do not give (texts, modelling notes). T1403: reviewed against them in T1402
+    // (the report differences left are modelling choices, DECISIONS_TO_REVIEW.md).
     rulesetId: "stellaris-pc-4.6.0",
     sources: [...gameFiles460(["common/pop_jobs"]), WIKI + "Jobs"],
-    verification: VERIFICATION.UNVERIFIED
+    verification: VERIFICATION.GAME_DATA_VERIFIED
   },
   stackingRules: {
     file: "js/stacking-rules.js",
     // T2530: the game files do not give how the engine stacks modifiers (GDD §9.1); the same rules serve 4.6.0.
+    // T1403: stays unverified: the stacking happens in the game engine, not in the files the extractor reads.
     rulesetId: "stellaris-pc-4.5.2",
     // La wiki no da la fórmula de apilado: las reglas son las del propio simulador (todo aditivo) y están pendientes de la verificación con los archivos del juego.
     sources: [WIKI + "Jobs", WIKI + "Empire_modifiers"],
@@ -222,45 +241,50 @@ export const DATA_COLLECTIONS = {
     file: "js/body-type-data.js",
     // P10.1: base modifiers, district sets, special capitals and jobs per body type (special planets).
     // T2523: values switched to the 4.6.0 game files (reports/stellaris-pc-4.6.0/); the wiki pages stay as the
-    // source of what the game files do not give (texts, modelling notes). Not reviewed yet (section 14).
+    // source of what the game files do not give (texts, modelling notes). T1403: reviewed against them in T1402
+    // (the report differences left are modelling choices, DECISIONS_TO_REVIEW.md).
     rulesetId: "stellaris-pc-4.6.0",
     sources: [...gameFiles460(["common/districts", "common/planet_classes"]), ...["Celestial_object", "Districts", "District_specialization", "Capital_building", "Designation", "Jobs"].map((page) => WIKI + page)],
-    verification: VERIFICATION.UNVERIFIED
+    verification: VERIFICATION.GAME_DATA_VERIFIED
   },
   celestialTypes: {
     file: "js/celestial-data.js",
-    rulesetId: "stellaris-pc-4.5.2",
+    // T1403: matched with the 4.6.0 planet classes (reports/stellaris-pc-4.6.0/planet_classes.md, names and icons; the
+    // Ring World, Shattered Ring World and Nanite World are megastructures / deposits, not planet classes).
+    rulesetId: "stellaris-pc-4.6.0",
     // No hay una página de la wiki dedicada a tipos de planeta entre las aportadas: la lista sale de los iconos de la carpeta planets/ de la API de assets.
-    sources: ["https://morteux.github.io/StellarisAssets/planets/"],
-    verification: VERIFICATION.UNVERIFIED
+    sources: [...gameFiles460(["common/planet_classes"]), "https://morteux.github.io/StellarisAssets/planets/"],
+    verification: VERIFICATION.GAME_DATA_VERIFIED
   },
   planetModifiers: {
     file: "js/planet-modifier-data.js",
     // T2530: effects compared with the 4.6.0 game files (report_differences.py, modifiers) and switched where they
     // differed (DECISIONS_TO_REVIEW.md); the wiki pages stay as the source of texts and modelling notes.
+    // T1403: reviewed in T1402 (no difference left but the documented ones).
     rulesetId: "stellaris-pc-4.6.0",
     sources: [...gameFiles460(["common/planet_modifiers", "common/static_modifiers"]), WIKI + "Planet_modifiers"],
-    verification: VERIFICATION.UNVERIFIED
+    verification: VERIFICATION.GAME_DATA_VERIFIED
   },
   planetaryFeatures: {
     file: "js/planetary-features-data.js",
     // T2530: effects compared with the 4.6.0 game files (report_differences.py, modifiers) and switched where they
     // differed (DECISIONS_TO_REVIEW.md); the wiki pages stay as the source of texts and modelling notes.
+    // T1403: reviewed in T1402 (no difference left but the documented ones).
     rulesetId: "stellaris-pc-4.6.0",
     sources: [...gameFiles460(["common/deposits"]), WIKI + "Planetary_features"],
-    verification: VERIFICATION.UNVERIFIED
+    verification: VERIFICATION.GAME_DATA_VERIFIED
   },
   technologies: {
     // T3006: tech tree data (tech-tree.html), generated from the game files by
     // tools/extract/build_tech_data.py. Its own game version and tool: it does not count in the
-    // simulator's verification summary. T2526: the current version is 4.6.0 (683 technologies,
-    // not reviewed yet); the 4.5.4 file (game-data-verified in T1406) stays selectable in
-    // js/tech-versions.js.
+    // simulator's verification summary. T2526: the current version is 4.6.0 (683 technologies);
+    // the 4.5.4 file (game-data-verified in T1406) stays selectable in js/tech-versions.js.
+    // T1403: 4.6.0 game-data-verified too: the file is a fresh build of the 4.6.0 extractor output.
     tool: "tech-tree",
     rulesetId: "stellaris-pc-4.6.0",
     file: "js/tech-data/stellaris-pc-4.6.0.js",
     sources: ["common/technology", "common/technology/category", "common/technology/tier", "localisation/english"].map((folder) => "game files 4.6.0: " + folder),
-    verification: VERIFICATION.UNVERIFIED
+    verification: VERIFICATION.GAME_DATA_VERIFIED
   }
 };
 

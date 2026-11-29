@@ -2206,7 +2206,7 @@ export const strings = {
         planetTypeContinental: "Continental",
         planetTypeOcean: "Ocean",
         planetTypeTropical: "Tropical",
-        planetTypeSavannah: "Savannah",
+        planetTypeSavannah: "Savanna",
         planetTypeArid: "Arid",
         planetTypeDesert: "Desert",
         planetTypeTundra: "Tundra",
