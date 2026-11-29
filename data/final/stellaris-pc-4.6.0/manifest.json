@@ -1,0 +1,254 @@
+{
+ "rulesetId": "stellaris-pc-4.6.0",
+ "gameVersion": "Corona Borealis v4.6.0 (3d1a)",
+ "extractedOn": "2026-11-29",
+ "extractorOutput": "data/generated/stellaris-pc-4.6.0/",
+ "review": {
+  "report": "reports/stellaris-pc-4.6.0/summary.json",
+  "sha256": "06c565c4f3697d24d1f533ed79e34eec9ea31ee5c0755825a836003fa131d200",
+  "decisions": "DECISIONS_TO_REVIEW.md (T1402, T1403)"
+ },
+ "verificationSummary": {
+  "planet-sim": {
+   "game-data-verified": 16,
+   "wiki-verified": 1,
+   "unverified": 1
+  },
+  "tech-tree": {
+   "game-data-verified": 1
+  }
+ },
+ "collections": {
+  "buildings": {
+   "file": "js/planet-data.js",
+   "tool": "planet-sim",
+   "rulesetId": "stellaris-pc-4.6.0",
+   "verification": "game-data-verified",
+   "sources": [
+    "game files 4.6.0: common/buildings",
+    "https://stellaris.paradoxwikis.com/Buildings",
+    "https://stellaris.paradoxwikis.com/Resource_buildings",
+    "https://stellaris.paradoxwikis.com/Industry_buildings",
+    "https://stellaris.paradoxwikis.com/Research_buildings",
+    "https://stellaris.paradoxwikis.com/Unity_buildings"
+   ]
+  },
+  "capitalBuildings": {
+   "file": "js/planet-data.js",
+   "tool": "planet-sim",
+   "rulesetId": "stellaris-pc-4.6.0",
+   "verification": "game-data-verified",
+   "sources": [
+    "game files 4.6.0: common/buildings",
+    "https://stellaris.paradoxwikis.com/Capital_building"
+   ]
+  },
+  "districts": {
+   "file": "js/planet-data.js",
+   "tool": "planet-sim",
+   "rulesetId": "stellaris-pc-4.6.0",
+   "verification": "game-data-verified",
+   "sources": [
+    "game files 4.6.0: common/districts",
+    "game files 4.6.0: common/zones",
+    "https://stellaris.paradoxwikis.com/Districts",
+    "https://stellaris.paradoxwikis.com/District_specialization"
+   ]
+  },
+  "jobs": {
+   "file": "js/planet-data.js",
+   "tool": "planet-sim",
+   "rulesetId": "stellaris-pc-4.6.0",
+   "verification": "game-data-verified",
+   "sources": [
+    "game files 4.6.0: common/pop_jobs",
+    "https://stellaris.paradoxwikis.com/Jobs"
+   ]
+  },
+  "resources": {
+   "file": "js/planet-data.js",
+   "tool": "planet-sim",
+   "rulesetId": "stellaris-pc-4.6.0",
+   "verification": "game-data-verified",
+   "sources": [
+    "game files 4.6.0: common/strategic_resources",
+    "https://stellaris.paradoxwikis.com/Resources"
+   ]
+  },
+  "designations": {
+   "file": "js/designation-data.js",
+   "tool": "planet-sim",
+   "rulesetId": "stellaris-pc-4.6.0",
+   "verification": "game-data-verified",
+   "sources": [
+    "game files 4.6.0: common/colony_types",
+    "game files 4.6.0: common/static_modifiers",
+    "https://stellaris.paradoxwikis.com/Designation"
+   ]
+  },
+  "ethics": {
+   "file": "js/empire-data.js",
+   "tool": "planet-sim",
+   "rulesetId": "stellaris-pc-4.6.0",
+   "verification": "game-data-verified",
+   "sources": [
+    "game files 4.6.0: common/ethics",
+    "https://stellaris.paradoxwikis.com/Ethics"
+   ]
+  },
+  "authorities": {
+   "file": "js/empire-data.js",
+   "tool": "planet-sim",
+   "rulesetId": "stellaris-pc-4.6.0",
+   "verification": "game-data-verified",
+   "sources": [
+    "game files 4.6.0: common/governments/authorities",
+    "https://stellaris.paradoxwikis.com/Government"
+   ]
+  },
+  "civicRules": {
+   "file": "js/civic-rules.js",
+   "tool": "planet-sim",
+   "rulesetId": "stellaris-pc-4.6.0",
+   "verification": "game-data-verified",
+   "sources": [
+    "game files 4.6.0: common/governments/civics",
+    "https://stellaris.paradoxwikis.com/Civics",
+    "https://stellaris.paradoxwikis.com/Hive_mind_civics",
+    "https://stellaris.paradoxwikis.com/Machine_intelligence_civics",
+    "https://stellaris.paradoxwikis.com/Corporate_civics"
+   ]
+  },
+  "policies": {
+   "file": "js/policy-data.js",
+   "tool": "planet-sim",
+   "rulesetId": "stellaris-pc-4.6.0",
+   "verification": "game-data-verified",
+   "sources": [
+    "game files 4.6.0: common/policies",
+    "https://stellaris.paradoxwikis.com/Economic_policies",
+    "https://stellaris.paradoxwikis.com/Diplomatic_policies"
+   ]
+  },
+  "edicts": {
+   "file": "js/edict-data.js",
+   "tool": "planet-sim",
+   "rulesetId": "stellaris-pc-4.6.0",
+   "verification": "wiki-verified",
+   "sources": [
+    "game files 4.6.0: common/edicts",
+    "https://stellaris.paradoxwikis.com/Edicts"
+   ]
+  },
+  "branchOffices": {
+   "file": "js/branch-office-data.js",
+   "tool": "planet-sim",
+   "rulesetId": "stellaris-pc-4.6.0",
+   "verification": "game-data-verified",
+   "sources": [
+    "game files 4.6.0: common/buildings",
+    "https://stellaris.paradoxwikis.com/Holdings",
+    "https://stellaris.paradoxwikis.com/Capital_building"
+   ]
+  },
+  "jobSwaps": {
+   "file": "js/job-swap-data.js",
+   "tool": "planet-sim",
+   "rulesetId": "stellaris-pc-4.6.0",
+   "verification": "game-data-verified",
+   "sources": [
+    "game files 4.6.0: common/pop_jobs",
+    "https://stellaris.paradoxwikis.com/Jobs"
+   ]
+  },
+  "stackingRules": {
+   "file": "js/stacking-rules.js",
+   "tool": "planet-sim",
+   "rulesetId": "stellaris-pc-4.5.2",
+   "verification": "unverified",
+   "sources": [
+    "https://stellaris.paradoxwikis.com/Jobs",
+    "https://stellaris.paradoxwikis.com/Empire_modifiers"
+   ]
+  },
+  "bodyTypeRules": {
+   "file": "js/body-type-data.js",
+   "tool": "planet-sim",
+   "rulesetId": "stellaris-pc-4.6.0",
+   "verification": "game-data-verified",
+   "sources": [
+    "game files 4.6.0: common/districts",
+    "game files 4.6.0: common/planet_classes",
+    "https://stellaris.paradoxwikis.com/Celestial_object",
+    "https://stellaris.paradoxwikis.com/Districts",
+    "https://stellaris.paradoxwikis.com/District_specialization",
+    "https://stellaris.paradoxwikis.com/Capital_building",
+    "https://stellaris.paradoxwikis.com/Designation",
+    "https://stellaris.paradoxwikis.com/Jobs"
+   ]
+  },
+  "celestialTypes": {
+   "file": "js/celestial-data.js",
+   "tool": "planet-sim",
+   "rulesetId": "stellaris-pc-4.6.0",
+   "verification": "game-data-verified",
+   "sources": [
+    "game files 4.6.0: common/planet_classes",
+    "https://morteux.github.io/StellarisAssets/planets/"
+   ]
+  },
+  "planetModifiers": {
+   "file": "js/planet-modifier-data.js",
+   "tool": "planet-sim",
+   "rulesetId": "stellaris-pc-4.6.0",
+   "verification": "game-data-verified",
+   "sources": [
+    "game files 4.6.0: common/planet_modifiers",
+    "game files 4.6.0: common/static_modifiers",
+    "https://stellaris.paradoxwikis.com/Planet_modifiers"
+   ]
+  },
+  "planetaryFeatures": {
+   "file": "js/planetary-features-data.js",
+   "tool": "planet-sim",
+   "rulesetId": "stellaris-pc-4.6.0",
+   "verification": "game-data-verified",
+   "sources": [
+    "game files 4.6.0: common/deposits",
+    "https://stellaris.paradoxwikis.com/Planetary_features"
+   ]
+  },
+  "technologies": {
+   "file": "js/tech-data/stellaris-pc-4.6.0.js",
+   "tool": "tech-tree",
+   "rulesetId": "stellaris-pc-4.6.0",
+   "verification": "game-data-verified",
+   "sources": [
+    "game files 4.6.0: common/technology",
+    "game files 4.6.0: common/technology/category",
+    "game files 4.6.0: common/technology/tier",
+    "game files 4.6.0: localisation/english"
+   ]
+  }
+ },
+ "files": {
+  "js/body-type-data.js": "908c7bd2e78b1b1c821278aea70ed4ecff9876f603d711e7a44385f43d8f8ece",
+  "js/branch-office-data.js": "3f647b6b63659bacdebb76f3bf4dee89b45b20362cf9e158ddda06db0b77d438",
+  "js/build-time-data.js": "04385a21c1a80d007280a450955d21e3abe37376172871f79ec0e4dfdb34bb8a",
+  "js/celestial-data.js": "865c76c7ce96500a6a605b066f24b2983714379199bc4d1488f6fd834f64d0e2",
+  "js/civic-rules.js": "0513df85b45c967650937e789bd94af734249e50cde5a63e70339f262658101d",
+  "js/data-version.js": "bd52d47c03a20acec2f27f78e51dcfce92ec482cffa0e68a01ada3ab7ecce43e",
+  "js/designation-data.js": "41b880c295acc3af4ef4415dc2101c0ed40f01d18a1a146d5f7721260ef65feb",
+  "js/edict-data.js": "206b1a3f61349512e68d74e18d53f7305be8db45f38cda4b9e48c26a6352cc9d",
+  "js/empire-data.js": "1fe2b3a096b7c4366a055a810b6c95aa048dac7a277d471ac013c61d47503c62",
+  "js/job-swap-data.js": "553ef09770fc189da657f2726a3055897253a5d9f658a843559965f818ed7b50",
+  "js/living-standard-data.js": "5fb206b95aba9745c5865e87eb862540ce4d0b2afa12dbca77b8b50b286cb223",
+  "js/planet-data.js": "6999d5cdc6567375f419fa4212eb7b8b813807b758d316409b45badf79610b10",
+  "js/planet-modifier-data.js": "ae0a64431dfb11a1de2f68f623c4d7bd047469d2a55fa0944df4cbc5ab924dce",
+  "js/planetary-features-data.js": "1cec0269a1860619ba4e423a3b26d332c1e20e5dc41694782447a75e33853f8c",
+  "js/policy-data.js": "89a5509a27cdfd4f18828042d3cc0b762d5bca54fbf2c95a146b891588b8b948",
+  "js/stacking-rules.js": "dbfa43f30feb825052a710311d22b373247b26849b989e206005e13118b1c0a7",
+  "js/tech-data/stellaris-pc-4.6.0.js": "8992949be8ab0e619f3432bcf28073889cf3b5c416cf31a42b84a0409d1157a7"
+ },
+ "simulatorData": "simulator-data.json"
+}

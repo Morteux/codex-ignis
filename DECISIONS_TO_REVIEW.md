@@ -2,6 +2,12 @@
 
 Decisions Claude took on its own while implementing tasks, pending the owner's review. When the owner confirms or changes one, move it to `PLANET_SIM_GDD.md` (as an owner decision) and remove it from here. Newest first.
 
+## T1405 — Final 4.6.0 data files (2026-11-29)
+
+- [ ] **What is delivered**: the simulator keeps reading its own `js/*-data.js` modules (they are the final data files); the delivery is `data/final/stellaris-pc-4.6.0/`, written by the new `tools/extract/deliver_final_data.mjs`: `manifest.json` (game version Corona Borealis v4.6.0 (3d1a), extraction date, every collection with its file, version, verification status and sources, the SHA-256 of the 17 data files and of the review report) and `simulator-data.json` (every simulator value in one JSON file, the dump the difference report uses). Reading of "deliver" (the task gives no format): a versioned snapshot that says exactly which files and values were reviewed, and that other tools can read without running the site.
+- [ ] **Kept up to date**: `tests/smoke/data_switch.py` runs the script with `--check`, so a later change of a data file (for example T1407 on the edicts) fails the smoke tests until the delivery is written again.
+- [ ] **Not final yet**: edicts (`wiki-verified`, T1407) and stacking rules (`unverified`), as the manifest's verification summary shows.
+
 ## T1403 — Verification statuses after the final review (2026-11-29)
 
 `js/data-version.js` (the `game-data-verified` status already existed):

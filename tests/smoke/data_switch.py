@@ -217,3 +217,11 @@ async def run(t):
     odd = {k: v for k, v in st.items() if v != ["game-data-verified", RULESET]}
     check("verification (T1403): every collection is game-data-verified on 4.6.0 but edicts (wiki-verified) and stacking rules (unverified)",
           odd == {"edicts": ["wiki-verified", RULESET], "stackingRules": ["unverified", "stellaris-pc-4.5.2"]}, odd)
+
+    # T1405: the final data delivery (data/final/<rulesetId>/) is a fresh build of the current data files.
+    deliver = subprocess.run(["node", os.path.join(ROOT, "tools", "extract", "deliver_final_data.mjs"), "--check"], cwd=ROOT, capture_output=True, text=True)
+    with open(os.path.join(ROOT, "data", "final", RULESET, "manifest.json"), encoding="utf-8") as fh:
+        fm = json.load(fh)
+    check("final data (T1405): data/final/stellaris-pc-4.6.0/ is up to date (manifest hashes, collections, simulator data) and names the 4.6.0 game version",
+          deliver.returncode == 0 and fm["gameVersion"].startswith("Corona Borealis v4.6.0") and fm["collections"]["buildings"]["verification"] == "game-data-verified"
+          and "js/planet-data.js" in fm["files"], deliver.stdout + deliver.stderr)
