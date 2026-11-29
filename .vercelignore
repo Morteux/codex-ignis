@@ -1,0 +1,7 @@
+# Python extraction tools and tests: they run locally, not on Vercel.
+# Uploading them makes Vercel treat the project as a Python app.
+tools/
+tests/
+parser wiki/
+**/*.py
+**/__pycache__/
