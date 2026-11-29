@@ -31,6 +31,9 @@ GAME_ID_ALIASES = {
                      "ecumenopolisIndustrial": "col_ecu_industrial", "hydroponicsStation": "col_habitat_farming", "unificationStation": "col_habitat_bureau"},
     "planet_modifiers": {"poorQualityMinerals": "pm_mineral_poor", "highQualityMinerals": "pm_mineral_rich", "exceptionalQualityMinerals": "pm_ultra_rich",
                          "freeAtLast": "free_at_last_broken_shackles"},
+    # T1402: the simulator's Logistics Drone id lacks the game's "s"; matched by id so its outputs and its building jobs are compared.
+    "jobs": {"logistic_drone": "logistics_drone"},
+    "edicts": {"darkMatterUnraveling": "dark_matter_unravelling"},
     "policies": {"balancedProduction": "drone_policy_balanced", "extractionFocus": "drone_policy_worker", "manufacturingFocus": "drone_policy_thinker",
                  "cooperative": "diplo_stance_cooperative", "expansionist": "diplo_stance_expansionist", "isolationist": "diplo_stance_isolationist",
                  "belligerent": "diplo_stance_belligerent", "supremacist": "diplo_stance_supremacist"},
@@ -455,10 +458,14 @@ def game_values(set_name, item):
             cond.setdefault("amenities", []).append(num(v / AMENITIES_SCALE))
         return {"outputs": clean(net)}, {"outputs": cond}
     if set_name in ("buildings", "districts"):
-        jobs, jobs_cond = clean(item.get("jobs")), {}
+        # T1402: game job ids named as the simulator's (logistics_drone → logistic_drone, foundry → metallurgist...)
+        sim_job = lambda k: (CTX.get("job_map") or {}).get(k, k)
+        jobs, jobs_cond = {}, {}
+        for k, v in clean(item.get("jobs")).items():
+            jobs[sim_job(k)] = num(jobs.get(sim_job(k), 0) + v)
         for c in item.get("jobs_conditional") or []:
             for k, v in clean(c.get("jobs")).items():
-                jobs_cond.setdefault(k, []).append(v)
+                jobs_cond.setdefault(sim_job(k), []).append(v)
         v = {"jobs": jobs, "cost": resources_dict(item.get("cost")), "upkeep": resources_dict(item.get("upkeep"))}
         if item.get("base_buildtime") is not None:
             v["buildtime"] = num(item["base_buildtime"])

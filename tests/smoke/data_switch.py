@@ -138,3 +138,73 @@ async def run(t):
               "console.log(JSON.stringify([c, stampRuleset({}).rulesetId, checkRuleset({rulesetId:'stellaris-pc-4.5.2'}).status]));")
     stamp = json.loads(subprocess.run(["node", "--input-type=module", "-e", script], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
     check("data switch (T2530): saved planets are stamped stellaris-pc-4.6.0 and files saved with 4.5.2 still import", stamp == [RULESET, RULESET, "ok"], stamp)
+
+    # T1402: final review against the 4.6.0 game files.
+    zones = {z["id"]: z for z in sets["zones"]["items"]}
+    outputs = m["planet-data.js"]["JOB_OUTPUTS"]
+    zbad = []
+    for sid, base, zid, res, base_res in (("crystal_miner", "miner", "zone_rare_crystals", "rare_crystals", "minerals"),
+                                          ("mote_harvester", "technician", "zone_volatile_motes", "volatile_motes", "energy"),
+                                          ("gas_extractor", "farmer", "zone_exotic_gases", "exotic_gases", "food")):
+        pm = zones[zid]["planet_modifier"]
+        add = next(v for k, v in pm.items() if k.endswith(res + "_produces_add"))
+        loss = next(v for k, v in pm.items() if k.endswith(base_res + "_produces_add"))
+        want = {base_res: flat(gj[base]["resources"]["produces"])[base_res] + loss, res: add}
+        if outputs[sid] != want or swaps[sid]["output"] != want:
+            zbad.append((sid, outputs[sid], swaps[sid]["output"], want))
+    check("final review (T1402): Crystal Miner, Mote Harvester and Gas Extractor = base job + the planet modifier of their 4.6.0 zone (+0.75)", not zbad, zbad)
+    sim_job = {"coordinator": "synapse_drone", "technician_drone": "technician"}
+    def game_jobs(g):
+        jobs = {sim_job.get(k, k): v for k, v in (g.get("jobs") or {}).items()}
+        for c in g.get("jobs_conditional") or []:
+            if c.get("potential", "").strip() == "exists = owner" or ("is_regular_empire = yes" in c.get("potential", "") and "NOT = {\n\t\thas_valid_civic = civic_dystopian_society" in c["potential"]) \
+                    or ("is_regular_empire = yes" in c.get("potential", "") and "is_tankbound_empire = no" in c["potential"] and "tr_virtuality_4" not in c["potential"]):
+                for k, v in c["jobs"].items():
+                    jobs[sim_job.get(k, k)] = jobs.get(sim_job.get(k, k), 0) + v
+        return jobs
+    seg = {sid: (districts[sid].get("jobs"), game_jobs(gd[gid]), districts[sid].get("technologyJobs")) for sid, gid in
+           (("citySegment", "district_rw_city"), ("hiveSegment", "district_rw_hive"), ("nexusSegment", "district_rw_nexus"), ("residentialArcology", "district_arcology_housing"))}
+    check("final review (T1402): ring world segment and Residential Arcology jobs equal the 4.6.0 districts (no Logistics Drones, 1 Enforcer / Coordinator / Tech-Drone)",
+          all(s == g and not tj for s, g, tj in seg.values()), seg)
+    lathe = {b["id"]: b for b in m["body-type-data.js"]["SPECIAL_CAPITAL_SETS"]["synapticLathe"]}
+    costs = {"administrative_park": cost(buildings["administrative_park"]), "administrative_complex": cost(buildings["administrative_complex"]),
+             "civilian_fabricators_nomadic": {i["resource"]: i["amount"] for i in buildings["civilian_fabricators"]["cost"]["items"] if i.get("when") == "nomadic"},
+             "processing_unit_parallelized": lathe["processing_unit_parallelized"]["cost"], "processing_unit_vectorial": lathe["processing_unit_vectorial"]["cost"],
+             "colony_shelter": capitals["colony_shelter"]["upkeep"]}
+    want = {"administrative_park": {"minerals": 600, "rare_crystals": 50}, "administrative_complex": {"minerals": 800, "rare_crystals": 100},
+            "civilian_fabricators_nomadic": {"rare_crystals": 100, "volatile_motes": 60},
+            "processing_unit_parallelized": gb["building_lathe_major_capital"]["cost"], "processing_unit_vectorial": gb["building_lathe_super_capital"]["cost"],
+            "colony_shelter": {k: -v for k, v in gb["building_colony_shelter"]["upkeep"].items()}}
+    check("final review (T1402): Administrative Park / Complex rare crystals, Civilian Fabricators nomadic motes, Synaptic Lathe capital costs and Colony Shelter upkeep from 4.6.0",
+          costs == want and want["processing_unit_parallelized"] == {"alloys": 2500}, (costs, want))
+    hab = {b["id"]: b["jobsByEmpire"] for b in m["body-type-data.js"]["SPECIAL_CAPITAL_SETS"]["habitat"]}
+    hbad = []
+    for sid, gid in (("habitat_administration", "building_hab_capital"), ("habitat_central_control", "building_hab_major_capital"), ("habitat_system_control", "building_hab_system_capital")):
+        tpm = gb[gid]["triggered_planet_modifier"]
+        gestalt = next(x["modifier"] for x in tpm if (x.get("potential") or "").replace("\t", "").replace("\n", " ").strip() == "exists = owner owner = { is_gestalt = yes }")
+        machine = next(x["modifier"] for x in tpm if "is_machine_empire = yes" in (x.get("potential") or "") and "job_replicator_add" in x["modifier"] and "job_coordinator_add" in x["modifier"])
+        hive = {"synapse_drone": gestalt["job_coordinator_add"], "hunter_seeker_drone": gestalt["job_patrol_drone_add"]}
+        mach = {"coordinator": gestalt["job_coordinator_add"] + machine["job_coordinator_add"], "replicator": machine["job_replicator_add"], "hunter_seeker_drone": gestalt["job_patrol_drone_add"]}
+        if hab[sid]["hiveMind"] != hive or hab[sid]["machineIntelligence"] != mach:
+            hbad.append((sid, hab[sid], hive, mach))
+    check("final review (T1402): habitat capitals give gestalt empires their 4.6.0 Synapse Drones / Coordinators, Replicators and Hunter-Seeker Drones", not hbad, hbad)
+
+    # T1402: civic icons are the game textures, designation names the game ones, and the trade designations include
+    # the Logistics Drone (4.6.0 trader job group); only the two documented T2530 effects differ.
+    civ_left, des_left = {}, {}
+    for set_name, out in (("civics", civ_left), ("designations", des_left)):
+        pairs, _ = rd.match(set_name, items[set_name], rd.game_items(set_name, sets[set_name], sets))
+        for s, g, _how in pairs:
+            if g:
+                diffs = [d[0] for d in rd.compare(set_name, s, g)]
+                if diffs:
+                    out[s.id] = diffs
+    check("final review (T1402): civics (names, icons) and designations (names, effects) equal the 4.6.0 game files, but for the two T2530 ones",
+          civ_left == {} and des_left == known, (civ_left, des_left))
+    jobs_left = {}
+    pairs, _ = rd.match("jobs", items["jobs"], rd.game_items("jobs", sets["jobs"], sets))
+    for s, g, _how in pairs:
+        if g and s.id in ("logistic_drone", "noble_researcher"):
+            jobs_left[s.id] = [d[0] for d in rd.compare("jobs", s, g) if d[0] == "name"]
+    check("final review (T1402): Logistic Drone and Noble Scientist carry their 4.6.0 English names",
+          jobs_left == {"logistic_drone": [], "noble_researcher": []}, jobs_left)

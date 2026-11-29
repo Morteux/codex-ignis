@@ -71,8 +71,9 @@ async def run(t):
     await pg.click("#planet-capital-upgrade"); await pg.wait_for_timeout(200)
     cap1 = await pg.evaluate("()=>[...document.querySelectorAll('.planet-capital-stats .planet-catalog-stat-pill')].map(p=>[p.dataset.stat,p.querySelector('img').getAttribute('src').split('StellarisAssets/')[1]])")
     await pg.click("#planet-capital-downgrade"); await pg.wait_for_timeout(200)
-    check("T2606: capital pills (housing, amenities; upkeep and build time once upgraded)",
-          cap0 == ["housing", "amenities"] and [c[0] for c in cap1] == ["housing", "amenities", "upkeep-energy", "buildTime"]
+    # T1402: the Colony Shelter has a 1 energy upkeep in 4.6.0, so tier I shows its upkeep pill too.
+    check("T2606: capital pills (housing, amenities, upkeep; build time once upgraded)",
+          cap0 == ["housing", "amenities", "upkeep-energy"] and [c[0] for c in cap1] == ["housing", "amenities", "upkeep-energy", "buildTime"]
           and cap1[0][1] == "text_icons/tooltip_housing.png" and cap1[3][1] == "text_icons/time.png", [cap0, cap1])
 
     await pg.click(".lang-btn[data-lang=jp]"); await pg.wait_for_timeout(300)

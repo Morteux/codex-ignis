@@ -8,31 +8,50 @@ Game values that only apply under a condition (nomadic costs, gestalt jobs, trig
 
 | Data set | Simulator | Game | Matched | With differences | Only simulator | Only game |
 |---|---|---|---|---|---|---|
+| agreement_presets | — | 57 | — | — | — | no simulator data |
+| agreement_term_values | — | 50 | — | — | — | no simulator data |
+| agreement_terms | — | 19 | — | — | — | no simulator data |
+| artifact_actions | — | 27 | — | — | — | no simulator data |
 | ascension_perks | — | 50 | — | — | — | no simulator data |
+| astral_rifts | — | 32 | — | — | — | no simulator data |
 | [authorities](authorities.md) | 8 | 80 | 8 | 0 | 0 | 72 |
-| [buildings](buildings.md) | 201 | 514 | 198 | 82 | 3 | 316 |
-| [civics](civics.md) | 226 | 292 | 223 | 30 | 3 | 69 |
+| [buildings](buildings.md) | 201 | 514 | 198 | 63 | 3 | 316 |
+| [civics](civics.md) | 236 | 292 | 233 | 0 | 3 | 59 |
+| councilors | — | 189 | — | — | — | no simulator data |
 | crisis_levels | — | 30 | — | — | — | no simulator data |
 | crisis_objectives | — | 42 | — | — | — | no simulator data |
 | crisis_paths | — | 6 | — | — | — | no simulator data |
+| decisions | — | 127 | — | — | — | no simulator data |
 | [deposits](deposits.md) | 67 | 592 | 67 | 0 | 0 | 525 |
-| [designations](designations.md) | 53 | 101 | 53 | 6 | 0 | 48 |
-| [districts](districts.md) | 21 | 147 | 14 | 6 | 7 | 133 |
+| [designations](designations.md) | 53 | 101 | 53 | 2 | 0 | 48 |
+| [districts](districts.md) | 21 | 147 | 14 | 4 | 7 | 133 |
 | dlc | — | 37 | — | — | — | the simulator has no DLC data yet (T3502) |
 | economic_categories | — | 283 | — | — | — | not modelled (the simulator applies modifiers by job and resource) |
-| [edicts](edicts.md) | 31 | 183 | 30 | 0 | 1 | 153 |
+| [edicts](edicts.md) | 31 | 183 | 31 | 1 | 0 | 152 |
 | [ethics](ethics.md) | 17 | 25 | 17 | 0 | 0 | 8 |
 | events | — | 7223 | — | — | — | no simulator data |
 | fallen_empires | — | 6 | — | — | — | no simulator data |
-| [jobs](jobs.md) | 154 | 512 | 131 | 39 | 23 | 381 |
+| governments | — | 170 | — | — | — | no simulator data |
+| [jobs](jobs.md) | 154 | 512 | 132 | 39 | 22 | 380 |
+| leader_classes | — | 4 | — | — | — | no simulator data |
+| leader_traits | — | 797 | — | — | — | no simulator data |
 | living_standards | — | 40 | — | — | — | audited in PLANET_SIM_GDD.md §5.3; the simulator data comes with P20 |
 | megastructures | — | 173 | — | — | — | no simulator data |
 | menace_perks | — | 105 | — | — | — | no simulator data |
 | [origins](origins.md) | 57 | 80 | 57 | 0 | 0 | 23 |
+| patron_accords | — | 36 | — | — | — | no simulator data |
+| patrons | — | 14 | — | — | — | no simulator data |
 | [planet_classes](planet_classes.md) | 21 | 69 | 18 | 1 | 3 | 51 |
 | [planet_modifiers](planet_modifiers.md) | 142 | 70 | 131 | 0 | 11 | 41 |
 | [policies](policies.md) | 19 | 230 | 19 | 0 | 0 | 211 |
+| relics | — | 68 | — | — | — | no simulator data |
+| resources | — | 27 | — | — | — | no simulator data |
+| ruler_titles | — | 145 | — | — | — | no simulator data |
 | ship_components | — | 1506 | — | — | — | no simulator data |
+| ship_sizes | — | 320 | — | — | — | no simulator data |
+| shroud_events | — | 468 | — | — | — | no simulator data |
+| specialist_subject_perks | — | 47 | — | — | — | no simulator data |
+| specialist_subject_types | — | 3 | — | — | — | no simulator data |
 | species_traits | — | 370 | — | — | — | no simulator data |
 | static_modifiers | — | 3305 | — | — | — | not modelled (only the planet modifiers, which have their own report) |
 | [technologies](technologies.md) | 3 | 683 | 3 | 0 | 0 | 680 |

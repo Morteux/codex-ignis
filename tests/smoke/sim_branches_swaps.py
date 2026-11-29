@@ -205,7 +205,7 @@ async def run(t):
     check("engine: Fire Cult swaps need the (unmodelled) habitability -> no swap", eng["fireNoHabitability"] is None, eng)
     check("engine: Penal Colony -> Planetary Warden", eng["warden"] == "planetary_warden", eng)
     check("engine: Thermoforger for any empire; beats Crystal Miner (35 > 20)", eng["thermo"] == "thermoforger" and eng["crystalVsThermo"] == "thermoforger", eng)
-    check("engine: Angler beats Gas Extractor and gets the zone change", eng["anglerGas"] == ["angler", [["exoticGasCapture", {"food": -3, "exotic_gases": 0.5}, {}]]], eng)
+    check("engine: Angler beats Gas Extractor and gets the zone change", eng["anglerGas"] == ["angler", [["exoticGasCapture", {"food": -3, "exotic_gases": 0.75}, {}]]], eng)
     check("engine: gestalt upkeep (own variant / inherited / per species extra)", eng["gestaltUpkeep"] == [{"replace": {"energy": -3}, "extra": False}, {"none": True}, {"replace": {"minerals": -2}, "extra": True}], eng)
     check("engine: individualist swaps never apply to gestalt", eng["gestaltNoIndividualist"] is None, eng)
     check("engine: Technophant not applied, listed as blocked by an unmodelled origin", eng["technophantBlocked"] == [None, True], eng)

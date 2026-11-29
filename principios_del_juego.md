@@ -45,7 +45,7 @@ Algunos principios distintos comparten icono; en ese caso el mismo archivo apare
 | 30 | Catalytic Processing | `Civic_catalytic_processing.png` | `civicCatalyticProcessing` | Procesamiento Catalítico |
 | 31 | Byzantine Bureaucracy | `Civic_byzantine_bureaucracy.png` | `civicByzantineBureaucracy` | Burocracia Bizantina |
 | 32 | Merchant Guilds | `Civic_merchant_guilds.png` | `civicMerchantGuilds` | Gremios de Mercaderes |
-| 33 | Shared Burdens | `Civic_shared_burdens.png` | `civicSharedBurdens` | Cargas Compartidas |
+| 33 | Shared Burdens | `Civic_shared_burden.png` | `civicSharedBurdens` | Cargas Compartidas |
 | 34 | Selective Kinship | `Civic_selective_kinship.png` | `civicSelectiveKinship` | Parentesco Selectivo |
 | 35 | Diplomatic Corps | `Civic_diplomatic_corps.png` | `civicDiplomaticCorps` | Cuerpo Diplomático |
 | 36 | Death Cult | `Civic_death_cult.png` | `civicDeathCult` | Culto a la Muerte |
@@ -79,7 +79,7 @@ Algunos principios distintos comparten icono; en ese caso el mismo archivo apare
 | 64 | Star Seekers | `Civic_star_seekers.png` | `civicStarSeekers` | Buscadores de Estrellas |
 | 65 | Corporate Dominion | `Civic_corporate_dominion.png` | `civicCorporateDominion` | Dominio (Corporativo) |
 | 66 | Fanatic Purifiers | `Civic_fanatic_purifiers.png` | `civicFanaticPurifiers` | Purificadores Fanáticos |
-| 67 | Inward Perfection | `Civic_inward_perfection.png` | `civicInwardPerfection` | Perfección Interior |
+| 67 | Inward Perfection | `Civic_inwards_perfection.png` | `civicInwardPerfection` | Perfección Interior |
 | 68 | Idyllic Bloom | `Civic_idyllic_bloom.png` | `civicIdyllicBloom` | Florecimiento Idílico |
 | 69 | Barbaric Despoilers | `Civic_barbaric_despoilers.png` | `civicBarbaricDespoilers` | Depredadores Bárbaros |
 | 70 | Anglers | `Civic_anglers.png` | `civicAnglers` | Pescadores |
@@ -87,8 +87,8 @@ Algunos principios distintos comparten icono; en ese caso el mismo archivo apare
 | 72 | Oppressive Autocracy | `Civic_dystopian_society.png` | `civicDystopianSociety` | Sociedad Distópica |
 | 73 | Sovereign Guardianship | `Civic_sovereign_guardianship.png` | `civicSovereignGuardianship` | Tutela Soberana |
 | 74 | Natural Design | `Civic_natural_design.png` | `civicNaturalDesign` | Diseño Natural |
-| 75 | Planetscapers | `Civic_planetscapers.png` | `civicPlanetscapers` | Paisajistas Planetarios |
-| 76 | Storm Devotion | `Civic_storm_devotion.png` | `civicStormDevotion` | Devoción a la Tormenta |
+| 75 | Planetscapers | `Civic_environmental_architects.png` | `civicPlanetscapers` | Paisajistas Planetarios |
+| 76 | Storm Devotion | `Civic_storm_callers.png` | `civicStormDevotion` | Devoción a la Tormenta |
 | 77 | Beastmasters | `Civic_beastmasters.png` | `civicBeastmasters` | Domadores de Bestias |
 | 78 | Galactic Curators | `Civic_galactic_curators.png` | `civicGalacticCurators` | Conservadores Galácticos |
 | 79 | Chosen | `Civic_chosen.png` | `civicChosen` | El Elegido |
@@ -110,31 +110,31 @@ Algunos principios distintos comparten icono; en ese caso el mismo archivo apare
 | # | Nombre (wiki) | Icono correcto | Clave actual | Nombre actual (ES)
 |---|---|---|---|---|
 | 1 | Ascetic | `Civic_hive_ascetic.png` | `civicHiveAscetic` | Ascético (Mente Colmena) |
-| 2 | Divided Attention | `Civic_divided_attention.png` | `civicDividedAttention` | Atención Dividida |
-| 3 | Natural Neural Network | `Civic_natural_neural_network.png` | `civicNaturalNeuralNetwork` | Red Neuronal Natural |
+| 2 | Divided Attention | `Civic_hive_divided_attention.png` | `civicDividedAttention` | Atención Dividida |
+| 3 | Natural Neural Network | `Civic_hive_natural_neural_network.png` | `civicNaturalNeuralNetwork` | Red Neuronal Natural |
 | 4 | One Mind | `Civic_hive_one_mind.png` | `civicHiveOneMind` | Una Sola Mente (Mente Colmena) |
 | 5 | Pooled Knowledge | `Civic_hive_pooled_knowledge.png` | `civicHivePooledKnowledge` | Conocimiento Compartido (Mente Colmena) |
-| 6 | Strength of Legions | `Civic_strength_of_legions.png` | `civicStrengthOfLegions` | Fuerza de las Legiones |
-| 7 | Subspace Ephapse | `Civic_subspace_ephapse.png` | `civicSubspaceEphapse` | Efapsis Subespacial |
-| 8 | Subsumed Will | `Civic_subsumed_will.png` | `civicSubsumedWill` | Voluntad Subsumida |
+| 6 | Strength of Legions | `Civic_hive_strength_of_legions.png` | `civicStrengthOfLegions` | Fuerza de las Legiones |
+| 7 | Subspace Ephapse | `Civic_hive_subspace_ephapse.png` | `civicSubspaceEphapse` | Efapsis Subespacial |
+| 8 | Subsumed Will | `Civic_hive_subsumed_will.png` | `civicSubsumedWill` | Voluntad Subsumida |
 | 9 | Organic Reprocessing | `Civic_hive_catalytic_processing.png` | `civicHiveCatalyticProcessing` | Procesamiento Catalítico (Mente Colmena) |
 | 10 | Void Hive | `Civic_void_hive.png` | `civicVoidHive` | Colmena del Vacío |
-| 11 | Empath | `Civic_empath.png` | `civicEmpath` | Empático |
+| 11 | Empath | `Civic_hive_empath.png` | `civicEmpath` | Empático |
 | 12 | Memorialist | `Civic_hive_memorialist.png` | `civicHiveMemorialist` | Memorialista (Mente Colmena) |
 | 13 | Permutation Pools | `Civic_hive_toxic_baths.png` | `civicHiveToxicBaths` | Baños Tóxicos (Mente Colmena) |
-| 14 | Neural Vaults | `Civic_hive_memory_vault.png` | `civicHiveMemoryVault` | Bóveda de Memoria (Mente Colmena) |
+| 14 | Neural Vaults | `Civic_memory_vault_hive.png` | `civicHiveMemoryVault` | Bóveda de Memoria (Mente Colmena) |
 | 15 | Hyperspace Synchronicity | `Civic_hive_hyperspace_specialty.png` | `civicHiveHyperspaceSpecialty` | Especialidad Hiperespacial (Mente Colmena) |
 | 16 | Genesis Symbiotes | `Civic_hive_guided_sapience.png` | `civicHiveGuidedSapience` | Sapiencia Guiada (Mente Colmena) |
 | 17 | Climate Modeling | `Civic_hive_astrometeorology.png` | `civicHiveAstrometeorology` | Astrometeorología (Mente Colmena) |
-| 18 | Corrective Consciousness | `Civic_hive_twisted_experimenters.png` | `civicHiveTwistedExperimenters` | Experimentadores Retorcidos (Mente Colmena) |
-| 19 | Parasitic Caste | `Civic_hive_entropy_drinkers.png` | `civicHiveEntropyDrinkers` | Bebedores de Entropía (Mente Colmena) |
+| 18 | Corrective Consciousness | `Civic_twisted_experimenters_hive_mind.png` | `civicHiveTwistedExperimenters` | Experimentadores Retorcidos (Mente Colmena) |
+| 19 | Parasitic Caste | `Civic_entropy_drinkers_hive_mind.png` | `civicHiveEntropyDrinkers` | Bebedores de Entropía (Mente Colmena) |
 | 20 | Alternating Torpor | `Civic_hive_deep_sleep.png` | `civicHiveDeepSleep` | Sueño Profundo (Mente Colmena) |
 | 21 | Ever-Seeking Swarm | `Civic_hive_star_seekers.png` | `civicHiveStarSeekers` | Buscadores de Estrellas (Mente Colmena) |
 | 22 | Mycorrhizal Ideal | `Civic_hive_idyllic_bloom.png` | `civicHiveIdyllicBloom` | Florecimiento Idílico (Mente Colmena) |
 | 23 | Stargazers | `Civic_hive_stargazers.png` | `civicHiveStargazers` | Observadores de Estrellas (Mente Colmena) |
 | 24 | Guardian Cluster | `Civic_hive_sovereign_guardianship.png` | `civicHiveSovereignGuardianship` | Tutela Soberana (Mente Colmena) |
 | 25 | Innate Design | `Civic_hive_natural_design.png` | `civicHiveNaturalDesign` | Diseño Natural (Mente Colmena) |
-| 26 | Cultivation Drones | `Civic_hive_planetscapers.png` | `civicHivePlanetscapers` | Paisajistas Planetarios (Mente Colmena) |
+| 26 | Cultivation Drones | `Civic_environmental_architects_hive.png` | `civicHivePlanetscapers` | Paisajistas Planetarios (Mente Colmena) |
 | 27 | Caretaker Network | `Civic_hive_galactic_curators.png` | `civicHiveGalacticCurators` | Conservadores Galácticos (Mente Colmena) |
 | 28 | Wild Swarm | `Civic_hive_beastmasters.png` | `civicHiveBeastmasters` | Domadores de Bestias (Mente Colmena) |
 | 29 | Aerospace Adaptation | `Civic_hive_aerospace_adaptation.png` | `civicHiveAerospaceAdaptation` | Adaptación Aeroespacial (Mente Colmena) |
@@ -181,14 +181,14 @@ Algunos principios distintos comparten icono; en ese caso el mismo archivo apare
 | 19 | Hyper Lubrication Basin | `Civic_machine_toxic_baths.png` | `civicMachineToxicBaths` | Baños Tóxicos (Máquina) |
 | 20 | Mutagenic Spas | `Civic_machine_toxic_baths.png` | `civicMachineToxicBaths` | Baños Tóxicos (Máquina) |
 | 21 | Exploration Protocols | `Civic_machine_exploration_protocol.png` | `civicMachineExplorationProtocol` | Protocolo de Exploración (Máquina) |
-| 22 | Experience Cache | `Civic_machine_memory_vault.png` | `civicMachineMemoryVault` | Bóveda de Memoria (Máquina) |
-| 23 | Sovereign Circuits | `Civic_machine_sovereign_circuits.png` | `civicMachineSovereignCircuits` | Circuitos Soberanos (Máquina) |
+| 22 | Experience Cache | `Civic_memory_vault_machine.png` | `civicMachineMemoryVault` | Bóveda de Memoria (Máquina) |
+| 23 | Sovereign Circuits | `Civic_machine_upkeep_twister.png` | `civicMachineSovereignCircuits` | Circuitos Soberanos (Máquina) |
 | 24 | Hyperspace Calculations | `Civic_machine_hyperspace_specialty.png` | `civicMachineHyperspaceSpecialty` | Especialidad Hiperespacial (Máquina) |
 | 25 | Diplomatic Protocols | `Civic_machine_diplomatic_protocols.png` | `civicMachineDiplomaticProtocols` | Protocolos Diplomáticos (Máquina) |
 | 26 | Genesis Architects | `Civic_machine_guided_sapience.png` | `civicMachineGuidedSapience` | Sapiencia Guiada (Máquina) |
 | 27 | Climate Modeling | `Civic_machine_astrometeorology.png` | `civicMachineAstrometeorology` | Astrometeorología (Máquina) |
 | 28 | Stalwart Network | `Civic_machine_stalwart_network.png` | `civicMachineStalwartNetwork` | Red Inquebrantable (Máquina) |
-| 29 | Energy Extractors | `Civic_machine_entropy_drinkers.png` | `civicMachineEntropyDrinkers` | Bebedores de Entropía (Máquina) |
+| 29 | Energy Extractors | `Civic_entropy_drinkers_machine.png` | `civicMachineEntropyDrinkers` | Bebedores de Entropía (Máquina) |
 | 30 | Standby Protocols | `Civic_machine_deep_sleep.png` | `civicMachineDeepSleep` | Sueño Profundo (Máquina) |
 | 31 | Void Surveyor | `Civic_machine_star_seekers.png` | `civicMachineStarSeekers` | Buscadores de Estrellas (Máquina) |
 | 32 | Determined Exterminator | `Civic_machine_terminator.png` | `civicMachineTerminator` | Terminador (Máquina) |
@@ -197,7 +197,7 @@ Algunos principios distintos comparten icono; en ese caso el mismo archivo apare
 | 35 | Guardian Matrix | `Civic_machine_sovereign_guardianship.png` | `civicMachineSovereignGuardianship` | Tutela Soberana (Máquina) |
 | 36 | Obsessional Directive | `Civic_machine_obsessional_directive.png` | `civicMachineObsessionalDirective` | Directriz Obsesiva (Máquina) |
 | 37 | Tactical Algorithms | `Civic_machine_tactical_algorithms.png` | `civicMachineTacticalAlgorithms` | Algoritmos Tácticos (Máquina) |
-| 38 | Gardening Protocols | `Civic_machine_planetscapers.png` | `civicMachinePlanetscapers` | Paisajistas Planetarios (Máquina) |
+| 38 | Gardening Protocols | `Civic_environmental_architects_machine.png` | `civicMachinePlanetscapers` | Paisajistas Planetarios (Máquina) |
 | 39 | Biodrones | `Civic_machine_beastmasters.png` | `civicMachineBeastmasters` | Domadores de Bestias (Máquina) |
 | 40 | Caretaker Network | `Civic_machine_galactic_curators.png` | `civicMachineGalacticCurators` | Conservadores Galácticos (Máquina) |
 | 41 | Apostle Network | `Civic_machine_chosen.png` | `civicMachineChosen` | El Elegido (Máquina) |
@@ -227,27 +227,27 @@ Algunos principios distintos comparten icono; en ese caso el mismo archivo apare
 | 15 | Worker Cooperative | `Civic_worker_coop.png` | `civicWorkerCoop` | Cooperativa de Trabajadores |
 | 16 | Catalytic Recyclers | `Civic_corporate_catalytic_processing.png` | `civicCorporateCatalyticProcessing` | Procesamiento Catalítico (Corporativo) |
 | 17 | Public Relations Specialists | `Civic_public_relations_specialists.png` | `civicPublicRelationsSpecialists` | Especialistas en Relaciones Públicas |
-| 18 | Corporate Death Cult | `Civic_corporate_death_cult.png` | `civicCorporateDeathCult` | Culto a la Muerte (Corporativo) |
+| 18 | Corporate Death Cult | `Civic_death_cult_corporate.png` | `civicCorporateDeathCult` | Culto a la Muerte (Corporativo) |
 | 19 | Permanent Employment | `Civic_permanent_employment.png` | `civicPermanentEmployment` | Empleo Permanente |
 | 20 | Mutagenic Luxury | `Civic_corporate_toxic_baths.png` | `civicCorporateToxicBaths` | Baños Tóxicos (Corporativo) |
 | 21 | Luxury Lubrication Pools | `Civic_corporate_toxic_baths.png` | `civicCorporateToxicBaths` | Baños Tóxicos (Corporativo) |
 | 22 | Refurbishment Division | `Civic_corporate_scavengers.png` | `civicCorporateScavengers` | Carroñeros (Corporativo) |
 | 23 | Shareholder Values | `Civic_corporate_relentless_industrialists.png` | `civicCorporateRelentlessIndustrialists` | Industriales Implacables (Corporativo) |
 | 24 | Privatized Exploration | `Civic_privatized_exploration.png` | `civicPrivatizedExploration` | Exploración Privatizada |
-| 25 | Knowledge Mentorship | `Civic_corporate_memory_vault.png` | `civicCorporateMemoryVault` | Bóveda de Memoria (Corporativo) |
+| 25 | Knowledge Mentorship | `Civic_memory_vault_corporate.png` | `civicCorporateMemoryVault` | Bóveda de Memoria (Corporativo) |
 | 26 | Letters of Marque | `Civic_crusader_spirit_corporate.png` | `civicCrusaderSpiritCorporate` | Espíritu Cruzado (Corporativo) |
 | 27 | Pharma State | `Civic_private_healthcare_corporate.png` | `civicPrivateHealthcareCorporate` | Sanidad Privada (Corporativa) |
-| 28 | Precision Cogs | `Civic_corporate_task_delegation.png` | `civicCorporateTaskDelegation` | Delegación de Tareas (Corporativo) |
+| 28 | Precision Cogs | `Civic_task_delegation_corporate.png` | `civicCorporateTaskDelegation` | Delegación de Tareas (Corporativo) |
 | 29 | Dimensional Enterprise | `Civic_corporate_dimensional_worship.png` | `civicCorporateDimensionalWorship` | Culto Dimensional (Corporativo) |
 | 30 | Hyperspace Trade | `Civic_corporate_hyperspace_specialty.png` | `civicCorporateHyperspaceSpecialty` | Especialidad Hiperespacial (Corporativo) |
 | 31 | Astrogenesis Technologies | `Civic_corporate_guided_sapience.png` | `civicCorporateGuidedSapience` | Sapiencia Guiada (Corporativo) |
-| 32 | Weather Exploitation | `Civic_corporate_astrometeorology.png` | `civicCorporateAstrometeorology` | Astrometeorología (Corporativo) |
+| 32 | Weather Exploitation | `Civic_astrometeorology_megacorp.png` | `civicCorporateAstrometeorology` | Astrometeorología (Corporativo) |
 | 33 | Decentralized R&D | `Civic_corporate_crowdsourcing.png` | `civicCorporateCrowdsourcing` | Colaboración Colectiva (Corporativo) |
 | 34 | Sequenced Securities | `Civic_corporate_genetic_identification.png` | `civicCorporateGeneticIdentification` | Identificación Genética (Corporativo) |
-| 35 | Corporate Vampires | `Civic_corporate_entropy_drinkers.png` | `civicCorporateEntropyDrinkers` | Bebedores de Entropía (Corporativo) |
-| 36 | Judicial R&D | `Civic_corporate_twisted_experimenters.png` | `civicCorporateTwistedExperimenters` | Experimentadores Retorcidos (Corporativo) |
+| 35 | Corporate Vampires | `Civic_entropy_drinkers_corporate.png` | `civicCorporateEntropyDrinkers` | Bebedores de Entropía (Corporativo) |
+| 36 | Judicial R&D | `Civic_twisted_experimenters_corporate.png` | `civicCorporateTwistedExperimenters` | Experimentadores Retorcidos (Corporativo) |
 | 37 | Asset Protection Specialists | `Civic_corporate_hired_guns.png` | `civicCorporateHiredGuns` | Pistoleros a Sueldo (Corporativo) |
-| 38 | Dynamic Logistics | `Civic_corporate_caravan_masters.png` | `civicCorporateCaravanMasters` | Maestros de Caravanas (Corporativo) |
+| 38 | Dynamic Logistics | `Civic_caravan_masters_corporate.png` | `civicCorporateCaravanMasters` | Maestros de Caravanas (Corporativo) |
 | 39 | Frozen Assets | `Civic_corporate_deep_sleep.png` | `civicCorporateDeepSleep` | Sueño Profundo (Corporativo) |
 | 40 | Star Liner Academy | `Civic_corporate_flight_schools.png` | `civicCorporateFlightSchools` | Escuelas de Vuelo (Corporativo) |
 | 41 | Stellar Encounters Ltd | `Civic_corporate_star_seekers.png` | `civicCorporateStarSeekers` | Buscadores de Estrellas (Corporativo) |
@@ -256,15 +256,15 @@ Algunos principios distintos comparten icono; en ese caso el mismo archivo apare
 | 44 | Maritime Robotics | `Civic_corporate_anglers.png` | `civicCorporateAnglers` | Pescadores (Corporativo) |
 | 45 | Corporate Protectorate | `Civic_corporate_sovereign_guardianship.png` | `civicCorporateSovereignGuardianship` | Tutela Soberana (Corporativo) |
 | 46 | Shadow Corporation | `Civic_corporate_dark_consortium.png` | `civicCorporateDarkConsortium` | Consorcio Oscuro (Corporativo) |
-| 47 | Augmentation Bazaars | `Civic_corporate_augmentation_bazaars.png` | `civicCorporateAugmentationBazaars` | Bazares de Aumento (Corporativo) |
-| 48 | Geo-Engineering Inc. | `Civic_corporate_planetscapers.png` | `civicCorporatePlanetscapers` | Paisajistas Planetarios (Corporativo) |
-| 49 | Storm Influencers | `Civic_corporate_storm_devotion.png` | `civicCorporateStormDevotion` | Devoción a la Tormenta (Corporativo) |
+| 47 | Augmentation Bazaars | `Civic_augmentation_bazaars.png` | `civicCorporateAugmentationBazaars` | Bazares de Aumento (Corporativo) |
+| 48 | Geo-Engineering Inc. | `Civic_environmental_architects_megacorp.png` | `civicCorporatePlanetscapers` | Paisajistas Planetarios (Corporativo) |
+| 49 | Storm Influencers | `Civic_storm_callers_megacorp.png` | `civicCorporateStormDevotion` | Devoción a la Tormenta (Corporativo) |
 | 50 | Antiquarian Expertise | `Civic_corporate_galactic_curators.png` | `civicCorporateGalacticCurators` | Conservadores Galácticos (Corporativo) |
 | 51 | Space Ranchers | `Civic_corporate_beastmasters.png` | `civicCorporateBeastmasters` | Domadores de Bestias (Corporativo) |
 | 52 | Chosen Executives | `Civic_corporate_chosen.png` | `civicCorporateChosen` | El Elegido (Corporativo) |
-| 53 | Influential Cartel | `Civic_corporate_secret_societies.png` | `civicCorporateSecretSocieties` | Sociedades Secretas (Corporativo) |
+| 53 | Influential Cartel | `Civic_secret_societies_corporate.png` | `civicCorporateSecretSocieties` | Sociedades Secretas (Corporativo) |
 | 54 | Fortune Enterprise | `Civic_corporate_superstitious_beliefs.png` | `civicCorporateSuperstitiousBeliefs` | Creencias Supersticiosas (Corporativo) |
-| 55 | Corporate Thinktank | `Civic_corporate_tankbound.png` | `civicCorporateTankbound` | Ligados al Tanque (Corporativo) |
+| 55 | Corporate Thinktank | `Civic_tankbound_corporate.png` | `civicCorporateTankbound` | Ligados al Tanque (Corporativo) |
 | 56 | Biometallic Cartel | `Civic_corporate_galvanic_symbiosis.png` | `civicCorporateGalvanicSymbiosis` | Simbiosis Galvánica (Corporativo) |
 | 57 | Planetary Architects | `Civic_corporate_world_forgers.png` | `civicCorporateWorldForgers` | Forjadores de Mundos (Corporativo) |
 

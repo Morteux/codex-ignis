@@ -79,7 +79,7 @@ export function calculateBuildingSlots(specializedUrbanSlots, specializedResourc
  */
 export const CAPITAL_SETS = {
   standard: [
-  { id: "colony_shelter", img: "buildings/building_colony_shelter.png", i18nKey: "buildingColonyShelter", tier: 1, housing: 300, amenities: 300, jobs: { colonist: 200 }, upkeep: {} },
+  { id: "colony_shelter", img: "buildings/building_colony_shelter.png", i18nKey: "buildingColonyShelter", tier: 1, housing: 300, amenities: 300, jobs: { colonist: 200 }, upkeep: { energy: -1 } },
   { id: "planetary_administration", img: "buildings/building_capital.png", i18nKey: "buildingPlanetaryAdministration", tier: 2, housing: 1000, amenities: 1000, jobs: { politician: 200, enforcer: 100 }, defenseArmies: 4, upkeep: { energy: -5 } },
   { id: "planetary_capital", img: "buildings/building_major_capital.png", i18nKey: "buildingPlanetaryCapital", tier: 3, housing: 1500, amenities: 1500, jobs: { politician: 300, enforcer: 200 }, defenseArmies: 8, upkeep: { energy: -8 } },
   { id: "system_capital_complex", img: "buildings/building_system_capital.png", i18nKey: "buildingSystemCapitalComplex", tier: 4, housing: 2000, amenities: 2000, jobs: { politician: 400, enforcer: 300 }, defenseArmies: 16, upkeep: { energy: -10 } },
@@ -734,10 +734,11 @@ export const JOB_OUTPUTS = {
   // P10.6: Thermoforger (Miner swap on Volcanic planets): +5 minerals +0.5 alloys, −1 energy.
   thermoforger: { minerals: 5, alloys: 0.5, energy: -1 },
   // P10.8: Crystal Miner (Miner swap, Rare Crystal Extraction), Mote Harvester (Technician swap, Volatile Motes Harvesting),
-  // Gas Extractor (Farmer swap, Exotic Gas Capture: Jobs page +0.5 exotic gases; the specialization page says +0.75, P14).
-  crystal_miner: { minerals: 2, rare_crystals: 0.5 },
-  mote_harvester: { energy: 3, volatile_motes: 0.5 },
-  gas_extractor: { food: 3, exotic_gases: 0.5 },
+  // Gas Extractor (Farmer swap, Exotic Gas Capture). T1402: +0.75 of the strategic resource and −2 minerals / −3 energy /
+  // −3 food, the planet_modifier of their 4.6.0 zones (common/zones, inline_scripts/zones/shared_*_zone.txt); was +0.5 (Jobs page).
+  crystal_miner: { minerals: 2, rare_crystals: 0.75 },
+  mote_harvester: { energy: 3, volatile_motes: 0.75 },
+  gas_extractor: { food: 3, exotic_gases: 0.75 },
   angler: { food: 6, trade: 2 },
   pearl_diver: { consumer_goods: 6, trade: 2, minerals: -4, food: -3 },
   // Especialistas
@@ -1368,7 +1369,7 @@ export const BUILDINGS = [
     jobs: { artisan: 400 },
     colonyLimit: "none",
     upkeep: { energy: -5, rare_crystals: -2 },
-    cost: { time: 480, items: [{ resource: "minerals", amount: 600, when: "settled" }, { resource: "rare_crystals", amount: 100, when: "settled" }, { resource: "rare_crystals", amount: 160, when: "nomadic" }] },
+    cost: { time: 480, items: [{ resource: "minerals", amount: 600, when: "settled" }, { resource: "rare_crystals", amount: 100, when: "settled" }, { resource: "rare_crystals", amount: 100, when: "nomadic" }, { resource: "volatile_motes", amount: 60, when: "nomadic" }] },
     sets: ["industrial", "factory"]
   },
   {
@@ -1382,7 +1383,7 @@ export const BUILDINGS = [
     jobs: { artisan: 600 },
     colonyLimit: "none",
     upkeep: { energy: -8, rare_crystals: -4 },
-    cost: { time: 600, items: [{ resource: "minerals", amount: 800, when: "settled" }, { resource: "rare_crystals", amount: 200, when: "settled" }, { resource: "rare_crystals", amount: 280, when: "nomadic" }] },
+    cost: { time: 600, items: [{ resource: "minerals", amount: 800, when: "settled" }, { resource: "rare_crystals", amount: 200, when: "settled" }, { resource: "rare_crystals", amount: 200, when: "nomadic" }, { resource: "volatile_motes", amount: 80, when: "nomadic" }] },
     sets: ["industrial", "factory"]
   },
 
@@ -1623,7 +1624,8 @@ export const BUILDINGS = [
     jobUpkeepMult: { bureaucrat: -0.2 },
     colonyLimit: 1,
     upkeep: { energy: -5, rare_crystals: -1 },
-    cost: { time: 480, items: [{ resource: "minerals", amount: 600 }] },
+    // T1402: 4.6.0 game files: +50 rare crystals; nomads pay 60 rare crystals instead of the minerals.
+    cost: { time: 480, items: [{ resource: "minerals", amount: 600, when: "settled" }, { resource: "rare_crystals", amount: 50, when: "settled" }, { resource: "rare_crystals", amount: 110, when: "nomadic" }] },
     sets: ["origin"]
   },
   {
@@ -1638,7 +1640,8 @@ export const BUILDINGS = [
     jobEfficiency: { bureaucrat: 0.1 },
     colonyLimit: 1,
     upkeep: { energy: -8, rare_crystals: -2 },
-    cost: { time: 600, items: [{ resource: "minerals", amount: 800 }] },
+    // T1402: 4.6.0 game files: +100 rare crystals; nomads pay 80 rare crystals instead of the minerals.
+    cost: { time: 600, items: [{ resource: "minerals", amount: 800, when: "settled" }, { resource: "rare_crystals", amount: 100, when: "settled" }, { resource: "rare_crystals", amount: 180, when: "nomadic" }] },
     sets: ["origin"]
   },
 

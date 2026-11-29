@@ -19,7 +19,8 @@ async def run(t):
     housing = await pg.evaluate("()=>document.querySelector('#planet-stat-housing').closest('.planet-header-stat').title")
     check("housing: Residential Arcology 2 x 1500, arcology set 2 x (1500 - 600)", "Residential Arcology ×2 +3000" in housing and "Unspecialized Arcology 1 ×2 +1800" in housing, housing)
     mods = await pg.inner_text("#planet-modifiers")
-    check("modifiers panel: Ecumenopolis +20 % and Clerk trade", "Ecumenopolis" in mods and "Clerk" in mods, mods[-600:])
+    # T1402: the 4.6.0 Residential Arcology has no Clerks (the old check looked for their trade line).
+    check("modifiers panel: Ecumenopolis +20 %", "Ecumenopolis" in mods and "+20%" in mods.replace(" ", ""), mods[:600])
     await body("Continental World")
     notice = await pg.evaluate("()=>document.querySelector('#planet-sim-notice')?.innerText||''")
     names = await pg.evaluate("()=>[...document.querySelectorAll('.planet-district-card-header span')].map(e=>e.innerText)")

@@ -36,7 +36,8 @@ async def run(t):
     check("Wealth Creation: trade 8", approx(base.get("Trade"), T / 2), base)
     energy0 = base["Energy Credits"]
     check("consumer goods -2", approx(base.get("Consumer Goods"), -3), base)
-    check("Wealth Creation: energy -6 + 8 converted", approx(energy0, -6 + T / 2), base)
+    # T1402: the Colony Shelter costs 1 energy in 4.6.0 (energy upkeep 7).
+    check("Wealth Creation: energy -7 + 8 converted", approx(energy0, -7 + T / 2), base)
     check("Consumer Benefits available", await pick_policy("Consumer Benefits"))
     n = await net()
     check("Consumer Benefits: trade 8, goods +2, energy -8", approx(n["Trade"], T / 2) and approx(n["Consumer Goods"], -3 + T / 4) and approx(n["Energy Credits"], energy0 - T / 2), n)
@@ -69,7 +70,7 @@ async def run(t):
     # Fanatic Egalitarian adds +10% specialist efficiency, so the 2 Traders give 17.6 trade (+0.66 living standard trade) before conversion.
     TM = (17.6 + 0.66) * S
     # Corporate adds +10% trade from jobs to the kept trade.
-    check("Mutual Aid: trade 25% x 1.1, energy 20% - 6", approx(n["Trade"], 0.25 * TM * 1.1) and approx(n["Energy Credits"], 0.2 * TM - 6), n)
+    check("Mutual Aid: trade 25% x 1.1, energy 20% - 7", approx(n["Trade"], 0.25 * TM * 1.1) and approx(n["Energy Credits"], 0.2 * TM - 7), n)
     # P17.3: jobs "i" panel lists the current stratum efficiency (Fanatic Egalitarian +10 % specialist)
     await tab("planet")
     await pg.evaluate("()=>document.querySelector('#planet-jobs-info-btn').click()")

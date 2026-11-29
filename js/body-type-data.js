@@ -170,8 +170,9 @@ export const SPECIAL_DISTRICTS = {
       { id: "weatherControlSystems", i18nKey: "techWeatherControlSystems", housing: 300 },
       { id: "antiGravityEngineering", i18nKey: "techAntiGravityEngineering", housing: 300, excludedCivics: ["civicAgrarianIdyll"] }
     ],
-    jobsByEmpire: { individualist: { clerk: 300 }, gestalt: { logistic_drone: 900 } },
-    technologyJobs: [{ id: "antiGravityEngineering", empire: "gestalt", jobs: { logistic_drone: 300 } }],
+    // T1402: no jobs in the 4.6.0 game files (common/districts/01_arcology_districts.txt); were 3 Clerks / 9 Logistics
+    // Drones (+3 with Anti-Gravity Engineering).
+    jobs: {},
     upkeep: { energy: -5 }, cost: { alloys: 500 }, time: 600
   },
   unspecializedArcology: {
@@ -191,24 +192,26 @@ export const SPECIAL_DISTRICTS = {
       { id: "weatherControlSystems", i18nKey: "techWeatherControlSystems", housing: 500 },
       { id: "antiGravityEngineering", i18nKey: "techAntiGravityEngineering", housing: 500, excludedCivics: ["civicAgrarianIdyll"] }
     ],
-    jobs: { clerk: 300, enforcer: 200 },
+    // T1402: 4.6.0 game files (common/districts/04_ringworld_districts.txt): 1 Enforcer (@base_district_jobs), was 2.
+    jobs: { clerk: 300, enforcer: 100 },
     upkeep: { energy: -5 }, cost: { minerals: 1000 }, time: 360
   },
   hiveSegment: {
     role: "primary", bodies: ["ringworld"], empire: "hiveMind", housing: 3000,
     i18nKey: "districtHiveSegment", img: "districs/district_rw_hive.png",
     technologyHousing: [{ id: "weatherControlSystems", i18nKey: "techWeatherControlSystems", housing: 500 }, { id: "antiGravityEngineering", i18nKey: "techAntiGravityEngineering", housing: 500 }],
-    jobs: { logistic_drone: 1500, synapse_drone: 200 },
-    technologyJobs: [{ id: "antiGravityEngineering", jobs: { logistic_drone: 500 } }],
+    // T1402: 4.6.0 game files: 1 Coordinator (the Hive Mind's Synapse Drone), was 2; no Logistics Drones (were +15, +5 with
+    // Anti-Gravity Engineering).
+    jobs: { synapse_drone: 100 },
     upkeep: { energy: -5 }, cost: { minerals: 1000 }, time: 360
   },
   nexusSegment: {
     role: "primary", bodies: ["ringworld"], empire: "machineIntelligence", housing: 2500,
     i18nKey: "districtNexusSegment", img: "districs/district_rw_nexus.png",
     technologyHousing: [{ id: "weatherControlSystems", i18nKey: "techWeatherControlSystems", housing: 500 }, { id: "antiGravityEngineering", i18nKey: "techAntiGravityEngineering", housing: 500 }],
-    // "+200 Tech-Drones": the gestalt name of the Technician job.
-    jobs: { logistic_drone: 1000, technician: 200 },
-    technologyJobs: [{ id: "antiGravityEngineering", jobs: { logistic_drone: 500 } }],
+    // Tech-Drones: the gestalt name of the Technician job. T1402: 4.6.0 game files: 1 Tech-Drone (@base_district_jobs), was 2;
+    // no Logistics Drones (were +10, +5 with Anti-Gravity Engineering).
+    jobs: { technician: 100 },
     upkeep: { energy: -5 }, cost: { minerals: 1000 }, time: 360
   },
   unspecializedSegment: {
@@ -310,24 +313,26 @@ export const SPECIAL_CAPITAL_SETS = {
   habitat: [
     {
       id: "habitat_administration", i18nKey: "buildingHabitatAdministration", img: "buildings/building_capital.png", tier: 2, housing: 500, amenities: 500, gestaltAmenities: 300, defenseArmies: 4,
-      jobsByEmpire: { individualist: { politician: 200 }, hiveMind: { synapse_drone: 200 }, machineIntelligence: { coordinator: 100, replicator: 100, logistic_drone: 200 } },
+      // T1402: gestalt jobs of the 4.6.0 game files (building_hab_capital...): Hunter-Seeker Drones (patrol_drone) 1 / 2 / 3,
+      // no Logistics Drones (were 2 / 3 / 3 for Machine Intelligence).
+      jobsByEmpire: { individualist: { politician: 200 }, hiveMind: { synapse_drone: 200, hunter_seeker_drone: 100 }, machineIntelligence: { coordinator: 100, replicator: 100, hunter_seeker_drone: 100 } },
       upkeep: { energy: -3, alloys: -5 }
     },
     {
       id: "habitat_central_control", i18nKey: "buildingHabitatCentralControl", img: "buildings/building_major_capital.png", tier: 3, housing: 750, amenities: 750, gestaltAmenities: 300, defenseArmies: 8,
-      jobsByEmpire: { individualist: { politician: 200, enforcer: 100 }, hiveMind: { synapse_drone: 300 }, machineIntelligence: { coordinator: 200, replicator: 100, logistic_drone: 300 } },
+      jobsByEmpire: { individualist: { politician: 200, enforcer: 100 }, hiveMind: { synapse_drone: 300, hunter_seeker_drone: 200 }, machineIntelligence: { coordinator: 200, replicator: 100, hunter_seeker_drone: 200 } },
       upkeep: { energy: -3, alloys: -5 }, cost: { minerals: 600 }, time: 480
     },
     {
       id: "habitat_system_control", i18nKey: "buildingHabitatSystemControl", img: "buildings/building_system_capital.png", tier: 4, housing: 1000, amenities: 1000, gestaltAmenities: 300, defenseArmies: 16,
-      jobsByEmpire: { individualist: { politician: 200, enforcer: 200 }, hiveMind: { synapse_drone: 400 }, machineIntelligence: { coordinator: 300, replicator: 100, logistic_drone: 300 } },
+      jobsByEmpire: { individualist: { politician: 200, enforcer: 200 }, hiveMind: { synapse_drone: 400, hunter_seeker_drone: 300 }, machineIntelligence: { coordinator: 300, replicator: 100, hunter_seeker_drone: 300 } },
       upkeep: { energy: -5, alloys: -5 }, cost: { minerals: 800 }, time: 600
     }
   ],
   synapticLathe: [
     { id: "processing_unit", i18nKey: "buildingProcessingUnit", img: "buildings/building_lathe_capital.png", tier: 2, housing: 2000, amenities: 1500, stability: 10, upkeep: { energy: -8, alloys: -5 } },
-    { id: "processing_unit_parallelized", i18nKey: "buildingProcessingUnitParallelized", img: "buildings/building_lathe_major_capital.png", tier: 3, housing: 4000, amenities: 3000, stability: 10, maxDistricts: 2, requires: [{ type: "unmodelled", i18nKey: "reqCosmogenesisPerk" }], upkeep: { energy: -8, alloys: -10 }, cost: { alloys: 2000 }, time: 480 },
-    { id: "processing_unit_vectorial", i18nKey: "buildingProcessingUnitVectorial", img: "buildings/building_lathe_super_capital.png", tier: 4, housing: 10000, amenities: 5000, stability: 15, maxDistricts: 4, requires: [{ type: "unmodelled", i18nKey: "reqCosmogenesisPerk" }], upkeep: { energy: -8, alloys: -15 }, cost: { alloys: 2000 }, time: 600 }
+    { id: "processing_unit_parallelized", i18nKey: "buildingProcessingUnitParallelized", img: "buildings/building_lathe_major_capital.png", tier: 3, housing: 4000, amenities: 3000, stability: 10, maxDistricts: 2, requires: [{ type: "unmodelled", i18nKey: "reqCosmogenesisPerk" }], upkeep: { energy: -8, alloys: -10 }, cost: { alloys: 2500 }, time: 480 },
+    { id: "processing_unit_vectorial", i18nKey: "buildingProcessingUnitVectorial", img: "buildings/building_lathe_super_capital.png", tier: 4, housing: 10000, amenities: 5000, stability: 15, maxDistricts: 4, requires: [{ type: "unmodelled", i18nKey: "reqCosmogenesisPerk" }], upkeep: { energy: -8, alloys: -15 }, cost: { alloys: 2500 }, time: 600 }
   ]
 };
 

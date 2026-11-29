@@ -20,7 +20,7 @@ async def run(t):
           shown[0] == "960" and shown[1] == "960 d (2.7 y)" and "2 years and 240 days" in shown[2] and shown[3], shown)
     panel = await panel_text()
     check("build time: breakdown lists the districts, the capital tier with no game time and the notes",
-          "City District ×2" in panel and "960 d" in panel and "No time in the game data" in panel and "Colony Shelter" in panel
+          "City District ×2" in panel and "960 d" in panel and "No time in the game data" in panel and "Reassembled Ship Shelter" in panel
           and "Build Queue Capacity" in panel and "No build speed modifier is applied" in panel and "stellaris-pc-4.6.0" in panel, panel)
 
     await pg.evaluate("()=>document.querySelector('#planet-capital-upgrade').click()"); await pg.wait_for_timeout(200)
