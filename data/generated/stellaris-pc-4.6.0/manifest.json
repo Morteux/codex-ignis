@@ -6,22 +6,26 @@
   "agreement_presets": {
    "file": "agreement_presets.json",
    "count": 57,
-   "warnings": 0
+   "warnings": 0,
+   "icons": {}
   },
   "agreement_term_values": {
    "file": "agreement_term_values.json",
    "count": 50,
-   "warnings": 0
+   "warnings": 0,
+   "icons": {}
   },
   "agreement_terms": {
    "file": "agreement_terms.json",
    "count": 19,
-   "warnings": 0
+   "warnings": 0,
+   "icons": {}
   },
   "artifact_actions": {
    "file": "artifact_actions.json",
    "count": 27,
-   "warnings": 0
+   "warnings": 0,
+   "icons": {}
   },
   "ascension_perks": {
    "file": "ascension_perks.json",
@@ -34,7 +38,8 @@
   "astral_rifts": {
    "file": "astral_rifts.json",
    "count": 32,
-   "warnings": 0
+   "warnings": 0,
+   "icons": {}
   },
   "authorities": {
    "file": "authorities.json",
@@ -64,7 +69,8 @@
   "councilors": {
    "file": "councilors.json",
    "count": 189,
-   "warnings": 0
+   "warnings": 0,
+   "icons": {}
   },
   "crisis_levels": {
    "file": "crisis_levels.json",
@@ -87,7 +93,8 @@
   "decisions": {
    "file": "decisions.json",
    "count": 127,
-   "warnings": 7
+   "warnings": 2,
+   "icons": {}
   },
   "deposits": {
    "file": "deposits.json",
@@ -147,7 +154,8 @@
   "events": {
    "file": "events.json",
    "count": 7223,
-   "warnings": 5
+   "warnings": 0,
+   "icons": {}
   },
   "fallen_empires": {
    "file": "fallen_empires.json",
@@ -158,7 +166,8 @@
   "governments": {
    "file": "governments.json",
    "count": 170,
-   "warnings": 5
+   "warnings": 0,
+   "icons": {}
   },
   "jobs": {
    "file": "jobs.json",
@@ -171,12 +180,14 @@
   "leader_classes": {
    "file": "leader_classes.json",
    "count": 4,
-   "warnings": 234
+   "warnings": 234,
+   "icons": {}
   },
   "leader_traits": {
    "file": "leader_traits.json",
    "count": 797,
-   "warnings": 0
+   "warnings": 0,
+   "icons": {}
   },
   "living_standards": {
    "file": "living_standards.json",
@@ -209,12 +220,14 @@
   "patron_accords": {
    "file": "patron_accords.json",
    "count": 36,
-   "warnings": 0
+   "warnings": 0,
+   "icons": {}
   },
   "patrons": {
    "file": "patrons.json",
    "count": 14,
-   "warnings": 0
+   "warnings": 0,
+   "icons": {}
   },
   "planet_classes": {
    "file": "planet_classes.json",
@@ -243,17 +256,22 @@
   "relics": {
    "file": "relics.json",
    "count": 68,
-   "warnings": 5
+   "warnings": 0,
+   "icons": {
+    "unchanged": 58
+   }
   },
   "resources": {
    "file": "resources.json",
    "count": 27,
-   "warnings": 0
+   "warnings": 0,
+   "icons": {}
   },
   "ruler_titles": {
    "file": "ruler_titles.json",
    "count": 145,
-   "warnings": 0
+   "warnings": 0,
+   "icons": {}
   },
   "ship_components": {
    "file": "ship_components.json",
@@ -272,17 +290,20 @@
   "shroud_events": {
    "file": "shroud_events.json",
    "count": 468,
-   "warnings": 0
+   "warnings": 0,
+   "icons": {}
   },
   "specialist_subject_perks": {
    "file": "specialist_subject_perks.json",
    "count": 47,
-   "warnings": 0
+   "warnings": 0,
+   "icons": {}
   },
   "specialist_subject_types": {
    "file": "specialist_subject_types.json",
    "count": 3,
-   "warnings": 0
+   "warnings": 0,
+   "icons": {}
   },
   "species_traits": {
    "file": "species_traits.json",
@@ -332,5 +353,12 @@
     "unchanged": 55
    }
   }
+ },
+ "icons": {
+  "new": 0,
+  "replaced": 0,
+  "unchanged": 3167,
+  "kept_larger": 202,
+  "missing": 0
  }
 }

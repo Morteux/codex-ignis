@@ -2620,11 +2620,6 @@
   }
  ],
  "warnings": [
-  "common/scripted_triggers/08_scripted_triggers_shroud.txt:640: unknown variable @po_apply_pop_template_tier$TIER$_nb_pop",
-  "common/scripted_triggers/10_scripted_triggers_forceofwill.txt:1307: unknown variable @\\[(",
-  "common/scripted_triggers/10_scripted_triggers_forceofwill.txt:1320: unknown variable @\\[(",
-  "common/scripted_loc/13_scripted_loc_shroud.txt: defined_txt redefined (first in common/scripted_loc/13_scripted_loc_shroud.txt)",
-  "common/scripted_loc/15_scripted_loc_nomads.txt: GetDatabankNomadsDlc redefined (first in common/scripted_loc/15_scripted_loc_nomads.txt)",
   "decision_suppress_foreign_ideology: no English name",
   "decision_cancel_suppress_foreign_ideology: no English name"
  ]
