@@ -167,13 +167,24 @@ MODELLED = {
     "policies": [r"planet_jobs_(\w+_)?produces_mult", r"country_(unity|trade)_produces_mult"],
     "authorities": [re.escape(k) for k in EMPIRE_EFFECT_KEYS.values()],
     "civics": [],
+    # T1407: edict effects (js/edict-data.js); Willpower-only triggered modifiers and attraction, encryption,
+    # growth or research speed (shown as info on the cards) are not compared.
+    "edicts": [r"job_efficiency:.*", r"pop_cat_\w+_bonus_workforce_mult", r"planet_[a-z_]+_(produces|upkeep)_add", r"planet_jobs_upkeep_mult",
+               r"planet_[a-z_]+_upkeep_mult", r"country_\w+_produces_mult", r"pop_happiness", r"(biological|lithoid)_pop_happiness",
+               r"planet_stability_add", r"planet_crime_add"],
 }
+# T1407: simulator job → game economic category of its "planet_<category>_<resource>_upkeep_add" / "_upkeep_mult" (edicts).
+EDICT_JOB_CATEGORIES = {"technician": "technician", "miner": "miners", "farmer": "farmers", "metallurgist": "metallurgists", "artisan": "artisans",
+                        "physicist": "physicists", "engineer": "engineers", "biologist": "biologists"}
+RESEARCHER_JOBS = {"physicist", "engineer", "biologist"}
+# Species types of the simulator's speciesHappiness → game pop happiness key (infernal pops are of the BIOLOGICAL archetype).
+SPECIES_HAPPINESS_KEYS = {"organic": "biological_pop_happiness", "infernal": "biological_pop_happiness", "lithoid": "lithoid_pop_happiness"}
 CTX = {"job_map": {}, "static": {}, "econ": {}, "game_swaps": {}, "sim_swaps": set()}  # filled by report()
 
 
 def _modelled(set_name, key):
     per_job = re.fullmatch(r"planet_([a-z]+)_\w+_produces_add", key)
-    if per_job and per_job.group(1) not in GAME_JOB_CATEGORIES:  # "per 100 <category>" only for the simulator's categories
+    if per_job and set_name != "edicts" and per_job.group(1) not in GAME_JOB_CATEGORIES:  # "per 100 <category>" only for the simulator's categories
         return False
     return any(re.fullmatch(p, key) for p in MODELLED[set_name])
 
@@ -242,6 +253,37 @@ def sim_modifiers(set_name, e):
             out[f"planet_jobs_{DRONE_STRATA.get(k, k)}_produces_mult"] = num(v)
         for k, v in (eff.get("resourceMult") or {}).items():
             out[f"country_{k}_produces_mult"] = num(v)
+    elif set_name == "edicts":
+        for job, v in (eff.get("jobEfficiency") or {}).items():
+            out[f"job_efficiency:{job}"] = num(v)
+        for k, v in (eff.get("stratumEfficiency") or {}).items():
+            out[f"pop_cat_{k}_bonus_workforce_mult"] = num(v)
+        for job, res in (eff.get("jobFlat") or {}).items():  # a negative output is the game's job upkeep
+            for r, v in res.items():
+                kind = "upkeep" if v < 0 else "produces"
+                out[f"planet_{EDICT_JOB_CATEGORIES.get(job, job)}_{game_res(r)}_{kind}_add"] = num(abs(v))
+        for r, v in (eff.get("civilianFlat") or {}).items():  # gestalt civilians are the Maintenance Drones
+            out[f"planet_maintenance_drones_{game_res(r)}_produces_add"] = num(v)
+        upkeep = dict(eff.get("jobUpkeep") or {})
+        if RESEARCHER_JOBS <= set(upkeep) and len({upkeep[j] for j in RESEARCHER_JOBS}) == 1:
+            out["planet_researchers_upkeep_mult"] = num(upkeep["physicist"])
+            for j in RESEARCHER_JOBS:
+                upkeep.pop(j)
+        for job, v in upkeep.items():
+            out["planet_jobs_upkeep_mult" if job == "all" else f"planet_{EDICT_JOB_CATEGORIES.get(job, job)}_upkeep_mult"] = num(v)
+        for k, v in (eff.get("resourceMult") or {}).items():
+            out[f"country_{game_res(k)}_produces_mult"] = num(v)
+        cond = eff.get("conditions") or {}
+        if cond.get("happiness"):
+            out["pop_happiness"] = num(round(cond["happiness"] / 100, 6))
+        if cond.get("stability"):
+            out["planet_stability_add"] = num(cond["stability"])
+        if cond.get("crime"):
+            out["planet_crime_add"] = num(cond["crime"])
+        for r, v in (eff.get("popUpkeep") or {}).items():
+            out[f"planet_pops_{r}_upkeep_mult"] = num(v)
+        for species, v in (eff.get("speciesHappiness") or {}).items():
+            out[SPECIES_HAPPINESS_KEYS.get(species, f"{species}_pop_happiness")] = num(round(v / 100, 6))
     elif set_name == "authorities":
         for effect in e.get("effects") or []:
             key = EMPIRE_EFFECT_KEYS.get(effect.get("label"), effect.get("label"))
@@ -257,8 +299,13 @@ def game_modifiers(set_name, item):
             if isinstance(t, dict) and "has_technology" in str(t.get("potential")):
                 for k, v in game_modifier_dict({"modifier": t.get("modifier")}).items():
                     mods[k] = num(round(mods.get(k, 0) + v, 6))
+    if set_name == "edicts":  # the simulator applies the organic pop upkeep edicts to every pop upkeep of the resource
+        for k in list(mods):
+            m = re.fullmatch(r"planet_pops_organics_(\w+)_upkeep_mult", k)
+            if m and f"planet_pops_{m.group(1)}_upkeep_mult" not in mods:
+                mods[f"planet_pops_{m.group(1)}_upkeep_mult"] = mods.pop(k)
     for k in list(mods):
-        alias = GAME_KEY_ALIASES.get(k)
+        alias = GAME_KEY_ALIASES.get(k) if set_name != "edicts" else None
         if alias and alias not in mods:
             mods[alias] = mods.pop(k)
     for stratum, drone in DRONE_STRATA.items():  # the simulator's worker / specialist strata include the drones
@@ -394,6 +441,7 @@ def sim_items(sim):
         v = {"upkeep": clean(e.get("upkeep"))}
         if e.get("cost") is not None:
             v["cost"] = clean(e["cost"]) if isinstance(e["cost"], dict) else e["cost"]
+        v["modifiers"] = sim_modifiers("edicts", e)  # T1407
         add("edicts", e["id"], "edict-data.js EDICTS", e, v)
     for group in sim["policyGroups"]:
         for o in group["options"]:
@@ -476,7 +524,7 @@ def game_values(set_name, item):
     if set_name == "ethics":
         return {"cost": item.get("cost")}, {}
     if set_name == "edicts":
-        return {"cost": resources_dict(item.get("cost")), "upkeep": resources_dict(item.get("upkeep"))}, {"cost": conditional_values(res, "cost"), "upkeep": conditional_values(res, "upkeep")}
+        return {"cost": resources_dict(item.get("cost")), "upkeep": resources_dict(item.get("upkeep")), "modifiers": game_modifiers("edicts", item)}, {"cost": conditional_values(res, "cost"), "upkeep": conditional_values(res, "upkeep")}
     return {}, {}
 
 
@@ -675,7 +723,7 @@ def report(data_dir, out_dir, sim):
             f.write(text)
     lines = [f"# Difference report — simulator data vs {ruleset}", "",
              "Generated by `python tools/extract/report_differences.py` (T2522). One file per data set; the simulator is not changed: the owner reviews these reports before T2523 switches the simulator to the generated data.", "",
-             "Matching: simulator id in snake_case with the set's game prefix, then English name, then icon. Compared values: job outputs (produces minus upkeep), building and district jobs, cost, build time, upkeep and housing, ethic cost, edict cost and upkeep; and the name and icon of every matched item.", "",
+             "Matching: simulator id in snake_case with the set's game prefix, then English name, then icon. Compared values: job outputs (produces minus upkeep), building and district jobs, cost, build time, upkeep and housing, ethic cost, edict cost, upkeep and effects (T1407); the effects of designations, civics, policies, authorities, planet modifiers and planetary features (T2530); and the name and icon of every matched item.", "",
              "Game values that only apply under a condition (nomadic costs, gestalt jobs, triggered outputs) are shown as `(conditional: ...)`; a simulator value equal to one of them is not a difference. Research outputs use the simulator names (`physics_research` → `physics`); job amenities are divided by 100 (the game counts them per pop); the game job swaps have no outputs, so only their name and icon are compared; names that contain each other (\"Continental\" / \"Continental World\") are not a difference; icons are only compared within the same folder.", "",
              "| Data set | Simulator | Game | Matched | With differences | Only simulator | Only game |", "|---|---|---|---|---|---|---|"]
     for name, s in sorted(summaries.items()):

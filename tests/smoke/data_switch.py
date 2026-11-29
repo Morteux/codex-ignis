@@ -209,14 +209,21 @@ async def run(t):
     check("final review (T1402): Logistic Drone and Noble Scientist carry their 4.6.0 English names",
           jobs_left == {"logistic_drone": [], "noble_researcher": []}, jobs_left)
 
-    # T1403: after the final review every simulator collection is verified against the 4.6.0 game files, but the
-    # edicts (effects not compared yet: T1407) and the stacking rules (engine behaviour, not in the game files).
+    # T1407: the edict effects equal the 4.6.0 edict modifiers (only the English spelling "Unraveling" differs).
+    pairs, _ = rd.match("edicts", items["edicts"], rd.game_items("edicts", sets["edicts"], sets))
+    edicts_left = {s.id: [d[0] for d in rd.compare("edicts", s, g)] for s, g, _how in pairs if g and rd.compare("edicts", s, g)}
+    check("edicts (T1407): every edict effect, cost and upkeep equals the 4.6.0 game files (Thought Pre-Emption +5 stability, "
+          "Veneration of Saints on Bureaucrats, Experiment Engineers in the research edicts)",
+          edicts_left == {"darkMatterUnraveling": ["name"]} and all(s.values.get("modifiers") for s, g, _how in pairs), edicts_left)
+
+    # T1403 / T1407: after the final review every simulator collection is verified against the 4.6.0 game files, but
+    # the stacking rules (engine behaviour, not in the game files).
     st = json.loads(subprocess.run(["node", "--input-type=module", "-e",
         "import * as v from './js/data-version.js'; console.log(JSON.stringify(Object.fromEntries(Object.entries(v.DATA_COLLECTIONS).map(([k,c])=>[k,[c.verification,c.rulesetId]]))))"],
         cwd=ROOT, capture_output=True, text=True, check=True).stdout)
     odd = {k: v for k, v in st.items() if v != ["game-data-verified", RULESET]}
-    check("verification (T1403): every collection is game-data-verified on 4.6.0 but edicts (wiki-verified) and stacking rules (unverified)",
-          odd == {"edicts": ["wiki-verified", RULESET], "stackingRules": ["unverified", "stellaris-pc-4.5.2"]}, odd)
+    check("verification (T1403, T1407): every collection is game-data-verified on 4.6.0 but the stacking rules (unverified)",
+          odd == {"stackingRules": ["unverified", "stellaris-pc-4.5.2"]}, odd)
 
     # T1405: the final data delivery (data/final/<rulesetId>/) is a fresh build of the current data files.
     deliver = subprocess.run(["node", os.path.join(ROOT, "tools", "extract", "deliver_final_data.mjs"), "--check"], cwd=ROOT, capture_output=True, text=True)

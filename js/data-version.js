@@ -204,9 +204,9 @@ export const DATA_COLLECTIONS = {
     rulesetId: "stellaris-pc-4.6.0",
     sources: [...gameFiles460(["common/edicts"]), WIKI + "Edicts"],
     // P18: valores transcritos de la página 4.5.2; las decisiones de modelado (tradiciones cumplidas, % de felicidad como puntos) se revisan en P14.
-    // T1403: cost and upkeep equal the 4.6.0 edicts (T1402), but their effects are not compared with the game
-    // modifiers yet (new task T1407), so the collection stays wiki-verified.
-    verification: VERIFICATION.WIKI_VERIFIED
+    // T1403: cost and upkeep equal the 4.6.0 edicts (T1402). T1407: their effects compared with the 4.6.0 edict
+    // modifiers (report_differences.py) and switched where they differed: game-data-verified.
+    verification: VERIFICATION.GAME_DATA_VERIFIED
   },
   branchOffices: {
     file: "js/branch-office-data.js",

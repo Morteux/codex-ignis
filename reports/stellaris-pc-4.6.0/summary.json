@@ -187,8 +187,8 @@
       "simulator": 21,
       "game": 69,
       "matched": 18,
-      "differing": 1,
-      "differences": 1,
+      "differing": 0,
+      "differences": 0,
       "simulator_only": 3,
       "game_only": 51
     },

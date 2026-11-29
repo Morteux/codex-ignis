@@ -109,19 +109,19 @@ Included: edicts with at least one effect on this planet's economy or conditions
 | Capacity / Mining / Farming Subsidies | +20 % Technician / Miner / Farmer efficiency; −0.5 trade upkeep per job | — | — |
 | Forge Subsidies | +10 % Metallurgist efficiency; −1 trade per job | — | — |
 | Industrial Subsidies | +10 % Artisan efficiency; −1 trade per job | — | uses consumer goods |
-| Research Subsidies | +10 % Physicist/Engineer/Biologist efficiency; −1 trade per job each | — | tradition (met) |
+| Research Subsidies | +10 % Physicist/Engineer/Biologist/Experiment Engineer efficiency (4.6.0 researcher group, T1407); −1 trade per Physicist/Engineer/Biologist | — | tradition (met) |
 | Synaptic Reinforcement / Industrial Maintenance | +1 trade per Maintenance Drone (gestalt civilians) | — | Hive Mind / Machine Intelligence |
 | Extended Shifts | +10 % worker efficiency | −15 % worker happiness (one happiness for all pops); slaves | tradition (met) |
-| Veneration of Saints | +5 % Priest efficiency | ethics attraction | Spiritualist |
+| Veneration of Saints | +5 % Bureaucrat efficiency (4.6.0; Priests inherit it as its swap, T1407) | ethics attraction | Spiritualist |
 | Information Quarantine | +5 stability | ethics attraction | Authoritarian |
 | Peace Festivals | +5 happiness | ethics attraction | Pacifist |
 | Enhanced Surveillance | +5 stability, −10 happiness | encryption, attraction | not gestalt |
 | Tracking Implants | −10 crime, −10 happiness | encryption, attraction | not gestalt |
 | Thought Enforcement | −10 happiness | −0.3 crime per Telepath (job not modelled), encryption | not gestalt |
-| Thought Pre-Emption | −10 % upkeep of all jobs, −5 stability | −0.3 deviancy per Telepath, encryption | gestalt |
+| Thought Pre-Emption | −10 % upkeep of all jobs, +5 stability (4.6.0, T1407) | −0.3 deviancy per Telepath, encryption | gestalt |
 | Omnifarious Acquisition (decree) | +25 % monthly minerals (settled) | nomadic effects | — |
-| Scientific Revolution (decree) | +10 % researcher efficiency | +1 research alternative | — |
-| Decentralized Research | −10 % researcher efficiency (settled) | research stations | Galactic Curators (all variants) |
+| Scientific Revolution (decree) | +10 % researcher efficiency (with Experiment Engineers, T1407) | +1 research alternative | — |
+| Decentralized Research | −10 % researcher efficiency (settled; with Experiment Engineers, T1407) | research stations | Galactic Curators (all variants) |
 | Fear Campaign | +10 % monthly unity | attraction | Xenophobe |
 | Inner Focus | +10 % monthly unity | — | Sovereign Guardianship (all variants) |
 | Nanite Actuators | +10 % researcher upkeep | +10 % research speed | — |

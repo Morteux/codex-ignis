@@ -2,6 +2,17 @@
 
 Decisions Claude took on its own while implementing tasks, pending the owner's review. When the owner confirms or changes one, move it to `PLANET_SIM_GDD.md` (as an owner decision) and remove it from here. Newest first.
 
+## T1407 — Edict effects compared with the 4.6.0 game modifiers (2026-11-29)
+
+`report_differences.py` now compares the edict effects of `js/edict-data.js` with the `modifier` block of the 4.6.0 edicts (`reports/stellaris-pc-4.6.0/edicts.md`, field `modifiers.*`), as T2530 did for designations and policies. Values switched (old → new):
+
+- [ ] **Thought Pre-Emption** (`thought_enforcement_gestalt`): stability −5 → +5 (the game gives `planet_stability_add = 5`, with the −10 % job upkeep).
+- [ ] **Veneration of Saints**: +5 % Priest efficiency → +5 % Bureaucrat efficiency (`pop_bureaucrat_bonus_workforce_mult`; the Priest is a swap of the Bureaucrat and inherits it, as the Ecclesiastical Center of T2530).
+- [ ] **Research Subsidies, Scientific Revolution, Decentralized Research**: their ±10 % researcher efficiency now includes the Experiment Engineer (the 4.6.0 `researcher_jobs_bonus_workforce_mult` group holds it, as T2530 found for the research designations). Research Subsidies' −1 trade per job stays on the Physicist, Engineer and Biologist only (the game's `planet_<physicists|engineers|biologists>_trade_upkeep_add`).
+- [ ] **Readings of the comparison** (not differences): a negative per-job trade of the simulator is the game's `planet_<category>_trade_upkeep_add`; the organic pop upkeep of Nutritional Plenitude / Expanded Breeding Program is compared as every pop upkeep of the resource (the simulator's modelling of P20.4); `speciesHappiness` of organic and infernal pops is `biological_pop_happiness`, lithoid `lithoid_pop_happiness`; per Maintenance Drone trade is `planet_maintenance_drones_trade_produces_add`. Not compared (shown as info on the cards or not modelled): ethic attraction, encryption, logistic growth, research speed and alternatives, station output, the slave efficiency and the worker happiness of Extended Shifts, and the Willpower triggered modifiers.
+- [ ] **Kept**: the English name "Dark Matter Unraveling" (the game spells "Unravelling"; the only difference left).
+- [ ] **Status**: edicts are `game-data-verified` in `js/data-version.js`; `data/final/stellaris-pc-4.6.0/` delivered again. Only the stacking rules stay `unverified`.
+
 ## T1405 — Final 4.6.0 data files (2026-11-29)
 
 - [ ] **What is delivered**: the simulator keeps reading its own `js/*-data.js` modules (they are the final data files); the delivery is `data/final/stellaris-pc-4.6.0/`, written by the new `tools/extract/deliver_final_data.mjs`: `manifest.json` (game version Corona Borealis v4.6.0 (3d1a), extraction date, every collection with its file, version, verification status and sources, the SHA-256 of the 17 data files and of the review report) and `simulator-data.json` (every simulator value in one JSON file, the dump the difference report uses). Reading of "deliver" (the task gives no format): a versioned snapshot that says exactly which files and values were reviewed, and that other tools can read without running the site.

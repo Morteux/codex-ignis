@@ -48,12 +48,16 @@
  *  - info: i18n keys of effects shown on the card but not computed.
  *
  * Verification: values from the 4.6.0 game files (first transcribed from the
- * 4.5.2 page, `wiki-verified`); the modelling decisions above are reviewed in P14.
+ * 4.5.2 page); T1407 compared the effects with the 4.6.0 edict modifiers
+ * (`reports/stellaris-pc-4.6.0/edicts.md`): `game-data-verified`.
  */
 
 import { buildingRequirementsMet, unmetRequirements } from "./building-requirements.js";
 
 const RESEARCHERS = ["physicist", "engineer", "biologist"];
+// T1407: the 4.6.0 researcher job group (researcher_jobs_bonus_workforce_mult) also holds the Experiment Engineer;
+// its trade upkeep stays on the three researchers (planet_<physicists|engineers|biologists>_trade_upkeep_add).
+const RESEARCHER_GROUP = [...RESEARCHERS, "experiment_engineer"];
 const each = (jobIds, value) => Object.fromEntries(jobIds.map((jobId) => [jobId, value]));
 
 const NOT_GESTALT = { type: "notGestalt" };
@@ -82,7 +86,7 @@ export const EDICTS = [
   { id: "industrialSubsidies", i18nKey: "edictIndustrialSubsidies", kind: "unity", upkeep: unity(30), requires: [USES_CONSUMER_GOODS],
     effects: { jobEfficiency: { artisan: 0.1 }, jobFlat: { artisan: { trade: -1 } } } },
   { id: "researchSubsidies", i18nKey: "edictResearchSubsidies", kind: "unity", upkeep: unity(30), requires: [tradition("traditionDatabankUplinks")],
-    effects: { jobEfficiency: each(RESEARCHERS, 0.1), jobFlat: each(RESEARCHERS, { trade: -1 }) } },
+    effects: { jobEfficiency: each(RESEARCHER_GROUP, 0.1), jobFlat: each(RESEARCHERS, { trade: -1 }) } },
   { id: "synapticReinforcement", i18nKey: "edictSynapticReinforcement", kind: "unity", upkeep: unity(10), requires: [authority("hiveMind")],
     effects: { civilianFlat: { trade: 1 } } },
   { id: "industrialMaintenance", i18nKey: "edictIndustrialMaintenance", kind: "unity", upkeep: unity(10), requires: [tradition("traditionSynchronicityFinished"), authority("machineIntelligence")],
@@ -96,7 +100,7 @@ export const EDICTS = [
   { id: "thoughtEnforcement", i18nKey: "edictThoughtEnforcement", kind: "unity", upkeep: unity(30), requires: [NOT_GESTALT],
     effects: { conditions: { happiness: -10 } }, info: ["edictInfoTelepathCrime", "edictInfoEncryption", "edictInfoGoverningAttraction"] },
   { id: "thoughtPreEmption", i18nKey: "edictThoughtPreEmption", kind: "unity", upkeep: unity(30), requires: [GESTALT],
-    effects: { jobUpkeep: { all: -0.1 }, conditions: { stability: -5 } }, info: ["edictInfoTelepathDeviancy", "edictInfoEncryption"] },
+    effects: { jobUpkeep: { all: -0.1 }, conditions: { stability: 5 } }, info: ["edictInfoTelepathDeviancy", "edictInfoEncryption"] },
   // Pop upkeep edicts (P20.4, game files 4.5.4, unchanged in 4.6.0: common/edicts/00_edicts.txt). "planet_pops_organics_X_upkeep_mult" only
   // touches the species type upkeep of organic pops (food / minerals / alloys); machine pops pay energy, so it is applied
   // to every pop upkeep of those resources. The prerequisite technology (Gene Crops) counts as researched.
@@ -112,16 +116,17 @@ export const EDICTS = [
   { id: "peaceFestivals", i18nKey: "edictPeaceFestivals", kind: "ethic", upkeep: unity(10), requires: [ethic("pacifist")],
     effects: { conditions: { happiness: 5 } }, info: ["edictInfoPacifistAttraction"] },
   { id: "venerationOfSaints", i18nKey: "edictVenerationOfSaints", kind: "ethic", upkeep: unity(10), requires: [ethic("spiritualist")],
-    effects: { jobEfficiency: { priest: 0.05 } }, info: ["edictInfoSpiritualistAttraction"] },
+    // T1407: pop_bureaucrat_bonus_workforce_mult in 4.6.0 (the Priest is a swap of the Bureaucrat and inherits it).
+    effects: { jobEfficiency: { bureaucrat: 0.05 } }, info: ["edictInfoSpiritualistAttraction"] },
   // Civic edicts
   { id: "decentralizedResearch", i18nKey: "edictDecentralizedResearch", kind: "civic", upkeep: unity(10),
     requires: [civic("civicGalacticCurators", "civicCorporateGalacticCurators", "civicHiveGalacticCurators", "civicMachineGalacticCurators")],
-    effects: { jobEfficiency: each(RESEARCHERS, -0.1) }, info: ["edictInfoResearchStations"] },
+    effects: { jobEfficiency: each(RESEARCHER_GROUP, -0.1) }, info: ["edictInfoResearchStations"] },
   // Decrees (base cost and upkeep 75 unity)
   { id: "omnifariousAcquisition", i18nKey: "edictOmnifariousAcquisition", kind: "decree", upkeep: unity(75), requires: [],
     effects: { resourceMult: { minerals: 0.25 } }, info: ["edictInfoSettledOnly"] },
   { id: "scientificRevolution", i18nKey: "edictScientificRevolution", kind: "decree", upkeep: unity(75), requires: [],
-    effects: { jobEfficiency: each(RESEARCHERS, 0.1) }, info: ["edictInfoResearchAlternatives"] },
+    effects: { jobEfficiency: each(RESEARCHER_GROUP, 0.1) }, info: ["edictInfoResearchAlternatives"] },
   // Campaigns
   { id: "fearCampaign", i18nKey: "edictFearCampaign", kind: "campaign", upkeep: { energy: 15 }, requires: [ethic("xenophobe")],
     effects: { resourceMult: { unity: 0.1 } }, info: ["edictInfoXenophobeAttraction"] },

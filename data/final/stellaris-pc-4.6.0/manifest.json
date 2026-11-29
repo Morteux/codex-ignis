@@ -5,13 +5,12 @@
  "extractorOutput": "data/generated/stellaris-pc-4.6.0/",
  "review": {
   "report": "reports/stellaris-pc-4.6.0/summary.json",
-  "sha256": "06c565c4f3697d24d1f533ed79e34eec9ea31ee5c0755825a836003fa131d200",
+  "sha256": "4a182d65324ae493bf26b66cac5e351ddb7e66d4526f54511d2312a4c953f84f",
   "decisions": "DECISIONS_TO_REVIEW.md (T1402, T1403)"
  },
  "verificationSummary": {
   "planet-sim": {
-   "game-data-verified": 16,
-   "wiki-verified": 1,
+   "game-data-verified": 17,
    "unverified": 1
   },
   "tech-tree": {
@@ -134,7 +133,7 @@
    "file": "js/edict-data.js",
    "tool": "planet-sim",
    "rulesetId": "stellaris-pc-4.6.0",
-   "verification": "wiki-verified",
+   "verification": "game-data-verified",
    "sources": [
     "game files 4.6.0: common/edicts",
     "https://stellaris.paradoxwikis.com/Edicts"
@@ -237,9 +236,9 @@
   "js/build-time-data.js": "04385a21c1a80d007280a450955d21e3abe37376172871f79ec0e4dfdb34bb8a",
   "js/celestial-data.js": "865c76c7ce96500a6a605b066f24b2983714379199bc4d1488f6fd834f64d0e2",
   "js/civic-rules.js": "0513df85b45c967650937e789bd94af734249e50cde5a63e70339f262658101d",
-  "js/data-version.js": "bd52d47c03a20acec2f27f78e51dcfce92ec482cffa0e68a01ada3ab7ecce43e",
+  "js/data-version.js": "ee08b89b960a4e6690d3974caf7a93b955fe1124020037753e8a4ae2a988a43c",
   "js/designation-data.js": "41b880c295acc3af4ef4415dc2101c0ed40f01d18a1a146d5f7721260ef65feb",
-  "js/edict-data.js": "206b1a3f61349512e68d74e18d53f7305be8db45f38cda4b9e48c26a6352cc9d",
+  "js/edict-data.js": "935c198b43f788c5efdfc618f3e7a317c9d385f2ab49994faa617f4042f33f08",
   "js/empire-data.js": "1fe2b3a096b7c4366a055a810b6c95aa048dac7a277d471ac013c61d47503c62",
   "js/job-swap-data.js": "553ef09770fc189da657f2726a3055897253a5d9f658a843559965f818ed7b50",
   "js/living-standard-data.js": "5fb206b95aba9745c5865e87eb862540ce4d0b2afa12dbca77b8b50b286cb223",
