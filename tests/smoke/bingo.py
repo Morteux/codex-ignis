@@ -127,13 +127,30 @@ async def run(t):
     await bingo.select_option("#bingo-type", "ethics")
     ethics = await bingo.evaluate("()=>{const g=document.querySelector('#bingo-grid').getBoundingClientRect();return [...document.querySelectorAll('#bingo-grid .bingo-card')].map(c=>{const r=c.getBoundingClientRect();return {name:c.getAttribute('aria-label'),row:+c.style.gridRow,col:+c.style.gridColumn,fanatic:(c.dataset.tags||'').includes('fanatic'),gestalt:(c.dataset.tags||'')==='gestalt',img:c.querySelector('img').src,cx:Math.round(r.left+r.width/2-g.left-g.width/2),visible:!!c.querySelector('.bingo-card-title--visible')}})}")
     centre = [e for e in ethics if e["gestalt"]]
-    check("bingo: ethics bingo has the 17 ethics, named, with their ethics/ icons", len(ethics) == 17 and all(e["name"] and not e["name"].startswith("ethic") and "/ethics/" in e["img"] and e["visible"] for e in ethics), ethics[:2])
+    check("bingo: ethics bingo has the 17 ethics, named, with their ethics/ icons", len(ethics) == 17 and all(e["name"] and not e["name"].startswith("ethic") and "/ethics/" in e["img"] for e in ethics), ethics[:2])
     check("bingo: ethics wheel — fanatic ethics on the outer ring, moderate inside, gestalt centred", len(centre) == 1 and (centre[0]["row"], centre[0]["col"]) == (3, 3) and abs(centre[0]["cx"]) <= 2
           and all((e["row"] in (1, 5) or e["col"] in (1, 5)) == e["fanatic"] for e in ethics) and len({(e["row"], e["col"]) for e in ethics}) == 17, centre)
+    # T4601: small cells, no names under the icons (tooltip and accessible name only), on screen, mobile and PNG
+    size_js = """()=>{const g=document.querySelector('#bingo-grid'),c=[...g.querySelectorAll('.bingo-card')];
+        return {cell:getComputedStyle(g).getPropertyValue('--bingo-cell').trim(),width:Math.max(...c.map(x=>x.getBoundingClientRect().width)),
+          height:Math.max(...c.map(x=>x.getBoundingClientRect().height)),grid:g.scrollWidth-g.clientWidth,page:document.documentElement.scrollWidth-innerWidth,
+          hidden:c.every(x=>{const s=x.querySelector('.bingo-card-title');return !s.classList.contains('bingo-card-title--visible')&&s.getBoundingClientRect().width<=1}),
+          named:c.every(x=>x.title&&x.title===x.getAttribute('aria-label')&&x.title===x.querySelector('.bingo-card-title').textContent)}}"""
+    desktop = await bingo.evaluate(size_js)
+    check("bingo (T4601): ethics cells are small, names only as tooltip and accessible name", desktop["cell"] == "64px" and desktop["width"] <= 66 and desktop["height"] <= 70 and desktop["hidden"] and desktop["named"], desktop)
+    viewport = bingo.viewport_size
+    await bingo.set_viewport_size({"width": 360, "height": 780})
+    mobile = await bingo.evaluate(size_js)
+    check("bingo (T4601): on mobile the ethics wheel fits, with smaller cells and no names", mobile["width"] <= 52 and mobile["height"] <= 56 and mobile["hidden"] and mobile["named"] and mobile["grid"] <= 0 and mobile["page"] <= 0, mobile)
+    await bingo.set_viewport_size(viewport)
     await bingo.click("#bingo-grid .bingo-card[data-tags=gestalt]")
+    await bingo.evaluate("()=>{window.smokeTexts=[];const p=CanvasRenderingContext2D.prototype;window.smokeFillText=p.fillText;p.fillText=function(s,...a){window.smokeTexts.push(String(s));return window.smokeFillText.call(this,s,...a)}}")
     got = await download_png(bingo, "PNG download of the ethics wheel (5 columns)")
+    texts = await bingo.evaluate("()=>{CanvasRenderingContext2D.prototype.fillText=window.smokeFillText;return window.smokeTexts}")
     if got:
-        check("bingo: PNG download of the ethics wheel (5 columns)", got[0][:8] == PNG_SIGNATURE and png_width(got[0]) == (24 * 2 + 5 * 150) * 2 and got[1] == "bingo-eticas-stellaris.png", got[1])
+        check("bingo: PNG download of the ethics wheel (5 columns)", got[0][:8] == PNG_SIGNATURE and png_width(got[0]) == (24 * 2 + 5 * 100) * 2 and got[1] == "bingo-eticas-stellaris.png", (got[1], png_width(got[0])))
+        height = int.from_bytes(got[0][20:24], "big")  # the icons are served by fake_assets, so no cell needs its name
+        check("bingo (T4601): the ethics PNG has square cells and only its heading as text", height == (24 * 2 + 78 + 5 * 100) * 2 and len(texts) == 2, (height, texts))
     # P24.4: authorities bingo, one cell per icon of authorities/, base authorities first
     await bingo.select_option("#bingo-type", "authorities")
     auths = await bingo.evaluate("()=>[...document.querySelectorAll('#bingo-grid .bingo-card')].map(c=>[c.getAttribute('aria-label'),c.querySelector('img').src.split('/').pop(),c.dataset.tags||''])")

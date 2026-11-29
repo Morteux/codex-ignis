@@ -9,6 +9,8 @@
  *     iconSize: 110,                 // minimum cell width on screen, in px (80% of it on mobile)
  *     showNames: true,               // name always visible under the icon (otherwise tooltip only)
  *     layout: { type, ... },         // see below
+ *     png: { cellImage, names },     // optional, PNG only: icon size in px (130) and whether the
+ *                                    // names are written under the icons (true)
  *     items: [...]                   // the cells
  *   }
  *
@@ -194,8 +196,10 @@ export const BINGOS = [
     titleKey: "bingoTypeEthics",
     descriptionKey: "bingoEthicsDescription",
     fileSlug: "eticas",
-    iconSize: 90,
-    showNames: true,
+    // T4601: small cells, the names only as tooltip / accessible name, on screen and in the PNG.
+    iconSize: 64,
+    showNames: false,
+    png: { cellImage: 80, names: false },
     layout: {
       type: "shape",
       rows: 5,

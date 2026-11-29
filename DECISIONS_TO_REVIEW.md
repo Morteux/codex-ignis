@@ -2,6 +2,11 @@
 
 Decisions Claude took on its own while implementing tasks, pending the owner's review. When the owner confirms or changes one, move it to `PLANET_SIM_GDD.md` (as an owner decision) and remove it from here. Newest first.
 
+## T4601 — Smaller ethics bingo (2026-11-29)
+
+- [ ] **Sizes**: ethics cells go from 90 px to 64 px on screen (about 51 px on mobile) and the PNG draws their icons at 80 px (was 130) in square cells, 500 px of board instead of 750. The other bingos are unchanged: those that show names only as a tooltip on screen (principles, authorities, technologies) still write them in their PNG.
+- [ ] **An ethic whose icon does not load** shows its name in the middle of its cell, on screen and in the PNG.
+
 ## T2706 — StellarisAssets site paginated (2026-11-29)
 
 - [ ] **Default 30 per page** on a first visit; the choice is kept in `localStorage` (`stellarisAssets.pageSize`), and a `size` in the URL wins over it (and is stored).

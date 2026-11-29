@@ -8,7 +8,8 @@
  *
  * The download button draws a PNG of the visible bingo with its current marks: "grid" and
  * "ordered" bingos in a fixed number of columns (layout.columns), "shape" bingos with their
- * own cell positions, whatever the screen width.
+ * own cell positions, whatever the screen width. A bingo may set the icon size of its PNG and
+ * leave the names out of it (png in js/bingo-data.js).
  *
  * The language and the translations of the static markup (data-i18n / data-i18n-attr) are
  * handled by the shared shell (js/page-shell.js); this module only repaints the bingo.
@@ -23,6 +24,8 @@ import { STELLARIS_ASSETS_BASE as IMAGE_BASE } from "./asset-config.js";
 import { BINGOS } from "./bingo-data.js";
 
 const DEFAULT_COLUMNS = 9;
+/** Icon size of a PNG cell, in logical pixels, when the bingo does not set its own (png.cellImage). */
+const DEFAULT_PNG_IMAGE = 130;
 
 const typeSelect = document.querySelector("#bingo-type");
 const descriptionEl = document.querySelector("#bingo-description");
@@ -221,7 +224,6 @@ function canvasPositions(bingo, count) {
     return { cols, rows: Math.ceil(count / cols), positions };
 }
 
-/** Draws a <canvas> with every cell of the visible bingo and its current marks. */
 /**
  * Grey copy of an icon on its own small canvas (size x size px). The filter is applied here and
  * not on the PNG canvas: a filter on the big canvas filters a layer of the whole canvas on every
@@ -238,16 +240,19 @@ function grayscaleIcon(img, size) {
     return icon;
 }
 
+/** Draws a <canvas> with every cell of the visible bingo and its current marks. */
 async function buildBingoCanvas() {
     const bingo = currentBingo;
     const cards = grid.querySelectorAll(".bingo-card");
     const { cols, rows, positions } = canvasPositions(bingo, cards.length);
-    const cellImage = 130;
+    const cellImage = bingo.png?.cellImage ?? DEFAULT_PNG_IMAGE;
+    const showTitles = bingo.png?.names ?? true;
     const cellPadding = 10;
     const titleLines = 2;
     const lineHeight = 13;
     const cellWidth = cellImage + cellPadding * 2;
-    const cellHeight = cellImage + cellPadding + titleLines * lineHeight + cellPadding;
+    // Without names the cell is a square around its icon.
+    const cellHeight = showTitles ? cellImage + cellPadding + titleLines * lineHeight + cellPadding : cellWidth;
     const headerHeight = 78;
     const outerPadding = 24;
     // Oversampling: the canvas is drawn at twice the resolution (the coordinates below stay in
@@ -304,15 +309,18 @@ async function buildBingoCanvas() {
         ctx.strokeStyle = isMarked ? accent : frame || line;
         ctx.strokeRect(x + 1, y + 1, cellWidth - 2, cellHeight - 2);
 
-        if (img && img.complete && img.naturalWidth > 0) {
+        const hasIcon = Boolean(img && img.complete && img.naturalWidth > 0);
+        if (hasIcon) {
             ctx.drawImage(isMarked ? img : grayscaleIcon(img, cellImage * SCALE), x + cellPadding, y + cellPadding, cellImage, cellImage);
         }
+        // Without names, only a cell with no icon gets its name (in the middle), as on screen.
+        if (!showTitles && hasIcon) return;
 
         ctx.fillStyle = isMarked ? accent : muted;
         ctx.font = "10px monospace";
         ctx.textAlign = "center";
         const lines = wrapText(ctx, title, cellWidth - cellPadding * 1.5).slice(0, titleLines);
-        const textStartY = y + cellPadding + cellImage + 6;
+        const textStartY = showTitles ? y + cellPadding + cellImage + 6 : y + (cellHeight - lines.length * lineHeight) / 2;
         lines.forEach((textLine, i) => {
             ctx.fillText(textLine, x + cellWidth / 2, textStartY + i * lineHeight);
         });
