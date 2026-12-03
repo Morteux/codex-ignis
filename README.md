@@ -27,7 +27,7 @@ Documentación del proyecto: `PLANET_SIM_GDD.md` (diseño y decisiones del simul
 
 ## Contenido de la wiki
 
-Los artículos se definen en `js/content.js` por bloques (párrafo, subtítulo, lista, enlaces, imagen, columnas, nota, cita, separador); la cabecera del propio archivo explica el formato, las traducciones (`i18n`) y los easter eggs. En los textos, los tokens de iconos (`[[icon:housing]]`, `[[icon+:stability]]` con la palabra visible, `[[icon:upkeep:energy]]` por recurso, `|etiqueta` opcional) muestran el icono del juego del concepto con la palabra como tooltip y texto alternativo (lista en `js/wiki-icons.js` e `ICONS.md`).
+Los artículos se definen en `js/content.js` por bloques (párrafo, subtítulo, lista, enlaces, imagen, columnas, nota, cita, separador); la cabecera del propio archivo explica el formato, las traducciones (`i18n`) y los easter eggs. En los textos, los tokens de iconos (`[[icon:housing]]`, `[[icon+:stability]]` con la palabra visible, `[[icon:upkeep:energy]]` por recurso, `|etiqueta` opcional) muestran el icono del juego del concepto con la palabra como tooltip y texto alternativo; hay conceptos de economía y, para los artículos de combate, militares y de diplomacia (`[[icon+:armor]]`, `[[icon+:energyWeapon|lanza de taquiones]]`) (lista en `js/wiki-icons.js` e `ICONS.md`).
 
 ## Bingo
 

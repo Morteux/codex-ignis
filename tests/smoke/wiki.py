@@ -122,6 +122,16 @@ async def run(t):
     check("wiki icons: search matches the concept words of the icons, not the token syntax", any("economía planetaria" in b for b in found) and not any("economía planetaria" in b for b in leak), (found, leak))
     unit = await wiki.evaluate("""async()=>{const m=await import('./js/wiki-icons.js');return [m.formatWikiIcons('[[icon:stability]] y [[icon:nope|Algo]] [[icon:upkeep:unknown_res]]','es'),m.wikiIconText('[[icon+:buildTime]] 360','en')]}""")
     check("wiki icons: an unknown concept or resource falls back to its plain word", 'alt="Estabilidad"' in unit[0] and "Algo" in unit[0] and unit[0].count("<img") == 1 and unit[1] == "Build time 360", unit)
+    # T4802: military and diplomacy concepts
+    military = await wiki.evaluate("""async()=>{const [w,c,fs]=await Promise.all([import('./js/wiki-icons.js'),import('./js/concept-icons.js'),fetch('js/wiki-icons.js').then(r=>r.text())]);
+        const keys=fs.match(/LABEL_KEYS = \\{([^}]*)\\}/)[1].match(/\\w+(?=: "wikiIcon)/g).filter(k=>!['upkeep','production','efficiency','upkeepChange'].includes(k));
+        const bad=[];for(const l of ['es','en','jp'])for(const k of keys){const h=w.formatWikiIcons('[[icon+:'+k+']]',l);if(!h.startsWith('<img')||/title="(wikiIcon|")/.test(h)||h.endsWith('>'+k))bad.push(l+':'+k)}
+        return {n:keys.length,bad,armor:['es','en','jp'].map(l=>w.formatWikiIcons('[[icon+:armor]]',l)),lance:w.formatWikiIcons('[[icon+:energyWeapon|lanza de taquiones]]','es'),slot:c.conceptIconPath('slotX')}}""")
+    check("wiki icons (T4802): every concept has its icon and its tooltip word in es, en and jp", military["n"] >= 70 and not military["bad"], military)
+    check("wiki icons (T4802): [[icon+:armor]] shows the armor icon with the official game name",
+          all("ship_stats_armor.png" in h and 'title="' + w + '"' in h and h.endswith(">" + w) for h, w in zip(military["armor"], ("Blindaje", "Armor", "装甲"))), military["armor"])
+    check("wiki icons (T4802): a word with its own text keeps the concept name as tooltip",
+          'title="Armas de energía"' in military["lance"] and military["lance"].endswith(">lanza de taquiones") and military["slot"].endswith("text_ship_xl_slot.png"), military["lance"])
     check("wiki: no page errors", not wiki_errors, wiki_errors)
     check("wiki: no local resource failed to load", not [u for u in wiki_missing if "Base%20estelar" not in u], wiki_missing)
     await wiki.close()
