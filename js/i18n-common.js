@@ -13,6 +13,7 @@ export const strings = {
         a11yLangSwitch: "Selector de idioma",
         a11yLangMore: "Otros idiomas del juego",
         langMore: "Más",
+        navShipDesigner: "Diseñador de naves y flotas",
     },
     en: {
         privacyLink: "Privacy",
@@ -24,6 +25,7 @@ export const strings = {
         a11yLangSwitch: "Language selector",
         a11yLangMore: "Other game languages",
         langMore: "More",
+        navShipDesigner: "Ship & Fleet Designer",
     },
     jp: {
         privacyLink: "プライバシー",
@@ -35,5 +37,6 @@ export const strings = {
         a11yLangSwitch: "言語の選択",
         a11yLangMore: "ゲームのその他の言語",
         langMore: "その他",
+        navShipDesigner: "艦船・艦隊デザイナー",
     },
 };

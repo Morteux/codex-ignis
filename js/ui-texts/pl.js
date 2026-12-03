@@ -15,6 +15,7 @@ export const strings = {
     a11yLangSwitch: "Wybór języka",
     a11yLangMore: "Inne języki gry",
     langMore: "Więcej",
+    navShipDesigner: "Projektant okrętów i flot",
     planetModifierTidalLockedNotModelled1: "−30% maks. dzielnic",
     planetModifierTidalLockedNotModelled2: "Odblokowuje decyzję: Budowa farmy po stronie dziennej",
     planetModifierWeakMagneticFieldNotModelled1: "−5% zdatności do zamieszkania",

@@ -2,6 +2,14 @@
 
 Decisions Claude took on its own while implementing tasks, pending the owner's review. When the owner confirms or changes one, move it to `PLANET_SIM_GDD.md` (as an owner decision) and remove it from here. Newest first.
 
+## T5011 — Placeholder page of the ship and fleet designer (2026-12-03)
+- [ ] **Exception to the es/en/jp rule** (owner): the body of `ship-designer.html` is in English only, whatever the selected language (`lang="en"` on it). Header, footer, link name, title and meta description are translated.
+- [ ] **Message**: split into a heading «Work in progress» and the line «The ship and fleet designer is being built. Check back soon!», so the page has its `<h1>`.
+- [ ] **Link name**: also translated for the other languages of the planet simulator and the tech tree (`js/ui-texts/`); proposal.
+- [ ] **Metadata**: new title and description texts (es/en/jp), proposal.
+- [ ] **Header menu**: with five links the menu now wraps onto a second line between about 700 and 900 px (a link name is never split), instead of overflowing sideways.
+- [ ] **Home page**: no summary of the designer yet (it comes with T5010); the T4902 smoke check skips it.
+
 ## T4902 — Section summaries in the home page (2026-12-03)
 - [ ] **Wiki link**: the home page is already in the wiki, so its summary links to the article index of the same page (`#archivo`).
 - [ ] **Texts**: the Spanish ones are the draft of the task unchanged; English and Japanese are hand-written translations.

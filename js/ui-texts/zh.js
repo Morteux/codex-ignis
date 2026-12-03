@@ -15,6 +15,7 @@ export const strings = {
     a11yLangSwitch: "语言选择",
     a11yLangMore: "游戏的其他语言",
     langMore: "更多",
+    navShipDesigner: "舰船与舰队设计器",
     planetModifierTidalLockedNotModelled1: "区划上限 −30%",
     planetModifierTidalLockedNotModelled2: "解锁决议“昼半球太阳能发电厂建设”",
     planetModifierWeakMagneticFieldNotModelled1: "宜居性 −5%",

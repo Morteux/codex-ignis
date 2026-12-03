@@ -168,7 +168,13 @@ a {
 
 .primary-nav {
     display: flex;
-    gap: 1.1rem;
+    flex-wrap: wrap;
+    gap: .35rem 1.1rem;
+}
+
+/* Long translated names (T5011) wrap between links, never inside one. */
+.primary-nav a {
+    white-space: nowrap;
 }
 
 /* El enlace activo (la página en la que estás) se ve como CODEX_IGNIS se ve

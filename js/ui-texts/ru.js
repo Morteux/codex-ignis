@@ -15,6 +15,7 @@ export const strings = {
     a11yLangSwitch: "Выбор языка",
     a11yLangMore: "Другие языки игры",
     langMore: "Ещё",
+    navShipDesigner: "Конструктор кораблей и флотов",
     planetModifierTidalLockedNotModelled1: "−30% к максимуму районов",
     planetModifierTidalLockedNotModelled2: "Открывает решение «Строительство дневной фермы»",
     planetModifierWeakMagneticFieldNotModelled1: "−5% к пригодности",

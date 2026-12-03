@@ -29,7 +29,7 @@ async def run(t):
     check("load budget: the browser loads every preloaded module and the WOFF2 font (not the TTF)", not not_used and fonts == ["Orbitron-VariableFont_wght.woff2"] and font_ok, (not_used, fonts, font_ok))
     await ppg.close()
     # P22.4: every page in es/en/jp — no page/console errors, no local resource that fails to load
-    site_pages = ("index.html", "bingo.html", "planet-sim.html", "tech-tree.html", "testellaris.html", "privacy.html", "cookies.html", "404.html")
+    site_pages = ("index.html", "bingo.html", "planet-sim.html", "tech-tree.html", "testellaris.html", "ship-designer.html", "privacy.html", "cookies.html", "404.html")
     for lang in ("es", "en", "jp"):
         lctx = await browser.new_context(locale={"es": "es-ES", "en": "en-US", "jp": "ja-JP"}[lang])
         if os.environ.get("BLOCK_REMOTE"): await lctx.route("https://**/*", lambda r: r.abort())
@@ -74,7 +74,7 @@ async def run(t):
         await mpg.set_viewport_size({"width": width, "height": 700})
         for lang in ("es", "en", "jp"):
             for page_name, setup in (("index.html", None), ("index.html#/" + "diseño-naves-mecnicas", None), ("index.html#/enlaces-utiles", None), ("index.html#/singularidad-clase-30", None),
-                                     ("bingo.html", None), ("bingo.html", "principles"), ("bingo.html", "ethics"), ("bingo.html", "authorities"), ("privacy.html", None), ("cookies.html", None), ("404.html", None), ("tech-tree.html", None), ("testellaris.html", None)):
+                                     ("bingo.html", None), ("bingo.html", "principles"), ("bingo.html", "ethics"), ("bingo.html", "authorities"), ("privacy.html", None), ("cookies.html", None), ("404.html", None), ("tech-tree.html", None), ("testellaris.html", None), ("ship-designer.html", None)):
                 await mpg.goto("file://" + ROOT + "/" + page_name)
                 await mpg.wait_for_timeout(250)
                 await mpg.click(".lang-btn[data-lang=" + lang + "]")
@@ -123,7 +123,7 @@ async def run(t):
     focus_js = """()=>{const e=document.activeElement;if(!e||e===document.body)return null;const s=getComputedStyle(e);const r=e.getBoundingClientRect();
         const ring=(x)=>{const t=getComputedStyle(x);return (t.outlineStyle!=='none'&&parseFloat(t.outlineWidth)>=1)||t.boxShadow!=='none'};
         return [e.tagName+'.'+e.className+' '+(e.textContent||e.id).trim().slice(0,16),ring(e)||(e.closest('.search-control')&&ring(e.closest('.search-control'))),r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight+2000]}"""
-    for page_name in ("index.html#/MUGANI", "bingo.html", "privacy.html", "cookies.html", "404.html", "tech-tree.html"):
+    for page_name in ("index.html#/MUGANI", "bingo.html", "privacy.html", "cookies.html", "404.html", "tech-tree.html", "ship-designer.html"):
         await a11y.goto("file://" + ROOT + "/" + page_name)
         await a11y.wait_for_timeout(300)
         await a11y.click(".lang-btn[data-lang=en]")
