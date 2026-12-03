@@ -1,9 +1,9 @@
 /**
  * Hall of fame store on MongoDB Atlas (TESTELLARIS_GDD.md §7.2). The connection string comes from
  * the `MONGODB_URI` environment variable of the Vercel project, never from the repository; the
- * database name from `MONGODB_DB` (default "testellaris").
+ * database name from `MONGODB_DB` (default "CodexIgnis", shared by the whole site).
  *
- * Collection `entries`: one document per top 10 entry (the fields of `board.js` PUBLIC_FIELDS);
+ * Collection `HallOfFame`: one document per top 10 entry (the fields of `board.js` PUBLIC_FIELDS);
  * only the top 10 of each ruleset is kept. The connection is reused by warm function instances.
  */
 
@@ -12,6 +12,8 @@ export const BOARD_SORT = { score: -1, maxTier: -1, answered: 1, date: 1 };
 /** The rate limit hashes (collection `rate`: { key, at }) are deleted by a TTL index after 24 h. */
 export const RATE_TTL_SECONDS = 24 * 60 * 60;
 
+const BOARD_COLLECTION = "HallOfFame";
+
 let connecting = null;
 
 async function connect(uri, dbName) {
@@ -19,7 +21,7 @@ async function connect(uri, dbName) {
     const client = new MongoClient(uri, { maxPoolSize: 5, serverSelectionTimeoutMS: 5000 });
     await client.connect();
     const db = client.db(dbName);
-    await db.collection("entries").createIndex({ rulesetId: 1, ...BOARD_SORT }, { name: "board" });
+    await db.collection(BOARD_COLLECTION).createIndex({ rulesetId: 1, ...BOARD_SORT }, { name: "board" });
     await db.collection("rate").createIndex({ at: 1 }, { name: "expire", expireAfterSeconds: RATE_TTL_SECONDS });
     await db.collection("rate").createIndex({ key: 1, at: 1 }, { name: "key" });
     return db;
@@ -28,12 +30,12 @@ async function connect(uri, dbName) {
 /** The store, or null when `MONGODB_URI` is not set (the API then answers 503). */
 export async function mongoStore(env = process.env) {
     if (!env.MONGODB_URI) return null;
-    connecting ??= connect(env.MONGODB_URI, env.MONGODB_DB || "testellaris").catch((error) => {
+    connecting ??= connect(env.MONGODB_URI, env.MONGODB_DB || "CodexIgnis").catch((error) => {
         connecting = null; // try again on the next request
         throw error;
     });
     const db = await connecting;
-    const entries = db.collection("entries");
+    const entries = db.collection(BOARD_COLLECTION);
     const rate = db.collection("rate");
     const board = (rulesetId, limit, projection) => entries.find({ rulesetId }, { projection }).sort(BOARD_SORT).limit(limit).toArray();
     return {

@@ -181,7 +181,7 @@ Owner's decision of 2026-11-28 (T4103, T4107, T4108, T4110): the questions of th
 
 ### 7.2 Backend (owner decision, section 43)
 
-- Vercel serverless function `api/hall-of-fame.js`: `GET` returns the top 10, `POST` sends one entry. MongoDB Atlas through the `MONGODB_URI` environment variable, never in the repository. Only the top 10 is kept.
+- Vercel serverless function `api/hall-of-fame.js`: `GET` returns the top 10, `POST` sends one entry. MongoDB Atlas through the `MONGODB_URI` environment variable, never in the repository; database `CodexIgnis` (`MONGODB_DB`), collections `HallOfFame` (the entries) and `rate` (rate limit) (owner, 2026-12-04). Only the top 10 is kept.
 - If the API cannot be reached, the game uses a **local top 10** in `localStorage` (T4205) and says so; nothing is queued to be sent later.
 
 ### 7.3 Anti-abuse (T4302)
