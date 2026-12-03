@@ -99,7 +99,7 @@ Articles: **crisis** = `flotas-contra-crisis`, **mechanical** = `diseño-flotas-
 | Colossus | `colossus` | `GFX_text_ship_size_military_32` (`icon_text_military_size_32.dds`) | `text_icons/text_ship_size_military_32.png` | — |
 | Mauler (elder stage) | `mauler` | `GFX_text_ship_size_mauler_stage_3` (`icon_text_mauler_stage_3.dds`) | `text_icons/text_ship_size_mauler_stage_3.png` | growth |
 | Weaver (elder stage) | `weaver` | `GFX_text_ship_size_weaver_stage_3` (`icon_text_weaver_stage_3.dds`) | `text_icons/text_ship_size_weaver_stage_3.png` | growth, biological |
-| Harbinger (elder stage) | `harbinger` | `GFX_text_ship_size_harbinger_stage_3` (`icon_text_harbinger_stage_3.dds`) | `text_icons/text_ship_size_harbinger_stage_3.png` | growth |
+| Harbinger (elder stage) | `harbinger` | `GFX_text_ship_size_harbinger_stage_3` (`icon_text_harbinger_stage_3.dds`) | `text_icons/text_ship_size_harbinger_stage_3.png` | growth, biological |
 | Stinger (elder stage) | `stinger` | `GFX_text_ship_size_stinger_stage_3` (`icon_text_stinger_stage_3.dds`) | `text_icons/text_ship_size_stinger_stage_3.png` | — |
 | Starbase, defense platform, ion cannon, deep space citadel (the game uses one icon for all) | `starbase` / `defensePlatform` / `ionCannon` / `spaceCitadel` | `GFX_text_ship_size_military_station` (`text_icon_defense_army_new.dds`) | `text_icons/text_ship_size_military_station.png` | mechanical, biological, growth |
 | Space fauna | `spaceFauna` | `GFX_text_ship_size_space_monster` (`text_icon_space_creature_new.dds`) | `text_icons/text_ship_size_crystalline_entity.png` | fauna |

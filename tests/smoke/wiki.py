@@ -132,6 +132,39 @@ async def run(t):
           all("ship_stats_armor.png" in h and 'title="' + w + '"' in h and h.endswith(">" + w) for h, w in zip(military["armor"], ("Blindaje", "Armor", "装甲"))), military["armor"])
     check("wiki icons (T4802): a word with its own text keeps the concept name as tooltip",
           'title="Armas de energía"' in military["lance"] and military["lance"].endswith(">lanza de taquiones") and military["slot"].endswith("text_ship_xl_slot.png"), military["lance"])
+    # T4803: the combat articles show their icons (ICONS.md section 3), once per concept and line, never in headings
+    stations = {"ionCannon", "spaceCitadel"}
+    weapons = {"energyWeapon", "kineticWeapon"}
+    article_icons = {
+        "flotas-contra-crisis": weapons | {"hull", "armor", "shield", "explosiveWeapon", "strikeCraft", "pointDefense", "flak", "slotX", "slotT", "combatComputer", "corvette", "destroyer", "cruiser", "battleship"},
+        "diseño-flotas-mecnicas": weapons | stations | {"explosiveWeapon", "strikeCraft", "pointDefense", "cloaking", "slotX", "combatComputer", "cruiser", "battleship", "titan"},
+        "diseño-flotas-biologicas": weapons | stations | {"armor", "evasion", "speed", "cloaking", "slotG", "slotX", "slotT", "titan", "weaver", "harbinger"},
+        "diseño-flotas-fauna-espacial": weapons | {"explosiveWeapon", "pointDefense", "speed", "combatComputer", "fleetPower", "corvette", "cruiser", "battleship", "titan", "spaceFauna"},
+        "mecanica-crecimiento-naves-biologicas": {"mauler", "harbinger", "weaver", "starbase", "food", "alloys"},
+        "titanes-aura": {"titan", "battleship"},
+        "simulacion-combate": {"technology", "edict", "fleet"},
+    }
+    no_icons = ("diseño-naves-mecnicas", "diseño-naves-biologicas", "diseño-naves-fauna-espacial", "diseño-naves-ambicion-especiales")
+    article_js = """async(s)=>{location.hash='#/'+encodeURIComponent(s);await new Promise(r=>setTimeout(r,80));const b=document.querySelector('#reader-body');
+        const icons=[...b.querySelectorAll('img.wiki-concept-icon')];const repeated=[];
+        b.querySelectorAll('p,li').forEach(l=>{const c=[...l.querySelectorAll('img.wiki-concept-icon')].map(i=>i.dataset.concept);if(new Set(c).size!==c.length)repeated.push(l.textContent.slice(0,60))});
+        return {concepts:[...new Set(icons.map(i=>i.dataset.concept))].sort(),repeated,heading:b.querySelectorAll('h1 img,h2 img,h3 img,h4 img,h5 img,figcaption img').length,
+          bad:icons.filter(i=>i.alt!==''||!i.title||i.title.startsWith('wikiIcon')||!i.src.endsWith('.png')||!(i.nextSibling&&i.nextSibling.textContent.trim())).length,
+          raw:b.innerText.includes('[[')||b.innerText.includes(']]')}}"""
+    for lang in ("es", "en", "jp"):
+        await wiki.click(".lang-btn[data-lang=" + lang + "]")
+        wrong = {}
+        for slug, expected in article_icons.items():
+            r = await wiki.evaluate(article_js, slug)
+            if set(r["concepts"]) != expected or r["repeated"] or r["heading"] or r["bad"] or r["raw"]:
+                wrong[slug] = (r, sorted(expected ^ set(r["concepts"])))
+        check("wiki icons (T4803, " + lang + "): each combat article shows its icons with their words, once per line and not in headings", not wrong, wrong)
+        designs = [s for s in no_icons if (await wiki.evaluate(article_js, s))["concepts"]]
+        check("wiki icons (T4803, " + lang + "): the ship design articles have no icons", not designs, designs)
+    await wiki.click(".lang-btn[data-lang=es]")
+    await wiki.evaluate(article_js, "flotas-contra-crisis")
+    colour = await wiki.evaluate("()=>{const n=document.querySelector('#reader-body img[data-concept=armor]').nextSibling;return [n.className,n.textContent,n.style&&n.style.color]}")
+    check("wiki icons (T4803): the word next to an icon keeps its highlight colour", colour[0] == "hl-word" and colour[1].startswith("blindaje") and colour[2] == "rgb(255, 174, 44)", colour)
     check("wiki: no page errors", not wiki_errors, wiki_errors)
     check("wiki: no local resource failed to load", not [u for u in wiki_missing if "Base%20estelar" not in u], wiki_missing)
     await wiki.close()

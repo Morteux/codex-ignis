@@ -2,6 +2,10 @@
 
 Decisions Claude took on its own while implementing tasks, pending the owner's review. When the owner confirms or changes one, move it to `PLANET_SIM_GDD.md` (as an owner decision) and remove it from here. Newest first.
 
+## T4803 — Game icons in the combat articles (2026-12-03)
+- [ ] **"At most once per line" is read per concept**: a line that lists several weapons or defences ("torpedoes, hangars and kinetic") shows one icon for each, and never the same icon twice in that line. The words of the articles are not changed, only the icon is added before them.
+- [ ] **Named weapons show the icon of their type**: tachyon lance and arc emitters as energy weapons, Giga Cannon as kinetic, Marauder missiles and Devastator torpedoes as explosive.
+
 ## T2537 — Absolute ethics in the planet simulator (2026-12-03)
 - [ ] **Picked directly in the Empire tab**: in the game an Absolute ethic is never chosen at empire creation (it comes later from the Willpower ideology and the Absolute ethic special project, GDD §5); the simulator offers it on the wheel like any other ethic, without the ideology, the DLC or the project.
 - [ ] **Same-axis switching**: with an Absolute ethic selected, the other options of its own axis stay clickable (they replace it), as with the fanatic ethics; every other ethic and gestalt are blocked by the 3-point budget.
