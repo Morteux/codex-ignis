@@ -2,6 +2,10 @@
 
 Decisions Claude took on its own while implementing tasks, pending the owner's review. When the owner confirms or changes one, move it to `PLANET_SIM_GDD.md` (as an owner decision) and remove it from here. Newest first.
 
+## T4902 — Section summaries in the home page (2026-12-03)
+- [ ] **Wiki link**: the home page is already in the wiki, so its summary links to the article index of the same page (`#archivo`).
+- [ ] **Texts**: the Spanish ones are the draft of the task unchanged; English and Japanese are hand-written translations.
+
 ## T4901 — Home page in the wiki index (2026-12-03)
 - [ ] **Every open entry is marked, not only the home page**: the open article is highlighted in the index too (accent colour and `aria-current="page"`); before, no entry was.
 - [ ] **Search status**: the home page is not counted in the number of records, except in a search that finds it by its title.

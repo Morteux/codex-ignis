@@ -41,7 +41,17 @@ export const strings = {
             🇵🇪 Perú 16:30<br />
             🇲🇽 México 15:30<br />
             <br />
-            Únete al canal de Discord de la comunidad <a href="https://discord.com/invite/PE2vGqxZpz" target="_blank" rel="noopener noreferrer">aquí</a>.`,
+            Únete al canal de Discord de la comunidad <a href="https://discord.com/invite/PE2vGqxZpz" target="_blank" rel="noopener noreferrer">aquí</a>.<br />
+            <br />
+            <strong><a href="#archivo">Wiki</a></strong>: Guías de Stellaris centradas en el combate: diseños de naves mecánicas, biológicas, de fauna espacial y especiales, y flotas recomendadas para cada etapa de la partida y contra las crisis.<br />
+            <br />
+            <strong><a href="bingo.html">Bingo</a></strong>: Bingos de orígenes, principios, éticas, autoridades, tecnologías y DLC para marcar lo que ya has jugado o retar a tus amigos. Se descarga como imagen para compartirlo.<br />
+            <br />
+            <strong><a href="planet-sim.html">Simulador de planetas</a></strong>: Planifica la economía de un planeta antes de construirlo, con distritos, edificios, trabajos, políticas, edictos y modificadores sacados de los archivos del juego. Calcula producción, mantenimiento, estabilidad y tiempo de construcción, y guarda tus planetas e imperios.<br />
+            <br />
+            <strong><a href="tech-tree.html">Árbol de tecnologías</a></strong>: Todas las tecnologías del juego por área, campo y nivel, con sus requisitos y todo lo que desbloquean. Busca una tecnología, sigue su cadena de prerrequisitos y compara versiones del juego.<br />
+            <br />
+            <strong><a href="testellaris.html">Testellaris</a></strong>: Juego de preguntas sobre Stellaris con cinco niveles de dificultad, vidas y comodines. Las preguntas salen de los archivos del juego y de la wiki, y las mejores puntuaciones entran en el salón de la fama.`,
         footerText: "CODEX_IGNIS · volcando base de conocimiento",
         documentDescription: "Archivo de conocimiento personal de Stellaris centrado en combate y estrategia militar.",
         a11yOnlineStatus: "Sistema en línea",
@@ -168,7 +178,17 @@ export const strings = {
             🇵🇪 Peru 16:30<br />
             🇲🇽 Mexico 15:30<br />
             <br />
-            Join the community Discord <a href="https://discord.com/invite/PE2vGqxZpz" target="_blank" rel="noopener noreferrer">here</a>.`,
+            Join the community Discord <a href="https://discord.com/invite/PE2vGqxZpz" target="_blank" rel="noopener noreferrer">here</a>.<br />
+            <br />
+            <strong><a href="#archivo">Wiki</a></strong>: Stellaris guides focused on combat: mechanical, biological, space fauna and special ship designs, and recommended fleets for each stage of the game and against the crises.<br />
+            <br />
+            <strong><a href="bingo.html">Bingo</a></strong>: Bingos of origins, civics, ethics, authorities, technologies and DLCs to mark what you have already played or challenge your friends. Download them as an image to share.<br />
+            <br />
+            <strong><a href="planet-sim.html">Planet Simulator</a></strong>: Plan the economy of a planet before building it, with districts, buildings, jobs, policies, edicts and modifiers taken from the game files. It works out production, upkeep, stability and build time, and saves your planets and empires.<br />
+            <br />
+            <strong><a href="tech-tree.html">Tech Tree</a></strong>: Every technology in the game by area, field and tier, with its requirements and everything it unlocks. Search for a technology, follow its chain of prerequisites and compare game versions.<br />
+            <br />
+            <strong><a href="testellaris.html">Testellaris</a></strong>: A Stellaris quiz with five difficulty tiers, lives and lifelines. The questions come from the game files and the wiki, and the best scores enter the hall of fame.`,
         footerText: "CODEX_IGNIS · dumping the knowledge base",
         documentDescription: "Personal Stellaris knowledge archive focused on combat and military strategy.",
         a11yOnlineStatus: "System online",
@@ -295,7 +315,17 @@ export const strings = {
             🇵🇪 ペルー 16:30<br />
             🇲🇽 メキシコ 15:30<br />
             <br />
-            コミュニティのDiscordサーバーには<a href="https://discord.com/invite/PE2vGqxZpz" target="_blank" rel="noopener noreferrer">こちら</a>から参加できます。`,
+            コミュニティのDiscordサーバーには<a href="https://discord.com/invite/PE2vGqxZpz" target="_blank" rel="noopener noreferrer">こちら</a>から参加できます。<br />
+            <br />
+            <strong><a href="#archivo">Wiki</a></strong>：戦闘を中心としたStellarisのガイドです。機械艦・生体艦・宇宙動物・特殊艦の設計と、ゲームの各段階や危機に向けたおすすめの艦隊を紹介します。<br />
+            <br />
+            <strong><a href="bingo.html">ビンゴ</a></strong>：起源、国是、倫理観、統治形態、技術、DLCのビンゴです。プレイ済みのものをマークしたり、友達に挑戦してもらったりできます。画像としてダウンロードして共有できます。<br />
+            <br />
+            <strong><a href="planet-sim.html">惑星シミュレーター</a></strong>：ゲームファイルから取得した区域、建造物、職業、政策、布告、補正を使って、建設する前に惑星の経済を計画できます。生産、維持費、安定度、建設時間を計算し、惑星と帝国を保存できます。<br />
+            <br />
+            <strong><a href="tech-tree.html">テクノロジーツリー</a></strong>：ゲーム内のすべての技術を分野・カテゴリー・ティア別に、必要条件とアンロックされるものとともに表示します。技術を検索し、前提条件のつながりをたどり、ゲームのバージョンを比較できます。<br />
+            <br />
+            <strong><a href="testellaris.html">Testellaris</a></strong>：5段階の難易度、ライフ、ヘルプがあるStellarisのクイズです。問題はゲームファイルとWikiから出題され、上位のスコアは殿堂に入ります。`,
         footerText: "CODEX_IGNIS · 知識ベースをダンプ中",
         documentDescription: "戦闘と軍事戦略に特化したStellarisの個人向け知識アーカイブ。",
         a11yOnlineStatus: "システム稼働中",

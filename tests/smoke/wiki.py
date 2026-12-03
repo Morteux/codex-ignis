@@ -54,6 +54,14 @@ async def run(t):
             names.append((await wiki.evaluate(buttons_js))[:1])
         await wiki.fill("#knowledge-search", "")
         check("wiki home (T4901, " + lang + "): translated, and searched by its title only", names == [["✦ " + title], ["✦ " + title], []], names)
+    # T4902: summary of every section of the site, after the Discord line
+    summaries = []
+    for lang in ("es", "jp", "en"):
+        await wiki.click(".lang-btn[data-lang=" + lang + "]")
+        summaries.append(await wiki.evaluate("()=>{const l=[...document.querySelectorAll('#reader-body .empty-state a')];return l.slice(l.findIndex(a=>a.href.includes('discord'))+1).map(a=>[a.getAttribute('href'),a.parentElement.nextSibling.textContent.trim()])}"))
+    nav = await wiki.evaluate("()=>[...document.querySelectorAll('.primary-nav a')].map(a=>a.getAttribute('href'))")
+    check("wiki home (T4902): a summary with its link for the wiki and every page of the header", all([h for h, _ in s] == ["#archivo"] + nav and all(len(x) > 40 for _, x in s) for s in summaries), (nav, summaries))
+    check("wiki home (T4902): the summaries are translated", all(len(set(x for _, x in row)) == 3 for row in zip(*summaries)), summaries)
     await wiki.goto("file://" + ROOT + "/index.html#/MUGANI")
     await wiki.wait_for_timeout(300)
     check("wiki: a hidden entry opens from its URL", "MUGANI?" in await wiki.evaluate(title_js), await wiki.evaluate(title_js))

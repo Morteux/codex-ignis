@@ -1,6 +1,6 @@
 # Codex Ignis — pending tasks
 
-> Progreso: **192 / 208 tareas (92%)**
+> Progreso: **193 / 208 tareas (93%)**
 
 Design rules and decisions: `PLANET_SIM_GDD.md` (planet simulator) and `TECH_TREE_GDD.md` (tech tree, sections 30–34), `GAME_FILES_EXTRACTOR.md` (section 25) and `TESTELLARIS_GDD.md` (sections 40–43).
 **Sources:** everything comes from the game files extractor (section 25); the wiki is no longer a source (owner, 2026-11-22). **Translations:** all done at the end, in one go, in section 15, from the localisation the extractor reads; no task before it adds languages or hand-translates game names (new interface texts get es/en/jp keys in `js/i18n.js`, game names in English; Testellaris questions use the official es/en/jp names). Finished phases (P0–P8 incl. P7.10, P16.1–P16.12, P9.1–P9.7, P12.1, P13.7, P17, P18 — edicts audit in GDD §5.1, P10.1 — body types audit in GDD §4.1, P10.2, P10.3, P10.4, P10.5, P10.6 except Wilderness, P10.7, P10.8 — GDD §4.2, P10.9, P10.10 — GDD §4.2, P19.1 — branch offices audit in GDD §5.2, P19.2, P19.3, P19.4, P21 — job swaps, audit in GDD §6.1) are in git history.
@@ -499,7 +499,7 @@ Today the only icon tokens (`[[icon:…]]`, `js/wiki-icons.js`) are the 51 of "C
 ## 49 · Wiki: home page (owner, 2026-12-03)
 - [x] **T4901** (P49.1) The home page (today only shown with no `#/slug`, `renderEmptyReader()` in `js/app.js`) as the first entry of the index list: title "Inicio" / "Home" / ホーム, link `#/`, marked as the current entry while it is open, always first and not counted in the entry count; while searching it is listed only if the query matches its title; keyboard and screen readers as the other entries; es/en/jp, smoke tests
   - Prueba manual: abre `index.html`: «Inicio» es la primera entrada del índice y sale marcada; abre otro artículo y pulsa «Inicio»: vuelve la portada y la URL acaba en `#/`; el contador de entradas no cambia.
-- [ ] **T4902** (P49.2) Summary of every section of the site in the home page text (`welcomeHtml` of `js/i18n-wiki.js`), after the line "Únete al canal de Discord de la comunidad aquí": one short paragraph (2–3 sentences at most) per section, each with a link to its page; es/en/jp. Spanish draft (adjust to what each page does when it is written):
+- [x] **T4902** (P49.2) Summary of every section of the site in the home page text (`welcomeHtml` of `js/i18n-wiki.js`), after the line "Únete al canal de Discord de la comunidad aquí": one short paragraph (2–3 sentences at most) per section, each with a link to its page; es/en/jp. Spanish draft (adjust to what each page does when it is written):
   - **Wiki**: Guías de Stellaris centradas en el combate: diseños de naves mecánicas, biológicas, de fauna espacial y especiales, y flotas recomendadas para cada etapa de la partida y contra las crisis.
   - **Bingo**: Bingos de orígenes, principios, éticas, autoridades, tecnologías y DLC para marcar lo que ya has jugado o retar a tus amigos. Se descarga como imagen para compartirlo.
   - **Simulador de planetas**: Planifica la economía de un planeta antes de construirlo, con distritos, edificios, trabajos, políticas, edictos y modificadores sacados de los archivos del juego. Calcula producción, mantenimiento, estabilidad y tiempo de construcción, y guarda tus planetas e imperios.
