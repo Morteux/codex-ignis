@@ -56,7 +56,7 @@ One record per technology: `id` (game id), `name` (English), `area` (`physics` /
 Automatic validations: every prerequisite exists, no cycles, no duplicate ids, every tech has an area, field and tier.
 
 ### 4.3 Confirmed model (T3004, against the extractor output of 4.5.4)
-Checked on `data/generated/stellaris-pc-4.5.4/technologies.json` (679 technologies: 168 physics, 312 society, 199 engineering; tiers 0–5). The §4.2 model holds with these precisions; the data file (T3005, `tools/extract/build_tech_data.py`) writes exactly this, and `js/tech-tree-validate.js` checks it. Decisions taken without the owner are in `DECISIONS_TO_REVIEW.md` (T3004).
+Checked on `data/generated/stellaris-pc-4.5.4/technologies.json` (679 technologies: 168 physics, 312 society, 199 engineering; tiers 0–5). The §4.2 model holds with these precisions; the data file (T3005, `tools/extract/build_tech_data.py`) writes exactly this, and `js/tech-tree-validate.js` checks it. Everything written here is accepted by the owner (2026-12-04).
 
 **Data file** (`js/tech-data/<rulesetId>.js`, `export const TECH_DATA`): `rulesetId`, `gameVersion` (e.g. `Cygnus v4.5.4 (1b4f)`), `source`, `areas` (`physics`, `society`, `engineering`), `fields` (`{id, area, name, icon}`; 13 used fields, each one in a single area), `tiers` (`{tier, previouslyUnlocked}`: the game's tier gating, 6 techs of the previous tier from tier 2 on, 0 for tier 1), `technologies`.
 

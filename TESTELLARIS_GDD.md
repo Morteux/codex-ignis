@@ -1,6 +1,6 @@
 # GDD: Testellaris (Codex Ignis — `testellaris.html`)
 
-Design rules of Testellaris, the Stellaris quiz game of Codex Ignis. Pending work lives in `tasks.md` (sections 40–43); finished tasks are in git. Decisions taken without the owner are listed in `DECISIONS_TO_REVIEW.md` (section T4001) until the owner confirms them; every rule marked **(proposal)** below is one of them.
+Design rules of Testellaris, the Stellaris quiz game of Codex Ignis. Pending work lives in `tasks.md` (sections 40–43); finished tasks are in git. Everything written here is accepted by the owner (2026-12-04).
 
 - **Ruleset:** Stellaris PC 4.5.4 "Cygnus" (`stellaris-pc-4.5.4`), read from the installed game files with the extractor (`GAME_FILES_EXTRACTOR.md`).
 - **Owner decisions (2026-11-22):** consecutive questions of increasing difficulty by tiers, 3 lives, lifelines (50 % and others), a shared top 10 "hall of fame" without accounts (MongoDB Atlas behind a Vercel function), questions in es/en/jp tagged with tier and DLC and citing their source, game names in the questions with the **official es/en/jp names of the game localisation** (only Testellaris; the rest of the site keeps English until P15).
@@ -13,7 +13,7 @@ A short, replayable quiz for people who know Stellaris: answer questions that ge
 
 ## 2. Principles
 
-- **Data-driven and versioned:** the question bank is data (`data/testellaris/<rulesetId>/questions.json`, **proposal**), never written inside the game logic. A new game version gets a new bank, generated again (T4111) and reviewed (T4109); the old one is kept.
+- **Data-driven and versioned:** the question bank is data (`data/testellaris/<rulesetId>/questions.json`), never written inside the game logic. A new game version gets a new bank, generated again (T4111) and reviewed (T4109); the old one is kept.
 - **Honest:** a question whose answer depends on things the extractor does not read (scripted effects, event chains, values computed in game) is not asked.
 - **No build step**, ES modules, the shared page shell (`js/page-shell.js`) and the terminal look of the rest of the site.
 - **Accessible:** keyboard (keys 1–4 or A–D for the answers, Tab and Enter for the rest), screen reader announcements of the result of each answer and of the lives left, contrast as the rest of the site, and **no time limit** (§3.6).
@@ -21,7 +21,7 @@ A short, replayable quiz for people who know Stellaris: answer questions that ge
 
 ## 3. Rules
 
-### 3.1 Tiers (proposal)
+### 3.1 Tiers
 
 Five tiers, from facts every player meets in their first games to the ones only found reading the game files. The names are drafts for the interface (`js/i18n-testellaris.js`):
 
@@ -35,7 +35,7 @@ Five tiers, from facts every player meets in their first games to the ones only 
 
 The generator gives the tier by rule (set, field and how rare the item is: `playable`, rare/dangerous flags, DLC, technology tier); a hand-written question gives it by the same table. T4109 checks the balance per tier.
 
-**Generator rules (T4111, `tools/testellaris/generate_questions.py`, proposal).** The tier of a question is the higher of the minimum of its template and the obscurity of its item:
+**Generator rules (T4111, `tools/testellaris/generate_questions.py`).** The tier of a question is the higher of the minimum of its template and the obscurity of its item:
 
 - Obscurity of a technology: dangerous or event → 5, rare → 4, otherwise tier 0–1 → 1, tier 2 → 2, tier 3–5 → 3. Of a civic or origin: needs gestalt consciousness or the corporate authority → 3, has a DLC → 2, otherwise 1. A building question takes its template minimum; "which technology a building requires" takes the obscurity of that technology when it is higher.
 - Templates and their minimum tier: tier of a technology (1), opposite of an ethic (1), which DLC adds an origin (2), which ethic meets a civic's requirement (2), which ethic a civic excludes (2), which technology a building requires (2), which job a building provides (2), prerequisite of a technology (3), what a building upgrades into (3), which DLC adds a civic (3), base cost of a technology (4).
@@ -44,35 +44,35 @@ The generator gives the tier by rule (set, field and how rare the item is: `play
 - Not asked: items whose name is missing in a language, repeated inside its set or holds formatting codes; repeatable technologies; non-playable civics and authorities; items whose conditions use a `has_<x>_dlc` trigger unknown to the game's `common/scripted_triggers` (since T2527 every trigger that checks a DLC, such as `has_lithoids = yes`, is read through `scripted_triggers` of `dlc.json`, its negations and alternatives kept); a building whose technology has the same name; ethics excluded or required only through nested conditions. Wrong answers are of the same kind and checkably wrong from the same data: never an ancestor or descendant of the technology asked, never a job the building gives under a condition, never an ethic that the civic's allowed authorities would exclude anyway.
 - The `dlc` of a question is the item's DLC list without the DLCs it only names negated (`NOT = { host_has_dlc = "Megacorp" }` is the non-Megacorp variant), plus the DLC of the second item of the question (the technology of a building…). DLC names are the game's (`dlc.json`), the same in every language.
 
-### 3.2 How the game advances (proposal)
+### 3.2 How the game advances
 
 - A game starts at tier 1. After **5 correct answers in the current tier** the game moves up one tier; wrong answers do not count towards that.
 - Tier 5 has no ceiling: the game stays there until the lives run out or no question is left.
-- Each question is drawn at random from the unasked questions of the current tier that pass the DLC filter (§4) and the chosen categories (§5.4); the **category is drawn first, evenly among the chosen categories that still have a question in the tier**, then a question of that category, so a big category does not take over the game while the bank is not balanced (owner, T4403; kept after the balance, where it changes little, **proposal**); a question is never repeated in the same game. **(Proposal)** The ids of the last 200 questions asked are kept in `localStorage` and avoided while others remain, so that consecutive games do not repeat the same questions.
+- Each question is drawn at random from the unasked questions of the current tier that pass the DLC filter (§4) and the chosen categories (§5.4); the **category is drawn first, evenly among the chosen categories that still have a question in the tier**, then a question of that category, so a big category does not take over the game while the bank is not balanced (owner, T4403; kept after the balance, where it changes little); a question is never repeated in the same game. The ids of the last 200 questions asked are kept in `localStorage` and avoided while others remain, so that consecutive games do not repeat the same questions.
 - If the current tier runs out, the next question comes from the next tier up; if all the tiers from the current one up run out, the game ends as a **completed game** (§3.5).
 - The four answers are shuffled every time a question is shown.
 
 ### 3.3 Lives
 
 - 3 lives (owner). A wrong answer costs one life and shows the correct answer before the next question (with the short explanation).
-- No way to win lives back **(proposal)**: it keeps scores comparable and the plausibility check simple (§7.3).
+- No way to win lives back: it keeps scores comparable and the plausibility check simple (§7.3).
 
-### 3.4 Lifelines (proposal for all but 50 %)
+### 3.4 Lifelines
 
-Each lifeline can be used **once per game**, only before answering, and only one per question **(proposal)**. Owner, T4502: **four lifelines, one per category** (§5.4), each shown in its category colour with the icon of the technology (or, for Unity, the tradition) it is named after; the names are the official ones of the game localisation (es / en / jp), the icons the game's (StellarisAssets):
+Each lifeline can be used **once per game**, only before answering, and only one per question. Owner, T4502: **four lifelines, one per category** (§5.4), each shown in its category colour with the icon of the technology (or, for Unity, the tradition) it is named after; the names are the official ones of the game localisation (es / en / jp), the icons the game's (StellarisAssets):
 
 | Lifeline | Category | Name (game key) | Icon | Effect |
 | --- | --- | --- | --- | --- |
 | 50 % | Engineering | Fracturador de mundo / World Cracker / 惑星破砕砲 (`PLANET_KILLER_CRACKER`, the colossus weapon of `tech_colossus`) | `technologies/tech_colossus.png` | Removes two wrong answers (owner); the question is worth half. |
 | Skip | Society | Administración galáctica / Galactic Administration / 銀河規模の行政機構 (`tech_galactic_administration`) | `technologies/tech_galactic_administration.png` | Replaces the question with another unasked one of the same tier; it counts neither as correct nor as wrong. |
 | Second chance | Physics | Deflectores / Deflectors / デフレクター (`tech_shields_1`) | `technologies/tech_shields_1.png` | After a wrong answer, that answer is crossed out and the player picks again without losing a life; a second wrong answer costs the life as usual. It is activated before answering. |
-| Recycle | Unity | Reciclaje mejorado / Enhanced Recycling / 再利用強化 (`tr_adaptability_recycling`, Adaptability tradition; **proposal**) | `traditions/tr_adaptability_recycling.png` | Gives back one of the other three lifelines already spent, at random; disabled while none is spent; it cannot give itself back. It acts on the lifelines, not on the question, so it can be used on a question where another lifeline was already used (that one still cannot be used twice on the same question). |
+| Recycle | Unity | Reciclaje mejorado / Enhanced Recycling / 再利用強化 (`tr_adaptability_recycling`, Adaptability tradition) | `traditions/tr_adaptability_recycling.png` | Gives back one of the other three lifelines already spent, at random; disabled while none is spent; it cannot give itself back. It acts on the lifelines, not on the question, so it can be used on a question where another lifeline was already used (that one still cannot be used twice on the same question). |
 
 The game technologies match the categories: `tech_colossus` is an engineering technology, `tech_galactic_administration` a society one and `tech_shields_1` a physics one (`technologies.json`, `area`), so the three former lifelines keep their effect and only change their name. With Enhanced Recycling one of the other three can be used twice in a game: at most two World Cracker halves, or two Galactic Administration skips (never both), which the hall of fame plausibility check accepts (§7.3).
 
 Rejected for now: "ask the audience" or "ask a friend" (there are no real answer statistics and inventing them would break rule #1), a hint with the source file (it gives the answer away in most generated questions), an extra life (§3.3).
 
-### 3.5 Scoring and end of game (proposal)
+### 3.5 Scoring and end of game
 
 - A correct answer is worth **100 × tier** points (100 at tier 1, 500 at tier 5). With 50 % on that question it is worth half. A skipped question gives 0.
 - **Completed game** (no question left, §3.2): +250 points per life left.
@@ -80,7 +80,7 @@ Rejected for now: "ask the audience" or "ask a friend" (there are no real answer
 - End screen (T4204): score, tier reached, correct answers out of questions answered, lifelines used, and the failed questions with their correct answer, explanation and source.
 - Ties in the top 10: higher tier reached, then fewer questions answered, then the earlier date.
 
-### 3.6 Time (proposal)
+### 3.6 Time
 
 No timer: the game is about knowledge, not reading speed, and a timer would need a way to extend it for accessibility (WCAG 2.2.1). It also means a player can look answers up; the hall of fame accepts that (it is a fan game without prizes). Alternative for the owner: an optional timed mode with its own top 10.
 
@@ -89,9 +89,9 @@ No timer: the game is about knowledge, not reading speed, and a timer would need
 - The start screen (T4201) lists the DLCs of `dlc.json` that are installed with the game and `affects_gameplay` (26 in 4.5.4: expansions, story packs and species packs; the portrait packs do not change any question), grouped by category in release order, as the DLC bingo. All are checked by default, with "All" and "None" buttons; the choice is remembered in `localStorage`.
 - A question is asked only if **every** DLC of its `dlc` list is checked; questions without DLC (base game) are always in.
 - The `dlc` names of a question are the ones the extractor writes for its item (`host_has_dlc` triggers, the same strings as `dlc.json`'s `name`), so the filter needs no mapping table. A question about a DLC item whose data carries no DLC trigger (for example a building only reachable through a DLC origin) takes the DLC of the item that unlocks it, written by the generator or by hand with its source.
-- **Wiki questions** (§5.3) are tagged by hand with the same `dlc.json` names: the DLC of the item the fact is about when the extractor data has it (its `host_has_dlc`), otherwise the DLC the wiki article or section says the content needs ("Available only with the … DLC" notes, DLC icons in tables). A fact that needs two DLCs lists both; a base-game fact whose wiki section mentions no DLC has `[]`. When the wiki and the extractor data disagree on the DLC, the data wins **(proposal T4401)**.
-- If the filter leaves fewer than 20 questions in a tier **(proposal)**, the start screen warns that the game will finish early.
-- **(Proposal)** One shared hall of fame for every filter; each entry stores how many DLCs were checked, shown next to the score.
+- **Wiki questions** (§5.3) are tagged by hand with the same `dlc.json` names: the DLC of the item the fact is about when the extractor data has it (its `host_has_dlc`), otherwise the DLC the wiki article or section says the content needs ("Available only with the … DLC" notes, DLC icons in tables). A fact that needs two DLCs lists both; a base-game fact whose wiki section mentions no DLC has `[]`. When the wiki and the extractor data disagree on the DLC, the data wins.
+- If the filter leaves fewer than 20 questions in a tier, the start screen warns that the game will finish early.
+- One shared hall of fame for every filter; each entry stores how many DLCs were checked, shown next to the score.
 
 ## 5. Question format and sources
 
@@ -101,7 +101,7 @@ One JSON record per question, inside a bank `{rulesetId, gameVersion, count, que
 
 | Field | Content |
 | --- | --- |
-| `id` | Unique, stable across regenerations: `<topic>.<template, "hand" or "wiki">.<game id or slug>` (**proposal**), so the "recently asked" list (§3.2) and bug reports survive a new version. |
+| `id` | Unique, stable across regenerations: `<topic>.<template, "hand" or "wiki">.<game id or slug>`, so the "recently asked" list (§3.2) and bug reports survive a new version. |
 | `tier` | 1–5 (§3.1). |
 | `topic` | One of the topics of section 41: `origins`, `civics`, `ethics`, `government`, `technology`, `planets`, `economy`, `policies`, `shroud`… |
 | `category` | `engineering`, `physics`, `society` or `unity` (§5.4). |
@@ -118,7 +118,7 @@ One JSON record per question, inside a bank `{rulesetId, gameVersion, count, que
 - No negative questions ("which is NOT…") unless the four answers are clear; no "all of the above".
 - Numbers as the game shows them (percentages for multipliers: `0.15` → 15 %).
 - Hand-written questions follow the same format and cite their source the same way; a question without a source fails the validator.
-- Wiki questions are written **in our own words** in the three languages, never copied from the article: `review_bank.py` reports an English text, answer or explanation that repeats 8 or more words in a row of its article as copied and fails (**proposal T4401**).
+- Wiki questions are written **in our own words** in the three languages, never copied from the article: `review_bank.py` reports an English text, answer or explanation that repeats 8 or more words in a row of its article as copied and fails.
 
 ### 5.3 Sources
 
@@ -150,16 +150,16 @@ Owner's decision of 2026-11-26: every question belongs to one thematic **categor
 | Society | green `#4fd17a` | Species and how empires are built: species traits, ethics, authorities and governments, civics and origins (requirements and effects), factions, leaders and the council, pops, strata and living standards. |
 | Unity | light sky blue `#b2f8f7` | The empire's identity and the story of the galaxy: traditions, ascension perks and ambitions, the lore of events, precursors, fallen empires, crises and the Shroud's entities, the stories of the origins, and the history of the game itself (DLCs and their content, from the wiki). |
 
-- **Who gives it (proposal T4403):** the topic gives the default (`question_bank.TOPIC_CATEGORY`: economy, policies, modifiers, ships and megastructures → engineering; technology, planets, shroud and astral → physics; origins, civics, ethics, government, leaders, species and subjects → society; traditions, crises, fallen empires, events and artifacts → unity). A generator template may override it (`generate_questions.TEMPLATE_CATEGORY`: tiers, costs, weights, durations and amounts → engineering; "which technology a building, holding or ambition needs" → physics; strata, living standards and the ethics, origins or authorities an edict or policy needs → society; "which DLC adds…", the content of a DLC and the Shroud patrons' gifts → unity). Hand-written and wiki questions carry their own (wiki origin stories, ambitions, Shroud patrons and community history → unity; numbers → engineering).
+- **Who gives it:** the topic gives the default (`question_bank.TOPIC_CATEGORY`: economy, policies, modifiers, ships and megastructures → engineering; technology, planets, shroud and astral → physics; origins, civics, ethics, government, leaders, species and subjects → society; traditions, crises, fallen empires, events and artifacts → unity). A generator template may override it (`generate_questions.TEMPLATE_CATEGORY`: tiers, costs, weights, durations and amounts → engineering; "which technology a building, holding or ambition needs" → physics; strata, living standards and the ethics, origins or authorities an edict or policy needs → society; "which DLC adds…", the content of a DLC and the Shroud patrons' gifts → unity). Hand-written and wiki questions carry their own (wiki origin stories, ambitions, Shroud patrons and community history → unity; numbers → engineering).
 - **Balance rule (owner):** the four categories end with a roughly balanced number of questions, **overall and in every tier**: each category within **±20 % of the average of the four** in that scope (`review_bank.CATEGORY_TOLERANCE`). `review_bank.py` prints the category × tier table and flags every category outside the target, with how many questions it would still need to enter it **only adding questions** (one at a time to the smallest category of the scope until it is balanced; the needs of one scope assume the other categories stay as they are). The bank is balanced by adding questions to the thin categories (extractor data or wiki), never by deleting good ones from the big ones.
 - **Page:** each question shows its category (name and colour) above the text and in the failed questions; the start screen lists the four categories with their colour, what they ask and how many questions each has with the current DLC filter, all checked by default and remembered in `localStorage` (`testellaris-categories-off`), with "All" and "None"; with none checked the game cannot start.
 
 ### 5.5 The 4.6.0 bank
 
-Owner's decision of 2026-11-28 (T4103, T4107, T4108, T4110): the questions of the data sets extracted from 4.6.0 go in a new bank, `data/testellaris/stellaris-pc-4.6.0/questions.json`; the 4.5.4 bank stays as it is. `python tools/testellaris/generate_questions.py --data data/generated/stellaris-pc-4.6.0` builds it (T4110, proposals in `DECISIONS_TO_REVIEW.md`):
+Owner's decision of 2026-11-28 (T4103, T4107, T4108, T4110): the questions of the data sets extracted from 4.6.0 go in a new bank, `data/testellaris/stellaris-pc-4.6.0/questions.json`; the 4.5.4 bank stays as it is. `python tools/testellaris/generate_questions.py --data data/generated/stellaris-pc-4.6.0` builds it (T4110):
 
 - **Every generator** of 4.5.4 (`TEMPLATES` and `MODULES`) runs on the 4.6.0 data, plus the modules of the data sets first extracted from 4.6.0 (`MODULES_460`): `q_leaders`, `q_traditions`, `q_relics` and the new topics of T4110, `q_species` (species traits: points, opposites, negative traits, organic or robotic, DLC, modifier amounts and the traits only gained during a game), `q_ships` (ship components: technology, upgrade, damage type, range, damage, power, armor / shield / hull; megastructures: technology, next stage, build days, cost, upkeep, modifier amounts), `q_crises` (crisis and ambition paths, named after their ascension perk: path of a menace perk or objective, level of a perk, currency of a path and how much each level needs; fallen empire ethics, civics and authority) and `q_events` (which choice an event offers, in which event a choice is made, which DLC adds an event; crisis files go to the topic `crises`, fallen empire files to `fallen_empires`). `generate_questions.RULESETS` names them.
-- **Wiki questions** of the 4.5.4 bank are copied (`generate_questions.wiki_copies`, made again on every run, DLCs of the question existing in 4.6.0) when they cite a data item (file and key) that is the same in 4.6.0 (apart from its icon and game order) with the same es/en/jp name, and when the checked list says so. The others (they cite no data item, or the item changed) were checked one by one against the 4.6.0 data, its localisation and, for what the extractor does not read, the scripts and defines of the installed game (T4408): `tools/testellaris/wiki_checked_460.py` lists the ones copied as they are (`HOLDS`), the ones copied with new fields (`REWRITES`: the 4.6.0 value, with the file and key it comes from) and the ones left out with the reason (`DROPPED`). A fact that cannot be confirmed in the files (engine behaviour, community advice) is left out (**proposal T4408**). A new wiki question of the 4.5.4 bank needs a verdict there: the tests fail without one.
+- **Wiki questions** of the 4.5.4 bank are copied (`generate_questions.wiki_copies`, made again on every run, DLCs of the question existing in 4.6.0) when they cite a data item (file and key) that is the same in 4.6.0 (apart from its icon and game order) with the same es/en/jp name, and when the checked list says so. The others (they cite no data item, or the item changed) were checked one by one against the 4.6.0 data, its localisation and, for what the extractor does not read, the scripts and defines of the installed game (T4408): `tools/testellaris/wiki_checked_460.py` lists the ones copied as they are (`HOLDS`), the ones copied with new fields (`REWRITES`: the 4.6.0 value, with the file and key it comes from) and the ones left out with the reason (`DROPPED`). A fact that cannot be confirmed in the files (engine behaviour, community advice) is left out. A new wiki question of the 4.5.4 bank needs a verdict there: the tests fail without one.
 - **Balance (§5.4)**: after the caps of each template, `generate_questions.balanced` adds questions one at a time to the smallest category of each tier (from the template with the fewest questions of that category in the tier) until the four categories are within ±20 % of their average; a few new templates have per-tier caps (`CAPS` may give `{tier: cap}`) so that no category outgrows the others.
 - **Page**: a *Game version* choice on the start screen (`#tq-version`), one option per bank, newest first; 4.6.0 is the default and the choice is remembered (`testellaris-version`). Each version loads its bank and has its own hall of fame board (§7.1: the ruleset id of the bank); the source sentence names the version of the question's bank.
 - `python tools/testellaris/review_bank.py` reviews both banks and writes `review.json` next to each one.
@@ -175,14 +175,14 @@ Owner's decision of 2026-11-28 (T4103, T4107, T4108, T4110): the questions of th
 ### 7.1 Rules
 
 - One shared **top 10**, no accounts (owner). Each entry: name, score, tier reached, questions answered, correct answers, DLCs checked (§4), ruleset and date.
-- **Name:** 1 to **10 characters** (owner), counted as user-perceived characters, so 10 Japanese characters are allowed as well as 10 Latin ones. Trimmed, NFC-normalised, inner spaces collapsed. Allowed: letters and digits of any script, space, `-`, `_` and `.` **(proposal)**; no control or invisible characters, no emoji **(proposal)**.
+- **Name:** 1 to **10 characters** (owner), counted as user-perceived characters, so 10 Japanese characters are allowed as well as 10 Latin ones. Trimmed, NFC-normalised, inner spaces collapsed. Allowed: letters and digits of any script, space, `-`, `_` and `.`; no control or invisible characters, no emoji.
 - A score is offered to the hall of fame only if it enters the current top 10; the game asks for the name on the end screen (T4206). Names are not unique.
-- **(Proposal)** One board per ruleset: when the bank moves to a new game version the old board is kept read-only and a new one starts. Since T4110 the page offers both versions (§5.5), each with its own board, so the 4.5.4 board stays playable.
+- One board per ruleset: when the bank moves to a new game version the old board is kept read-only and a new one starts. Since T4110 the page offers both versions (§5.5), each with its own board, so the 4.5.4 board stays playable.
 
 ### 7.2 Backend (owner decision, section 43)
 
 - Vercel serverless function `api/hall-of-fame.js`: `GET` returns the top 10, `POST` sends one entry. MongoDB Atlas through the `MONGODB_URI` environment variable, never in the repository. Only the top 10 is kept.
-- If the API cannot be reached, the game uses a **local top 10** in `localStorage` (T4205) and says so; nothing is queued to be sent later **(proposal)**.
+- If the API cannot be reached, the game uses a **local top 10** in `localStorage` (T4205) and says so; nothing is queued to be sent later.
 
 ### 7.3 Anti-abuse (T4302)
 
@@ -191,8 +191,8 @@ The game runs in the browser, so a determined player can always forge a score; t
 - **Payload validation:** fixed fields and types, body under 1 KB, unknown fields rejected.
 - **Name rules:** §7.1, plus a word filter (insults and slurs in es/en/jp, kept in a server-side list, matched after removing accents, spaces and look-alike characters). A rejected name gets a generic message and can be changed.
 - **Plausible score:** the server recomputes the maximum score from the reported counts (correct answers per tier, 5 needed per tier to move up, 50 % halves one answer, or two after Enhanced Recycling gave it back, completion bonus only with no question left, up to one question skipped, or two after Enhanced Recycling, but not together with two halves) and rejects any score above it or any count above the bank size of the ruleset.
-- **Rate limit (proposal):** at most 5 `POST` per 10 minutes per client, keyed by a salted hash of the IP address that expires after 24 hours (TTL index); the raw IP is never stored.
-- **Moderation:** the owner can delete an entry directly in MongoDB Atlas; no admin page in this version **(proposal)**.
+- **Rate limit:** at most 5 `POST` per 10 minutes per client, keyed by a salted hash of the IP address that expires after 24 hours (TTL index); the raw IP is never stored.
+- **Moderation:** the owner can delete an entry directly in MongoDB Atlas; no admin page in this version.
 - **Privacy:** the stored data (name, score, date, hashed IP for 24 h) must be described in `privacy.html` before the hall of fame is published (T4304).
 
 ## 8. Page (section 42)
@@ -202,7 +202,7 @@ The game runs in the browser, so a determined player can always forge a score; t
    - The panel background is tinted with the category colour (and its border takes it), besides the category label.
    - The four answers in a **2 × 2 grid**, also on phones from 360 px wide; below that they stack in one column.
    - The question text is vertically centred with its image.
-   - Top bar: the tier on the left; the question number and the score centred and a little bigger, **only the numbers**, each with a game icon (the word as alt text and tooltip; **proposal**: research `text_icons/text_research.png` for the question number, unity `concepts/concept_unity.png` for the score); the lives at the right end, **only the 3 heart icons** (losing a life turns one into an empty heart), with an accessible name such as "2 lives left" for screen readers.
+   - Top bar: the tier on the left; the question number and the score centred and a little bigger, **only the numbers**, each with a game icon (the word as alt text and tooltip; research `text_icons/text_research.png` for the question number, unity `concepts/concept_unity.png` for the score); the lives at the right end, **only the 3 heart icons** (losing a life turns one into an empty heart), with an accessible name such as "2 lives left" for screen readers.
 3. **After each answer:** correct/wrong, the correct answer and the short explanation; Next button (keyboard: Enter).
 4. **End screen:** §3.5, then the name input if the score enters the top 10 (§7.1), and Play again.
 

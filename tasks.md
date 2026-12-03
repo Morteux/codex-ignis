@@ -1,6 +1,6 @@
 # Codex Ignis — pending tasks
 
-> Progreso: **195 / 208 tareas (94%)**
+> Progreso: **195 / 224 tareas (87%)**
 
 Design rules and decisions: `PLANET_SIM_GDD.md` (planet simulator) and `TECH_TREE_GDD.md` (tech tree, sections 30–34), `GAME_FILES_EXTRACTOR.md` (section 25) and `TESTELLARIS_GDD.md` (sections 40–43).
 **Sources:** everything comes from the game files extractor (section 25); the wiki is no longer a source (owner, 2026-11-22). **Translations:** all done at the end, in one go, in section 15, from the localisation the extractor reads; no task before it adds languages or hand-translates game names (new interface texts get es/en/jp keys in `js/i18n.js`, game names in English; Testellaris questions use the official es/en/jp names). Finished phases (P0–P8 incl. P7.10, P16.1–P16.12, P9.1–P9.7, P12.1, P13.7, P17, P18 — edicts audit in GDD §5.1, P10.1 — body types audit in GDD §4.1, P10.2, P10.3, P10.4, P10.5, P10.6 except Wilderness, P10.7, P10.8 — GDD §4.2, P10.9, P10.10 — GDD §4.2, P19.1 — branch offices audit in GDD §5.2, P19.2, P19.3, P19.4, P21 — job swaps, audit in GDD §6.1) are in git history.
@@ -545,6 +545,25 @@ A new tool of the site, with a version selector like the planet simulator's. Two
 - [ ] **T5010** (P50.10) Integration: the designer's summary in the home page (`welcomeHtml`, draft in T4902) and its link, `README.md` (structure table and section), and the ship design articles of the wiki linked to the designer when the owner has their designs as links (optional, owner)
   - ❓ Bloqueada: postponed until after version 1.0 (owner, 2026-12-03).
   - Prueba manual: abre `index.html`: el resumen del diseñador de naves y flotas sale con los demás y su enlace abre `ship-designer.html`.
+
+## 51 · Planet simulator: every building and job (owner, 2026-12-04)
+The simulator must have **all** the buildings and jobs of the game files, with no exception, and what each one gives comes from the extracted 4.6.0 files, never from the wiki when they differ. In `reports/stellaris-pc-4.6.0/` 316 of 514 buildings and 380 of 512 jobs (swaps included) have no match; a few of those jobs are in the simulator under another name. What an item does outside a planet's economy is listed on its card as not computed; it is never a reason to leave the item out. A job comes with its production, upkeep and swaps; a building with its cost, upkeep, jobs, effects, requirements and upgrades.
+- [ ] **T5101** (P51.1) Coverage test and rules: a smoke check that lists every id of `buildings.json` and `jobs.json` (swaps included) of `data/generated/stellaris-pc-4.6.0/` with no simulator entry, against a list of pending ids per game file that the next tasks empty; decide how the catalogue shows what a player cannot simply build (events, fallen empires, pre-FTL, overlord holdings): available, with how it is obtained shown as a requirement that does not block; generate the new data from the extractor instead of copying it by hand
+- [ ] **T5102** (P51.2) What the jobs and buildings already in the simulator give, from the game files: the differences kept on purpose in `reports/stellaris-pc-4.6.0/jobs.md` and `buildings.md` (39 jobs, 63 buildings; scripted `mult` values and triggered outputs the extractor does not resolve yet, such as Educator or Merchant), the job swaps still taken from the wiki, Colonist as a worker job, and the two former open questions of GDD §4.1
+- [ ] **T5103** (P51.3) Missing ruler, specialist, worker and other jobs (`common/pop_jobs/00`–`03` and `99_swap_jobs`)
+- [ ] **T5104** (P51.4) Missing gestalt jobs (`04_gestalt_jobs`)
+- [ ] **T5105** (P51.5) Missing pre-FTL, event, fallen empire, overlord, first contact and paragon jobs (`05`–`10`)
+- [ ] **T5106** (P51.6) Missing jobs of the expansions (`11`–`18`)
+- [ ] **T5107** (P51.7) Missing capital, pop assembly and government buildings of `common/buildings/00`–`02` (39)
+- [ ] **T5108** (P51.8) Missing resource, manufacturing, research and trade buildings of `common/buildings/03`–`06` (25)
+- [ ] **T5109** (P51.9) Missing amenity, unity, army and deposit buildings of `common/buildings/07`–`10` (29)
+- [ ] **T5110** (P51.10) Missing pre-FTL, event and first contact buildings of `common/buildings/11`, `12` and `16` (45)
+- [ ] **T5111** (P51.11) Missing fallen empire buildings of `common/buildings/13` (46)
+- [ ] **T5112** (P51.12) Missing overlord holdings: buildings of `common/buildings/15` (30)
+- [ ] **T5113** (P51.13) Missing paragon, cosmic storm and The Machine Age buildings of `common/buildings/17`, `19` and `20` (35)
+- [ ] **T5114** (P51.14) Missing Grand Archive, Wilderness, BioGenesis and Extreme Frontiers buildings of `common/buildings/21` and `22` (25)
+- [ ] **T5115** (P51.15) Missing Shroud, Nomads and Willpower buildings of `common/buildings/23`–`25` (42)
+- [ ] **T5116** (P51.16) Close: the T5101 check fails on any missing building or job (no pending list, no exceptions), GDD §4–§6 and §10 without the old exclusions, `report_differences.py` and `data/final/stellaris-pc-4.6.0/` run again
 
 ## 15 · Official localization (all at once, before the final check)
 - [x] **T1501** (P15.1) Translation plan from the extractor localisation (T2503, T2520): every game name and text keyed by game id, which languages each page gets, how interface texts without an official string are handled

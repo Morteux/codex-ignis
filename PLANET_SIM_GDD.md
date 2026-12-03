@@ -4,7 +4,10 @@ Design rules and decisions of the planet simulator. Pending work lives in `tasks
 
 - **Ruleset:** the project moves to Stellaris PC 4.6.0 "Corona Borealis" (installed game files, owner 2026-11-28, T2526; before: 4.5.4, owner 2026-11-22; extractor in `tasks.md` section 25). Current simulator data: 4.5.2 "Cygnus" (`stellaris-pc-4.5.2`) until each data set is switched to the extracted 4.6.0 data (T2523). Switched in T2523 (collections tagged `stellaris-pc-4.6.0` in `js/data-version.js`, values compared by `reports/stellaris-pc-4.6.0/` and `tests/smoke/data_switch.py`): buildings, capitals, branch offices, districts and body types, jobs and job swaps, ethics, edicts and the build times; T2530 compared the effects (modifiers) of designations, civics, policies, authorities, planet modifiers and planetary features and switched them (same tag; civic requirements, resources, stacking rules and celestial types keep `stellaris-pc-4.5.2`). Saved planets and empires are stamped `stellaris-pc-4.6.0` (`CURRENT_RULESET_ID`, T2530); files saved with 4.5.2 still import and load with the current data. Every collection stays `unverified` until P14 (some values come from 4.3/4.4 pages, e.g. base job outputs).
 - **Scope:** only the simulator. Wiki, bingo, legal pages and tech tree (`TECH_TREE_GDD.md`) are out.
-- **Rule #1:** never invent rules, numbers or names. Missing or ambiguous wiki data → ask. Every simplification is documented in code and in §8.
+- **Game files over the wiki (owner, 2026-12-04):** what a job, building, civic or anything else gives, costs or needs is what the extracted game files say; when the wiki (or a value of this document taken from it) says something else, the game files win, without asking.
+- **Every job and every building, with no exception (owner, 2026-12-04):** the simulator must have all the buildings and jobs of the game files. The exclusions written below ("not modelled", "not added", "jobs missing"…) are no longer accepted for buildings and jobs: they describe what is still missing until `tasks.md` section 51 is done.
+- **Accepted decisions:** everything written in this document is accepted by the owner (2026-12-04).
+- **Rule #1:** never invent rules, numbers or names. Data missing from the game files → ask. Every simplification is documented in code and in §8.
 - **Wiki requirement columns:** a red-cross icon (`No.png`) before a requirement means "not" (not available on / not with). Markdown generated before 2026-11-19 drops the icon (read those requirement columns from the HTML); the parser now keeps every image as `![label](file.ext)`, e.g. `![No](24px-No.png)`.
 
 ## 1. Goal
@@ -69,9 +72,9 @@ New jobs needed: Clerk (+3 trade, +3 amenities, +1 % trade from jobs), Thermofor
 - Relic World (P10.6, reading): Central Spire is a primary specialization offered only in the first slot of a Relic World (+60 of each researcher, −200 housing per copy; +15 % physics / society / engineering from jobs once for the planet, source kind "District specialization", own breakdown line). Its "Clearing a Collapsed Spire blocker" requirement is shown as unmodelled until the blocker exists (P10.8); "Cannot be rebuilt if removed" is not enforced. Leaving the Relic World resets it (notice).
 - Nanite World (P10.5): the wiki gives no planet capacity or "resources from jobs": nothing applied (bonuses may come from the species or a tradition).
 
-**Open questions (owner) — block the task that uses them:**
-8. (P10.4) Research Station requires "Can build Zero-G Research Districts": is it the habitat Research District? Owner checking; until then shown as an unmodelled requirement.
-7. (P10.3) Ring World secondary Commercial/Research etc. swaps: same urban list as regular worlds?
+**Former open questions, answered by the game files (owner rule 2026-12-04; applied in T5102):**
+- (P10.4) Research Station: it needs `district_hab_research_max_add > 0` (§9.1), so "Can build Zero-G Research Districts" is the habitat Research District.
+- (P10.3) Ring World secondary specializations: the list is the one the 4.6.0 zones allow.
 
 ### 4.2 Planetary features, blockers and planet modifiers (P10.8, wiki 4.5.2 *Planetary features*, *Planet modifiers*)
 **Owner decisions (2026-11-20):**
@@ -244,6 +247,7 @@ Checked against the extractor output of 4.5.4 (`data/generated/stellaris-pc-4.5.
 - **Not checked**: the untyped "Research" output (+0.1 of each type) and the policy requirements (tradition and federation conditions); they need the switch to the generated data.
 
 ## 10. Not modelled / deferred (recover later)
+The buildings and jobs of this list are no longer deferred: `tasks.md` section 51 adds them all (owner, 2026-12-04).
 - P10.10 gaps: Sanctuary Enclave (Rogue Servitor, Bio-Trophies), habitat Exotic Gas Capture (Exotic Gases deposit in the system), Gestation World designation (Alloy Nano-Plants are not allowed there), civic job-output bonuses (Catalytic Processing, robotic founder species).
 - Wilderness origin (P10.6 + T1011, §5): not modelled are the Subterranean Cache (storage), the Planetary Shield Canopy, the Avatar Cradle bonus per Avatar Chamber, the Heart World capital designation, Hunter World effects, technology prerequisites, the pop growth of Spawning Drones, catalytic refinery drones and the Wilderness deposits (they only remove districts).
 - Mechanics: automation buildings, district-cap buildings, storage (Resource Silos, Subterranean Cache), deposits/features (Betharian, Gravitonic Mines, Pinniped Sanctuary), ascension-perk and civilian-based monument bonuses, specimens, nanites, caravan deals, Archaeo-Engineer bonuses, origins, traditions, leaders, commercial pacts.

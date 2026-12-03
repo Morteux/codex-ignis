@@ -2,7 +2,7 @@
 
 Plan of section 15 of `tasks.md` (T1501). It decides where the official game strings come from, how
 they reach the pages, which languages each page offers and what happens to the texts the game has
-no string for. Decisions taken without the owner are listed in `DECISIONS_TO_REVIEW.md` (T1501).
+no string for. Everything written here is accepted by the owner (2026-12-04).
 
 ## 1. Source
 
