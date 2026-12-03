@@ -339,7 +339,7 @@ Values changed against the 4.5.2 wiki data (data set, item: old → new; source 
 
 ## T2607 — Concept icons in the wiki (2026-11-27)
 
-- **The wiki has no resources, jobs, buildings or districts articles yet** (only ship, fleet and combat articles), so T2607 adds the mechanism and a **draft glossary article** "Planet economy concepts" (`conceptos-economia-planetaria`, es/en/jp, marked as proposal in its first note, no figures) showing every T2602 icon with a one-line explanation. Please review or rewrite its texts; future economy articles can use the same tokens.
+- **The wiki has no resources, jobs, buildings or districts articles yet** (only ship, fleet and combat articles), so T2607 adds the mechanism; future economy articles can use the same tokens. Its draft glossary article "Planet economy concepts" was removed in T4804 (owner's decision).
 - **Token syntax in `js/content.js` texts** (`js/wiki-icons.js`): `[[icon:<concept>]]` puts the icon instead of the word (word as alt and tooltip), `[[icon+:<concept>]]` puts it next to the visible word (decorative icon, word as tooltip), `[[icon:<kind>:<resource>]]` for upkeep / production / efficiency / upkeep change of a resource, optional `|label`. Unknown concepts fall back to the word. Search matches the words, not the token.
 - **The two ship upkeep mentions** (Ambition ships article) were left as text: ship upkeep mixes energy and alloys and the game shows it without a concept icon.
 - **`[text](planet-sim.html)` links** now render in article texts (same tab), like the tech tree links.

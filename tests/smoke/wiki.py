@@ -97,29 +97,24 @@ async def run(t):
     check("wiki: a missing image shows a notice with its alt text", notice[1] and notice[0] in notice[1] and "Image not available" in notice[1], notice)
     mug = await wiki.evaluate("async()=>{location.hash='#/MUGANI';await new Promise(r=>setTimeout(r,60));return !!document.querySelector('#reader-body .entry-quote-portrait')}")
     check("wiki: translated quotes keep their portrait", mug)
+    # T4804: the planet economy glossary is gone; its old link shows the same state as any unknown entry
+    await wiki.evaluate("()=>{location.hash='#/conceptos-economia-planetaria'}")
+    await wiki.wait_for_timeout(100)
+    check("wiki (T4804): the link of the removed planet economy glossary shows the empty reader", await wiki.evaluate("()=>!!document.querySelector('#reader-body .empty-state')"))
     # T2607: [[icon:…]] tokens show the game concept icons (ICONS.md) with the word as tooltip / alt text
-    gloss = "conceptos-economia-planetaria"
-    icons_js = """()=>[...document.querySelectorAll('#reader-body img.wiki-concept-icon')].map(i=>({c:i.dataset.concept,alt:i.alt,title:i.title,src:i.getAttribute('src'),
-        next:(i.nextSibling&&i.nextSibling.textContent||'').trim()}))"""
     for lang, housing in (("es", "Vivienda"), ("en", "Housing"), ("jp", "住宅")):
-        await wiki.click(".lang-btn[data-lang=" + lang + "]")
-        await wiki.evaluate("(s)=>{location.hash='#/'+encodeURIComponent(s)}", gloss)
-        await wiki.wait_for_timeout(80)
-        icons = await wiki.evaluate(icons_js)
-        text = await wiki.evaluate("()=>document.querySelector('#reader-body').innerText")
-        h = next((i for i in icons if i["c"] == "housing"), {})
-        check("wiki icons (" + lang + "): the glossary shows the game icons of upkeep, production, housing, amenities, stability, crime, strata and build time",
-              len(icons) >= 27 and {"upkeep:energy", "production:minerals", "efficiency:minerals", "housing", "amenities", "stability", "crime", "ruler", "worker", "buildTime", "district"} <= {i["c"] for i in icons}, [i["c"] for i in icons])
-        check("wiki icons (" + lang + "): every icon has its translated word as tooltip and loads from StellarisAssets",
-              all(i["title"] and not i["title"].startswith("wikiIcon") and "/" in i["src"] and i["src"].endswith(".png") for i in icons) and h.get("title") == housing, [i for i in icons if not i["title"] or i["title"].startswith("wikiIcon")][:3] or h)
+        eco = await wiki.evaluate("""async(l)=>{const m=await import('./js/wiki-icons.js');const d=document.createElement('div');
+            d.innerHTML=['[[icon+:housing]]','[[icon:housing]]','[[icon+:upkeep:energy]]','[[icon+:production:minerals]]','[[icon+:efficiency:minerals]]','[[icon+:upkeepChange:energy]]'].map(x=>'<p>'+m.formatWikiIcons(x,l)+'</p>').join('');
+            return [...d.children].map(p=>{const i=p.querySelector('img');return i&&{alt:i.alt,title:i.title,src:i.getAttribute('src'),text:p.textContent}})}""", lang)
+        check("wiki icons (" + lang + "): the economy concepts and the resource tokens still give their icon and translated word",
+              all(i and i["title"] and not i["title"].startswith("wikiIcon") and i["src"].endswith(".png") for i in eco), eco)
         check("wiki icons (" + lang + "): [[icon+:…]] keeps the word visible next to a decorative icon, [[icon:…]] uses the word as alt",
-              h.get("alt") == "" and h.get("next", "").startswith(housing) and any(i["c"] == "amenitiesGestalt" and i["alt"] for i in icons), [h, [i for i in icons if i["c"] == "amenitiesGestalt"]])
-        check("wiki icons (" + lang + "): no raw [[icon tokens in the text", "[[icon" not in text and "]]" not in text)
+              eco[0] and eco[1] and (eco[0]["alt"], eco[0]["text"], eco[1]["alt"], eco[1]["text"]) == ("", housing, housing, ""), eco[:2])
     await wiki.click(".lang-btn[data-lang=es]")
-    found = await search("vivienda")
+    found = await search("lanza de taquiones")
     leak = await search("icon+")
     await search("")
-    check("wiki icons: search matches the concept words of the icons, not the token syntax", any("economía planetaria" in b for b in found) and not any("economía planetaria" in b for b in leak), (found, leak))
+    check("wiki icons: search matches the words next to the icons, not the token syntax", any("Flotas contra las crisis" in b for b in found) and not leak, (found, leak))
     unit = await wiki.evaluate("""async()=>{const m=await import('./js/wiki-icons.js');return [m.formatWikiIcons('[[icon:stability]] y [[icon:nope|Algo]] [[icon:upkeep:unknown_res]]','es'),m.wikiIconText('[[icon+:buildTime]] 360','en')]}""")
     check("wiki icons: an unknown concept or resource falls back to its plain word", 'alt="Estabilidad"' in unit[0] and "Algo" in unit[0] and unit[0].count("<img") == 1 and unit[1] == "Build time 360", unit)
     # T4802: military and diplomacy concepts
