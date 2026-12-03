@@ -1006,7 +1006,6 @@ export const strings = {
     speciesMachine: "Maschine",
     empireSpeciesHeading: "Speziestyp",
     empireSpeciesNote: "Bestimmt den Unterhalt der Gestalt-Jobs: organische Spezies verbrauchen Nahrung, lithoide Mineralien, infernalische Legierungen und Maschinenspezies Energie. Eine Maschinenintelligenz kann nur eine Maschinenspezies sein und ein Schwarmbewusstsein kann keine sein.",
-    jobLogisticDrone: "Logistikdrohne",
     planetSimMainTabLibrary: "Bibliothek",
     libraryHeading: "Bibliothek",
     libraryNote: "In diesem Browser gespeicherte Planeten und Reiche. Öffne einen Planeten, um ihn in den Simulator zu laden (er nutzt die aktuelle Version seines Reichs; wurde das Reich gelöscht, die im Planeten gespeicherte Kopie). Exportiere oder importiere JSON-Dateien, um sie zu teilen.",

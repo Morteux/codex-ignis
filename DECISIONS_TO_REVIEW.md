@@ -2,10 +2,13 @@
 
 Decisions Claude took on its own while implementing tasks, pending the owner's review. When the owner confirms or changes one, move it to `PLANET_SIM_GDD.md` (as an owner decision) and remove it from here. Newest first.
 
+## T2536 — `jobLogisticDrone` is a game name (2026-12-03)
+- [ ] **Official game name, not a UI text**: `jobLogisticDrone` is the card of the job `logistics_drone` (Logistic Drone), like every other `job*` key, so it now takes the official name of each language from `js/game-names/` (es "Dron logístico", ru "Логистическая единица", zh from the game…) and its hand-written translations were removed from `js/ui-texts/{pt,fr,de,ko,pl,ru,zh}.js`; `tests/i18n-audit.mjs` is back to 0 problems.
+
 ## T2532 — Absolute ethics in the ethics bingo (2026-11-29)
 - [ ] **Outer ring of a 7×7 grid** (owner's choice: outer ring): the 5×5 wheel of `js/ethic-wheel.js` moves one cell inwards and each Absolute ethic sits one cell further out on the axis of its fanatic ethic, so the corners and the middle of each side of the ring hold them; the other cells of the ring stay empty. The simulator's wheel (`ETHIC_WHEEL`) is not changed.
 - [ ] **Names**: the official names of `ethic_absolute_*` in every language, linked in `tools/extract/game_name_overrides.json`; the hand-written texts of `js/i18n-empire-names.js` are the English ones in es/en/jp (as T1306).
-- [ ] **`jobLogisticDrone` left out of the regenerated `js/game-names/`**: running `build_game_names.py` now also links `jobLogisticDrone` → `jobs/logistics_drone`, which `tests/i18n-audit.mjs` flags against `js/ui-texts/ru.js` and `zh.js`; it was left out of this change (not related to the bingo) and is a new task.
+- [ ] **`jobLogisticDrone` left out of the regenerated `js/game-names/`**: running `build_game_names.py` now also links `jobLogisticDrone` → `jobs/logistics_drone`, which `tests/i18n-audit.mjs` flags against `js/ui-texts/ru.js` and `zh.js`; it was left out of this change (not related to the bingo) and is a new task (done in T2536).
 
 ## T1407 — Edict effects compared with the 4.6.0 game modifiers (2026-11-29)
 

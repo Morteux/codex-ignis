@@ -719,6 +719,7 @@ export const names = {
   "jobHunterSeekerDrone": "Drone Caçador-Perseguidor",
   "jobImmunosymbiont": "Imunossimbionte",
   "jobLensingDrone": "Drone de Lentes",
+  "jobLogisticDrone": "Drone de Logística",
   "jobMaintenanceDrone": "Drone de Manutenção",
   "jobManager": "Gerente",
   "jobMedicalWorker": "Trabalhador Médico",

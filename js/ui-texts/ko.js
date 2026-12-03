@@ -1006,7 +1006,6 @@ export const strings = {
     speciesMachine: "기계",
     empireSpeciesHeading: "종족 유형",
     empireSpeciesNote: "게슈탈트 의식 직업의 유지비를 정합니다. 유기체 종족은 식량, 암석류는 광물, 인퍼널은 합금, 기계 종족은 에너지를 소비합니다. 기계 지능은 기계 종족만 가능하며 군체 의식은 기계 종족이 될 수 없습니다.",
-    jobLogisticDrone: "물류 드론",
     planetSimMainTabLibrary: "보관함",
     libraryHeading: "보관함",
     libraryNote: "이 브라우저에 저장한 행성과 제국입니다. 행성을 열면 시뮬레이터에 불러옵니다(제국의 현재 버전을 사용하며, 제국이 삭제되었으면 행성에 저장된 사본을 사용). 공유하려면 JSON 파일로 내보내거나 가져오세요.",

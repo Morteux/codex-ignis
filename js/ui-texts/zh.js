@@ -1006,7 +1006,6 @@ export const strings = {
     speciesMachine: "机械",
     empireSpeciesHeading: "物种类型",
     empireSpeciesNote: "决定格式塔意识岗位的维护费：有机物种消耗食物，石质物种消耗矿物，无间地狱物种消耗合金，机械物种消耗能量。机械智能只能是机械物种，蜂巢思维不能是机械物种。",
-    jobLogisticDrone: "物流子个体",
     planetSimMainTabLibrary: "资料库",
     libraryHeading: "资料库",
     libraryNote: "保存在此浏览器中的行星和帝国。打开行星即可载入模拟器（使用其帝国的当前版本；若帝国已删除，则使用行星内保存的副本）。可导出或导入 JSON 文件进行分享。",

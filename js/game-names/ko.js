@@ -719,6 +719,7 @@ export const names = {
   "jobHunterSeekerDrone": "추적 수색 드론",
   "jobImmunosymbiont": "면역 공생체",
   "jobLensingDrone": "렌즈 가공 드론",
+  "jobLogisticDrone": "물류 드론",
   "jobMaintenanceDrone": "유지 보수 드론",
   "jobManager": "관리자",
   "jobMedicalWorker": "의료 노동자",

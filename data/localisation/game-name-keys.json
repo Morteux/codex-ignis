@@ -1,6 +1,6 @@
 {
   "rulesetId": "stellaris-pc-4.6.0",
-  "count": 1069,
+  "count": 1070,
   "keys": {
     "authorityCorporate": "authorities/auth_corporate",
     "authorityDemocratic": "authorities/auth_democratic",
@@ -751,6 +751,7 @@
     "jobHunterSeekerDrone": "jobs/patrol_drone",
     "jobImmunosymbiont": "jobs/immunosymbiont",
     "jobLensingDrone": "jobs/translucer_drone",
+    "jobLogisticDrone": "jobs/logistics_drone",
     "jobMaintenanceDrone": "jobs/maintenance_drone",
     "jobManager": "jobs/manager",
     "jobMedicalWorker": "jobs/healthcare",

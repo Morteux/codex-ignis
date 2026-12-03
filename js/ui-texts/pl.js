@@ -1006,7 +1006,6 @@ export const strings = {
     speciesMachine: "Maszyna",
     empireSpeciesHeading: "Typ gatunku",
     empireSpeciesNote: "Określa utrzymanie prac zbiorowej świadomości: gatunki organiczne zużywają żywność, litoidy minerały, piekliki stopy, a maszyny energię. Mechaniczna inteligencja może być tylko gatunkiem maszynowym, a umysł zbiorowy nie może nim być.",
-    jobLogisticDrone: "Dron logistyczny",
     planetSimMainTabLibrary: "Biblioteka",
     libraryHeading: "Biblioteka",
     libraryNote: "Planety i imperia zapisane w tej przeglądarce. Otwórz planetę, aby wczytać ją do symulatora (używa bieżącej wersji swojego imperium; jeśli je usunięto, kopii zapisanej w planecie). Eksportuj lub importuj pliki JSON, aby się nimi dzielić.",

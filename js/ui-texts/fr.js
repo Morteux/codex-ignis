@@ -1006,7 +1006,6 @@ export const strings = {
     speciesMachine: "Artificielle",
     empireSpeciesHeading: "Type d'espèce",
     empireSpeciesNote: "Détermine l'entretien des emplois de Conscience de Gestalt : les espèces organiques consomment de la nourriture, les lithoïdes des minéraux, les infernales des alliages et les artificielles de l'énergie. Une Intelligence mécanique ne peut être qu'artificielle et une conscience collective ne peut pas l'être.",
-    jobLogisticDrone: "Drone logistique",
     planetSimMainTabLibrary: "Bibliothèque",
     libraryHeading: "Bibliothèque",
     libraryNote: "Planètes et empires enregistrés dans ce navigateur. Ouvrez une planète pour la charger dans le simulateur (elle utilise la version actuelle de son empire ; si l'empire a été supprimé, la copie conservée dans la planète). Exportez ou importez des fichiers JSON pour les partager.",

@@ -1006,7 +1006,6 @@ export const strings = {
     speciesMachine: "Maquinária",
     empireSpeciesHeading: "Tipo de espécie",
     empireSpeciesNote: "Define a manutenção dos empregos de Consciência Gestalt: espécies orgânicas consomem comida, litoides minerais, infernais ligas e maquinárias energia. Uma Inteligência Maquinária só pode ser maquinária e uma Mente-Colmeia não pode sê-lo.",
-    jobLogisticDrone: "Drone de Logística",
     planetSimMainTabLibrary: "Biblioteca",
     libraryHeading: "Biblioteca",
     libraryNote: "Planetas e impérios salvos neste navegador. Abra um planeta para carregá-lo no simulador (ele usa a versão atual do seu império; se o império foi apagado, usa a cópia guardada no planeta). Exporte ou importe arquivos JSON para compartilhá-los.",
