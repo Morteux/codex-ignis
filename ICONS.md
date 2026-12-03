@@ -57,3 +57,61 @@ No game icon was found for: "Gross" / "Costs" / "Net" totals, "per job" / "per p
 | Wiki (resources, jobs and buildings articles) | T2607 (done: `[[icon:<concept>]]` / `[[icon+:<concept>]]` / `[[icon:<kind>:<resource>]]` tokens of `js/content.js` texts, `js/wiki-icons.js`; draft glossary article "Planet economy concepts") |
 | Tech tree card (unlocked buildings, districts and modifiers) | T2608 (done: unlock type icon, build time pill and effect line icons, `js/tech-tree-concepts.js`) |
 | Testellaris and bingo (question texts, item tooltips) | T2609 (done in Testellaris: per-template rules of `js/testellaris-icons.js`; bingo items are game names only, nothing to change) |
+
+## 3. Military and diplomacy concepts of the wiki articles (T4801)
+
+Concepts named in the combat articles of `js/content.js`, with their game icon. Every file was already in StellarisAssets (`index.json`), nothing was exported. "Token" is the concept name in `[[icon+:<token>]]` (`js/concept-icons.js`, T4802). Ship sizes use the icon the game gives them in `common/ship_sizes` (`icon = …`).
+
+Articles: **crisis** = `flotas-contra-crisis`, **mechanical** = `diseño-flotas-mecnicas`, **biological** = `diseño-flotas-biologicas`, **fauna** = `diseño-flotas-fauna-espacial`, **growth** = `mecanica-crecimiento-naves-biologicas`, **titans** = `titanes-aura`, **simulation** = `simulacion-combate`, **diplomacy** = the article the owner will write (T4701). "—" = has an icon, but no sentence of today's articles is about it.
+
+| Concept | Token | Game sprite (texture) | StellarisAssets | Articles |
+|---|---|---|---|---|
+| Hull | `hull` | `GFX_text_ship_stats_hitpoints` (`ship_stats/hit_points.dds`) | `ship_stats/ship_stats_hit_points.png` | crisis |
+| Armor | `armor` | `GFX_text_ship_stats_armor` (`ship_stats/armor.dds`) | `ship_stats/ship_stats_armor.png` | crisis, biological |
+| Shields | `shield` | `GFX_text_ship_stats_shield` (`ship_stats/shield.dds`) | `ship_stats/ship_stats_shield.png` | crisis |
+| Evasion | `evasion` | `GFX_text_ship_stats_evasion` (`ship_stats/evasion.dds`) | `ship_stats/ship_stats_evasion.png` | biological |
+| Sublight speed | `speed` | `GFX_text_ship_stats_speed` (`ship_stats/speed.dds`) | `ship_stats/ship_stats_speed.png` | biological, fauna |
+| Cloaking | `cloaking` | `GFX_text_ship_stats_cloaking_strength` (`ship_stats/cloaking_strength.dds`) | `ship_stats/cloaking_strength_icon.png` | mechanical, biological |
+| Energy weapons | `energyWeapon` | `GFX_combat_stat_damage_energy` (`combat_stats/combat_stat_damage_energy.dds`) | `combat_stats/combat_stat_damage_energy.png` | crisis, mechanical, biological, fauna |
+| Kinetic weapons | `kineticWeapon` | `GFX_combat_stat_damage_kinetic` (`combat_stats/combat_stat_damage_kinetic.dds`) | `combat_stats/combat_stat_damage_kinetic.png` | crisis, mechanical, biological, fauna |
+| Explosive weapons (missiles, torpedoes) | `explosiveWeapon` | `GFX_combat_stat_damage_explosive` (`combat_stats/combat_stat_damage_explosive.dds`) | `combat_stats/combat_stat_damage_explosive.png` | crisis, mechanical, fauna |
+| Strike craft (hangars) | `strikeCraft` | `GFX_combat_stat_damage_strike_craft` (`combat_stats/combat_stat_damage_strike_craft.dds`) | `combat_stats/combat_stat_damage_strike_craft.png` | crisis, mechanical |
+| Point defence | `pointDefense` | `GFX_combat_stat_damage_point_defence` (`combat_stats/combat_stat_damage_point_defence.dds`) | `combat_stats/combat_stat_damage_point_defence.png` | crisis, mechanical, fauna |
+| Flak | `flak` | `GFX_ship_part_flak_batteries_1` (`ship_parts/ship_part_flak_batteries_1.dds`) | `ship_components/ship_part_flak_batteries_1.png` | crisis |
+| S weapon slot | `slotS` | `GFX_text_ship_s_slot` (`icon_text_s_slot.dds`) | `text_icons/text_ship_s_slot.png` | — |
+| M weapon slot | `slotM` | `GFX_text_ship_m_slot` (`icon_text_m_slot.dds`) | `text_icons/text_ship_m_slot.png` | — |
+| L weapon slot | `slotL` | `GFX_text_ship_l_slot` (`icon_text_l_slot.dds`) | `text_icons/text_ship_l_slot.png` | — |
+| X weapon slot | `slotX` | `GFX_text_ship_xl_slot` (`icon_text_x_slot.dds`) | `text_icons/text_ship_xl_slot.png` | crisis, mechanical, biological |
+| T weapon slot | `slotT` | `GFX_text_ship_t_slot` (`icon_text_t_slot.dds`) | `text_icons/text_ship_t_slot.png` | crisis, biological |
+| G weapon slot | `slotG` | `GFX_text_ship_g_slot` (`icon_text_g_slot.dds`) | `text_icons/text_ship_g_slot.png` | biological |
+| H weapon slot | `slotH` | `GFX_text_ship_h_slot` (`icon_text_h_slot.dds`) | `text_icons/text_ship_h_slot.png` | — |
+| Combat computer | `combatComputer` | `GFX_ship_part_computer_default` (`ship_parts/computers/ship_part_computer_default.dds`) | `ship_components/ship_part_computer_default.png` | crisis, mechanical, fauna |
+| Fleet | `fleet` | `GFX_text_fleet_size` (`fleet_size_icon.dds`) | `icons/fleet_size_icon.png` | simulation |
+| Fleet power | `fleetPower` | `GFX_text_military_power` (`gfx/interface/system/offensive_value.dds`) | `interface/system/fleet_offensive_power.png` | fauna |
+| Fleet command limit | `commandLimit` | `GFX_text_fleet_template_size` (`fleet_capacity_icon.dds`) | `icons/fleet_capacity_icon.png` | — |
+| Naval capacity | `navalCapacity` | `GFX_text_navy_size` (`navy_size_icon.dds`) | `icons/text_navy_size.png` | — |
+| Corvette | `corvette` | `GFX_text_ship_size_military_1` (`icon_text_military_size_1.dds`) | `text_icons/text_ship_size_military_1.png` | crisis, fauna |
+| Frigate | `frigate` | `GFX_text_ship_size_military_1_torpedo` (`icon_text_military_size_1_torpedo.dds`) | `text_icons/text_ship_size_military_1_torpedo.png` | — |
+| Destroyer | `destroyer` | `GFX_text_ship_size_military_2` (`icon_text_military_size_2.dds`) | `text_icons/text_ship_size_military_2.png` | crisis |
+| Cruiser | `cruiser` | `GFX_text_ship_size_military_4` (`icon_text_military_size_4.dds`) | `text_icons/text_ship_size_military_4.png` | crisis, mechanical, fauna |
+| Battleship | `battleship` | `GFX_text_ship_size_military_8` (`icon_text_military_size_8.dds`) | `text_icons/text_ship_size_military_8.png` | crisis, mechanical, fauna, titans |
+| Titan | `titan` | `GFX_text_ship_size_military_16` (`icon_text_military_size_16.dds`) | `text_icons/text_ship_size_military_16.png` | titans, mechanical, biological, fauna |
+| Colossus | `colossus` | `GFX_text_ship_size_military_32` (`icon_text_military_size_32.dds`) | `text_icons/text_ship_size_military_32.png` | — |
+| Mauler (elder stage) | `mauler` | `GFX_text_ship_size_mauler_stage_3` (`icon_text_mauler_stage_3.dds`) | `text_icons/text_ship_size_mauler_stage_3.png` | growth |
+| Weaver (elder stage) | `weaver` | `GFX_text_ship_size_weaver_stage_3` (`icon_text_weaver_stage_3.dds`) | `text_icons/text_ship_size_weaver_stage_3.png` | growth, biological |
+| Harbinger (elder stage) | `harbinger` | `GFX_text_ship_size_harbinger_stage_3` (`icon_text_harbinger_stage_3.dds`) | `text_icons/text_ship_size_harbinger_stage_3.png` | growth |
+| Stinger (elder stage) | `stinger` | `GFX_text_ship_size_stinger_stage_3` (`icon_text_stinger_stage_3.dds`) | `text_icons/text_ship_size_stinger_stage_3.png` | — |
+| Starbase, defense platform, ion cannon, deep space citadel (the game uses one icon for all) | `starbase` / `defensePlatform` / `ionCannon` / `spaceCitadel` | `GFX_text_ship_size_military_station` (`text_icon_defense_army_new.dds`) | `text_icons/text_ship_size_military_station.png` | mechanical, biological, growth |
+| Space fauna | `spaceFauna` | `GFX_text_ship_size_space_monster` (`text_icon_space_creature_new.dds`) | `text_icons/text_ship_size_crystalline_entity.png` | fauna |
+| Alloys | `alloys` | `GFX_resource_alloys` (`resources/alloys.dds`) | `resources/Resource_alloys.png` | growth |
+| Food | `food` | `GFX_resource_food` (`resources/food.dds`) | `resources/Resource_food.png` | growth |
+| Technology | `technology` | (`concepts/concept_technology.dds`) | `concepts/concept_technology.png` | simulation |
+| Edicts | `edict` | (`concepts/concept_edicts.dds`) | `concepts/concept_edicts.png` | simulation |
+| Opinion | `opinion` | `GFX_text_opinion` (`tooltip_opinion.dds`) | `text_icons/text_opinion.png` | diplomacy (T4701) |
+| Trust | `trust` | `GFX_text_trust` (`tooltip_trust.dds`) | `text_icons/text_trust.png` | diplomacy (T4701) |
+| Envoys | `envoy` | `GFX_text_envoy` (`text_icon_envoy.dds`) | `text_icons/text_envoy.png` | diplomacy (T4701) |
+| Federation | `federation` | `GFX_text_federation` (`text_icon_federation.dds`) | `text_icons/text_federation.png` | diplomacy (T4701) |
+
+Upkeep in alloys or energy uses the resource tokens of section 1 (`[[icon+:upkeep:alloys]]`, `[[icon+:upkeep:energy]]`).
+
+**Stay as text** (the game has no icon for the general concept): auras (only one icon per aura component, `ship_components/ship_part_aura_*.png`), weapon range, growth of biological ships (only the Growth Chamber and pheromone components), torpedoes and missiles as separate types (both are explosive weapons).
