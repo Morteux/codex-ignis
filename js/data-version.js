@@ -161,7 +161,8 @@ export const DATA_COLLECTIONS = {
     file: "js/empire-data.js",
     // T2523: values switched to the 4.6.0 game files (reports/stellaris-pc-4.6.0/); the wiki pages stay as the
     // source of what the game files do not give (texts, modelling notes). T1403: reviewed against them in T1402
-    // (the report differences left are modelling choices, DECISIONS_TO_REVIEW.md).
+    // (the report differences left are modelling choices, DECISIONS_TO_REVIEW.md). T2537: plus the eight Absolute
+    // ethics of 4.6.0, taken from the game files.
     rulesetId: "stellaris-pc-4.6.0",
     sources: [...gameFiles460(["common/ethics"]), WIKI + "Ethics"],
     verification: VERIFICATION.GAME_DATA_VERIFIED

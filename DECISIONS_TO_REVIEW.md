@@ -2,6 +2,15 @@
 
 Decisions Claude took on its own while implementing tasks, pending the owner's review. When the owner confirms or changes one, move it to `PLANET_SIM_GDD.md` (as an owner decision) and remove it from here. Newest first.
 
+## T2537 — Absolute ethics in the planet simulator (2026-12-03)
+- [ ] **Picked directly in the Empire tab**: in the game an Absolute ethic is never chosen at empire creation (it comes later from the Willpower ideology and the Absolute ethic special project, GDD §5); the simulator offers it on the wheel like any other ethic, without the ideology, the DLC or the project.
+- [ ] **Same-axis switching**: with an Absolute ethic selected, the other options of its own axis stay clickable (they replace it), as with the fanatic ethics; every other ethic and gestalt are blocked by the 3-point budget.
+- [ ] **Requirements**: an Absolute ethic meets the requirements of its fanatic and base ethics (the game's `is_fanatic_<ethic>` / `is_<ethic>` scripted triggers include it). Policies, edicts and buildings whose game condition uses `has_ethic = ethic_fanatic_<ethic>` directly (not the scripted trigger) would not accept it in the game; the simulator does not tell them apart.
+- [ ] **Effects not applied** (informational on the card): +30 % bureaucrat and priest output (Absolute Spiritualist: the simulator has no per-job output multiplier), +10 % job output at 90 % stability (Absolute Pacifist: conditional), attunements (left out as for the other ethics). Applied: unity (+30 %), influence (+1.5), worker / specialist job efficiency (+15 %), trade from jobs (+30 %) and the new **+1 unity per civilian** of Absolute Egalitarian, with its own breakdown line "Civilians: ethics (per civilian)".
+- [ ] **Living standards** Native Supremacy (Absolute Xenophobe) and Crushing (Absolute Authoritarian) are listed now; Native Supremacy's +20 happiness of every stratum is shown as strata happiness (informational, like the other standards) and its +10 % workforce applied as job efficiency of every job; Crushing's +25 % worker workforce as worker job efficiency; their happiness, pop growth and slave workforce are informational.
+- [ ] **Wheel size**: the Empire tab wheel is 7×7 with 3 rem cells (2.2 rem under 400 px) instead of 5×5 with 3.4 rem, to keep about the same width.
+- [ ] **New texts** (effect labels, the two living standards, the breakdown line) are hand-written in es/en/jp; the living standard names are the official es/jp ones of the game files. The other seven languages show them in English until translated.
+
 ## T2536 — `jobLogisticDrone` is a game name (2026-12-03)
 - [ ] **Official game name, not a UI text**: `jobLogisticDrone` is the card of the job `logistics_drone` (Logistic Drone), like every other `job*` key, so it now takes the official name of each language from `js/game-names/` (es "Dron logístico", ru "Логистическая единица", zh from the game…) and its hand-written translations were removed from `js/ui-texts/{pt,fr,de,ko,pl,ru,zh}.js`; `tests/i18n-audit.mjs` is back to 0 problems.
 

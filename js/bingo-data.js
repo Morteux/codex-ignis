@@ -44,7 +44,7 @@
  */
 
 import { ORIGIN_BINGO, PRINCIPLE_BINGO } from "./bingo-items.js";
-import { ETHIC_WHEEL, ETHIC_ICONS } from "./ethic-wheel.js";
+import { ETHIC_WHEEL_WITH_ABSOLUTES, ETHIC_ICONS } from "./ethic-wheel.js";
 import { ORIGIN_GAME_ORDER } from "./bingo-origin-order.js";
 import { TECH_BINGO, DLC_BINGO } from "./bingo-game-items.js";
 
@@ -72,27 +72,10 @@ const ethicKey = (id) => `ethic${id[0].toUpperCase()}${id.slice(1)}`;
 /**
  * Ethics (P24.3): the 17 ethics of the wheel, at their in-game wheel position, plus the eight
  * Absolute ethics of 4.6.0 (T2532, owner 2026-11-29: an outer ring beyond the fanatic ethics).
- * The 5×5 wheel of js/ethic-wheel.js (shared with the simulator) moves one cell inwards into a
- * 7×7 grid; each Absolute ethic sits on the ring outside, on the same axis as its fanatic ethic.
+ * The 7×7 wheel is ETHIC_WHEEL_WITH_ABSOLUTES of js/ethic-wheel.js (also the simulator's, T2537).
  */
-const ETHIC_ABSOLUTE_ICONS = {
-  absoluteSpiritualist: "ethics/Absolute_spiritualist.png", absoluteMilitarist: "ethics/Absolute_militarist.png",
-  absoluteXenophobe: "ethics/Absolute_xenophobe.png", absoluteAuthoritarian: "ethics/Absolute_authoritarian.png",
-  absoluteEgalitarian: "ethics/Absolute_egalitarian.png", absoluteXenophile: "ethics/Absolute_xenophile.png",
-  absolutePacifist: "ethics/Absolute_pacifist.png", absoluteMaterialist: "ethics/Absolute_materialist.png"
-};
-const ETHIC_BINGO_CENTRE = 4;
-const ETHIC_BINGO_CELLS = {};
-for (const [id, [row, column]] of Object.entries(ETHIC_WHEEL)) {
-  const cell = [row + 1, column + 1];
-  ETHIC_BINGO_CELLS[id] = cell;
-  if (id.startsWith("fanatic")) {
-    // [2, 2] -> [1, 1], [2, 4] -> [1, 4], [4, 6] -> [4, 7]...: one more step out along the axis.
-    const out = (value) => value + Math.sign(value - ETHIC_BINGO_CENTRE);
-    ETHIC_BINGO_CELLS[`absolute${id.slice("fanatic".length)}`] = [out(cell[0]), out(cell[1])];
-  }
-}
-const ethicIcon = (id) => ETHIC_ICONS[id] || ETHIC_ABSOLUTE_ICONS[id];
+const ETHIC_BINGO_CELLS = ETHIC_WHEEL_WITH_ABSOLUTES;
+const ethicIcon = (id) => ETHIC_ICONS[id];
 const ethicTags = (id) =>
   id === "gestaltConsciousness" ? ["gestalt"] : id.startsWith("fanatic") ? ["fanatic"] : id.startsWith("absolute") ? ["absolute"] : [];
 const ETHIC_BINGO = Object.keys(ETHIC_BINGO_CELLS).map((id) => ({ img: ethicIcon(id), i18nKey: ethicKey(id), tags: ethicTags(id) }));

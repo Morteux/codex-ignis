@@ -40,7 +40,8 @@ import {
   ETHIC_AXES,
   GESTALT_CONSCIOUSNESS,
   ETHIC_OPTIONS,
-  ETHIC_WHEEL,
+  isAbsoluteEthic,
+  ETHIC_WHEEL_WITH_ABSOLUTES,
   ETHIC_ICONS,
   ETHIC_EFFECTS,
   AUTHORITY_EFFECTS,
@@ -270,7 +271,8 @@ function renderWheel() {
   wheelEl.replaceChildren();
   const used = pointsUsed();
   const selectedIds = new Set(currentEthicIds());
-  Object.entries(ETHIC_WHEEL).forEach(([optionId, [row, col]]) => {
+  // T2537: the 7×7 wheel, with the Absolute ethics on the outer ring (as in the ethics bingo).
+  Object.entries(ETHIC_WHEEL_WITH_ABSOLUTES).forEach(([optionId, [row, col]]) => {
     const option = ETHIC_OPTIONS[optionId];
     const isSelected = selectedIds.has(optionId);
     const btn = document.createElement("button");
@@ -280,6 +282,7 @@ function renderWheel() {
     btn.style.gridColumn = String(col);
     btn.classList.toggle("is-selected", isSelected);
     btn.classList.toggle("is-fanatic", option.cost === 2);
+    btn.classList.toggle("is-absolute", isAbsoluteEthic(optionId));
 
     let disabled;
     if (optionId === GESTALT_CONSCIOUSNESS.id) {
@@ -577,6 +580,7 @@ function livingStandardLines(standard) {
   if (civilian) lines.push({ text: t(currentLang, "livingStandardEffectCivilian")(civilian) });
   if (standard.researcherEfficiency) lines.push({ text: t(currentLang, "livingStandardEffectResearchers")(signedPercentText(standard.researcherEfficiency)) });
   if (standard.jobEfficiency) lines.push({ text: t(currentLang, "livingStandardEffectJobs")(signedPercentText(standard.jobEfficiency)) });
+  if (standard.strataEfficiency) lines.push({ text: t(currentLang, "livingStandardEffectStrataJobs")(strataText(standard.strataEfficiency, signedPercentText)) });
   if (Object.keys(standard.strataHappiness).length) lines.push({ text: t(currentLang, "livingStandardEffectStrataHappiness")(strataText(standard.strataHappiness, signedText)), info: true });
   if (Object.keys(standard.politicalPower).length) lines.push({ text: t(currentLang, "livingStandardEffectPoliticalPower")(strataText(standard.politicalPower)), info: true });
   standard.info.forEach((key) => lines.push({ text: t(currentLang, key), info: true }));

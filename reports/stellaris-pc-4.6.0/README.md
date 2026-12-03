@@ -28,7 +28,7 @@ Game values that only apply under a condition (nomadic costs, gestalt jobs, trig
 | dlc | — | 37 | — | — | — | the simulator has no DLC data yet (T3502) |
 | economic_categories | — | 283 | — | — | — | not modelled (the simulator applies modifiers by job and resource) |
 | [edicts](edicts.md) | 31 | 183 | 31 | 1 | 0 | 152 |
-| [ethics](ethics.md) | 17 | 25 | 17 | 0 | 0 | 8 |
+| [ethics](ethics.md) | 25 | 25 | 25 | 0 | 0 | 0 |
 | events | — | 7223 | — | — | — | no simulator data |
 | fallen_empires | — | 6 | — | — | — | no simulator data |
 | governments | — | 170 | — | — | — | no simulator data |

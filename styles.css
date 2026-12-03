@@ -2597,10 +2597,11 @@ h1 {
     align-items: flex-start;
 }
 
+/* T2537: 7×7, the Absolute ethics on the outer ring. */
 .empire-ethics-wheel {
     display: grid;
-    grid-template-columns: repeat(5, 3.4rem);
-    grid-template-rows: repeat(5, 3.4rem);
+    grid-template-columns: repeat(7, 3rem);
+    grid-template-rows: repeat(7, 3rem);
     gap: .3rem;
 }
 
@@ -3447,10 +3448,11 @@ h1 {
         padding: 1rem .8rem;
     }
 
-    /* 5 x 2.8rem + gaps fits a 320px screen; 3.4rem cells did not. */
+    /* 7 x 2.2rem + gaps fits a 320px screen. */
     .empire-ethics-wheel {
-        grid-template-columns: repeat(5, 2.8rem);
-        grid-template-rows: repeat(5, 2.8rem);
+        grid-template-columns: repeat(7, 2.2rem);
+        grid-template-rows: repeat(7, 2.2rem);
+        gap: .2rem;
     }
 
     .planet-header-stat {

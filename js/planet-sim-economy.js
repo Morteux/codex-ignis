@@ -340,6 +340,7 @@ export function computeTotals() {
   }
   // Efectos de éticas y autoridad que sí se aplican a los cálculos (los demás son solo informativos, ver empire-data.js).
   const empireModifierState = getPlanetState();
+  const ethicCivilianFlat = {}; // T2537: resourceId -> amount per civilian pop (Absolute Egalitarian)
   const noteEmpireEffects = (kind, id, effects) => (effects || []).forEach((effect) => {
     if (!effect.apply) return;
     const { type, resource, stratum } = effect.apply;
@@ -347,6 +348,10 @@ export function computeTotals() {
     if (type === "resourceMult") pushModifier(source, "resourceMult", { resource }, effect.value);
     else if (type === "resourceFlat") pushModifier(source, "resourceFlat", { resource }, effect.value);
     else if (type === "stratumEfficiency") pushModifier(source, "stratumEfficiency", { stratum }, effect.value);
+    else if (type === "civilianFlat") {
+      ethicCivilianFlat[resource] = (ethicCivilianFlat[resource] || 0) + effect.value;
+      pushModifier(source, "jobFlat", { job: "civilian", resource }, effect.value);
+    }
   });
   (empireModifierState.ethicIds || []).forEach((id) => noteEmpireEffects("ethic", id, ETHIC_EFFECTS[id]));
   // Políticas del imperio (P16.6): política económica (% de lo que producen los empleos), política de producción (% por estrato) y postura (% mensual).
@@ -410,6 +415,8 @@ export function computeTotals() {
   const livingSource = { kind: "livingStandard", id: livingStandard.id };
   if (livingStandard.researcherEfficiency) ["physicist", "engineer", "biologist"].forEach((jobId) => pushModifier(livingSource, "jobEfficiency", { job: jobId }, livingStandard.researcherEfficiency));
   if (livingStandard.jobEfficiency) ["ruler", "specialist", "worker"].forEach((stratum) => pushModifier(livingSource, "stratumEfficiency", { stratum }, livingStandard.jobEfficiency));
+  // T2537: workforce of one stratum (Crushing: +25 % workers).
+  Object.entries(livingStandard.strataEfficiency || {}).forEach(([stratum, fraction]) => pushModifier(livingSource, "stratumEfficiency", { stratum }, fraction));
   // P10.8: planet modifiers — stratum output / job efficiency, job upkeep and condition points.
   const planetModifierConditions = { happiness: 0, stability: 0, crime: 0 };
   const modifierEmpireKey = ethicsSatisfy(empireModifierState.ethicIds || [], GESTALT_CONSCIOUSNESS.id) ? "gestalt" : "individualist";
@@ -690,6 +697,12 @@ export function computeTotals() {
     if (civilianKind !== "wilderness") Object.entries(edictCivilianFlat).forEach(([resourceId, perPop]) => {
       const amount = perPop * civilianPops;
       addSignedResource(resourceId, amount, "edictJobFlat");
+      if (amount > 0) jobProduced[resourceId] = (jobProduced[resourceId] || 0) + amount;
+    });
+    // T2537: ethic output per civilian (Absolute Egalitarian: +1 unity per civilian), its own breakdown line.
+    if (civilianKind !== "wilderness") Object.entries(ethicCivilianFlat).forEach(([resourceId, perPop]) => {
+      const amount = perPop * civilianPops;
+      addSignedResource(resourceId, amount, "ethicCivilianFlat");
       if (amount > 0) jobProduced[resourceId] = (jobProduced[resourceId] || 0) + amount;
     });
     if (civilianDef.output.amenities) amenitySources.push({ kind: "civilians", i18nKey: civilianDef.i18nKey, assignedRaw: sim.civiliansRaw, amount: civilianDef.output.amenities * civilianPops });

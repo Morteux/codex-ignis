@@ -36,9 +36,14 @@ import { CIVIC_REQUIREMENTS, CIVIC_AUTHORITIES } from "./civic-rules.js";
 export const ETHICS_MAX_POINTS = 3;
 
 /**
- * Cuatro ejes de autoridad; cada eje ofrece hasta 4 opciones mutuamente
- * excluyentes entre sí (normal/fanática de cada uno de los dos polos).
+ * Cuatro ejes de autoridad; cada eje ofrece hasta 6 opciones mutuamente
+ * excluyentes entre sí (normal/fanática/absoluta de cada uno de los dos polos).
  * Elegir una opción de un eje no afecta a los demás ejes.
+ * T2537: the Absolute ethics of 4.6.0 (ethic_absolute_*, cost 3: the whole budget, so they
+ * exclude every other ethic, gestalt included). In the game they are never chosen at empire
+ * creation (random_weight 0, no empire-design path): an empire with the fanatic ethic of its
+ * ideology (Willpower) gets one later through the Absolute ethic special project
+ * (PLANET_SIM_GDD.md §5.1). The simulator lets it be picked directly.
  */
 export const ETHIC_AXES = [
   {
@@ -46,8 +51,10 @@ export const ETHIC_AXES = [
     options: [
       { id: "xenophile", i18nKey: "ethicXenophile", cost: 1 },
       { id: "fanaticXenophile", i18nKey: "ethicFanaticXenophile", cost: 2 },
+      { id: "absoluteXenophile", i18nKey: "ethicAbsoluteXenophile", cost: 3 },
       { id: "xenophobe", i18nKey: "ethicXenophobe", cost: 1 },
-      { id: "fanaticXenophobe", i18nKey: "ethicFanaticXenophobe", cost: 2 }
+      { id: "fanaticXenophobe", i18nKey: "ethicFanaticXenophobe", cost: 2 },
+      { id: "absoluteXenophobe", i18nKey: "ethicAbsoluteXenophobe", cost: 3 }
     ]
   },
   {
@@ -55,8 +62,10 @@ export const ETHIC_AXES = [
     options: [
       { id: "pacifist", i18nKey: "ethicPacifist", cost: 1 },
       { id: "fanaticPacifist", i18nKey: "ethicFanaticPacifist", cost: 2 },
+      { id: "absolutePacifist", i18nKey: "ethicAbsolutePacifist", cost: 3 },
       { id: "militarist", i18nKey: "ethicMilitarist", cost: 1 },
-      { id: "fanaticMilitarist", i18nKey: "ethicFanaticMilitarist", cost: 2 }
+      { id: "fanaticMilitarist", i18nKey: "ethicFanaticMilitarist", cost: 2 },
+      { id: "absoluteMilitarist", i18nKey: "ethicAbsoluteMilitarist", cost: 3 }
     ]
   },
   {
@@ -64,8 +73,10 @@ export const ETHIC_AXES = [
     options: [
       { id: "materialist", i18nKey: "ethicMaterialist", cost: 1 },
       { id: "fanaticMaterialist", i18nKey: "ethicFanaticMaterialist", cost: 2 },
+      { id: "absoluteMaterialist", i18nKey: "ethicAbsoluteMaterialist", cost: 3 },
       { id: "spiritualist", i18nKey: "ethicSpiritualist", cost: 1 },
-      { id: "fanaticSpiritualist", i18nKey: "ethicFanaticSpiritualist", cost: 2 }
+      { id: "fanaticSpiritualist", i18nKey: "ethicFanaticSpiritualist", cost: 2 },
+      { id: "absoluteSpiritualist", i18nKey: "ethicAbsoluteSpiritualist", cost: 3 }
     ]
   },
   {
@@ -73,11 +84,16 @@ export const ETHIC_AXES = [
     options: [
       { id: "egalitarian", i18nKey: "ethicEgalitarian", cost: 1 },
       { id: "fanaticEgalitarian", i18nKey: "ethicFanaticEgalitarian", cost: 2 },
+      { id: "absoluteEgalitarian", i18nKey: "ethicAbsoluteEgalitarian", cost: 3 },
       { id: "authoritarian", i18nKey: "ethicAuthoritarian", cost: 1 },
-      { id: "fanaticAuthoritarian", i18nKey: "ethicFanaticAuthoritarian", cost: 2 }
+      { id: "fanaticAuthoritarian", i18nKey: "ethicFanaticAuthoritarian", cost: 2 },
+      { id: "absoluteAuthoritarian", i18nKey: "ethicAbsoluteAuthoritarian", cost: 3 }
     ]
   }
 ];
+
+/** T2537: is this ethic id one of the Absolute ethics? */
+export const isAbsoluteEthic = (id) => typeof id === "string" && id.startsWith("absolute");
 
 /**
  * Consciencia gestalt: opción especial que sustituye por completo a los 4
@@ -86,7 +102,7 @@ export const ETHIC_AXES = [
  */
 export const GESTALT_CONSCIOUSNESS = { id: "gestaltConsciousness", i18nKey: "ethicGestaltConsciousness", cost: 3 };
 
-/** Todas las opciones de ética (los 16 polos + consciencia gestalt), indexadas por id. */
+/** Todas las opciones de ética (los 24 polos + consciencia gestalt), indexadas por id. */
 export const ETHIC_OPTIONS = Object.fromEntries(
   [...ETHIC_AXES.flatMap((axis) => axis.options), GESTALT_CONSCIOUSNESS].map((option) => [option.id, option])
 );
@@ -103,10 +119,28 @@ const FANATIC_OF = {
   fanaticAuthoritarian: "authoritarian"
 };
 
-/** ¿La ética seleccionada `selectedEthicId` cumple el requisito `requiredEthicId`? (la fanática también cumple el requisito de su base). */
+/**
+ * T2537: Absolute ethic id -> its fanatic ethic. As in the game's scripted triggers
+ * (is_fanatic_authoritarian = fanatic or absolute; is_authoritarian = base or is_fanatic_…), an
+ * Absolute ethic also meets the requirements of its fanatic and base ethics.
+ */
+const ABSOLUTE_OF = {
+  absoluteXenophile: "fanaticXenophile",
+  absoluteXenophobe: "fanaticXenophobe",
+  absoluteMilitarist: "fanaticMilitarist",
+  absolutePacifist: "fanaticPacifist",
+  absoluteMaterialist: "fanaticMaterialist",
+  absoluteSpiritualist: "fanaticSpiritualist",
+  absoluteEgalitarian: "fanaticEgalitarian",
+  absoluteAuthoritarian: "fanaticAuthoritarian"
+};
+
+/** ¿La ética seleccionada `selectedEthicId` cumple el requisito `requiredEthicId`? (la fanática también cumple el requisito de su base; la absoluta, los de su fanática y su base). */
 function ethicSatisfies(selectedEthicId, requiredEthicId) {
   if (!selectedEthicId) return false;
   if (selectedEthicId === requiredEthicId) return true;
+  const fanatic = ABSOLUTE_OF[selectedEthicId];
+  if (fanatic) return fanatic === requiredEthicId || FANATIC_OF[fanatic] === requiredEthicId;
   return FANATIC_OF[selectedEthicId] === requiredEthicId;
 }
 
@@ -137,7 +171,7 @@ export const AUTHORITIES = [
   { id: "oligarchic", i18nKey: "authorityOligarchic", blurbI18nKey: "authorityOligarchicBlurb", img: "authorities/Auth_oligarchic.png", gestalt: false, excludesEthics: ["fanaticAuthoritarian", "fanaticEgalitarian"] },
   { id: "dictatorial", i18nKey: "authorityDictatorial", blurbI18nKey: "authorityDictatorialBlurb", img: "authorities/Auth_dictatorial.png", gestalt: false, excludesEthics: ["egalitarian"] },
   { id: "imperial", i18nKey: "authorityImperial", blurbI18nKey: "authorityImperialBlurb", img: "authorities/Auth_imperial.png", gestalt: false, excludesEthics: ["egalitarian"] },
-  { id: "corporate", i18nKey: "authorityCorporate", blurbI18nKey: "authorityCorporateBlurb", img: "authorities/Auth_corporate.png", gestalt: false, excludesEthics: [] }, // T2535: 4.6.0 auth_corporate only excludes gestalt and the Absolute ethics
+  { id: "corporate", i18nKey: "authorityCorporate", blurbI18nKey: "authorityCorporateBlurb", img: "authorities/Auth_corporate.png", gestalt: false, excludesEthics: ["absoluteAuthoritarian", "absoluteEgalitarian"] }, // T2535/T2537: 4.6.0 auth_corporate only excludes gestalt and Absolute Authoritarian / Egalitarian
   { id: "machineIntelligence", i18nKey: "authorityMachineIntelligence", blurbI18nKey: "authorityMachineIntelligenceBlurb", img: "authorities/Auth_machine_intelligence.png", gestalt: true, excludesEthics: [] },
   { id: "hiveMind", i18nKey: "authorityHiveMind", blurbI18nKey: "authorityHiveMindBlurb", img: "authorities/Auth_hive_mind.png", gestalt: true, excludesEthics: [] }
 ];
@@ -264,8 +298,8 @@ export function civicAvailable(i18nKey, selectedEthicIds, authorityId, selectedC
   });
 }
 
-/** Wheel position and icon of every ethic: see js/ethic-wheel.js (shared with the ethics bingo). */
-export { ETHIC_WHEEL, ETHIC_ICONS } from "./ethic-wheel.js";
+/** Wheel position and icon of every ethic: see js/ethic-wheel.js (shared with the ethics bingo; T2537: the 7×7 wheel with the Absolute ethics). */
+export { ETHIC_WHEEL, ETHIC_WHEEL_WITH_ABSOLUTES, ETHIC_WHEEL_SIZE, ETHIC_ICONS } from "./ethic-wheel.js";
 
 /**
  * Efectos numéricos de cada ética y autoridad (Wiki: páginas Ethics y
@@ -281,6 +315,8 @@ export { ETHIC_WHEEL, ETHIC_ICONS } from "./ethic-wheel.js";
  *    producción positiva de todos los empleos de ese estrato ("worker" o
  *    "specialist", ver JOB_STRATA en planet-data.js; "Worker/Specialist job
  *    efficiency" de la página Ethics de la Wiki 4.5).
+ *  - { type: "civilianFlat", resource } (T2537) suma esa cantidad por cada
+ *    población civil (Absolute Egalitarian: +1 unidad por civil).
  * Sin aplicar a propósito: "Research speed" (es velocidad de
  * investigación de tecnologías, no producción de recursos), y todo lo que
  * depende de estadísticas que el simulador no rastrea (estabilidad, tamaño
@@ -295,6 +331,8 @@ const INFLUENCE_FLAT = { type: "resourceFlat", resource: "influence" };
 // P7.7: eficacia laboral por estrato de empleo (JOBS[...].stratum en planet-data.js).
 const WORKER_EFFICIENCY = { type: "stratumEfficiency", stratum: "worker" };
 const SPECIALIST_EFFICIENCY = { type: "stratumEfficiency", stratum: "specialist" };
+// T2537: resources per civilian pop (planet_civilians_<resource>_produces_add), like the edicts' civilianFlat.
+const CIVILIAN_UNITY = { type: "civilianFlat", resource: "unity" };
 
 export const ETHIC_EFFECTS = {
   fanaticSpiritualist: [pct("monthlyUnity", 0.2, UNITY_MULT), pct("edictCost", -0.2), pct("edictUpkeep", -0.2)],
@@ -313,7 +351,20 @@ export const ETHIC_EFFECTS = {
   pacifist: [pct("empireSizeFromPops", -0.1), flat("stability", 5)],
   fanaticMaterialist: [pct("robotUpkeep", -0.2), pct("researchSpeed", 0.1)],
   materialist: [pct("robotUpkeep", -0.1), pct("researchSpeed", 0.05)],
-  gestaltConsciousness: [pct("warExhaustionGain", -0.2), flat("monthlyInfluence", 1, INFLUENCE_FLAT), flat("encryption", 2)]
+  gestaltConsciousness: [pct("warExhaustionGain", -0.2), flat("monthlyInfluence", 1, INFLUENCE_FLAT), flat("encryption", 2)],
+  // T2537: the Absolute ethics of 4.6.0 (data/generated/stellaris-pc-4.6.0/ethics.json country_modifier and the
+  // non-nomadic triggered_country_modifier; custom tooltips from the game localisation). Like the other ethics, the
+  // attunement modifiers (add_attunement_*, *_attunement_mult) and the nomad / arkship variants are left out.
+  // Not applied (no such stat or per-job multiplier in the simulator): bureaucrat and priest output, the
+  // +10 % job output at 90 % stability and everything that is not a planet's economy.
+  absoluteSpiritualist: [pct("monthlyUnity", 0.3, UNITY_MULT), pct("edictCost", -0.3), pct("edictUpkeep", -0.3), pct("bureaucratOutput", 0.3), pct("priestOutput", 0.3)],
+  absoluteMilitarist: [pct("shipFireRate", 0.3), pct("warExhaustionGain", -0.5), pct("navalCapacity", 0.1), pct("claimInfluenceCost", -0.3)],
+  absoluteXenophobe: [pct("popGrowthOrAssembly", 0.3), pct("starbaseInfluenceCost", -0.6), pct("refugeeAttraction", -0.45)],
+  absoluteAuthoritarian: [flat("monthlyInfluence", 1.5, INFLUENCE_FLAT), pct("workerJobEfficiency", 0.15, WORKER_EFFICIENCY)],
+  absoluteEgalitarian: [pct("factionResourceOutput", 0.45), pct("specialistJobEfficiency", 0.15, SPECIALIST_EFFICIENCY), flat("civilianUnity", 1, CIVILIAN_UNITY)],
+  absoluteXenophile: [pct("tradeFromJobs", 0.3, TRADE_MULT), flat("availableEnvoys", 3), pct("refugeeAttraction", 0.45), pct("observationInsights", 1.5), flat("councilorSkillPerCouncilSpecies", 1)],
+  absolutePacifist: [pct("empireSizeFromPops", -0.3), flat("stability", 15), pct("jobOutputHighStability", 0.1)],
+  absoluteMaterialist: [pct("robotUpkeep", -0.3), pct("researchSpeed", 0.15), flat("guaranteedRareTech", 1)]
 };
 
 export const AUTHORITY_EFFECTS = {
@@ -329,11 +380,12 @@ export const AUTHORITY_EFFECTS = {
   mutualisticIntelligence: [pct("empireSizeEffect", -0.25), pct("empireSizeFromDistricts", 2), pct("empireSizeFromPlanets", 1), pct("diplomaticWeightEconomy", 1)]
 };
 
-/** Efectos aplicables a los cálculos: devuelve { resourceMult: {recurso: fracción}, resourceFlat: {recurso: cantidad}, stratumEfficiency: {estrato: fracción} } para las éticas y la autoridad dadas. */
+/** Efectos aplicables a los cálculos: devuelve { resourceMult: {recurso: fracción}, resourceFlat: {recurso: cantidad}, stratumEfficiency: {estrato: fracción}, civilianFlat: {recurso: cantidad por civil} } para las éticas y la autoridad dadas. */
 export function collectAppliedEffects(selectedEthicIds, authorityId, originId = null) {
   const resourceMult = {};
   const resourceFlat = {};
   const stratumEfficiency = {};
+  const civilianFlat = {};
   const authorityKey = authorityVariant(authorityId, originId)?.id || authorityId;
   const effectLists = [...selectedEthicIds.map((id) => ETHIC_EFFECTS[id] || []), AUTHORITY_EFFECTS[authorityKey] || []];
   effectLists.forEach((list) => list.forEach((effect) => {
@@ -342,6 +394,7 @@ export function collectAppliedEffects(selectedEthicIds, authorityId, originId = 
     if (type === "resourceMult") resourceMult[resource] = (resourceMult[resource] || 0) + effect.value;
     else if (type === "resourceFlat") resourceFlat[resource] = (resourceFlat[resource] || 0) + effect.value;
     else if (type === "stratumEfficiency") stratumEfficiency[stratum] = (stratumEfficiency[stratum] || 0) + effect.value;
+    else if (type === "civilianFlat") civilianFlat[resource] = (civilianFlat[resource] || 0) + effect.value;
   }));
-  return { resourceMult, resourceFlat, stratumEfficiency };
+  return { resourceMult, resourceFlat, stratumEfficiency, civilianFlat };
 }

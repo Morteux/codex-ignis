@@ -117,13 +117,13 @@
       "game_only": 152
     },
     "ethics": {
-      "simulator": 17,
+      "simulator": 25,
       "game": 25,
-      "matched": 17,
+      "matched": 25,
       "differing": 0,
       "differences": 0,
       "simulator_only": 0,
-      "game_only": 8
+      "game_only": 0
     },
     "events": {
       "game": 7223,

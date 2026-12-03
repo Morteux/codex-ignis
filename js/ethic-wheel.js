@@ -18,6 +18,25 @@ export const ETHIC_WHEEL = {
   fanaticXenophile: [5, 1], fanaticPacifist: [5, 3], fanaticMaterialist: [5, 5]
 };
 
+/**
+ * The wheel with the eight Absolute ethics of 4.6.0 (T2532, owner 2026-11-29: an outer ring beyond
+ * the fanatic ethics; T2537: also the simulator's wheel). ETHIC_WHEEL moves one cell inwards into a
+ * 7×7 grid and each Absolute ethic sits on the ring outside, on the same axis as its fanatic ethic
+ * (corners and middle of each side). Every Absolute ethic follows its fanatic one in the key order.
+ */
+export const ETHIC_WHEEL_SIZE = 7;
+const ETHIC_WHEEL_CENTRE = 4;
+export const ETHIC_WHEEL_WITH_ABSOLUTES = {};
+for (const [id, [row, column]] of Object.entries(ETHIC_WHEEL)) {
+  const cell = [row + 1, column + 1];
+  ETHIC_WHEEL_WITH_ABSOLUTES[id] = cell;
+  if (id.startsWith("fanatic")) {
+    // [2, 2] -> [1, 1], [2, 4] -> [1, 4], [4, 6] -> [4, 7]...: one more step out along the axis.
+    const out = (value) => value + Math.sign(value - ETHIC_WHEEL_CENTRE);
+    ETHIC_WHEEL_WITH_ABSOLUTES[`absolute${id.slice("fanatic".length)}`] = [out(cell[0]), out(cell[1])];
+  }
+}
+
 /** Icon of every ethic (ethics/ folder of StellarisAssets; T2523: the icons of the 4.6.0 game files). */
 export const ETHIC_ICONS = {
   xenophile: "ethics/Ethic_xenophile.png", fanaticXenophile: "ethics/Fanatic_xenophile.png",
@@ -28,5 +47,9 @@ export const ETHIC_ICONS = {
   spiritualist: "ethics/Ethic_spiritualist.png", fanaticSpiritualist: "ethics/Fanatic_spiritualist.png",
   egalitarian: "ethics/Ethic_egalitarian.png", fanaticEgalitarian: "ethics/Fanatic_egalitarian.png",
   authoritarian: "ethics/Ethic_authoritarian.png", fanaticAuthoritarian: "ethics/Fanatic_authoritarian.png",
-  gestaltConsciousness: "ethics/Gestalt_consciousness.png"
+  gestaltConsciousness: "ethics/Gestalt_consciousness.png",
+  absoluteSpiritualist: "ethics/Absolute_spiritualist.png", absoluteMilitarist: "ethics/Absolute_militarist.png",
+  absoluteXenophobe: "ethics/Absolute_xenophobe.png", absoluteAuthoritarian: "ethics/Absolute_authoritarian.png",
+  absoluteEgalitarian: "ethics/Absolute_egalitarian.png", absoluteXenophile: "ethics/Absolute_xenophile.png",
+  absolutePacifist: "ethics/Absolute_pacifist.png", absoluteMaterialist: "ethics/Absolute_materialist.png"
 };

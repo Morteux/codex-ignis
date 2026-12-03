@@ -148,6 +148,7 @@ const BREAKDOWN_SOURCES = [
   { id: "branchJobMult", pos: "breakdownBranchJobMult", neg: "breakdownBranchJobMult", kind: "efficiency", short: "breakdownShortBranch" },
   { id: "stratumJobMult", pos: "breakdownStratumJobMult", neg: "breakdownStratumJobMult", kind: "efficiency", short: "breakdownShortStrata" },
   { id: "civilians", pos: "breakdownCivilians", neg: "breakdownCivilians" },
+  { id: "ethicCivilianFlat", pos: "breakdownEthicCivilianFlat", neg: "breakdownEthicCivilianFlat", posKind: "bonus", negKind: "upkeep", short: "breakdownShortCiviliansEthics" },
   { id: "livingStandardOutput", pos: "breakdownLivingStandardOutput", neg: "breakdownLivingStandardOutput" },
   { id: "neuralChips", pos: "breakdownNeuralChips", neg: "breakdownNeuralChips" },
   { id: "stabilityEffect", pos: "breakdownStabilityEffect", neg: "breakdownStabilityEffect" },

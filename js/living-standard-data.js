@@ -8,10 +8,10 @@
  * listed standard with 4.6.0 (upkeep, trade, political power and the happiness, output and
  * workforce modifiers): only the description markup changed. Nothing is invented.
  *
- * T2534: the five standards new in 4.6.0 are not listed: Native Supremacy and Crushing need
- * the Absolute Xenophobe / Absolute Authoritarian ethics, United Effort and Humility an active
- * ideology tenet (Willpower), and Defect Filtering a warmonger empire; the simulator models
- * none of these.
+ * T2534: of the five standards new in 4.6.0, United Effort and Humility (an active ideology
+ * tenet, Willpower) and Defect Filtering (a warmonger empire) are not listed: the simulator
+ * models none of these. T2537: Native Supremacy and Crushing are listed now that the
+ * Absolute Xenophobe / Absolute Authoritarian ethics can be chosen.
  *
  * The living standard is an empire-level choice: it is saved with the empire profile
  * (`livingStandardId`, optional field; missing or unavailable → the default of
@@ -33,6 +33,8 @@
  *  - politicalPower { stratum: amount }         shown only (factions are not modelled)
  *  - civilianOutput { resource: amount }        extra output of each civilian pop
  *  - info: i18n keys of other effects, shown on the card and not computed
+ *  - researcherEfficiency / jobEfficiency (every job) / strataEfficiency { stratum: fraction }:
+ *    workforce changes, applied as job efficiency
  *
  * SPECIES_POP_UPKEEP: upkeep of every pop of the species type (trait_organic, trait_lithoid,
  * trait_infernal, trait_machine_unit / trait_mechanical), paid with any living standard.
@@ -128,6 +130,24 @@ export const LIVING_STANDARDS = [
     upkeep: goods(1.33, 0.125, 0.1, 0.1), trade: strata(0.5, 0.1, 0.1, 0.1), happiness: 0,
     strataHappiness: { ruler: 25, specialist: -200, worker: -200, civilian: -200 }, politicalPower: strata(10, -0.25, -0.75, -1), civilianOutput: {},
     info: ["livingStandardInfoDystopianAmenities", "livingStandardInfoCivilianWorkforce10"]
+  },
+  // T2537: the Willpower standards of the Absolute ethics (02_forceofwill_living_standards.txt; potential: only the
+  // ethic, the DLC is not modelled; allow: the founder species, which is the simulator's species).
+  {
+    id: "nativeSupremacy", gameId: "living_standard_native_supremacy", i18nKey: "livingStandardNativeSupremacy",
+    requires: [ethic("absoluteXenophobe")],
+    upkeep: goods(1.5, 0.75, 0.5, 0.5), trade: strata(0.75, 0.5, 0.4, 0.4), happiness: 10,
+    strataHappiness: { ruler: 20, specialist: 20, worker: 20, civilian: 20 }, politicalPower: strata(10, 5, 3, 3), civilianOutput: {},
+    // +10 % workforce of every pop: applied as job efficiency of every job
+    jobEfficiency: 0.1, info: ["livingStandardInfoPopGrowth10", "livingStandardInfoFounderSpecies"]
+  },
+  {
+    id: "crushing", gameId: "living_standard_crushing", i18nKey: "livingStandardCrushing",
+    requires: [ethic("absoluteAuthoritarian")],
+    upkeep: goods(1, 0.3, 0.05, 0.05), trade: strata(0.5, 0.33, 0.1, 0.1), happiness: 0,
+    strataHappiness: { ruler: 20, specialist: 5, worker: -10, civilian: -10 }, politicalPower: strata(8, 1.25, -0.25, -0.25), civilianOutput: {},
+    // +25 % workforce of workers: applied as job efficiency of the worker stratum
+    strataEfficiency: { worker: 0.25 }, info: ["livingStandardInfoSlaveWorkforce25"]
   },
   {
     id: "drone", gameId: "living_standard_hive_mind", i18nKey: "livingStandardDrone",
