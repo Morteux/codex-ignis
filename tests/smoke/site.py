@@ -1,6 +1,9 @@
 """Every page: load budget, es/en/jp without errors, mobile layout, accessibility, Japanese browser (P22.9, P22.4, P22.5, P22.6)."""
 import json, os, re, subprocess
+from urllib.parse import unquote
 from smoke.common import check, ROOT, HTML_LANG
+
+SITE_URL = "https://codex-ignis.vercel.app/"  # production domain (canonical and og:image)
 
 
 async def run(t):
@@ -58,7 +61,7 @@ async def run(t):
                        and meta["ogType"] == "website" and meta["ogSite"] == "Codex Ignis" and meta["twitter"] and meta["theme"] and meta["viewport"]
                        and os.path.exists(os.path.join(ROOT, meta["icon"])))
             if page_name != "404.html":
-                meta_ok = meta_ok and os.path.exists(os.path.join(ROOT, meta["ogImage"])) and meta["canonical"] != ""
+                meta_ok = meta_ok and meta["ogImage"].startswith(SITE_URL) and os.path.exists(os.path.join(ROOT, unquote(meta["ogImage"][len(SITE_URL):]))) and meta["canonical"] == SITE_URL + ("" if page_name == "index.html" else page_name[:-len(".html")])
             check("page metadata (" + lang + "): " + page_name + " title, description, favicon, Open Graph and canonical", meta_ok, meta)
             await lpg.close()
         await lctx.close()

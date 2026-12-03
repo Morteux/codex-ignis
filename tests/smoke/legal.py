@@ -34,6 +34,8 @@ async def run(t):
         missing = [w for w in words + ["Vercel", "MongoDB Atlas"] if w.lower() not in text.lower()]
         check("privacy: hall of fame data, 24 h IP hash and hosting described (" + lang + ")", not missing, missing)
     await simple.goto("file://" + ROOT + "/privacy.html")
+    contacts = await simple.evaluate("()=>[...document.querySelectorAll('[data-i18n=privacyContactText] ~ p a')].map(a=>a.getAttribute('href'))")
+    check("privacy: email and YouTube channel as contacts", contacts == ["mailto:ignis.melendez@gmail.com", "https://www.youtube.com/@IgnisStellaris"], contacts)
     section = await simple.evaluate("()=>[document.getElementById('testellaris-hall-of-fame')?.tagName,document.querySelector('[data-i18n=privacyLastUpdatedNotice]')?.textContent]")
     check("privacy: hall of fame section and the page's own update date", section[0] == "H2" and "2026" in (section[1] or ""), section)
     await simple.click(".lang-btn[data-lang=en]")
