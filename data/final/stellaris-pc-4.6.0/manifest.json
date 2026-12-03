@@ -10,7 +10,7 @@
  },
  "verificationSummary": {
   "planet-sim": {
-   "game-data-verified": 17,
+   "game-data-verified": 18,
    "unverified": 1
   },
   "tech-tree": {
@@ -116,6 +116,15 @@
     "https://stellaris.paradoxwikis.com/Hive_mind_civics",
     "https://stellaris.paradoxwikis.com/Machine_intelligence_civics",
     "https://stellaris.paradoxwikis.com/Corporate_civics"
+   ]
+  },
+  "civicEffects": {
+   "file": "js/civic-effects-data.js",
+   "tool": "planet-sim",
+   "rulesetId": "stellaris-pc-4.6.0",
+   "verification": "game-data-verified",
+   "sources": [
+    "game files 4.6.0: common/governments/civics"
    ]
   },
   "policies": {
@@ -235,8 +244,9 @@
   "js/branch-office-data.js": "3f647b6b63659bacdebb76f3bf4dee89b45b20362cf9e158ddda06db0b77d438",
   "js/build-time-data.js": "04385a21c1a80d007280a450955d21e3abe37376172871f79ec0e4dfdb34bb8a",
   "js/celestial-data.js": "865c76c7ce96500a6a605b066f24b2983714379199bc4d1488f6fd834f64d0e2",
+  "js/civic-effects-data.js": "ab4a10e2e045fa6038ba3382b543f9fff769e5ded2437f04717142229e3b3193",
   "js/civic-rules.js": "351c12b7ea1de643127474a4266602a591288e0bca2be2331e698a14325b8c77",
-  "js/data-version.js": "882fe7bfe38ed81f52e7d1941ec6f3b8b64f49ab7e205bec7221859da192a78a",
+  "js/data-version.js": "0876483de19525bc4f79f60c9111ff5103dffed94a070132c33cfa32fcbc06c6",
   "js/designation-data.js": "41b880c295acc3af4ef4415dc2101c0ed40f01d18a1a146d5f7721260ef65feb",
   "js/edict-data.js": "935c198b43f788c5efdfc618f3e7a317c9d385f2ab49994faa617f4042f33f08",
   "js/empire-data.js": "a1874f7d76db5a9c7f75f1a6f107e55e2c095f0db9a25cbca6cab760e1b4723b",

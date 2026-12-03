@@ -137,9 +137,11 @@ const BREAKDOWN_SOURCES = [
   { id: "jobWorkforceScaling", pos: "breakdownJobWorkforceScaling", neg: "breakdownJobWorkforceScaling" },
   { id: "edictJobFlat", pos: "breakdownEdictJobFlat", neg: "breakdownEdictJobFlat", posKind: "bonus", negKind: "upkeep", short: "breakdownShortJobsEdicts" },
   { id: "branchJobFlat", pos: "breakdownBranchJobFlat", neg: "breakdownBranchJobFlat", posKind: "bonus", negKind: "upkeep", short: "breakdownShortJobsBranch" },
+  { id: "civicJobFlat", pos: "breakdownCivicJobFlat", neg: "breakdownCivicJobFlat", posKind: "bonus", negKind: "upkeep", short: "breakdownShortJobsCivics" },
   { id: "jobsModifier", pos: "breakdownJobsModifierPos", neg: "breakdownJobsModifierNeg", posKind: "efficiency", negKind: "upkeepChange", short: "breakdownShortJobs" },
   { id: "jobBuildingMult", pos: "breakdownJobBuildingMult", neg: "breakdownJobBuildingMult", kind: "efficiency", short: "breakdownShortBuildings" },
   { id: "policyJobMult", pos: "breakdownPolicyJobMult", neg: "breakdownPolicyJobMult", kind: "efficiency", short: "breakdownShortPolicies" },
+  { id: "civicJobMult", pos: "breakdownCivicJobMult", neg: "breakdownCivicJobMult", kind: "efficiency", short: "breakdownShortCivics" },
   { id: "celestialJobMult", pos: "breakdownCelestialJobMult", neg: "breakdownCelestialJobMult", kind: "efficiency", short: "breakdownShortCelestial" },
   { id: "jobJobMult", pos: "breakdownJobJobMult", neg: "breakdownJobJobMult", kind: "efficiency", short: "breakdownShortJobs" },
   { id: "designationJobMult", pos: "breakdownDesignationJobMult", neg: "breakdownDesignationJobMult", kind: "efficiency", short: "breakdownShortDesignation" },
@@ -163,7 +165,8 @@ const BREAKDOWN_SOURCES = [
   { id: "branchBuildings", pos: "breakdownBranchBuildings", neg: "breakdownBranchBuildings", posKind: "bonus", negKind: "upkeep", short: "breakdownShortBranchBuildings" },
   { id: "popUpkeepSpecies", pos: "breakdownPopUpkeepSpecies", neg: "breakdownPopUpkeepSpecies", kind: "popUpkeep", short: "breakdownShortSpecies" },
   { id: "popUpkeepLivingStandard", pos: "breakdownPopUpkeepLivingStandard", neg: "breakdownPopUpkeepLivingStandard", kind: "popUpkeep", short: "breakdownShortLivingStandard" },
-  { id: "popUpkeepEdicts", pos: "breakdownPopUpkeepEdicts", neg: "breakdownPopUpkeepEdicts", kind: "popUpkeep", short: "breakdownShortEdicts" }
+  { id: "popUpkeepEdicts", pos: "breakdownPopUpkeepEdicts", neg: "breakdownPopUpkeepEdicts", kind: "popUpkeep", short: "breakdownShortEdicts" },
+  { id: "popUpkeepCivics", pos: "breakdownPopUpkeepCivics", neg: "breakdownPopUpkeepCivics", kind: "popUpkeep", short: "breakdownShortCivics" }
 ];
 
 /** T2603: game icon kinds of the breakdown lines (ICONS.md): i18n key of the kind name and modifier icon suffix. */

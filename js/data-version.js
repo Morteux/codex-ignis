@@ -180,9 +180,16 @@ export const DATA_COLLECTIONS = {
     file: "js/civic-rules.js",
     // T2535: requirements generated from the potential / possible of the 4.6.0 civics (tools/extract/build_civic_rules.py,
     // changes in reports/stellaris-pc-4.6.0/civic_rules.md); the wiki pages stay the source of the CIVIC_AUTHORITIES
-    // fallback of the civics without game conditions. The simulator models no civic effect.
+    // fallback of the civics without game conditions.
     rulesetId: "stellaris-pc-4.6.0",
     sources: [...gameFiles460(["common/governments/civics"]), ...["Civics", "Hive_mind_civics", "Machine_intelligence_civics", "Corporate_civics"].map((page) => WIKI + page)],
+    verification: VERIFICATION.GAME_DATA_VERIFIED
+  },
+  civicEffects: {
+    file: "js/civic-effects-data.js",
+    // Generated from the modifiers of the 4.6.0 civics (tools/extract/build_civic_effects.py).
+    rulesetId: "stellaris-pc-4.6.0",
+    sources: gameFiles460(["common/governments/civics"]),
     verification: VERIFICATION.GAME_DATA_VERIFIED
   },
   policies: {

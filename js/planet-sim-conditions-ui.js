@@ -61,6 +61,7 @@ export function modifierSourceName(source) {
   if (source.kind === "authority") return t(getLang(), [...AUTHORITIES, MUTUALISTIC_INTELLIGENCE].find((entry) => entry.id === source.id).i18nKey);
   if (source.kind === "stability") return t(getLang(), "conditionsStability");
   if (source.kind === "edict") return t(getLang(), getEdict(source.id).i18nKey);
+  if (source.kind === "civic") return t(getLang(), source.id);
   if (source.kind === "livingStandard") return t(getLang(), getLivingStandard(source.id).i18nKey);
   if (source.kind === "species") return t(getLang(), SPECIES_TYPES.find((type) => type.id === source.id).i18nKey);
   if (source.kind === "planetModifier") { const modifier = PLANET_MODIFIERS.find((entry) => entry.id === source.id); return modifier ? t(getLang(), modifier.i18nKey) : source.id; }
@@ -301,6 +302,7 @@ export function renderConditions(totals) {
       ["happinessAmenities", "conditionsHappinessAmenities", h.effect, true],
       ...(h.body ? [["happinessBody", "conditionsHappinessBody", h.body, true]] : []),
       ...(h.edicts ? [["happinessEdicts", "conditionsHappinessEdicts", h.edicts, true]] : []),
+      ...(h.civics ? [["happinessCivics", "conditionsCivics", h.civics, true]] : []),
       ...(h.planetModifiers ? [["happinessPlanetModifiers", "conditionsPlanetModifiers", h.planetModifiers, true]] : []),
       ...(h.branchOffice ? [["happinessBranchOffice", "conditionsBranchOffice", h.branchOffice, true]] : []),
       ...(h.livingStandard ? [["happinessLivingStandard", "conditionsLivingStandard", h.livingStandard, true]] : []),
@@ -323,6 +325,7 @@ export function renderConditions(totals) {
       ["stabilityAmenities", "conditionsStabilityAmenities", st.amenitiesEffect, true],
       ["stabilityJobs", "conditionsStabilityJobs", st.jobs, true],
       ...(st.edicts ? [["stabilityEdicts", "conditionsStabilityEdicts", st.edicts, true]] : []),
+      ...(st.civics ? [["stabilityCivics", "conditionsCivics", st.civics, true]] : []),
       ...(st.planetModifiers ? [["stabilityPlanetModifiers", "conditionsPlanetModifiers", st.planetModifiers, true]] : []),
       ...(st.capital ? [["stabilityCapital", "conditionsStabilityCapital", st.capital, true]] : []),
       ...(st.buildings ? [["stabilityBuildings", "conditionsStabilityBuildings", st.buildings, true]] : []),
@@ -338,6 +341,7 @@ export function renderConditions(totals) {
       ["stabilityApproval", "conditionsStabilityApproval", st.approvalBonus, true],
       ["stabilityJobs", "conditionsStabilityJobs", st.jobs, true],
       ...(st.edicts ? [["stabilityEdicts", "conditionsStabilityEdicts", st.edicts, true]] : []),
+      ...(st.civics ? [["stabilityCivics", "conditionsCivics", st.civics, true]] : []),
       ...(st.planetModifiers ? [["stabilityPlanetModifiers", "conditionsPlanetModifiers", st.planetModifiers, true]] : []),
       ...(st.capital ? [["stabilityCapital", "conditionsStabilityCapital", st.capital, true]] : []),
       ...(st.buildings ? [["stabilityBuildings", "conditionsStabilityBuildings", st.buildings, true]] : []),
@@ -356,7 +360,7 @@ export function renderConditions(totals) {
   const cr = c.crime;
   const crimeRows = cr.gestalt
     ? [["crimeJobs", "conditionsDeviancyJobs", cr.fromJobs], ["crime", "conditionsDeviancy", cr.total]]
-    : [["crimeHappiness", "conditionsCrimeHappiness", cr.fromHappiness], ["crimeJobs", "conditionsCrimeJobs", cr.fromJobs], ...(cr.fromEdicts ? [["crimeEdicts", "conditionsCrimeEdicts", cr.fromEdicts]] : []), ...(cr.fromModifiers ? [["crimePlanetModifiers", "conditionsPlanetModifiers", cr.fromModifiers]] : []), ...(cr.fromBranch ? [["crimeBranchOffice", "conditionsBranchOffice", cr.fromBranch]] : []), ["crime", "conditionsCrime", cr.total]];
+    : [["crimeHappiness", "conditionsCrimeHappiness", cr.fromHappiness], ["crimeJobs", "conditionsCrimeJobs", cr.fromJobs], ...(cr.fromEdicts ? [["crimeEdicts", "conditionsCrimeEdicts", cr.fromEdicts]] : []), ...(cr.fromCivics ? [["crimeCivics", "conditionsCivics", cr.fromCivics]] : []), ...(cr.fromModifiers ? [["crimePlanetModifiers", "conditionsPlanetModifiers", cr.fromModifiers]] : []), ...(cr.fromBranch ? [["crimeBranchOffice", "conditionsBranchOffice", cr.fromBranch]] : []), ["crime", "conditionsCrime", cr.total]];
   crimeRows.forEach(([key, labelKey, value]) => {
     const row = document.createElement("div");
     row.className = `planet-resource-row ${value > 0 ? "is-negative" : "is-positive"}`;
