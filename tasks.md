@@ -1,6 +1,6 @@
 # Codex Ignis — pending tasks
 
-> Progreso: **194 / 208 tareas (93%)**
+> Progreso: **195 / 208 tareas (94%)**
 
 Design rules and decisions: `PLANET_SIM_GDD.md` (planet simulator) and `TECH_TREE_GDD.md` (tech tree, sections 30–34), `GAME_FILES_EXTRACTOR.md` (section 25) and `TESTELLARIS_GDD.md` (sections 40–43).
 **Sources:** everything comes from the game files extractor (section 25); the wiki is no longer a source (owner, 2026-11-22). **Translations:** all done at the end, in one go, in section 15, from the localisation the extractor reads; no task before it adds languages or hand-translates game names (new interface texts get es/en/jp keys in `js/i18n.js`, game names in English; Testellaris questions use the official es/en/jp names). Finished phases (P0–P8 incl. P7.10, P16.1–P16.12, P9.1–P9.7, P12.1, P13.7, P17, P18 — edicts audit in GDD §5.1, P10.1 — body types audit in GDD §4.1, P10.2, P10.3, P10.4, P10.5, P10.6 except Wilderness, P10.7, P10.8 — GDD §4.2, P10.9, P10.10 — GDD §4.2, P19.1 — branch offices audit in GDD §5.2, P19.2, P19.3, P19.4, P21 — job swaps, audit in GDD §6.1) are in git history.
@@ -570,8 +570,9 @@ A new tool of the site, with a version selector like the planet simulator's. Two
 - [x] **T1509** (P15.9) Harmonise the remaining jp terms of `js/i18n-simulator.js` that differ from the game's (job 雇用 → 職業, building 建物 → 建造物, district 地区 → 区域, designation 指定 → 開発構想 except inside official modifier names, planet modifier 惑星修正 → 惑星補正, civilian 市民 → 民間人 while Citizen Pop stays 市民)
   - Modelo: sonnet
   - Prueba manual: open `planet-sim.html` in JP: the tabs read 建造物 and 区域, the designation selector is headed 惑星の開発構想, the jobs summary says 職業, the planet modifiers say 惑星補正 and the civilian stratum 民間人, while the «not modelled» lines keep 自動移住確率 (指定) and 市民POP.
-- [ ] **T1510** (P15.10) Translate into the seven other languages (`js/ui-texts/{pt,fr,de,ko,pl,ru,zh}.js`) the interface texts that `node tests/i18n-audit.mjs` lists as "shown in English" (found in T2537: the Absolute ethic effect labels, the Native Supremacy / Crushing living standards and their lines, the "Civilians: ethics" breakdown line, plus older ones such as `breakdownStratumJobMult`), with the official game names where the game has them; keep the audit at 0 problems
+- [x] **T1510** (P15.10) Translate into the seven other languages (`js/ui-texts/{pt,fr,de,ko,pl,ru,zh}.js`) the interface texts that `node tests/i18n-audit.mjs` lists as "shown in English" (found in T2537: the Absolute ethic effect labels, the Native Supremacy / Crushing living standards and their lines, the "Civilians: ethics" breakdown line, plus older ones such as `breakdownStratumJobMult`), with the official game names where the game has them; keep the audit at 0 problems
   - Modelo: sonnet
+  - Prueba manual: run `node tests/i18n-audit.mjs`: each of the seven `js/ui-texts/` files lists «1259 of 1259» with nothing shown in English; in `planet-sim.html` pick «Deutsch», Empire tab: the living standard list offers «Vorherrschaft der Primärspezies» and «Überbeanspruchung».
 
 ## 14 · Final 4.6.0 data verification (last)
 - [x] **T1401** (P14.1) Run `extract_all.py` on the installed game (check its version first) and use its output and the T2522 reports as the source of the final review

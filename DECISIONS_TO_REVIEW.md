@@ -2,6 +2,10 @@
 
 Decisions Claude took on its own while implementing tasks, pending the owner's review. When the owner confirms or changes one, move it to `PLANET_SIM_GDD.md` (as an owner decision) and remove it from here. Newest first.
 
+## T1510 — Interface texts shown in English (2026-12-03)
+- [ ] **Draft translations**: the 17 new texts in pt, fr, de, ko, pl, ru and zh are a proposal, not reviewed by a native speaker.
+- [ ] **Official names**: living standards, jobs, naval capacity and branch offices use the 4.6.0 localisation as is (including ru «Дробление» for Crushing, which reads like a literal translation in the game); «Production Policy» follows the wording each file already used.
+
 ## T5011 — Placeholder page of the ship and fleet designer (2026-12-03)
 - [ ] **Exception to the es/en/jp rule** (owner): the body of `ship-designer.html` is in English only, whatever the selected language (`lang="en"` on it). Header, footer, link name, title and meta description are translated.
 - [ ] **Message**: split into a heading «Work in progress» and the line «The ship and fleet designer is being built. Check back soon!», so the page has its `<h1>`.
