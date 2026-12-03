@@ -445,7 +445,8 @@ h1 {
     cursor: pointer;
 }
 
-.entry-button:hover {
+.entry-button:hover,
+.entry-button[aria-current="page"] {
     color: var(--accent);
 }
 

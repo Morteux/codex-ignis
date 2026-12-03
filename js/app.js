@@ -372,10 +372,11 @@ function findEntryFromHash() {
   return knowledgeBase.find((entry) => entry.slug === slug) || null;
 }
 
+/** Opens an entry, or the home page ("#/") when entry is null. */
 function openEntry(entry) {
   // encodeURIComponent asegura que slugs con "ñ" u otros caracteres no ASCII
   // queden codificados de forma consistente y puedan decodificarse después.
-  const hash = `#/${encodeURIComponent(entry.slug)}`;
+  const hash = `#/${entry ? encodeURIComponent(entry.slug) : ""}`;
   currentEntry = entry;
   if (window.location.hash === hash) refresh();
   else window.location.hash = hash; // the hashchange listener renders it
@@ -432,6 +433,21 @@ function updateEntryCount() {
   entryCount.textContent = String(visibleCount).padStart(2, "0");
 }
 
+/** Button of the index list that opens an entry, or the home page when entry is null. */
+function indexButton(entry, label) {
+  const button = document.createElement("button");
+  button.className = "entry-button";
+  button.type = "button";
+  button.textContent = label;
+  if (entry === currentEntry) button.setAttribute("aria-current", "page");
+  button.addEventListener("click", () => {
+    // On one-column (mobile) layouts the article is below the whole index: bring it into view once rendered.
+    scrollToReader = window.matchMedia("(max-width: 700px)").matches;
+    openEntry(entry);
+  });
+  return button;
+}
+
 function renderIndexList() {
   const normalizedQuery = normalize(currentQuery);
   const catalogued = knowledgeBase.filter((entry) => !entry.hidden);
@@ -455,22 +471,18 @@ function renderIndexList() {
     return;
   }
 
-  searchStatus.textContent = visible.length
-    ? t(currentLang, "matchesFound")(visible.length)
+  // The home page is not a record: it only counts as a match of a search that finds its title.
+  const homeTitle = t(currentLang, "homeEntryTitle");
+  const homeListed = normalize(homeTitle).includes(normalizedQuery);
+  const matches = visible.length + (normalizedQuery && homeListed ? 1 : 0);
+  searchStatus.textContent = matches
+    ? t(currentLang, "matchesFound")(matches)
     : t(currentLang, "noMatches");
 
+  if (homeListed) entryList.append(indexButton(null, `✦ ${homeTitle}`));
   visible.forEach((entry) => {
     const localized = localizeEntry(entry, currentLang);
-    const button = document.createElement("button");
-    button.className = "entry-button";
-    button.type = "button";
-    button.textContent = `${localized.icon || "·"} ${localized.title}`;
-    button.addEventListener("click", () => {
-      // On one-column (mobile) layouts the article is below the whole index: bring it into view once rendered.
-      scrollToReader = window.matchMedia("(max-width: 700px)").matches;
-      openEntry(entry);
-    });
-    entryList.append(button);
+    entryList.append(indexButton(entry, `${localized.icon || "·"} ${localized.title}`));
   });
 }
 
@@ -478,11 +490,11 @@ function refresh() {
   renderIndexList();
   if (currentEntry) {
     renderEntry(currentEntry);
-    if (scrollToReader) readerMeta.scrollIntoView({ block: "start" });
-    scrollToReader = false;
   } else {
     renderEmptyReader();
   }
+  if (scrollToReader) readerMeta.scrollIntoView({ block: "start" });
+  scrollToReader = false;
 }
 
 searchInput.addEventListener("input", () => {

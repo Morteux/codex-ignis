@@ -2,6 +2,10 @@
 
 Decisions Claude took on its own while implementing tasks, pending the owner's review. When the owner confirms or changes one, move it to `PLANET_SIM_GDD.md` (as an owner decision) and remove it from here. Newest first.
 
+## T4901 — Home page in the wiki index (2026-12-03)
+- [ ] **Every open entry is marked, not only the home page**: the open article is highlighted in the index too (accent colour and `aria-current="page"`); before, no entry was.
+- [ ] **Search status**: the home page is not counted in the number of records, except in a search that finds it by its title.
+
 ## T4803 — Game icons in the combat articles (2026-12-03)
 - [ ] **"At most once per line" is read per concept**: a line that lists several weapons or defences ("torpedoes, hangars and kinetic") shows one icon for each, and never the same icon twice in that line. The words of the articles are not changed, only the icon is added before them.
 - [ ] **Named weapons show the icon of their type**: tachyon lance and arc emitters as energy weapons, Giga Cannon as kinetic, Marauder missiles and Devastator torpedoes as explosive.
