@@ -5,8 +5,7 @@ Only what still needs the owner's answer. Not listed here: anything written in a
 The 2026-12-04 review closed the other entries. Older mentions of this file ("DECISIONS_TO_REVIEW.md, T1402"…) refer to the full text: `git show cea40c6:DECISIONS_TO_REVIEW.md`.
 
 ## Before publishing
-- [ ] **Privacy page** (T4304): it has no contact channel, controller identity or legal basis, and it sends players to that channel to delete their hall of fame entry. Its texts are drafts, not legal advice.
-- [ ] **Production domain** (T2208): which one is it? `canonical` and `og:image` are relative until it is known, so social previews may not show the image.
+- [ ] **Privacy page** (T4304): it gives no data controller identity or legal basis (the contact is set). Its texts are drafts, not legal advice.
 - [ ] **Hall of fame word filter** (T4302): review the draft list in `api/_lib/blocked-words.js`. Known false positive: names holding "disputa".
 
 ## To check in game
@@ -17,7 +16,6 @@ The 2026-12-04 review closed the other entries. Older mentions of this file ("DE
 
 ## Choices
 - [ ] **Testellaris 4.5.4** (T4408): 17 wiki questions were left out of the 4.6.0 bank because the files do not confirm or contradict them, but the 4.5.4 bank still asks them (`DROPPED` in `tools/testellaris/wiki_checked_460.py`). Remove them there too?
-- [ ] **Civic effects**: the simulator checks the requirements of the civics but applies none of their effects. Should it?
 - [ ] **Civics that share a card** (T1504): 11 cards join several names (Anglers / Marine Machines…), some of them separate civics in the game. Split those? It changes the bingo and the simulator's civic list.
 - [ ] **Header menu** (T5011): with five links it takes two lines between about 700 and 900 px wide.
 - [ ] **Wiki icons** (T4803): "at most once per line" was read per concept, so a line naming three weapon types shows three icons.

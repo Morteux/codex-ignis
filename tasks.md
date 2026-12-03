@@ -1,10 +1,10 @@
 # Codex Ignis — pending tasks
 
-> Progreso: **195 / 224 tareas (87%)**
+> Progreso: **196 / 225 tareas (87%)**
 
 Design rules and decisions: `PLANET_SIM_GDD.md` (planet simulator) and `TECH_TREE_GDD.md` (tech tree, sections 30–34), `GAME_FILES_EXTRACTOR.md` (section 25) and `TESTELLARIS_GDD.md` (sections 40–43).
 **Sources:** everything comes from the game files extractor (section 25); the wiki is no longer a source (owner, 2026-11-22). **Translations:** all done at the end, in one go, in section 15, from the localisation the extractor reads; no task before it adds languages or hand-translates game names (new interface texts get es/en/jp keys in `js/i18n.js`, game names in English; Testellaris questions use the official es/en/jp names). Finished phases (P0–P8 incl. P7.10, P16.1–P16.12, P9.1–P9.7, P12.1, P13.7, P17, P18 — edicts audit in GDD §5.1, P10.1 — body types audit in GDD §4.1, P10.2, P10.3, P10.4, P10.5, P10.6 except Wilderness, P10.7, P10.8 — GDD §4.2, P10.9, P10.10 — GDD §4.2, P19.1 — branch offices audit in GDD §5.2, P19.2, P19.3, P19.4, P21 — job swaps, audit in GDD §6.1) are in git history.
-Decisions taken without the owner, pending review: `DECISIONS_TO_REVIEW.md` (every task adds its own there). Order is a proposal; **P14 is always last**. When a task is done, mark it `[x]` (the automatic loop needs it) and move any new design decision into the GDD. Task ids: `T<phase><step>` = `P<phase>.<step>` (T1305 = P13.5).
+Questions that need the owner's answer: `DECISIONS_TO_REVIEW.md` (tasks add only those; design decisions go to the GDD, and values from the game files need no review). Order is a proposal; **P14 is always last**. When a task is done, mark it `[x]` (the automatic loop needs it) and move any new design decision into the GDD. Task ids: `T<phase><step>` = `P<phase>.<step>` (T1305 = P13.5).
 
 ## 11 · Comparison & timeline
 - [x] **T1101** (P11.1) Scenario A/B comparison with marginal-change highlighting
@@ -59,7 +59,7 @@ Covers the whole site: wiki (`index.html`, `js/app.js`, `js/content.js`), bingo,
 - [x] **T2208** (P22.8) Page metadata of every page: `<title>`, description, favicon, Open Graph, canonical, `lang`; consistent between pages
   - Modelo: sonnet
   - Prueba manual: open `bingo.html` and view the page source: title, description, favicon, `og:*`, `twitter:card` and canonical are in the head; click EN and inspect the head: `og:title`, `og:description` and `og:locale` (en_US) follow the language.
-  - ❓ Bloqueada (solo canonical y `og:image` absolutos): what is the production domain? Canonical and `og:image` are relative until it is known (see `DECISIONS_TO_REVIEW.md`, P22.8).
+  - Production domain for now (owner, 2026-12-04): `https://codex-ignis.vercel.app/`; canonical and `og:image` are absolute.
 - [x] **T2209** (P22.9) Load performance: measure what each page downloads (`i18n.js`, `content.js`, images, fonts), lazy-load images, avoid loading modules a page does not use; no behaviour change. Larger changes go as new tasks in section 23
   - Prueba manual: run `node tests/load-budget.mjs .`: it lists each page's size (`i18n.js` is the biggest file everywhere) and ends with "problems 0"; open `planet-sim.html` with the Network panel open: the Empire-tab icons are only requested when you open that tab.
 - [ ] **T2210** (P22.10) Add the two missing starbase screenshots of the "Diseño de naves mecánicas" article (`img/naves/Base estelar artillada.png`, `img/naves/Base estelar portahangares.png`) and drop them from `known_missing` in the smoke test
@@ -366,9 +366,10 @@ Source: only the extractor output (4.5.4 game files and their localisation, incl
 - [x] **T4304** (P43.4) Describe the hall of fame data in `privacy.html` (es/en/jp: name, score, date, salted IP hash kept 24 h for the rate limit, MongoDB Atlas on Vercel) before it is published (`TESTELLARIS_GDD.md` §7.3)
   - Modelo: sonnet
   - Prueba manual: open `privacy.html` and switch ES/EN/JP: a "Testellaris hall of fame" section lists the stored fields, the salted IP hash deleted after 24 hours and Vercel with MongoDB Atlas, followed by "Data stored in your browser"; the update date is 25 November 2026.
-- [ ] **T4304** (P43.4) Production setup: MongoDB Atlas free cluster, database user, `MONGODB_URI` in the Vercel project, deploy check
+- [x] **T4304** (P43.4) Production setup: MongoDB Atlas free cluster, database user, `MONGODB_URI` in the Vercel project, deploy check
   - Owner (2026-11-28): the owner sets it up on the cluster they already use for other projects (one database per project in the same cluster); the loop only checks the deploy once the owner says the variable is set. Keep it blocked until then
-  - ❓ Bloqueada: waiting for the owner to create the database user and set `MONGODB_URI` (and `MONGODB_DB=testellaris`) in Vercel and redeploy.
+  - Done by the owner (2026-12-04): `MONGODB_URI` and `MONGODB_DB=CodexIgnis` are set in Vercel; entries in the collection `HallOfFame`, rate limit in `rate`.
+  - Prueba manual: open `https://codex-ignis.vercel.app/api/hall-of-fame?ruleset=stellaris-pc-4.6.0`: it answers with the list of entries, not 503; end a game on the published Testellaris, save a name and it appears in the shared top 10 and in the collection `HallOfFame`.
 
 ## 36 · Tech tree: layout changes (owner, 2026-11-26)
 - [x] **T3601** (P36.1) Research areas as rows instead of columns: Physics, Society and Engineering stacked one under the other inside the same tree window (one scroll, zoom and pan for the three), each on a slightly tinted, semi-transparent background: blue for Physics, green for Society, orange for Engineering. Keep the tier columns and field rows inside each area, the prerequisite lines (also between areas), keyboard navigation, deep links and the mobile layout (decide whether the mobile area tabs stay); update `TECH_TREE_GDD.md` §6 and the smoke tests in `tests/smoke/tech_tree.py`
@@ -563,6 +564,7 @@ The simulator must have **all** the buildings and jobs of the game files, with n
 - [ ] **T5113** (P51.13) Missing paragon, cosmic storm and The Machine Age buildings of `common/buildings/17`, `19` and `20` (35)
 - [ ] **T5114** (P51.14) Missing Grand Archive, Wilderness, BioGenesis and Extreme Frontiers buildings of `common/buildings/21` and `22` (25)
 - [ ] **T5115** (P51.15) Missing Shroud, Nomads and Willpower buildings of `common/buildings/23`–`25` (42)
+- [ ] **T5117** (P51.17) Rest of the civic effects on the planet (owner, 2026-12-04: every civic effect that changes the planet's calculations is applied; their plain modifiers already are, `js/civic-effects-data.js`): jobs and buildings the civics add or replace (`effects` texts of `civics.json`, e.g. Imperial Cult priests on the capital, Ranger Lodge) once T5103–T5115 add them, civic conditions inside jobs, buildings and districts, build speed, and the bonuses that scale with crime (Twisted Experimenters), habitability (Pyrolatry) or automation (Tankbound); `NOT_APPLIED` of `tools/extract/build_civic_effects.py` lists what is left
 - [ ] **T5116** (P51.16) Close: the T5101 check fails on any missing building or job (no pending list, no exceptions), GDD §4–§6 and §10 without the old exclusions, `report_differences.py` and `data/final/stellaris-pc-4.6.0/` run again
 
 ## 15 · Official localization (all at once, before the final check)
