@@ -1,0 +1,401 @@
+Celestial object
+Colonization
+Planetary features
+Planet modifiers
+Population
+Leaders
+Ethics
+Empire
+Origin
+Technology
+Physics research
+Society research
+Engineering research
+Empire modifiers
+Traditions
+The Shroud
+Ascension perks
+Ambition
+Government
+Council
+Civics
+Hive mind civics
+Machine intelligence civics
+Corporate civics
+Policies
+Diplomatic policies
+Economic policies
+Military policies
+Research policies
+Societal policies
+Edicts
+Resources
+Minor artifacts
+Astral threads
+Colony management
+Decisions
+Districts
+District specialization
+Buildings
+Capital building
+Planet unique buildings
+Empire unique buildings
+Resource buildings
+Industry buildings
+Research buildings
+Unity buildings
+Jobs
+Designation
+Holdings
+Subject empire
+Jargon
+Combat
+Warfare
+Space warfare
+Land warfare
+Ship
+Ship designer
+Core components
+Utility components
+Weapon components
+Starbase
+Orbital stations
+Orbital ring
+Deep space citadel
+Commander traits
+Guardians
+Spaceborne aliens
+Marauders
+Fallen empire
+Crisis
+Prethoryn Scourge
+Extradimensional Invaders
+Contingency
+The Synthetic Queen
+L-Cluster
+Mutations
+Offensive mutations
+Environmental effects
+Events
+Anomaly
+Anomaly events 1
+Anomaly events 2
+Anomaly events 3
+Anomaly events 4
+Archaeological site
+Ascension situations
+Astral rift
+Astral rift/Abandoned Complex
+Astral rift/Bleached Planet
+Astral rift/Chemical Wasteland
+Astral rift/Desert Ruins
+Astral rift/Dimensional Conflict
+Astral rift/Dimensional Dump
+Astral rift situations
+Caravan events
+Caravaneer neighbor events
+Colony events
+Cycle change events
+Diplomatic events
+Distant Stars events
+Distant Stars events 1
+Distant Stars projects
+Enclave situations
+Envoy events
+Federations events
+Golden Generation paragon events
+Horizon Signal
+Leader events
+Marauder neighbor events
+Momentum events
+Origin situations
+Paragon situations
+Planet modifier colony events
+Pre-FTL situations
+Pre-sapients coexistence events
+Precursor events 1
+Precursor events 2
+Primitive commerce events
+Quest for the Toxic God events
+Situations
+Special projects 1
+Special projects 2
+Special projects 3
+Terraforming events
+Tomb world events
+Under One Rule events
+Species
+Species traits
+Species rights
+Biological traits
+Machine traits
+Common leader traits
+Official traits
+Scientist traits
+Species/Aquatic
+Species/Arthropoid
+Species/Avian
+Species/Extradimensional
+Species/Fungoid
+Species/Humanoid
+Species/Lithoid
+Species/Machine
+Species/Mammalian
+Species/Molluscoid
+Species/Necroid
+Species/Plantoid
+Species/Reptilian
+Species/Thermophile
+Species/Toxoid
+Species/Unplayable
+Paragons
+Factions
+Preset empires
+Arkship
+Nomads
+Mindwardens
+Exploration
+Discovery
+FTL travel
+Relics
+Collection
+Unique systems
+Pre-FTL species
+Diplomacy
+Relations
+Galactic Community
+Federation
+Intelligence
+AI personalities
+Contracts
+Enclaves
+Caravaneers
+Megastructures
+Habitat
+Elite jobs
+Specialist jobs
+Worker jobs
+Other jobs
+Job categories
+Job base modifiers
+Unique buildings
+Downloadable content
+Ancient Relics
+Apocalypse
+Astral Planes
+BioGenesis
+Cosmic Storms (DLC)
+Distant Stars
+Federations (DLC)
+First Contact (DLC)
+Galactic Paragons
+Grand Archive (DLC)
+Leviathans
+MegaCorp
+Nemesis
+Overlord (DLC)
+Shadows of the Shroud
+Synthetic Dawn
+The Machine Age
+Utopia
+Patches
+Achievements
+Easter eggs
+Developer diaries
+Beginner's guide
+Galaxy settings
+AI players
+Stat modifiers
+Hotkeys
+User interface
+Console commands
+42 Years and 3 Days
+Abandoned Terraforming Equipment
+An Old Container
+Ancient Drones
+Anti-Alien Task Force
+Clues of the Chrysanthemum
+Comet Sighted
+Contact Report
+Crystal Rift
+Cyber Security Breach
+Dancing Plague
+Digital Refactoring
+Distant Origin
+Drifting Battlefield
+Entangled Dark Matter
+Entertainment Nexus
+Feral Overload
+Fleet Maneuvers
+Follow the Mysterious Chart
+Fountain of Youth
+Future Shock
+Gas Giant Signal
+Genetic Crossroads
+Georadiation Terraforming
+Glacial Crisis
+Habitable Worlds Survey
+Hatching Ground
+Hidden Vault
+Homesick
+Imminent Eruption
+Impossible Corrie
+Impossible Organism
+Interstellar Refugia
+Irradiated
+Is There Life In There
+Junkyard Orbit
+Limbo
+Lone Object
+Lord Commander
+Lost Amoeba
+Mass Extinction Through the Ages
+Metal Boneyards
+Metallic Puddles
+Mharin Kharin
+Migrating Forests
+Missing Scientist
+Mushroom Picking
+Myrmeku Activity
+Nemma World
+On the Shoulders of Giants
+Orbital Speed Demon
+Propulsion Proponent Proclamation
+Radical Cult
+Rapid Desertification
+Rise of the Manifesti
+Rockworms
+Rogue Agent
+Ruined Planet
+Sacred Sites
+Shrines to the Old Gods
+Shuttle Crash
+Stasis Prison
+Storm Frenzy
+Strange Footprints
+Strange Station
+Stratospheric Vents
+Sublight Exploration Probes
+Subnautical
+Subspace Triangulation
+Subterranean Civilization
+The Bickering Commanders
+The Corridors
+The Cost of Freedom
+The Doorway
+The Fear of the Dark
+The Fluid
+The Guest
+The Hunt for the Hyacinth
+The Lattice
+The Mechanism
+The Microverse
+The Ransomeers
+Tomb
+Underground Vault
+Unexpected Mineral Seams
+Vaults of Knowledge
+Wanderlust: Rogue Scientist
+Alpine
+Arctic
+Arid
+Continental
+Desert
+Gaia
+Ocean
+Savanna
+Tropical
+Tundra
+Ring World
+Clone army
+Necrophage
+Cybernetic
+Psionic
+Synthetic
+Genetics
+Genocidal
+Cycles
+Outpost
+Waystation
+Experience
+Mechanics
+Patch 1.0.X
+Patch 1.1
+Patch 1.1.X
+Patch 1.2
+Patch 1.2.X
+Patch 1.3
+Patch 1.3.X
+Patch 1.4
+Patch 1.4.X
+Patch 1.5
+Patch 1.5.X
+Patch 1.6
+Patch 1.6.X
+Patch 1.7.X
+Patch 1.8
+Patch 1.8.X
+Patch 1.9
+Patch 1.9.X
+Patch 2.0
+Patch 2.0.X
+Patch 2.1
+Patch 2.1.X
+Patch 2.2
+Patch 2.2.X
+Patch 2.3
+Patch 2.3.X
+Patch 2.4
+Patch 2.4.X
+Patch 2.5
+Patch 2.5.X
+Patch 2.6
+Patch 2.6.X
+Patch 2.7
+Patch 2.7.X
+Patch 2.8
+Patch 2.8.X
+Patch 3.0
+Patch 3.0.X
+Patch 3.1
+Patch 3.1.X
+Patch 3.2
+Patch 3.2.X
+Patch 3.3
+Patch 3.3.X
+Patch 3.4
+Patch 3.4.X
+Patch 3.5
+Patch 3.5.X
+Patch 3.6
+Patch 3.6.X
+Patch 3.7
+Patch 3.7.X
+Patch 3.8
+Patch 3.8.X
+Patch 3.9
+Patch 3.9.X
+Patch 3.10
+Patch 3.10.X
+Patch 3.11
+Patch 3.11.X
+Patch 3.12
+Patch 3.12.X
+Patch 3.13
+Patch 3.13.X
+Patch 3.14
+Patch 3.14.X
+Patch 4.0
+Patch 4.0.X
+Patch 4.1
+Patch 4.1.X
+Patch 4.2
+Patch 4.2.X
+Patch 4.3
+Patch 4.3.X
+Patch 4.4
+Patch 4.4.X
+Patch 4.5
+Patch 4.5.X
+Patch 4.6
+Patch 4.6.X
