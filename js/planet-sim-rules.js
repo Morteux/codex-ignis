@@ -212,13 +212,10 @@ export function specializationJobs(option) {
       jobs[jobId] = (jobs[jobId] || 0) + option.administratorJobs;
     }
   }
+  // T5117: jobs of a civic (Archives of a Rogue Servitor: Bio-Trophies).
+  Object.entries(option?.civicJobs || {}).filter(([key]) => (getPlanetState().civicIds || []).includes(key))
+    .forEach(([, extra]) => Object.entries(extra).forEach(([jobId, raw]) => { jobs[jobId] = (jobs[jobId] || 0) + raw; }));
   return jobs;
-}
-
-/** P10.9: notes for the effects of a specialization that are not modelled under the current civics (Archives Bio-Trophies). */
-export function specializationNotes(option) {
-  const civics = getPlanetState().civicIds || [];
-  return Object.entries(option?.civicNotes || {}).filter(([key]) => civics.includes(key)).map(([, i18nKey]) => t(getLang(), i18nKey));
 }
 
 /** Base jobs of one copy of a district: per empire type (Residential Arcology) and technology jobs (all technologies researched). */

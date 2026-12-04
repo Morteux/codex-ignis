@@ -5,9 +5,9 @@
  * of everything the planet has: the capital (every upgrade from its first tier), the active buildings (with the
  * earlier tiers of an upgraded building), every district copy and every chosen specialization (zone). The total is
  * sequential (one item after another): the game builds the items of a planet in one queue whose Build Queue
- * Capacity base value is not in the game files, and no build speed modifier is applied (the simulator models none;
- * the ones of the current civics, origin and designation are only listed). Items with no game time are left out
- * and listed.
+ * Capacity base value is not in the game files. The Infrastructure Build Speed of the current civics, origin and
+ * designation is applied (T5117); their other build modifiers are only listed. Items with no game time are left
+ * out and listed.
  */
 
 import { t } from "./i18n.js";
@@ -65,6 +65,14 @@ export function districtBuildDays(group) {
   if (group === "urban") return districtEntry(primaryDistrictKey(rules), { authorityId: getPlanetState().authorityId })?.days ?? null;
   const key = secondaryDistrictKey(rules, group);
   return key ? districtEntry(key, { setIndex: secondaryDistrictDef(group).setIndex })?.days ?? null : null;
+}
+
+/** T5117: game id of the district of a group ("urban" or a RESOURCE_DISTRICT_ORDER key) on the current body, or null. */
+export function districtGameId(group) {
+  const rules = bodyRules();
+  if (group === "urban") return districtEntry(primaryDistrictKey(rules), { authorityId: getPlanetState().authorityId })?.game ?? null;
+  const key = secondaryDistrictKey(rules, group);
+  return key ? districtEntry(key, { setIndex: secondaryDistrictDef(group).setIndex })?.game ?? null : null;
 }
 
 /**
@@ -134,7 +142,7 @@ export function computeBuildTime() {
     if (found) { found.count += 1; found.days += times.days; } else lines.push({ kind: "specialization", id: option.id, i18nKey: option.i18nKey, count: 1, days: times.days });
   });
 
-  // Build speed and Build Queue Capacity of the current civics, origin and designation (listed, not applied).
+  // Build speed and Build Queue Capacity of the current civics, origin and designation.
   const speedSources = [];
   (state.civicIds || []).forEach((key) => { if (BUILD_SPEED_SOURCES.civics[key]) speedSources.push({ kind: "civic", key, modifiers: BUILD_SPEED_SOURCES.civics[key].modifiers }); });
   if (state.originId && BUILD_SPEED_SOURCES.origins[state.originId]) speedSources.push({ kind: "origin", key: state.originId, modifiers: BUILD_SPEED_SOURCES.origins[state.originId].modifiers });
@@ -142,6 +150,9 @@ export function computeBuildTime() {
     speedSources.push({ kind: "designation", key: sim.selectedDesignationId, modifiers: BUILD_SPEED_SOURCES.designations[sim.selectedDesignationId].modifiers });
   }
 
+  // T5117: Infrastructure Build Speed of those sources (Functional Architecture +15 %...): base time ÷ (1 + speed).
+  const speed = speedSources.reduce((sum, source) => sum + (source.modifiers.planet_building_build_speed_mult || 0), 0);
+  lines.forEach((line) => { line.days = Math.round(line.days / Math.max(0.01, 1 + speed)); });
   const totalDays = lines.reduce((sum, line) => sum + line.days, 0);
   return { totalDays, lines, missing, speedSources };
 }

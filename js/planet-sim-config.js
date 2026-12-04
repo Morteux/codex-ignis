@@ -14,7 +14,7 @@ import { computeTotals } from "./planet-sim-economy.js";
 import { syncBranchOwner } from "./planet-sim-branch-tab.js";
 import { syncPlanetSize, renderDesignationSelect } from "./planet-sim-planet-ui.js";
 import { currentCapital, primaryMinCount, primaryOption, secondaryOption, fixedPlanetSize, totalDistrictCount, currentCapitalSet, sanitizeCivilians, unlockedKeys, inactiveReason } from "./planet-sim-rules.js";
-import { jobAssignments, builtMap, districtState, manualConditions, manualJobs, strategicDepositChoice, selectedBlockers, selectedPlanetModifiers, branchOffice, URBAN_MIN_COUNT, buildingsById, jobCapacityMemo, MANUAL_CONDITION_LIMIT, BRANCH_MAX_SLOTS, sim } from "./planet-sim-state.js";
+import { jobAssignments, builtMap, districtState, manualConditions, manualJobs, strategicDepositChoice, selectedBlockers, selectedPlanetModifiers, branchOffice, URBAN_MIN_COUNT, buildingsById, jobCapacityMemo, MANUAL_CONDITION_LIMIT, BRANCH_MAX_SLOTS, CIVIC_INPUTS, sanitizeCivicInput, sim } from "./planet-sim-state.js";
 
 /**
  * Captura de la configuración del planeta para guardarlo en la biblioteca (P6,
@@ -44,6 +44,8 @@ export function capturePlanetConfig() {
     manualJobs: { ...manualJobs },
     // T5107: optional field, this planet is the capital of the empire.
     empireCapital: sim.empireCapital,
+    // T5117: optional field, values some civics need (habitability, ruler level, natural blockers).
+    civicInputs: { ...sim.civicInputs },
     // P10.5: optional field (Synaptic Lathe).
     neuralChips: sim.neuralChipsRaw,
     // P10.8: optional field, strategic deposit chosen per strategic specialization (missing = the worst one).
@@ -79,6 +81,7 @@ export function capturePlanetConfig() {
 export function applyPlanetConfig(config) {
   sim.selectedDesignationId = getDesignation(config.designationId) ? config.designationId : "";
   sim.empireCapital = config.empireCapital === true;
+  Object.entries(CIVIC_INPUTS).forEach(([key, input]) => { sim.civicInputs[key] = sanitizeCivicInput(key, config.civicInputs?.[key] ?? input.value); });
 
   // Distritos: solo ids de especialización que existen.
   const urban = config.districts?.urban || {};

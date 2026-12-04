@@ -36,6 +36,8 @@ async def run(t):
     text = await pg.inner_text("#planet-summary")
     saved = await pg.evaluate("async()=>(await import('./js/planet-sim-config.js')).capturePlanetConfig().manualJobs")
     check("other jobs (T5103): 300 Livestock added by hand, saved with the planet", "Livestock · created 300" in text and saved == {"livestock": 300}, (saved, text[:300]))
+    kept = await pg.evaluate("async()=>{const r=(await import('./js/planet-library.js')).sanitizePlanetData({districts:{},built:{},manualJobs:{livestock:300,bad:-1},empireCapital:true,civicInputs:{rulerLevel:4,x:1}});return [r.manualJobs,r.empireCapital,r.civicInputs]}")
+    check("saved planets (T5103, T5107, T5117): the Library keeps the jobs by hand, the empire capital and the values of the civics", kept == [{"livestock": 300}, True, {"rulerLevel": 4}], kept)
     names = await pg.evaluate("()=>[...document.querySelectorAll('.planet-manual-jobs-select option')].map(o=>o.textContent)")
     check("other jobs (T5103): every job has its official name", len(names) > 250 and not any("_" in n or "[" in n or "undefined" in n for n in names), [n for n in names if "_" in n or "[" in n][:10])
     await pg.evaluate("()=>localStorage.clear()"); await pg.reload(); await pg.wait_for_timeout(500)
@@ -62,6 +64,15 @@ async def run(t):
     check("buildings (T5110, T5111, T5112): event, fallen empire and overlord buildings can be placed and count", r["event"] == 2 and any(j.startswith("fe_") for j in r["fallen"]) and r["holding"] == -10, r)
     check("buildings (T5107): the designation gives the Resort and Thrall capitals, and back", r["capital"][0].startswith("Resort") and r["capital"][1].startswith("Governor") and "Administration" in r["capital"][2] or "Shelter" in r["capital"][2], r["capital"])
     check("buildings (T5107): 'Empire capital' is saved with the planet", r["saved"] is True, r["saved"])
+    bad = await pg.evaluate("""async()=>{
+      const S=await import('./js/planet-sim-state.js'),R=await import('./js/planet-sim-rules.js'),E=await import('./js/planet-sim-economy.js'),D=await import('./js/planet-state.js'),B=await import('./js/planet-data.js'),C=await import('./js/planet-sim-conditions-ui.js');
+      const bad=[]; S.sim.capitalTierIndex=1;
+      for(const empire of [{ethicIds:['egalitarian'],authorityId:'democratic',speciesType:'organic'},{ethicIds:['gestaltConsciousness'],authorityId:'machineIntelligence',speciesType:'machine'}]){
+        D.updatePlanetState({...empire,civicIds:[],originId:null});
+        for(const b of B.BUILDINGS){S.builtMap.clear();S.builtMap.set('base-1',b.id);const t=E.computeTotals();C.renderModifiers(t);
+          if(t.inconsistencies.length||/undefined|NaN|@|_/.test(document.querySelector('#planet-modifiers').innerText)||Object.values(t.resourceTotals).some(Number.isNaN)||!Number.isFinite(t.conditions.stability.value))bad.push([b.id,t.inconsistencies[0]])}}
+      S.builtMap.clear();D.updatePlanetState({ethicIds:[],authorityId:null});return bad}""")
+    check("buildings (T5107–T5115): every building gives consistent totals and no raw text in the panels", bad == [], bad[:12])
     closed = await pg.evaluate("()=>[...document.querySelectorAll('.planet-catalog-category')].filter(d=>!d.open).map(d=>d.querySelector('summary').textContent)")
     notes = await pg.evaluate("()=>[...document.querySelectorAll('.planet-catalog-item')].find(x=>x.textContent.includes('Great Pyramid')).title")
     check("catalogue (T5101): buildings no player simply builds are in closed categories, with how they are obtained", {"Overlord holdings", "Fallen empires", "Pre-FTL civilizations", "From events"} <= set(closed) and "obtained from an event" in notes, (closed, notes))

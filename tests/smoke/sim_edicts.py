@@ -46,7 +46,7 @@ async def run(t):
         await pg.click(f".edict-card[data-edict-id={e}]")
     c1 = await cond()
     check("edict condition rows: happiness -5, stability +5, crime -10", c1.get("happinessEdicts") == -5 and c1.get("stabilityEdicts") == 5 and c1.get("crimeEdicts") == -10, c1)
-    check("happiness includes the edicts", approx(c1["happiness"], max(0, min(100, c1["happinessBase"] + c1["happinessAmenities"] + c1["happinessManual"] - 5))), c1)
+    check("happiness includes the edicts", approx(c1["happiness"], max(0, min(100, c1["happinessBase"] + c1["happinessAmenities"] + c1["happinessManual"] + c1["happinessJobs"] - 5))), c1)
     comp = c1["stabilityBase"] + c1.get("stabilityApproval", 0) + c1.get("stabilityJobs", 0) + 5 + c1["stabilityManual"] + c1["stabilityHousing"]
     check("stability includes the edicts", approx(c1["stability"], max(0, min(100, comp))), c1)
     await tab("planet")

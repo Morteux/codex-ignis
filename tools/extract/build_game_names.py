@@ -185,6 +185,7 @@ def item_targets(data_dir):
     out = {f"jobs/{j['id']}" for j in load_json(f"{data_dir}/jobs.json")["items"]}
     for j in load_json(f"{data_dir}/jobs.json")["items"]:
         out |= {f"jobs/{s['id']}" for s in j["swaps"] if s["id"]}
+    out |= {"zones/zone_unity_bio_trophy", "modifiers/bonus_automated_workforce_mult"}  # named by js/planet-data.js
     out |= {f"buildings/{b['id']}" for b in load_json(f"{data_dir}/buildings.json")["items"]}
     for file in ITEM_FILES:
         if os.path.exists(f"{ROOT}/{file}"):

@@ -156,6 +156,12 @@ export function sanitizePlanetData(raw) {
     civilians: Number.isFinite(Math.round(Number(raw.civilians))) && Math.round(Number(raw.civilians)) > 0 ? Math.round(Number(raw.civilians)) : 0,
     // P10.5: Neural Chips of a Synaptic Lathe (optional; same rule as the civilians).
     neuralChips: Number.isFinite(Math.round(Number(raw.neuralChips))) && Math.round(Number(raw.neuralChips)) > 0 ? Math.round(Number(raw.neuralChips)) : 0,
+    // T5103: jobs entered by hand (optional; job id → integer > 0, ids validated when applied).
+    manualJobs: Object.fromEntries(Object.entries(raw.manualJobs && typeof raw.manualJobs === "object" ? raw.manualJobs : {})
+      .map(([id, value]) => [id, Math.round(Number(value))]).filter(([, value]) => Number.isFinite(value) && value > 0).slice(0, 100)),
+    // T5107, T5117: capital of the empire and the values some civics need (optional; ranges checked when applied).
+    empireCapital: raw.empireCapital === true,
+    civicInputs: Object.fromEntries(["habitability", "rulerLevel", "naturalBlockers"].filter((key) => Number.isFinite(raw.civicInputs?.[key])).map((key) => [key, raw.civicInputs[key]])),
     // P10.8: strategic deposit per strategic specialization (optional; text ids only, validated when applied).
     strategicDeposits: Object.fromEntries(Object.entries(raw.strategicDeposits && typeof raw.strategicDeposits === "object" ? raw.strategicDeposits : {})
       .filter(([key, value]) => typeof key === "string" && typeof value === "string").slice(0, 10)),

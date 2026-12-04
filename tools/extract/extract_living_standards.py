@@ -11,7 +11,7 @@ conditions as text, plus summaries read from the modifier names:
 - `trade`: {pop category: trade per pop} of the `produces` blocks of the pop categories that test
   `has_living_standard` (`common/pop_categories`, through the `living_standard_*_production` inline scripts).
 
-The data set also carries `species_upkeep`: the upkeep the species type traits give every pop
+The data set also carries `automation_upkeep` ({pop category: resources every 100 automated jobs cost}) and `species_upkeep`: the upkeep the species type traits give every pop
 (food, minerals, alloys or energy), which the living standard adds to.
 """
 import re
@@ -61,6 +61,16 @@ def category_trade(game):
     return out
 
 
+def automation_upkeep(game):
+    out = {}
+    for _file, key, cat in game.folder("common/pop_categories"):
+        res = cat.get("automation_resources") if isinstance(cat, Block) else None
+        upkeep = res.get("upkeep") if isinstance(res, Block) else None
+        if isinstance(upkeep, Block):
+            out[key] = {k: v for k, _op, v in upkeep.entries if isinstance(v, (int, float))}
+    return out
+
+
 def species_upkeep(game, warnings):
     traits = {k: v for _f, k, v in game.folder("common/traits") if k in SPECIES_TRAITS}
     out = []
@@ -103,7 +113,7 @@ def extract(game):
             if isinstance(v, str) and v.startswith("@"):
                 warnings.append(f"{key}: {k} = {v} not resolved")
         items.append(item)
-    extra = {"species_upkeep": species_upkeep(game, warnings)}
+    extra = {"automation_upkeep": automation_upkeep(game), "species_upkeep": species_upkeep(game, warnings)}
     return DataSet("living_standards", [FOLDER, "common/pop_categories", "common/traits"], items, warnings, extra)
 
 

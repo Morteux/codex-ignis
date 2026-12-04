@@ -15,9 +15,12 @@ import { getPolicyOption } from "./policy-data.js";
 import { getLivingStandard, resolveLivingStandard, SPECIES_POP_UPKEEP } from "./living-standard-data.js";
 import { ethicsSatisfy, GESTALT_CONSCIOUSNESS, ETHIC_EFFECTS, AUTHORITY_EFFECTS, authorityVariant } from "./empire-data.js";
 import { buildingGives } from "./building-effects.js";
+import { ruleHolds } from "./building-requirements.js";
+import { DISTRICT_CIVIC_JOBS, AUTOMATION_UPKEEP } from "./game-building-data.js";
+import { districtGameId } from "./planet-sim-build-time.js";
 import { BRANCH_OFFICE_VALUE, ILLEGAL_BRANCH_RULES, branchBuildingVariant, branchBuildingJobs, branchJobTrade, isIllegalVariant } from "./branch-office-data.js";
 import { getDesignation } from "./designation-data.js";
-import { activeBuildingEntries, currentCapital, primaryDistrictDef, specializationJobMultiplier, primaryOption, secondaryDistrictDef, secondaryOption, secondaryHousingPenaltyMultiplier, districtBaseJobs, specializationJobs, isLatheLayout, activeBranchBuildings, swapContext, activePlanetModifiers, featureJobBonuses, bodyRules, activeBlockers, branchHostBlock } from "./planet-sim-rules.js";
+import { activeBuildingEntries, isEmpireCapital, currentCapital, primaryDistrictDef, specializationJobMultiplier, primaryOption, secondaryDistrictDef, secondaryOption, secondaryHousingPenaltyMultiplier, districtBaseJobs, specializationJobs, isLatheLayout, activeBranchBuildings, swapContext, activePlanetModifiers, featureJobBonuses, bodyRules, activeBlockers, branchHostBlock } from "./planet-sim-rules.js";
 import { districtState, branchOffice, jobAssignments, jobStats, jobInfo, manualJobs, manualConditions, jobCapacityMemo, sim } from "./planet-sim-state.js";
 
 /**
@@ -52,6 +55,13 @@ function jobCollector() {
  * recursos, vivienda, comodidades/servicios y efectos sin recurso.
  */
 export function computeTotals() {
+  const totals = computeWithCrime(0);
+  // T5117: an efficiency that grows with the crime of the planet (Twisted Experimenters) needs the crime first.
+  const scales = totals.conditions.crime.total > 0 && totals.conditions.crimeScaled;
+  return scales ? computeWithCrime(totals.conditions.crime.total) : totals;
+}
+
+function computeWithCrime(knownCrime) {
   // jobCapacities y jobAssignments viven en la MISMA escala ×100 que los
   // datos de origen (planet-data.js): así el slider (que avanza de 10 en
   // 10) tiene margen real para moverse — la mayoría de capacidades reales
@@ -160,6 +170,12 @@ export function computeTotals() {
   const agrarianIdyll = (districtCtx.civicIds || []).includes("civicAgrarianIdyll");
   const urbanDef = primaryDistrictDef();
   const jobMultiplier = specializationJobMultiplier();
+  // T5117: jobs a district gives only with a civic (Tankbound: Production Overseers in the urban districts).
+  ["urban", ...RESOURCE_DISTRICT_ORDER].forEach((group) => (districtState[group].count > 0 ? DISTRICT_CIVIC_JOBS[districtGameId(group)] || [] : [])
+    .filter((entry) => ruleHolds(entry.when, swapCtx)).forEach((entry) => Object.entries(entry.jobs).forEach(([jobId, raw]) => addJobCapacity(jobId, raw * districtState[group].count))));
+  // Imperial Cult: +100 Priests per level of the ruler on their home planet (read as the capital of the empire).
+  const imperialCult = (districtCtx.civicIds || []).includes("civicImperialCult") && isEmpireCapital();
+  if (imperialCult) addJobCapacity("bureaucrat", 100 * sim.civicInputs.rulerLevel);
   // P7.10: bonos de vivienda por tecnología de un distrito (todas las tecnologías investigadas; las de tradición no).
   const addTechnologyHousing = (def, count) => {
     (def.technologyHousing || []).forEach((tech) => {
@@ -260,6 +276,8 @@ export function computeTotals() {
     const isCapital = building === capital;
     Object.entries(building.jobs || {}).forEach(([jobId, raw]) => addJobCapacity(jobId, raw));
     const buildingSource = { kind: "building", id: building.id };
+    Object.entries(building.perBlocker?.jobs || {}).forEach(([jobId, raw]) => addJobCapacity(jobId, raw * sim.civicInputs.naturalBlockers));
+    Object.entries(building.perBlocker?.produces || {}).forEach(([resourceId, amount]) => addSignedResource(resourceId, amount * sim.civicInputs.naturalBlockers, "buildingFlat"));
     if (building.stability) {
       if (!isCapital) buildingStability += building.stability;
       pushModifier(buildingSource, "conditionFlat", { stat: "stability" }, building.stability);
@@ -474,7 +492,10 @@ export function computeTotals() {
     } else if (type === "jobStability") {
       civicJobFlat.add(source, job, "stability", value);
       pushModifier(source, "conditionFlat", { job, stat: "stability" }, value);
-    } else if (type === "jobEfficiency" || type === "jobUpkeep") pushModifier(source, type, { job }, value);
+    } else if (type === "automated") automatedJobs[job] = (automatedJobs[job] || 0) + value;
+    else if (type === "crimeEfficiency") pushModifier(source, "jobEfficiency", { job }, (value * knownCrime) / 10);
+    else if (type === "habitabilityEfficiency") pushModifier(source, "jobEfficiency", { job }, (value * (100 - sim.civicInputs.habitability)) / 10);
+    else if (type === "jobEfficiency" || type === "jobUpkeep") pushModifier(source, type, { job }, value);
     else if (type === "stratumEfficiency" || type === "stratumOutput") pushModifier(source, type, { stratum }, value);
     else if (type === "resourceMult") pushModifier(source, type, { resource }, value);
     else if (type === "jobResourcePct") buildingJobResourcePcts.push({ pcts: { [resource]: value * 100 }, source });
@@ -546,6 +567,20 @@ export function computeTotals() {
     });
     return [...bySource.values()].map((entry) => entry.value);
   };
+  // What the staffed jobs change on the others: efficiency of a stratum or a job, pop upkeep, efficiency of the automated jobs.
+  let automationBonus = 0;
+  Object.keys(jobCapacities).forEach((jobId) => {
+    const staffed = divideEffect(jobAssignments[jobId] || 0);
+    const gives = jobGives(jobId, swapCtx, swappedFrom[jobId]);
+    automationBonus += ((gives.stats.automation || 0) / 100) * staffed;
+    Object.entries(gives.eff).forEach(([target, fraction]) => {
+      const source = { kind: "job", id: jobId };
+      if (target.startsWith("popUpkeep:")) popUpkeepBuildings.push([source, fraction * staffed, target.slice(10)]);
+      else if (target.startsWith("@")) pushModifier(source, "stratumEfficiency", { stratum: target.slice(1) }, fraction * staffed);
+      else pushModifier(source, "jobEfficiency", { job: target }, fraction * staffed);
+    });
+  });
+  const automatedShare = (jobId) => Math.min(1, jobChain(jobId).jobs.map((id) => automatedJobs[id]).find(Boolean) || 0);
   const featureBonuses = featureJobBonuses();
   Object.keys(jobStats).forEach((jobId) => { delete jobStats[jobId]; });
   const jobPcts = []; // [{ jobId, pct }]: % of job output each staffed job adds
@@ -601,9 +636,12 @@ export function computeTotals() {
       ...modifierValues("jobEfficiency", { job: "all" }),
       ...modifierValues("stratumEfficiency", { stratum: JOBS[jobId]?.stratum })
     ]);
+    // The automated part of a job has no pops: their efficiency does not reach it, only the one of the automated workforce.
+    const automated = automatedShare(jobId);
+    const outputFactor = efficiencyFactor * (1 - automated) + (1 + automationBonus) * automated;
     const upkeepFactor = stackFactor(stacking.jobUpkeep, [...jobValues("jobUpkeep", jobId), ...modifierValues("jobUpkeep", { job: "all" })]);
     Object.keys(unit).forEach((resourceId) => {
-      if (unit[resourceId] > 0) unit[resourceId] *= efficiencyFactor;
+      if (unit[resourceId] > 0) unit[resourceId] *= outputFactor;
       else if (unit[resourceId] < 0) unit[resourceId] *= upkeepFactor;
     });
     jobUnitOutputs[jobId] = unit;
@@ -768,10 +806,12 @@ export function computeTotals() {
   // servicios de empleos hacia abajo, uso de servicios al entero más cercano. Los modificadores de uso de servicios
   // (especie, colonia, imperio) no se modelan: cada pop usa 1.
   // T5107: automated workforce (automation buildings): that share of the jobs is staffed without pops.
-  const jobPopsOf = (jobId) => {
-    const fraction = jobChain(jobId).jobs.map((id) => automatedJobs[id]).find(Boolean) || 0;
-    return divideEffect(jobAssignments[jobId] || 0) * (1 - Math.min(1, fraction));
-  };
+  const jobPopsOf = (jobId) => divideEffect(jobAssignments[jobId] || 0) * (1 - automatedShare(jobId));
+  const automatedUpkeepFactor = Math.max(0, 1 + civicEffectsOf("automatedUpkeep").reduce((sum, effect) => sum + effect.value, 0));
+  Object.keys(jobAssignments).forEach((jobId) => {
+    const automated = divideEffect(jobAssignments[jobId] || 0) * automatedShare(jobId);
+    Object.entries(automated ? AUTOMATION_UPKEEP[JOBS[jobId]?.stratum] || {} : {}).forEach(([resourceId, amount]) => addSignedResource(resourceId, -amount * automated * automatedUpkeepFactor, "automation"));
+  });
   const jobPops = Object.keys(jobAssignments).reduce((sum, jobId) => sum + jobPopsOf(jobId), 0);
   const automatedPops = Object.values(jobAssignments).reduce((sum, raw) => sum + divideEffect(raw), 0) - jobPops;
   const pops = jobPops + civilianPops + neuralChipPops;
@@ -794,15 +834,17 @@ export function computeTotals() {
     civicPopUpkeep[resourceId] = (civicPopUpkeep[resourceId] || 0) + effect.value;
     pushModifier(civicSource(effect), "popUpkeepMult", { resource: resourceId }, effect.value);
   }));
-  popUpkeepBuildings.forEach(([source, fraction]) => popUpkeepResources.forEach((resourceId) => pushModifier(source, "popUpkeepMult", { resource: resourceId }, fraction)));
+  popUpkeepBuildings.forEach(([source, fraction, only = "all"]) => popUpkeepResources.forEach((resourceId) => (only === "all" || only === resourceId) && pushModifier(source, "popUpkeepMult", { resource: resourceId }, fraction)));
   const popUpkeepFactor = (resourceId) => stackFactor(stacking.popUpkeepMult, modifierValues("popUpkeepMult", { resource: resourceId }));
   const addPopUpkeep = (resourceId, baseAmount, breakdownId) => {
     if (!baseAmount) return;
     addSignedResource(resourceId, -baseAmount, breakdownId);
     const change = baseAmount * (popUpkeepFactor(resourceId) - 1);
     const civicChange = baseAmount * (civicPopUpkeep[resourceId] || 0);
+    const otherChange = baseAmount * popUpkeepBuildings.reduce((sum, [, fraction, only = "all"]) => sum + (only === "all" || only === resourceId ? fraction : 0), 0);
+    if (otherChange) addSignedResource(resourceId, -otherChange, "popUpkeepOther");
     if (civicChange) addSignedResource(resourceId, -civicChange, "popUpkeepCivics");
-    if (Math.abs(change - civicChange) > 1e-9) addSignedResource(resourceId, -(change - civicChange), "popUpkeepEdicts");
+    if (Math.abs(change - civicChange - otherChange) > 1e-9) addSignedResource(resourceId, -(change - civicChange - otherChange), "popUpkeepEdicts");
   };
   Object.entries(SPECIES_POP_UPKEEP[speciesType.id] || {}).forEach(([resourceId, perPop]) => {
     pushModifier({ kind: "species", id: speciesType.id }, "popUpkeep", { resource: resourceId }, -perPop);
@@ -877,20 +919,20 @@ export function computeTotals() {
       amenitiesEffect.effect = Math.max(-50, amenitiesEffect.raw);
     }
   }
+  const jobEffect = (stat) => Object.keys(jobCapacities).reduce((sum, jobId) => sum + (jobStats[jobId]?.[stat] || 0) * divideEffect(jobAssignments[jobId] || 0), 0);
   // P10.6: happiness of the body type (Gaia "+10% Happiness", treated as points like the edicts); no happiness in gestalt.
   const bodyHappiness = gestaltEmpire ? 0 : bodyRules()?.happinessPct || 0;
   if (bodyHappiness) pushModifier({ kind: "celestial", id: getPlanetState().celestialTypeId }, "conditionFlat", { stat: "happiness" }, bodyHappiness);
   // Worker happiness of the civics: one happiness for all pops, so it counts by the share of workers.
   const civicHappiness = gestaltEmpire || !pops ? 0 : civicConditions.happiness
     + civicEffectsOf("condition").filter((effect) => effect.stratum).reduce((sum, effect) => sum + (effect.value * strataPops[effect.stratum]) / pops, 0);
-  const happiness = { buildings: gestaltEmpire ? 0 : buildingConditions.happiness, civics: civicHappiness, applicable: !gestaltEmpire && pops > 0, base: HAPPINESS_BASE, ...amenitiesEffect, manual: gestaltEmpire ? 0 : manualConditions.happiness, edicts: gestaltEmpire ? 0 : edictConditions.happiness, body: bodyHappiness, planetModifiers: gestaltEmpire ? 0 : planetModifierConditions.happiness, branchOffice: gestaltEmpire ? 0 : branchConditions.happiness, livingStandard: livingStandardHappiness, value: HAPPINESS_BASE };
-  if (happiness.applicable) happiness.value = Math.max(0, Math.min(100, HAPPINESS_BASE + amenitiesEffect.effect + happiness.edicts + happiness.body + happiness.planetModifiers + happiness.branchOffice + happiness.livingStandard + happiness.civics + happiness.buildings + happiness.manual));
+  const happiness = { jobs: gestaltEmpire || !pops ? 0 : jobEffect("happiness"), buildings: gestaltEmpire ? 0 : buildingConditions.happiness, civics: civicHappiness, applicable: !gestaltEmpire && pops > 0, base: HAPPINESS_BASE, ...amenitiesEffect, manual: gestaltEmpire ? 0 : manualConditions.happiness, edicts: gestaltEmpire ? 0 : edictConditions.happiness, body: bodyHappiness, planetModifiers: gestaltEmpire ? 0 : planetModifierConditions.happiness, branchOffice: gestaltEmpire ? 0 : branchConditions.happiness, livingStandard: livingStandardHappiness, value: HAPPINESS_BASE };
+  if (happiness.applicable) happiness.value = Math.max(0, Math.min(100, HAPPINESS_BASE + amenitiesEffect.effect + happiness.edicts + happiness.body + happiness.planetModifiers + happiness.branchOffice + happiness.livingStandard + happiness.civics + happiness.jobs + happiness.buildings + happiness.manual));
   // P9.3 / P9.6: estabilidad automática. Base 50 + (no gestalt) bono de aprobación o (gestalt) efecto de servicios − penalización
   // por vivienda faltante (40 · faltante / necesaria). Aprobación = felicidad (todos los pops son del mismo estrato y tienen la
   // misma felicidad); la wiki redondea hacia abajo la aprobación mostrada y el bono de estabilidad.
   // Estabilidad de los empleos (jobStats × empleos cubiertos, igual que las píldoras de "otros efectos"). Es un
   // modificador, no un recurso: no recibe el efecto de la estabilidad (paso 4a) ni la eficacia de los empleos.
-  const jobEffect = (stat) => Object.keys(jobCapacities).reduce((sum, jobId) => sum + (jobStats[jobId]?.[stat] || 0) * divideEffect(jobAssignments[jobId] || 0), 0);
   const stabilityFromJobs = jobEffect("stability");
   const stability = { civics: civicConditions.stability, applicable: pops > 0, gestalt: gestaltEmpire, base: STABILITY_BASE, approval: 0, approvalBonus: 0, amenitiesEffect: 0, jobs: stabilityFromJobs, edicts: edictConditions.stability, planetModifiers: planetModifierConditions.stability, capital: capital.stability || 0, buildings: buildingStability, housingPenalty: 0, manual: manualConditions.stability, value: STABILITY_BASE };
   if (stability.applicable) {
@@ -924,6 +966,9 @@ export function computeTotals() {
     amenitiesEffect,
     pops,
     automatedPops,
+    crimeScaled: civicEffectsOf("crimeEfficiency").length > 0 && !knownCrime,
+    // Values entered by hand that the current civics and buildings use.
+    civicInputs: [civicEffectsOf("habitabilityEfficiency").length && "habitability", imperialCult && "rulerLevel", activeBuildings.some((building) => building.perBlocker) && "naturalBlockers"].filter(Boolean),
     buildingStats,
     housingProvided: conditionsHousing,
     housingUsage,

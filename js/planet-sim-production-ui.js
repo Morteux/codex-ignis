@@ -166,6 +166,8 @@ const BREAKDOWN_SOURCES = [
   { id: "popUpkeepSpecies", pos: "breakdownPopUpkeepSpecies", neg: "breakdownPopUpkeepSpecies", kind: "popUpkeep", short: "breakdownShortSpecies" },
   { id: "popUpkeepLivingStandard", pos: "breakdownPopUpkeepLivingStandard", neg: "breakdownPopUpkeepLivingStandard", kind: "popUpkeep", short: "breakdownShortLivingStandard" },
   { id: "popUpkeepEdicts", pos: "breakdownPopUpkeepEdicts", neg: "breakdownPopUpkeepEdicts", kind: "popUpkeep", short: "breakdownShortEdicts" },
+  { id: "popUpkeepOther", pos: "breakdownPopUpkeepOther", neg: "breakdownPopUpkeepOther", kind: "popUpkeep", short: "breakdownShortBuildings" },
+  { id: "automation", pos: "breakdownAutomation", neg: "breakdownAutomation", kind: "upkeep", short: "conditionsAutomated" },
   { id: "popUpkeepCivics", pos: "breakdownPopUpkeepCivics", neg: "breakdownPopUpkeepCivics", kind: "popUpkeep", short: "breakdownShortCivics" }
 ];
 

@@ -25,6 +25,8 @@ export const sim = {
   lastCapitalSet: CAPITAL_SETS.standard,
   /** Designación planetaria elegida (id de DESIGNATIONS en designation-data.js, o "" si no hay ninguna). */
   selectedDesignationId: "",
+  /** T5117: entered by hand, only asked for when a civic or building uses them; saved with the planet. */
+  civicInputs: { habitability: 100, rulerLevel: 1, naturalBlockers: 0 },
   /** This planet is the capital of the empire (some buildings, jobs and civics need it); saved with the planet. */
   empireCapital: false,
   /** Tamaño del planeta: por ahora, límite del total de copias de distrito (urbano + recursos) que se pueden construir en la colonia. Editable por el usuario. */
@@ -128,3 +130,15 @@ export const MANUAL_CONDITION_LIMIT = 100;
 // Última capacidad conocida de cada empleo, para saber si el valor actual
 // "seguía" al máximo (sin tocar) o si el usuario lo cambió a mano.
 export const jobCapacityMemo = {};
+
+/** T5117: range and default of the values of sim.civicInputs, and the label of their Conditions row. */
+export const CIVIC_INPUTS = {
+  habitability: { value: 100, min: 0, max: 100, i18nKey: "conditionsHabitability" },
+  rulerLevel: { value: 1, min: 0, max: 20, i18nKey: "conditionsRulerLevel" },
+  naturalBlockers: { value: 0, min: 0, max: 50, i18nKey: "conditionsNaturalBlockers" }
+};
+export function sanitizeCivicInput(key, raw) {
+  const { value, min, max } = CIVIC_INPUTS[key];
+  const number = Math.round(Number(raw));
+  return Number.isFinite(number) ? Math.max(min, Math.min(max, number)) : value;
+}

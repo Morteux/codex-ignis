@@ -277,7 +277,16 @@ export const DISTRICTS = {
         jobs: { biologist: 20, engineer: 20, physicist: 20 },
         administratorJobs: 40,
         administratorExcludedCivics: ["civicMachineServitor"],
-        civicNotes: { civicMachineServitor: "specNoteArchivesBioTrophies" }
+        civicJobs: { civicMachineServitor: { bio_trophy: 200 } }
+      },
+      // T5117: Rogue Servitor (game zone_unity_bio_trophy): Bio-Trophies instead of Administrators.
+      {
+        id: "sanctuaryEnclave",
+        i18nKey: "gn:zones/zone_unity_bio_trophy",
+        img: "districts_specialization/District_specialization_unity.png",
+        housing: -500,
+        requires: [{ type: "civic", keys: ["civicMachineServitor"] }],
+        jobs: { bio_trophy: 500 }
       },
       // P10.6: Central Spire (wiki 4.5.2 "District specialization"): Relic World only, first specialization slot only (it is
       // set there when the Collapsed Spire blocker is cleared; the blocker itself is P10.8, shown as an unmodelled
@@ -698,7 +707,9 @@ export const STAT_EFFECTS = {
   stability: { i18nKey: "statStability", img: "modifiers/mod_planet_stability_add.png" },
   crime: { i18nKey: "statCrime", img: "modifiers/mod_planet_crime_add.png" },
   defenseArmies: { i18nKey: "statDefenseArmies", img: "modifiers/mod_planet_defense_armies_add.png" },
-  navalCapacity: { i18nKey: "statNavalCapacity", img: "modifiers/mod_navy_size_add.png" }
+  navalCapacity: { i18nKey: "statNavalCapacity", img: "modifiers/mod_navy_size_add.png" },
+  happiness: { i18nKey: "conditionsHappiness", img: "modifiers/mod_pop_happiness.png" },
+  automation: { i18nKey: "gn:modifiers/bonus_automated_workforce_mult", img: "modifiers/mod_planet_district_automated_workforce.png" }
 };
 
 /** Every building of the game but the capitals above, in the order of the game files. */

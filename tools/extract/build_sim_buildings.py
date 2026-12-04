@@ -39,6 +39,7 @@ SPECIES = {"planet_pops_organics_upkeep_mult": ("planet_pops_upkeep_mult", True)
            "pop_amenities_usage_organic_mult": ("pop_amenities_usage_mult", True)}
 AUTOMATED = re.compile(r"^job_(\w+)_automated_workforce_mult$")
 COUNTRY_MULT = re.compile(r"^country_(\w+)_produces_mult$")
+BLOCKERS = "value:natural_blocker_count"
 CHIPS = "value:num_chip_slave_raw"  # Neural Chips of the Synaptic Lathe
 UPKEEP = {"planet_buildings_upkeep_mult": ["buildings"], "planet_districts_energy_upkeep_mult": ["districtEnergy"],
           "planet_structures_upkeep_mult": ["buildings", "districtEnergy"], "planet_districts_upkeep_mult": ["districtEnergy"]}
@@ -54,7 +55,7 @@ RESOURCES = {"energy", "minerals", "food", "alloys", "consumer_goods", "unity", 
 
 class Buildings:
     def __init__(self, data_dir, ids):
-        self.ids = ids
+        self.ids, self.data_dir = ids, data_dir
         data = sim_ids.load(data_dir, "buildings")
         self.ruleset, self.items = data["rulesetId"], data["items"]
         self.tr = Translator(data_dir, None, ids.game)
@@ -125,6 +126,9 @@ class Buildings:
             if cat == "planet_neural_chips":
                 self.put(out, "perNeuralChips", sim_ids.RESOURCES.get(res, res), v if m.group(2) == "produces" else -v)
                 return True
+            if cat == "deposit_blockers_natural":
+                self.put(out.setdefault("perBlocker", {}), "produces", sim_ids.RESOURCES.get(res, res), v if m.group(2) == "produces" else -v)
+                return True
             if cat in self.cats:
                 box = out.setdefault("jobModifiers", {}).setdefault("@" + cat, {})
                 r = sim_ids.RESOURCES.get(res, res)
@@ -166,6 +170,12 @@ class Buildings:
                 continue
             text = str(modifier.get("_text", ""))
             factor = scale(text) if text.startswith("mult") else modifier.get("mult", 1)
+            if BLOCKERS in text:
+                per = target(rule).setdefault("perBlocker", {})
+                for k, v in modifier.items():
+                    if isinstance(v, (int, float)):
+                        self.modifier(per, k, v)
+                continue
             if CHIPS in text and "planet_jobs_produces_mult" in modifier:
                 self.put(target(rule), "perNeuralChips", "jobResourcePct", modifier["planet_jobs_produces_mult"] * 100)
                 continue
@@ -258,6 +268,22 @@ class Buildings:
             return self.limit(self.by_id[self.parent[b["id"]]])
         return own
 
+    def district_jobs(self):
+        """Jobs the districts give only with a civic: {game district: [{when, jobs}]}."""
+        out = {}
+        for d in sim_ids.load(self.data_dir, "districts")["items"]:
+            for t in d["triggered_planet_modifier"] or []:
+                modifier = t.get("modifier") or {}
+                rule = self.rule(t.get("potential"))
+                if isinstance(rule, bool) or '"civic"' not in json.dumps(rule):
+                    continue
+                factor = scale(modifier["_text"]) if "_text" in modifier else modifier.get("mult", 1)
+                jobs = {self.ids.job(JOB_ADD.match(k).group(1)): clean_number(v * factor) for k, v in modifier.items()
+                        if JOB_ADD.match(k) and isinstance(v, (int, float)) and factor and "dystopian" not in k}  # a swap of its own
+                if jobs:
+                    out.setdefault(d["id"], []).append({"when": rule, "jobs": jobs})
+        return out
+
     def zone_sets(self):
         out = {}
         for option, zone in {"base": "zone_default", **sim_ids.ZONES}.items():
@@ -316,6 +342,14 @@ class Buildings:
                                    if r not in own and r["type"] != "capitalTier" and not (r["type"] == "not" and r["rule"]["type"] == "building")]
 
 
+JOBS_HEADER = """
+/** Jobs one copy of a district gives only with a civic, by game district. */
+export const DISTRICT_CIVIC_JOBS = {{
+{jobs}
+}};
+/** Upkeep of one automated job (100 pops of workforce), by stratum. */
+export const AUTOMATION_UPKEEP = {upkeep};
+"""
 ZONES_HEADER = """
 /** Building sets the slots of each district specialization permit (none: all but the excluded ones); "base" = the base slots. */
 export const ZONE_SETS = {
@@ -344,6 +378,9 @@ def main():
     dump = lambda v: json.dumps(v, ensure_ascii=False, separators=(",", ":"))
     text = HEADER.format(ruleset=builder.ruleset) + "\n".join(f"  {json.dumps(k)}: {dump(v)}," for k, v in items.items()) + "\n};\n"
     text += ZONES_HEADER + "\n".join(f"  {json.dumps(k)}: {dump(v)}," for k, v in builder.zone_sets().items()) + "\n};\n"
+    upkeep = sim_ids.load(data_dir, "living_standards")["automation_upkeep"]
+    text += JOBS_HEADER.format(jobs="\n".join(f"  {json.dumps(k)}: {dump(v)}," for k, v in builder.district_jobs().items()),
+                               upkeep=dump({s: upkeep[s] for s in ("ruler", "specialist", "worker")}))
     if args.check:
         current = open(OUT, encoding="utf-8").read() if os.path.exists(OUT) else ""
         print("up to date" if current == text else "stale")

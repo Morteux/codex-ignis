@@ -19,6 +19,7 @@ JOBS = {"planet_bureaucrats": ["bureaucrat", "mortal_initiate"], "planet_soldier
         "planet_enforcers": ["enforcer"], "planet_doctors": ["medical_worker"], "planet_traders": ["trader"],
         "planet_augmentors": ["augmentor"], "planet_miners": ["miner"], "planet_technician": ["technician"],
         "planet_farmers": ["farmer"], "planet_pop_assemblers": ["spawning_drone", "roboticist", "replicator"],
+        "planet_purge_jobs": ["@planet_purge_jobs"],  # every purge job (entered by hand)
         "planet_maintenance_drones": ["civilian"]}  # the gestalt civilians are the Maintenance Drones
 RESOURCES = {"physics_research": "physics", "society_research": "society", "engineering_research": "engineering"}
 JOB_ADD = re.compile("^(" + "|".join(JOBS) + r")_(\w+)_(produces|upkeep)_add$")
@@ -42,6 +43,14 @@ MODIFIERS = {
     "planet_pops_consumer_goods_upkeep_mult": [("popUpkeep", {"resource": "consumer_goods"})],
     "pop_amenities_usage_no_happiness_mult": [("amenitiesUsage", {})],
     "planet_crime_mult": [("crimeMult", {})],
+    # Tankbound: share of the jobs staffed without pops, and what the automated jobs cost
+    "job_farmer_automated_workforce_mult": [("automated", {"job": "farmer"})],
+    "job_miner_automated_workforce_mult": [("automated", {"job": "miner"})],
+    "job_technician_automated_workforce_mult": [("automated", {"job": "technician"})],
+    "planet_automated_jobs_upkeep_mult": [("automatedUpkeep", {})],
+    # efficiency per 10 % of crime, and per 10 % of habitability below 100 %
+    "crime_experiment_engineer_bonus_workforce_mult": [("crimeEfficiency", {"job": "experiment_engineer"})],
+    "low_habitability_bureaucrat_bonus_workforce_mult": [("habitabilityEfficiency", {"job": "bureaucrat"})],
     "planet_stability_add": [("condition", {"stat": "stability"})],
     "pop_happiness": [("condition", {"stat": "happiness"})],
     "pop_citizen_happiness": [("condition", {"stat": "happiness"})],
@@ -52,18 +61,12 @@ POINTS = {"pop_happiness", "pop_citizen_happiness", "citizen_pop_same_species_cl
 
 # Planet modifiers with nothing to change in the simulator.
 NOT_APPLIED = {
-    # build speed, costs and refunds (T5117: build speed)
+    # costs and refunds; the build speed is applied by js/planet-sim-build-time.js
     "planet_building_build_speed_mult", "planet_structures_cost_mult", "planet_building_refund_mult",
     "planet_clear_blocker_speed_mult", "planet_branch_offices_cost_mult",
-    # scale with the crime or the habitability of the planet (T5117)
-    "crime_experiment_engineer_bonus_workforce_mult", "low_habitability_bureaucrat_bonus_workforce_mult",
-    # automation (T5117)
-    "planet_automated_jobs_upkeep_mult", "job_farmer_automated_workforce_mult", "job_miner_automated_workforce_mult",
-    "job_technician_automated_workforce_mult",
     # growth, resettlement, slaves, purges, other species, factions, ethics attraction, habitability, sensors
     "planet_pop_assembly_mult", "planet_resettlement_unemployed_mult", "planet_resettlement_unemployed_destination_mult",
-    "pop_resettlement_cost_mult", "pop_slave_bonus_workforce_mult", "planet_purge_jobs_unity_produces_add",
-    "planet_purge_jobs_society_research_produces_add", "citizen_pop_different_species_class_happiness",
+    "pop_resettlement_cost_mult", "pop_slave_bonus_workforce_mult", "citizen_pop_different_species_class_happiness",
     "pop_factions_produces_mult", "pop_ethic_egalitarian_attraction_mult", "pop_ethic_spiritualist_attraction_mult",
     "pop_government_ethic_attraction", "pop_environment_tolerance", "planet_sensor_range_add",
 }
@@ -133,7 +136,8 @@ HEADER = """/**
  *
  * type: jobFlat / jobStability (per staffed job; "civilian" = Maintenance Drones), jobEfficiency, stratumEfficiency,
  * stratumOutput, jobUpkeep, jobResourcePct (% of what jobs produce), resourceMult (monthly %), popUpkeep,
- * structureUpkeep (buildings and districts), amenitiesUsage, crimeMult and condition (points).
+ * structureUpkeep (buildings and districts), amenitiesUsage, crimeMult and condition (points); automated (share of the jobs with
+ * no pops), automatedUpkeep, crimeEfficiency and habitabilityEfficiency (per 10 % of crime / of habitability below 100 %).
  * species / wilderness: only with that species type / with or without the Wilderness origin.
  */
 export const CIVIC_EFFECTS = {{

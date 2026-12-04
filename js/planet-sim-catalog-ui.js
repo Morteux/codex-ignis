@@ -14,7 +14,7 @@ import { catalogEl, districtsCatalogEl } from "./planet-sim-dom.js";
 import { renderJobsMini } from "./planet-sim-jobs-ui.js";
 import { TECH_UNLOCK_LINKS } from "./tech-unlock-links.js";
 import { renderDesignationSelect } from "./planet-sim-planet-ui.js";
-import { chainBuildingCount, slotAcceptsBuilding, resolveSelectedSlot, requirementContext, isBuildingAvailable, effectContext, buildingCount, isLimited, slotSpecInfo, secondaryDistrictDef, primaryDistrictDef, districtBaseJobs, primaryMinCount, canAddDistrict, primaryOption, firstSpecializationLocked, scaleJobs, specializationJobs, specializationJobMultiplier, specializationNotes, secondaryOption, districtDisplayName, canAddResourceDistrict, districtHasNoFeature, districtCap } from "./planet-sim-rules.js";
+import { chainBuildingCount, slotAcceptsBuilding, resolveSelectedSlot, requirementContext, isBuildingAvailable, effectContext, buildingCount, isLimited, slotSpecInfo, secondaryDistrictDef, primaryDistrictDef, districtBaseJobs, primaryMinCount, canAddDistrict, primaryOption, firstSpecializationLocked, scaleJobs, specializationJobs, specializationJobMultiplier, secondaryOption, districtDisplayName, canAddResourceDistrict, districtHasNoFeature, districtCap } from "./planet-sim-rules.js";
 import { districtState, builtMap, sim } from "./planet-sim-state.js";
 import { buildingDisplayName, formatBuildingCost, formatPlainCost, formatAmount, requirementOptionLabel, notComputedText } from "./planet-sim-text.js";
 import { renderStatPills } from "./planet-sim-stat-pills.js";
@@ -336,12 +336,6 @@ function renderUrbanSpecializationPicker(slotIndex) {
 
   if (currentOption) {
     info.append(renderJobsMini(scaleJobs(specializationJobs(currentOption), specializationJobMultiplier())));
-    specializationNotes(currentOption).forEach((note) => {
-      const noteEl = document.createElement("p");
-      noteEl.className = "planet-district-spec-note";
-      noteEl.textContent = note;
-      info.append(noteEl);
-    });
   }
 
   wrapper.append(info);

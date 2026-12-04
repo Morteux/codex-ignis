@@ -30,8 +30,8 @@ async def run(t):
     await pg.evaluate("()=>{document.querySelectorAll('#planet-catalog details').forEach(d=>d.open=true);[...document.querySelectorAll('#planet-catalog button')].find(b=>/Commercial Zones/.test(b.innerText)).click()}")
     await tab("empire")
     base = await net()
-    # P9.4: stability 72 (see 6b) gives +13.2 % to everything jobs produce, trade included (before the trade conversion).
-    S = 1.132
+    # P9.4: stability 78 (see 6b) gives +16.8 % to everything jobs produce, trade included (before the trade conversion).
+    S = 1.168
     T = 17.06 * S  # trade before the conversion
     check("Wealth Creation: trade 8", approx(base.get("Trade"), T / 2), base)
     energy0 = base["Energy Credits"]
@@ -129,30 +129,30 @@ async def run(t):
     check("conditions: pops and lost amenities present", cond.get("amenitiesLost") == "-500" if isinstance(cond, dict) else False, cond)
 
     hap = await pg.evaluate("()=>{const r=document.querySelector('#planet-conditions [data-condition=happiness] .planet-resource-value');return r&&r.innerText}")
-    check("happiness = 70 with plentiful amenities", hap == "70", hap)
+    check("happiness = 80 with plentiful amenities and 2 Colonists (+5 each, 4.6.0)", hap == "80", hap)
 
     stab = await pg.evaluate("()=>document.querySelector('#planet-conditions [data-condition=stability] .planet-resource-value')?.innerText")
-    check("stability = 72 (50 + 12 approval + 10 Colonists, no housing penalty)", stab == "72", stab)
+    check("stability = 78 (50 + 18 approval + 10 Colonists, no housing penalty)", stab == "78", stab)
     # P9.4: stability effect on job output (row in conditions, modifiers panel row, breakdown line)
     eff = await pg.evaluate("()=>document.querySelector('#planet-conditions [data-condition=stabilityEffect] .planet-resource-value')?.innerText")
-    check("stability effect = +13.2 %", eff == "+13.2", eff)
+    check("stability effect = +16.8 %", eff == "+16.8", eff)
     mods = await pg.evaluate("()=>[...document.querySelectorAll('#planet-modifiers .planet-modifier-row')].map(r=>r.innerText)")
-    check("modifiers panel lists the stability effect", any("Planetary condition" in m and "+13.2%" in m for m in mods), mods)
+    check("modifiers panel lists the stability effect", any("Planetary condition" in m and "+16.8%" in m for m in mods), mods)
     await tab("planet")
     await pg.evaluate("()=>[...document.querySelectorAll('#planet-production-net .planet-resource-row')].find(r=>r.querySelector('.planet-resource-name')?.innerText.trim()==='Trade')?.click()")
     bd = await pg.evaluate("()=>document.querySelector('#planet-production-net')?.innerText")
     check("breakdown shows the stability effect line", "Stability effect on job output" in (bd or ""), bd)
-    # P9.5: crime from low happiness (0.02 x (100 - 70) per pop; pops shown x100), display only
+    # P9.5: crime from low happiness (0.02 x (100 - 80) per pop; pops shown x100), display only
     pops = float(cond.get("pops", "0")) / 100
     crime = await pg.evaluate("()=>document.querySelector('#planet-conditions [data-condition=crimeHappiness] .planet-resource-value')?.innerText")
-    expected = 0.02 * 30 * pops
-    check("crime from low happiness = 0.6 per pop at 70 happiness", crime is not None and approx(float(crime.replace("+", "")), expected), (crime, pops))
+    expected = 0.02 * 20 * pops
+    check("crime from low happiness = 0.4 per pop at 80 happiness", crime is not None and approx(float(crime.replace("+", "")), expected), (crime, pops))
     line = await pg.evaluate("()=>document.querySelector('#planet-nonresource [data-effect=crimeFromHappiness]')?.innerText")
     check("crime from low happiness shown with job effects", bool(line) and crime in line, line)
     # P17.4: conditions "i" panel shows worked examples with the current numbers
     await pg.evaluate("()=>document.querySelector('#planet-conditions-info-btn').click()")
     cinfo = await pg.evaluate("()=>[...document.querySelectorAll('#planet-conditions-info .info-example')].map(p=>p.innerText)")
-    check("conditions info: worked examples (happiness 70, crime)", len(cinfo) >= 6 and any("= 70 happiness" in x for x in cinfo) and any(("total " + crime.replace("+", "")) in x for x in cinfo), cinfo)
+    check("conditions info: worked examples (happiness 80, crime)", len(cinfo) >= 6 and any("+ 10 (other sources) = 80 happiness" in x for x in cinfo) and any(("total " + crime.replace("+", "")) in x for x in cinfo), cinfo)
     await pg.evaluate("()=>document.querySelector('#planet-conditions-info-btn').click()")
     # P9.7: Manual / Estimated / Derived label on every conditions value; manual extra stability
     await tab("planet")
@@ -163,7 +163,7 @@ async def run(t):
     await pg.evaluate("()=>{const i=document.querySelector('#planet-conditions [data-condition=stabilityManual] input');i.value='10';i.dispatchEvent(new Event('change'))}")
     stab2 = await pg.evaluate("()=>document.querySelector('#planet-conditions [data-condition=stability] .planet-resource-value')?.innerText")
     eff2 = await pg.evaluate("()=>document.querySelector('#planet-conditions [data-condition=stabilityEffect] .planet-resource-value')?.innerText")
-    check("manual +10 stability: 82 and +19.2 % effect", stab2 == "82" and eff2 == "+19.2", (stab2, eff2))
+    check("manual +10 stability: 88 and +22.8 % effect", stab2 == "88" and eff2 == "+22.8", (stab2, eff2))
     await pg.evaluate("()=>{const i=document.querySelector('#planet-conditions [data-condition=stabilityManual] input');i.value='0';i.dispatchEvent(new Event('change'))}")
 
     # P16.12: manual civilians count as pops and their trade enters the trade conversion (Wealth Creation)

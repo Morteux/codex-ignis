@@ -33,7 +33,7 @@ GESTALT = {
 # Scale of an output (`mult`): 1 = the value as written; None = nothing without something the simulator does not model.
 SCALES_ONE = {"scripted_modifier_mult", "scripted_modifier_job_weight_mult", "knight_commander_research_output_modifier",
               "knight_commander_unity_output_modifier", "knights_research_output_modifier", "knights_unity_output_modifier",
-              "knights_upkeep_modifier", "materiality_engine_produces_mult"}
+              "knights_upkeep_modifier", "materiality_engine_produces_mult", "hab_void_dweller_jobs"}
 # num_chip_slave: Neural Chips (SPECIAL_BODY_JOBS).
 # Scales by the staffed jobs with a tag, up to a number of them: script value → that number.
 PER_TAG = {"mentor_scale_value": 40}
@@ -55,7 +55,10 @@ def clean_number(value):
 STATS = {
     "planet_stability_add": ("stability", 1), "planet_crime_add": ("crime", 1), "planet_crime_no_happiness_add": ("crime", 1),
     "planet_defense_armies_add": ("defenseArmies", 1), "country_naval_cap_add": ("navalCapacity", 1),
+    "pop_happiness": ("happiness", 100), "pop_citizen_happiness": ("happiness", 100), "bonus_automated_workforce_mult": ("automation", 100),
 }
+WORKFORCE = re.compile(r"^pop_(\w+)_bonus_workforce_mult$")  # efficiency of a stratum or of another job
+POP_UPKEEP = {"planet_pops_upkeep_mult": "all", "planet_pops_consumer_goods_upkeep_mult": "consumer_goods"}
 AMENITIES = {"planet_amenities_add", "planet_amenities_no_happiness_add"}
 JOBS_MULT = re.compile(r"^planet_jobs_(?:(\w+)_)?produces_mult$")
 STRATUM_MULT = {"ruler": "ruler", "specialist": "specialist", "worker": "worker", "simple_drone": "worker", "complex_drone": "specialist"}
@@ -81,6 +84,7 @@ class Jobs:
                 if m and s["id"]:
                     self.by_trigger.setdefault(m.group(1), {"type": "swap", "id": ids.job(s["id"])})
         self.mods = set()
+        self.ids_of_jobs = {j["id"] for j in self.items}
         self.tags = set(re.findall(r"mentor_scale_value\|TAG\|(\w+)\|", json.dumps(self.items)))
 
     def rule(self, trigger, as_swap=False, skip=None):
@@ -97,7 +101,7 @@ class Jobs:
         return {**({} if rule is True else {"when": rule}), key: values}
 
     def outputs(self, job):
-        """What one staffed job (100 workforce) gives and costs: [{when?, out?, stats?, pct?, info?}]."""
+        """What one staffed job (100 workforce) gives and costs: [{when?, out?, stats?, pct?, eff?, info?}]."""
         entries = []
         for kind, sign in (("produces", 1), ("upkeep", -1)):
             for e in (job["resources"] or {}).get(kind) or []:
@@ -122,7 +126,7 @@ class Jobs:
             factor = scale(modifier["_text"]) if str(modifier.get("_text", "")).startswith("mult") else modifier.get("mult", 1)
             if factor is None or not isinstance(factor, (int, float)):
                 continue
-            out, stats, pct, info = {}, {}, {}, {}
+            out, stats, pct, eff, info = {}, {}, {}, {}, {}
             for k, v in modifier.items():
                 if k in NOT_MODIFIERS or not isinstance(v, (int, float)) or not v:
                     continue
@@ -130,15 +134,23 @@ class Jobs:
                 if k in AMENITIES:
                     out["amenities"] = clean_number(out.get("amenities", 0) + v / 100)
                 elif k in STATS:
-                    stats[STATS[k][0]] = clean_number(stats.get(STATS[k][0], 0) + v)
+                    stats[STATS[k][0]] = clean_number(stats.get(STATS[k][0], 0) + v * STATS[k][1])
                 elif JOBS_MULT.match(k):
                     target = JOBS_MULT.match(k).group(1) or "all"
                     target = "@" + STRATUM_MULT[target] if target in STRATUM_MULT else sim_ids.RESOURCES.get(target, target)
                     pct[target] = v
+                elif k == "planet_pops_trade_produces_mult":
+                    pct["trade"] = v
+                elif k in POP_UPKEEP:
+                    eff["popUpkeep:" + POP_UPKEEP[k]] = v
+                elif WORKFORCE.match(k) and WORKFORCE.match(k).group(1)[4:] in STRATUM_MULT and "_cat_" in k:
+                    eff["@" + STRATUM_MULT[WORKFORCE.match(k).group(1)[4:]]] = v
+                elif WORKFORCE.match(k) and WORKFORCE.match(k).group(1) in self.ids_of_jobs:
+                    eff[self.ids.job(WORKFORCE.match(k).group(1))] = v
                 elif not k.startswith("fake_"):
                     info[k] = v
                     self.mods.add(k)
-            for key, values in (("out", out), ("stats", stats), ("pct", pct), ("info", info)):
+            for key, values in (("out", out), ("stats", stats), ("pct", pct), ("eff", eff), ("info", info)):
                 entries.append(self.entry(trigger, values, key))
         merged = []
         for e in entries:
@@ -155,7 +167,7 @@ class Jobs:
                 for r, amount in v.items():
                     target[r] = clean_number(target.get(r, 0) + amount)
         for m in merged:
-            for k in ("out", "stats", "pct", "info"):
+            for k in ("out", "stats", "pct", "eff", "info"):
                 if k in m:
                     m[k] = {r: a for r, a in m[k].items() if a}
                     if not m[k]:
@@ -209,7 +221,7 @@ HEADER = """/**
  * (data/generated/{ruleset}/jobs.json, scripted_triggers.json): do not edit by hand. GDD §6.1.
  *
  * GAME_JOBS: simulator job id → {{ game: game id, img, stratum, cat: economic category, gives, gestalt, swapOf }}
- *  - gives: [{{ when, out, stats, pct, info }}] per staffed job (100 workforce); `when` = rule of js/building-requirements.js
+ *  - gives: [{{ when, out, stats, pct, eff, info }}] per staffed job (100 workforce); `when` = rule of js/building-requirements.js
  *    (none = always); out = resources (upkeep negative, amenities ÷100); stats = stability, crime...; pct = fraction added to
  *    the job output of a resource, "all" or an "@stratum"; info = game modifiers the simulator does not compute.
  *    per = {{ tag, max }}: `out` for each staffed job of the planet with that tag, up to max.

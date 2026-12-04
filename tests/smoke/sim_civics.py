@@ -31,6 +31,22 @@ async def run(t):
     check("Idealistic Foundation +10 happiness; Genetic Identification -15 % crime of the pops", approx(b["c"]["happiness"]["civics"], 10) and approx(b["c"]["crime"]["fromCivics"], -0.15 * b["c"]["crime"]["fromHappiness"]), b["c"]["crime"])
     a, b = await pg.evaluate(ECONOMY, {"ethicIds": ["gestaltConsciousness"], "authorityId": "machineIntelligence", "speciesType": "machine", "civicIds": ["civicMachineBuiltToLast", "civicMachineZeroWasteProtocols"]})
     check("Built to Last and Zero-Waste Protocols: less amenities usage, pop and building upkeep", b["c"]["amenitiesUsage"] <= a["c"]["amenitiesUsage"] and b["net"]["energy"] > a["net"]["energy"], (a["net"], b["net"]))
+    # T5117: jobs of the civics, automated jobs and the bonuses that scale with something of the planet
+    r = await pg.evaluate("""async()=>{
+      const {updatePlanetState}=await import('./js/planet-state.js');const {computeTotals}=await import('./js/planet-sim-economy.js');const S=await import('./js/planet-sim-state.js');const P=await import('./js/planet-sim.js');
+      const set=(config)=>{updatePlanetState({ethicIds:[],authorityId:null,originId:null,speciesType:'organic',civicIds:[],...config});return computeTotals()};
+      const eff=(t,job)=>(t.modifiers.find(m=>m.category==='jobEfficiency'&&m.job===job&&m.source.kind==='civic')||{}).value||0;const out={};
+      S.districtState.mining.count=2;let t=set({civicIds:['civicTankbound']});out.tank=[t.jobCapacities.production_overseer,t.conditions.automatedPops,t.breakdown.energy.automation];S.districtState.mining.count=0;
+      S.manualJobs.experiment_engineer=200;t=set({civicIds:['civicTwistedExperimenters']});out.crime=[eff(t,'experiment_engineer'),t.conditions.crime.total];delete S.manualJobs.experiment_engineer;
+      S.sim.civicInputs.habitability=60;t=set({civicIds:['civicPyrolatry']});out.fire=[eff(t,'bureaucrat'),t.conditions.civicInputs];P.refresh();out.row=!!document.querySelector('#planet-conditions [data-condition=habitability] input');S.sim.civicInputs.habitability=100;
+      S.sim.empireCapital=true;S.sim.civicInputs.rulerLevel=3;t=set({civicIds:['civicImperialCult'],authorityId:'imperial',ethicIds:['authoritarian','fanaticSpiritualist']});out.cult=t.jobCapacities.priest||t.jobCapacities.bureaucrat;S.sim.empireCapital=false;S.sim.civicInputs.rulerLevel=1;
+      S.districtState.urban.slots[0]='sanctuaryEnclave';t=set({civicIds:['civicMachineServitor'],authorityId:'machineIntelligence',ethicIds:['gestaltConsciousness'],speciesType:'machine'});out.trophies=[t.jobCapacities.bio_trophy,S.districtState.urban.count*500];S.districtState.urban.slots[0]=null;
+      set({});P.refresh();return out}""")
+    check("Tankbound (T5117): Production Overseers in the urban districts; Miners automated, with their energy upkeep", r["tank"][0] == 200 and r["tank"][1] >= 4 and r["tank"][2] < 0, r["tank"])
+    check("Twisted Experimenters (T5117): +10 % Experiment Engineer efficiency per 10 % crime", r["crime"][1] > 0 and approx(r["crime"][0], r["crime"][1] / 100), r["crime"])
+    check("Pyrolatry (T5117): +25 % Bureaucrat efficiency per 10 % habitability below 100, entered in Conditions", approx(r["fire"][0], 1) and r["fire"][1] == ["habitability"] and r["row"], (r["fire"], r["row"]))
+    check("Imperial Cult (T5117): +100 Priests per ruler level on the empire capital", r["cult"] == 300, r["cult"])
+    check("Rogue Servitor (T5117): the Sanctuary Enclave gives 500 Bio-Trophies per district", r["trophies"][0] == r["trophies"][1] > 0, r["trophies"])
     all_ok = await pg.evaluate("""async ()=>{const {CIVIC_EFFECTS}=await import('./js/civic-effects-data.js');const {updatePlanetState}=await import('./js/planet-state.js');
       const {computeTotals}=await import('./js/planet-sim-economy.js');const {renderModifiers,renderConditions}=await import('./js/planet-sim-conditions-ui.js');const bad=[];
       for(const gestalt of [false,true]) for(const key of Object.keys(CIVIC_EFFECTS)){updatePlanetState({ethicIds:gestalt?['gestaltConsciousness']:[],authorityId:gestalt?'hiveMind':null,civicIds:[key]});

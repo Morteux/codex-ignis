@@ -7,7 +7,8 @@
  *
  * type: jobFlat / jobStability (per staffed job; "civilian" = Maintenance Drones), jobEfficiency, stratumEfficiency,
  * stratumOutput, jobUpkeep, jobResourcePct (% of what jobs produce), resourceMult (monthly %), popUpkeep,
- * structureUpkeep (buildings and districts), amenitiesUsage, crimeMult and condition (points).
+ * structureUpkeep (buildings and districts), amenitiesUsage, crimeMult and condition (points); automated (share of the jobs with
+ * no pops), automatedUpkeep, crimeEfficiency and habitabilityEfficiency (per 10 % of crime / of habitability below 100 %).
  * species / wilderness: only with that species type / with or without the Wilderness origin.
  */
 export const CIVIC_EFFECTS = {
@@ -23,12 +24,16 @@ export const CIVIC_EFFECTS = {
   civicCorporateGeneticIdentification: [{ type: "jobFlat", job: "bureaucrat", resource: "society", value: 1.5 }, { type: "jobFlat", job: "mortal_initiate", resource: "society", value: 1.5 }, { type: "crimeMult", value: -0.15 }],
   civicCorporatePlanetscapers: [{ type: "jobResourcePct", resource: "all", value: 0.1 }, { type: "popUpkeep", resource: "all", value: -0.15 }],
   civicCorporateSovereignGuardianship: [{ type: "jobFlat", job: "soldier", resource: "unity", value: 1 }],
+  civicCorporateTankbound: [{ type: "automatedUpkeep", value: -0.25 }, { type: "automated", job: "farmer", value: 1.0 }, { type: "automated", job: "miner", value: 1.0 }, { type: "automated", job: "technician", value: 1.0 }],
+  civicCorporateTwistedExperimenters: [{ type: "crimeEfficiency", job: "experiment_engineer", value: 0.1 }],
   civicCorveeSystem: [{ type: "stratumOutput", stratum: "worker", value: 0.1 }],
+  civicDevouringSwarm: [{ type: "jobFlat", job: "@planet_purge_jobs", resource: "society", value: 1 }],
   civicDimensionalWorship: [{ type: "jobFlat", job: "bureaucrat", resource: "physics", value: 1 }, { type: "jobFlat", job: "mortal_initiate", resource: "physics", value: 1 }],
   civicEfficientBureaucracy: [{ type: "jobUpkeep", job: "bureaucrat", value: -0.2 }, { type: "jobUpkeep", job: "mortal_initiate", value: -0.2 }],
   civicEntropyDrinkers: [{ type: "jobResourcePct", resource: "all", value: -0.1 }],
   civicEnvironmentalist: [{ type: "popUpkeep", resource: "consumer_goods", value: -0.2 }],
   civicExaltedPriesthood: [{ type: "jobFlat", job: "bureaucrat", resource: "unity", value: 1 }, { type: "jobFlat", job: "mortal_initiate", resource: "unity", value: 1 }],
+  civicFanaticPurifiers: [{ type: "jobFlat", job: "@planet_purge_jobs", resource: "unity", value: 1 }],
   civicFreeHaven: [{ type: "condition", stat: "happiness", stratum: "worker", value: 5.0 }, { type: "condition", stat: "happiness", value: 5.0, species: "machine" }],
   civicFreeTraders: [{ type: "jobFlat", job: "trader", resource: "trade", value: 2 }],
   civicGalacticCurators: [{ type: "jobResourcePct", resource: "unity", value: -0.1 }],
@@ -41,6 +46,7 @@ export const CIVIC_EFFECTS = {
   civicHiveOneMind: [{ type: "resourceMult", resource: "unity", value: 0.15 }],
   civicHivePlanetscapers: [{ type: "jobResourcePct", resource: "all", value: 0.1 }, { type: "popUpkeep", resource: "all", value: -0.15 }],
   civicHiveSovereignGuardianship: [{ type: "jobFlat", job: "soldier", resource: "unity", value: 1 }],
+  civicHiveTwistedExperimenters: [{ type: "crimeEfficiency", job: "experiment_engineer", value: 0.1 }],
   civicIdealisticFoundation: [{ type: "condition", stat: "happiness", value: 10.0 }],
   civicInwardPerfection: [{ type: "resourceMult", resource: "unity", value: 0.2 }, { type: "condition", stat: "happiness", value: 5.0 }],
   civicMachineAstrominingDrones: [{ type: "jobFlat", job: "miner", resource: "minerals", value: -2 }, { type: "jobFlat", job: "technician", resource: "energy", value: -1 }, { type: "stratumOutput", stratum: "worker", value: -0.5 }],
@@ -62,10 +68,13 @@ export const CIVIC_EFFECTS = {
   civicPoliceState: [{ type: "condition", stat: "stability", value: 3 }, { type: "jobFlat", job: "enforcer", resource: "unity", value: 1 }, { type: "jobEfficiency", job: "enforcer", value: 0.1 }],
   civicPrivateHealthcareCorporate: [{ type: "jobFlat", job: "medical_worker", resource: "trade", value: 4 }],
   civicPsionicSovereign: [{ type: "resourceMult", resource: "unity", value: 0.1 }],
+  civicPyrolatry: [{ type: "habitabilityEfficiency", job: "bureaucrat", value: 0.25 }],
   civicReanimatedArmies: [{ type: "jobEfficiency", job: "soldier", value: 0.1 }],
   civicSelectiveKinship: [{ type: "condition", stat: "happiness", value: 7.5 }],
   civicSharedBurdens: [{ type: "condition", stat: "stability", value: 5 }],
-  civicSovereignGuardianship: [{ type: "jobFlat", job: "soldier", resource: "unity", value: 1 }]
+  civicSovereignGuardianship: [{ type: "jobFlat", job: "soldier", resource: "unity", value: 1 }],
+  civicTankbound: [{ type: "automatedUpkeep", value: -0.25 }, { type: "automated", job: "farmer", value: 1.0 }, { type: "automated", job: "miner", value: 1.0 }, { type: "automated", job: "technician", value: 1.0 }],
+  civicTwistedExperimenters: [{ type: "crimeEfficiency", job: "experiment_engineer", value: 0.1 }]
 };
 
 /** Effects of the chosen civics, each one with its civicKey, for a species type and an origin. */

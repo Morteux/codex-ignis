@@ -188,6 +188,12 @@ class Translator:
             # "in the system of the empire capital": the simulator only knows whether this planet is the capital
             if name.startswith(("capital_scope", "owner.capital_scope")) and [k for k, _, _ in value.entries] == ["is_same_value"]:
                 return {"type": "empireCapital"}
+            # the ruler's home planet is read as the capital of the empire; an imperial ruler always has the heir trait
+            keys = [(k, str(v)) for k, _, v in value.entries]
+            if name in ("ruler", "owner.ruler") and keys and keys[0][0] == "is_background_planet":
+                return {"type": "empireCapital"}
+            if name == "ruler" and keys == [("has_trait", "trait_imperial_heir")]:
+                return {"type": "authority", "ids": ["imperial"]}
             if name == "has_zone":
                 return self.leaf("zone", "=", value.get("zone"))
             if name in PLAIN_SCOPES:

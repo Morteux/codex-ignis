@@ -1,6 +1,6 @@
 # Codex Ignis — pending tasks
 
-> Progreso: **211 / 227 tareas (93%)**
+> Progreso: **212 / 227 tareas (93%)**
 
 Design rules and decisions: `PLANET_SIM_GDD.md` (planet simulator) and `TECH_TREE_GDD.md` (tech tree, sections 30–34), `GAME_FILES_EXTRACTOR.md` (section 25) and `TESTELLARIS_GDD.md` (sections 40–43).
 **Sources:** everything comes from the game files extractor (section 25); the wiki is no longer a source (owner, 2026-11-22). **Translations:** all done at the end, in one go, in section 15, from the localisation the extractor reads; no task before it adds languages or hand-translates game names (new interface texts get es/en/jp keys in `js/i18n.js`, game names in English; Testellaris questions use the official es/en/jp names). Finished phases (P0–P8 incl. P7.10, P16.1–P16.12, P9.1–P9.7, P12.1, P13.7, P17, P18 — edicts audit in GDD §5.1, P10.1 — body types audit in GDD §4.1, P10.2, P10.3, P10.4, P10.5, P10.6 except Wilderness, P10.7, P10.8 — GDD §4.2, P10.9, P10.10 — GDD §4.2, P19.1 — branch offices audit in GDD §5.2, P19.2, P19.3, P19.4, P21 — job swaps, audit in GDD §6.1) are in git history.
@@ -579,7 +579,8 @@ The simulator must have **all** the buildings and jobs of the game files, with n
   - Prueba manual: en «Servicios y vivienda», construir un Rancho de fauna salvaje: añade sus cuidadores.
 - [x] **T5115** (P51.15) Missing Shroud, Nomads and Willpower buildings of `common/buildings/23`–`25` (42)
   - Prueba manual: en «Investigación», construir la Torre de observación del Velo: pide el origen y añade biólogos.
-- [ ] **T5117** (P51.17) Rest of the civic effects on the planet (owner, 2026-12-04: every civic effect that changes the planet's calculations is applied; their plain modifiers already are, `js/civic-effects-data.js`): jobs and buildings the civics add or replace (`effects` texts of `civics.json`, e.g. Imperial Cult priests on the capital, Ranger Lodge) once T5103–T5115 add them, civic conditions inside jobs, buildings and districts, build speed, and the bonuses that scale with crime (Twisted Experimenters), habitability (Pyrolatry) or automation (Tankbound); `NOT_APPLIED` of `tools/extract/build_civic_effects.py` lists what is left
+- [x] **T5117** (P51.17) Rest of the civic effects on the planet (owner, 2026-12-04: every civic effect that changes the planet's calculations is applied; their plain modifiers already are, `js/civic-effects-data.js`): jobs and buildings the civics add or replace (`effects` texts of `civics.json`, e.g. Imperial Cult priests on the capital, Ranger Lodge) once T5103–T5115 add them, civic conditions inside jobs, buildings and districts, build speed, and the bonuses that scale with crime (Twisted Experimenters), habitability (Pyrolatry) or automation (Tankbound); `NOT_APPLIED` of `tools/extract/build_civic_effects.py` lists what is left
+  - Prueba manual: elegir el principio Tankbound y añadir distritos de minería: Condiciones muestra los trabajos automatizados; con Pirolatría aparece un campo de habitabilidad.
 - [ ] **T5116** (P51.16) Close: the T5101 check fails on any missing building or job (no pending list, no exceptions), GDD §4–§6 and §10 without the old exclusions, `report_differences.py` and `data/final/stellaris-pc-4.6.0/` run again
 
 ## 52 · Testellaris: new questions for 4.6, with combat (owner, 2026-12-04)

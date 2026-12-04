@@ -100,11 +100,12 @@ export function swapOfBase(jobId, base) {
 const add = (target, values, factor = 1) => Object.entries(values || {}).forEach(([key, value]) => { target[key] = Math.round(((target[key] || 0) + value * factor) * 1e6) / 1e6; });
 
 /**
- * What one staffed job gives: { out: { resource: amount }, scaled: { resource: amount }, stats, pct, info }. `scaled` is the
+ * What one staffed job gives: { out: { resource: amount }, scaled: { resource: amount }, stats, pct, eff, info } (eff: what it
+ * changes on the other jobs and pops). `scaled` is the
  * part that depends on the staffed jobs with a tag (ctx.tagPops, Thermotechnic Mentor). `base`: the job it is a swap of.
  */
 export function jobGives(jobId, ctx, base = baseJob(jobId)) {
-  const total = { out: {}, scaled: {}, stats: {}, pct: {}, info: {} };
+  const total = { out: {}, scaled: {}, stats: {}, pct: {}, eff: {}, info: {} };
   const full = withSwaps(ctx);
   (GAME_JOBS[base]?.gives || []).forEach((entry) => {
     if (entry.when && !ruleHolds(entry.when, full)) return;
@@ -115,6 +116,7 @@ export function jobGives(jobId, ctx, base = baseJob(jobId)) {
     add(total.out, entry.out);
     add(total.stats, entry.stats);
     add(total.pct, entry.pct);
+    add(total.eff, entry.eff);
     add(total.info, entry.info);
   });
   return total;

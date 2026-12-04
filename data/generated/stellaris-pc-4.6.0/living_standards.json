@@ -8,6 +8,23 @@
   "common/traits"
  ],
  "count": 40,
+ "automation_upkeep": {
+  "ruler": {
+   "energy": 12
+  },
+  "specialist": {
+   "energy": 8
+  },
+  "worker": {
+   "energy": 4
+  },
+  "complex_drone": {
+   "energy": 8
+  },
+  "simple_drone": {
+   "energy": 4
+  }
+ },
  "species_upkeep": [
   {
    "id": "trait_organic",

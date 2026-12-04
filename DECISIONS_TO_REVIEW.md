@@ -10,6 +10,7 @@ The 2026-12-04 review closed the other entries. Older mentions of this file ("DE
 
 ## To check in game
 - [ ] **Build queue** (T2601): how many buildings and districts does a planet build at once with no bonus? It is not in the game files; without it the simulator only gives the one-after-another total.
+- [ ] **Automated workforce and build speed** (T5117): the files do not say how the engine combines them. The simulator reads that automated jobs get no job efficiency from pops, and that +15 % build speed divides the time by 1.15. Is that what the game shows?
 - [ ] **Bio-ship growth guide** (T2533): it gives +3 growth for the Giant's aura; in the 4.6.0 files the aura bio-ships can mount gives +2 (the +3 one is only for arkships). Correct the guide? Its total ship costs depend on the designs of the screenshots and need a check too.
 - [ ] **Origins bingo order** (T2402): it follows the order of the game files; is it the one of the empire creation screen?
 - [ ] **Testellaris, DLC of some questions** (T4402, T4404–T4406): the Shroud and psionic questions are tagged as base game, and the DLC of some modifiers, council positions and paragons was inferred. A wrong tag shows a question to players without that DLC.

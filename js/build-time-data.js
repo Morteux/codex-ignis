@@ -540,6 +540,7 @@ export const SPECIALIZATION_BUILD_TIMES = {
   "spiritualEnclave": {"game": ["zone_resort_spiritual_retreat", "zone_unity_spiritualist", "zone_unity_spiritualist_arcology", "zone_unity_spiritualist_nexus", "zone_unity_spiritualist_ring_world"], "days": 360},
   "urbanExpansion": {"game": ["zone_agrarian_anglers", "zone_subterranean_urban", "zone_urban"], "days": 360},
   "archives": {"game": ["zone_habitat_research_unity", "zone_research_unity"], "days": 360},
+  "sanctuaryEnclave": {"game": ["zone_unity", "zone_unity_arcology", "zone_unity_bio_trophy", "zone_unity_bio_trophy_arcology", "zone_unity_bio_trophy_nexus", "zone_unity_bio_trophy_ring_world", "zone_unity_hive", "zone_unity_nexus", "zone_unity_ring_world"], "days": 360},
   "centralSpire": {"game": ["zone_habitat_research", "zone_research", "zone_research_arcology", "zone_research_hive", "zone_research_nexus", "zone_research_ring_world"], "days": 360},
   "energyGeneration": {"game": ["zone_energy", "zone_energy_hive", "zone_energy_nexus", "zone_energy_ring_world"], "days": 360},
   "volatileMotesHarvesting": {"game": ["zone_habitat_volatile_motes", "zone_volatile_motes", "zone_volatile_motes_hive", "zone_volatile_motes_nexus"], "days": 360},

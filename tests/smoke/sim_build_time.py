@@ -21,7 +21,7 @@ async def run(t):
     panel = await panel_text()
     check("build time: breakdown lists the districts, the capital tier with no game time and the notes",
           "City District ×2" in panel and "960 d" in panel and "No time in the game data" in panel and "Reassembled Ship Shelter" in panel
-          and "Build Queue Capacity" in panel and "No build speed modifier is applied" in panel and "stellaris-pc-4.6.0" in panel, panel)
+          and "Build Queue Capacity" in panel and "The Infrastructure Build Speed" in panel and "stellaris-pc-4.6.0" in panel, panel)
 
     await pg.evaluate("()=>document.querySelector('#planet-capital-upgrade').click()"); await pg.wait_for_timeout(200)
     check("build time: upgrading the capital to Planetary Administration adds its 480 days", await total() == 1440, await total())
@@ -47,13 +47,13 @@ async def run(t):
           and days == sum(d for _, d in lines), (days, lines))
     await body("Continental World")
 
-    # Build speed of the current civics: listed, not applied.
+    # T5117: Infrastructure Build Speed of the current civics: listed and applied (base time / 1.15, each line rounded).
     before = await total()
     await pg.evaluate("async()=>{const m=await import('./js/planet-state.js');m.updatePlanetState({civicIds:['civicFunctionalArchitecture']})}")
     await pg.wait_for_timeout(200)
     panel = await panel_text()
-    check("build time: Functional Architecture listed as +15% Infrastructure Build Speed, total unchanged",
-          "Functional Architecture: Infrastructure Build Speed +15%" in panel and await total() == before, panel[-500:])
+    check("build time: Functional Architecture +15% Infrastructure Build Speed, listed and applied",
+          "Functional Architecture: Infrastructure Build Speed +15%" in panel and abs(await total() - before / 1.15) <= 4, (before, await total(), panel[-500:]))
     await pg.evaluate("async()=>{const m=await import('./js/planet-state.js');m.updatePlanetState({civicIds:[]})}")
 
     # Spanish and Japanese texts.

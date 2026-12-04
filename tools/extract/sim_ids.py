@@ -31,7 +31,7 @@ ZONES = {
     "mixedIndustry": "zone_industrial", "heavyIndustry": "zone_foundry", "civilianIndustry": "zone_factory", "militaryDefenses": "zone_fortress",
     "commercialNexus": "zone_trade", "researchEnclave": "zone_research", "engineeringResearch": "zone_research_engineering",
     "physicsResearch": "zone_research_physics", "societyResearch": "zone_research_society", "administrativeHub": "zone_unity",
-    "spiritualEnclave": "zone_unity_spiritualist", "urbanExpansion": "zone_urban", "archives": "zone_research_unity", "centralSpire": "zone_central_spire",
+    "spiritualEnclave": "zone_unity_spiritualist", "urbanExpansion": "zone_urban", "archives": "zone_research_unity", "sanctuaryEnclave": "zone_unity_bio_trophy", "centralSpire": "zone_central_spire",
     "energyGeneration": "zone_energy", "volatileMotesHarvesting": "zone_volatile_motes", "solarFarmingBays": "zone_habitat_hydroponics",
     "mineralExtraction": "zone_minerals", "subterraneanUrbanization": "zone_subterranean_urban", "gravitonicMines": "zone_minerals_physics",
     "rareCrystalExtraction": "zone_rare_crystals", "betharianProcessing": "zone_betharian", "agriculturalFocus": "zone_food", "aquaculture": "zone_anglers",
@@ -72,7 +72,7 @@ class Ids:
             self.game["buildings"][gid] = sid
         self.zones = {z["id"]: z for z in sets["zones"]["items"]}
         for option, zone in ZONES.items():
-            for variant in ZONE_VARIANTS + (("_bio_trophy",) if zone == "zone_unity" else ()):
+            for variant in ZONE_VARIANTS:
                 if zone + variant in self.zones:
                     self.game["zones"][zone + variant] = option
         with open(os.path.join(ROOT, "data", "localisation", "game-name-keys.json"), encoding="utf-8") as f:
