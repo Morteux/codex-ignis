@@ -35,13 +35,13 @@
       "game_only": 72
     },
     "buildings": {
-      "simulator": 201,
+      "simulator": 514,
       "game": 514,
-      "matched": 198,
-      "differing": 62,
-      "differences": 144,
-      "simulator_only": 3,
-      "game_only": 316
+      "matched": 514,
+      "differing": 7,
+      "differences": 12,
+      "simulator_only": 0,
+      "game_only": 0
     },
     "civics": {
       "simulator": 236,
@@ -144,7 +144,7 @@
       "differing": 0,
       "differences": 0,
       "simulator_only": 0,
-      "game_only": 80
+      "game_only": 6
     },
     "leader_classes": {
       "game": 4,

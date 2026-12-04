@@ -15,7 +15,7 @@ Game values that only apply under a condition (nomadic costs, gestalt jobs, trig
 | ascension_perks | — | 50 | — | — | — | no simulator data |
 | astral_rifts | — | 32 | — | — | — | no simulator data |
 | [authorities](authorities.md) | 8 | 80 | 8 | 0 | 0 | 72 |
-| [buildings](buildings.md) | 201 | 514 | 198 | 62 | 3 | 316 |
+| [buildings](buildings.md) | 514 | 514 | 514 | 7 | 0 | 0 |
 | [civics](civics.md) | 236 | 292 | 233 | 0 | 3 | 59 |
 | councilors | — | 189 | — | — | — | no simulator data |
 | crisis_levels | — | 30 | — | — | — | no simulator data |
@@ -32,7 +32,7 @@ Game values that only apply under a condition (nomadic costs, gestalt jobs, trig
 | events | — | 7223 | — | — | — | no simulator data |
 | fallen_empires | — | 6 | — | — | — | no simulator data |
 | governments | — | 170 | — | — | — | no simulator data |
-| [jobs](jobs.md) | 432 | 512 | 432 | 0 | 0 | 80 |
+| [jobs](jobs.md) | 432 | 512 | 432 | 0 | 0 | 6 |
 | leader_classes | — | 4 | — | — | — | no simulator data |
 | leader_traits | — | 797 | — | — | — | no simulator data |
 | living_standards | — | 40 | — | — | — | audited in PLANET_SIM_GDD.md §5.3; the simulator data comes with P20 |

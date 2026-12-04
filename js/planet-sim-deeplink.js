@@ -15,7 +15,7 @@
 import { t } from "./i18n.js";
 import { getLang } from "./page-shell.js";
 import { BUILDINGS, CAPITAL_SETS, DISTRICTS, RESOURCE_DISTRICT_ORDER } from "./planet-data.js";
-import { SPECIAL_CAPITAL_SETS, SPECIAL_DISTRICTS } from "./body-type-data.js";
+import { SPECIAL_DISTRICTS } from "./body-type-data.js";
 import { BRANCH_OFFICE_BUILDINGS } from "./branch-office-data.js";
 import { showNotice, catalogEl, districtsCatalogEl } from "./planet-sim-dom.js";
 import { currentCapitalSet, isBuildingAvailable, primaryDistrictDef, secondaryDistrictDef } from "./planet-sim-rules.js";
@@ -51,7 +51,7 @@ function highlight(target, focusTarget) {
   focusTarget.focus({ preventScroll: true });
 }
 
-const ALL_CAPITALS = [...Object.values(CAPITAL_SETS), ...Object.values(SPECIAL_CAPITAL_SETS)].flat();
+const ALL_CAPITALS = Object.values(CAPITAL_SETS).flat();
 
 /** A capital: the capital control of the Planet tab when the current capital set has it. */
 function openCapital(capital) {

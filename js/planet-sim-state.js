@@ -25,6 +25,8 @@ export const sim = {
   lastCapitalSet: CAPITAL_SETS.standard,
   /** Designación planetaria elegida (id de DESIGNATIONS en designation-data.js, o "" si no hay ninguna). */
   selectedDesignationId: "",
+  /** This planet is the capital of the empire (some buildings, jobs and civics need it); saved with the planet. */
+  empireCapital: false,
   /** Tamaño del planeta: por ahora, límite del total de copias de distrito (urbano + recursos) que se pueden construir en la colonia. Editable por el usuario. */
   planetSize: 20,
   /**
@@ -82,6 +84,9 @@ export const districtState = {
 export const builtMap = new Map();
 
 export const buildingsById = new Map(BUILDINGS.map((b) => [b.id, b]));
+const capitalsById = new Map(Object.values(CAPITAL_SETS).flat().map((b) => [b.id, b]));
+/** A building of the catalogue or a capital. */
+export const anyBuilding = (id) => buildingsById.get(id) || capitalsById.get(id);
 
 /** P10.8: blockers placed by the user (saved with the planet); only the ones whose body and requirements fit have effects. */
 export const selectedBlockers = new Set();

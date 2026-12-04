@@ -7,6 +7,7 @@
 
 import { t } from "./i18n.js";
 import { JOBS, RESOURCES } from "./planet-data.js";
+import { GAME_JOBS, JOB_CATEGORY_PARENTS } from "./game-job-data.js";
 
 /** "−" (U+2212) for negative values, "+" otherwise. */
 export const sign = (value) => (value < 0 ? "−" : "+");
@@ -20,7 +21,16 @@ export function resourceName(lang, resourceId) {
   return RESOURCES[resourceId] ? t(lang, RESOURCES[resourceId].i18nKey) : resourceId;
 }
 
+/** Jobs of an economic category and its subcategories ("planet_researchers"), without the swaps and the drones of the same job. */
+function categoryJobs(category) {
+  const inside = (cat) => { while (cat && cat !== category) cat = JOB_CATEGORY_PARENTS[cat]; return cat === category; };
+  const own = Object.entries(GAME_JOBS).filter(([, job]) => !job.swapOf && inside(job.cat)).map(([id]) => id);
+  const main = own.filter((id) => GAME_JOBS[id].gestalt);
+  return (main.length ? main : own).slice(0, 3);
+}
+
 /** Job name in `lang` (JOBS has every game job once the simulator state is loaded). */
 export function jobName(lang, jobId) {
+  if (jobId.startsWith("@")) return categoryJobs(jobId.slice(1)).map((id) => jobName(lang, id)).join(", ") || jobId;
   return JOBS[jobId] ? t(lang, JOBS[jobId].i18nKey) : jobId;
 }

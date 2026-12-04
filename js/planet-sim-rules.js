@@ -6,49 +6,26 @@
 
 import { t } from "./i18n.js";
 import { getLang } from "./page-shell.js";
-import { calculateBuildingSlots, capitalSetForAuthority, DISTRICTS, WILDERNESS_DISTRICTS, RESOURCE_DISTRICT_ORDER } from "./planet-data.js";
-import { BODY_TYPE_RULES, SPECIAL_DISTRICTS, SPECIAL_CAPITAL_SETS } from "./body-type-data.js";
+import { calculateBuildingSlots, capitalSetForAuthority, CAPITAL_SETS, DISTRICTS, WILDERNESS_DISTRICTS, RESOURCE_DISTRICT_ORDER } from "./planet-data.js";
+import { BODY_TYPE_RULES, SPECIAL_DISTRICTS } from "./body-type-data.js";
+import { ZONE_SETS } from "./game-building-data.js";
+import { buildingGives } from "./building-effects.js";
 import { PLANET_MODIFIERS } from "./planet-modifier-data.js";
 import { DEPOSIT_FEATURES, DEPOSIT_FEATURE_BODIES, UNCAPPED_DISTRICTS, STRATEGIC_DEPOSITS, JOB_CATEGORIES, BLOCKERS } from "./planetary-features-data.js";
 import { getPlanetState } from "./planet-state.js";
 import { ethicsSatisfy, GESTALT_CONSCIOUSNESS } from "./empire-data.js";
 import { buildingRequirementsMet, unmetRequirements } from "./building-requirements.js";
-import { branchSlotCount, branchHostBlockReason, branchOwnerContext, getBranchBuilding, BRANCH_OFFICE_BUILDINGS, branchBuildingAvailable, branchSlotsWithinLimits } from "./branch-office-data.js";
+import { branchSlotCount, branchHostBlockReason, branchOwnerContext, getBranchBuilding, BRANCH_OFFICE_BUILDINGS, branchBuildingAvailable, branchBuildingVariant, branchSlotsWithinLimits } from "./branch-office-data.js";
 import { showNotice } from "./planet-sim-dom.js";
 import { URBAN_MIN_COUNT, districtState, selectedBlockers, selectedPlanetModifiers, strategicDepositChoice, branchOffice, buildingsById, builtMap, sim } from "./planet-sim-state.js";
 import { describeUnmetRule } from "./planet-sim-text.js";
 
-/** P10.4: habitat capitals (tiers II–IV), built once per empire type so the set keeps its identity (syncCapitalToAuthority). */
-const habitatCapitalCache = new Map();
-function habitatCapitalSet(authorityId, gestalt) {
-  const empire = authorityId === "hiveMind" || authorityId === "machineIntelligence" ? authorityId : "individualist";
-  const key = `${empire}|${gestalt}`;
-  if (!habitatCapitalCache.has(key)) {
-    habitatCapitalCache.set(key, SPECIAL_CAPITAL_SETS.habitat.map((entry) => ({
-      id: entry.id,
-      img: entry.img,
-      i18nKey: entry.i18nKey,
-      tier: entry.tier,
-      housing: entry.housing,
-      amenities: entry.amenities + (gestalt ? entry.gestaltAmenities || 0 : 0),
-      jobs: { ...entry.jobsByEmpire[empire] },
-      defenseArmies: entry.defenseArmies,
-      upkeep: { ...entry.upkeep }
-    })));
-  }
-  return habitatCapitalCache.get(key);
-}
-
-/** P10.5: Synaptic Lathe capitals (Processing Unit, tiers II–IV), the same for every empire. */
-const LATHE_CAPITAL_SET = SPECIAL_CAPITAL_SETS.synapticLathe.map((entry) => ({ ...entry, upkeep: { ...entry.upkeep } }));
-
-/** Capitales disponibles según la autoridad (estándar, Mente Colmena o Inteligencia de Máquina) o el cuerpo (hábitat, P10.4; Synaptic Lathe, P10.5). */
+/** Capitals of the planet: by body (habitat, Synaptic Lathe), by designation (Resort World, Thrall World) or by authority. */
 export function currentCapitalSet() {
   const state = getPlanetState();
-  if (bodyRules()?.capitalSet === "synapticLathe") return LATHE_CAPITAL_SET;
-  if (bodyRules()?.capitalSet === "habitat") {
-    return habitatCapitalSet(state.authorityId, ethicsSatisfy(state.ethicIds || [], GESTALT_CONSCIOUSNESS.id));
-  }
+  if (bodyRules()?.capitalSet) return CAPITAL_SETS[bodyRules().capitalSet];
+  if (sim.selectedDesignationId === "resortWorld") return CAPITAL_SETS.resort;
+  if (sim.selectedDesignationId === "thrallWorld") return CAPITAL_SETS.thrall;
   return capitalSetForAuthority(state.authorityId, state.originId);
 }
 
@@ -98,7 +75,7 @@ export function specializationJobMultiplier() {
 export function fixedPlanetSize() {
   const rules = bodyRules();
   if (!rules?.fixedSize) return null;
-  return rules.fixedSize + (rules.capitalSet === "synapticLathe" ? currentCapital().maxDistricts || 0 : 0);
+  return rules.fixedSize + (rules.capitalSet === "synapticLathe" ? currentCapital().maxDistrictsAdd || 0 : 0);
 }
 
 /** P10.5: Synaptic Lathe layout (Neural Gate + Ampliative Speculator, no specializations). */
@@ -460,6 +437,9 @@ export function requiredDepositFeatures() {
   // Planet modifiers add (or remove) max districts per group (High Quality Minerals +4 mining, Bleak −4 agriculture...).
   const modifierCaps = {};
   activePlanetModifiers().forEach((modifier) => Object.entries(modifier.effects.maxDistricts || {}).forEach(([cat, amount]) => { modifierCaps[cat] = (modifierCaps[cat] || 0) + amount; }));
+  // Buildings too (Generator / Mining / Agricultural district buildings).
+  const effects = effectContext();
+  activeBuildingEntries().forEach(([, building]) => Object.entries(buildingGives(building, effects).maxDistricts || {}).forEach(([cat, amount]) => { modifierCaps[cat] = (modifierCaps[cat] || 0) + amount; }));
   cats.forEach((cat, i) => { need[i] -= modifierCaps[cat] || 0; });
   const found = best(need.map((value) => Math.max(0, value)));
   const uncovered = cats.filter((cat, i) => need[i] > 0 && !groups.some((group) => group.caps[i] > 0));
@@ -536,6 +516,11 @@ export function branchBuildingName(id) {
   return t(getLang(), (building.id === id ? building : building.illegal).i18nKey);
 }
 
+/** This planet is the capital of the empire: chosen by the user, or because of its capital building (Imperial Palace...). */
+export function isEmpireCapital() {
+  return sim.empireCapital || !!currentCapital().empireCapital;
+}
+
 /** Contexto con el que se evalúan los requisitos de los edificios (ver js/building-requirements.js). */
 export function requirementContext() {
   const state = getPlanetState();
@@ -548,6 +533,8 @@ export function requirementContext() {
     celestialTypeId: state.celestialTypeId,
     speciesType: state.speciesType,
     capitalTierNumber: currentCapital().tier,
+    empireCapital: isEmpireCapital(),
+    buildingIds: [currentCapital().id, ...builtMap.values()],
     // P10.8: strategic specializations whose deposit can exist on this body.
     blockerIds: [...selectedBlockers].filter((id) => { const blocker = BLOCKERS.find((entry) => entry.id === id); return blocker && blockerFitsBody(blocker); }),
     depositSpecializations: [...new Set(STRATEGIC_DEPOSITS.filter((deposit) => depositFeaturesApply() && deposit.bodies.includes(state.celestialTypeId)).map((deposit) => deposit.unlocks))],
@@ -557,10 +544,23 @@ export function requirementContext() {
 }
 
 /** ¿Cumple este edificio sus requisitos (ética, autoridad, principios, designación...) ahora mismo? */
-export function isBuildingAvailable(building) {
+export function isBuildingAvailable(building, ctx = requirementContext()) {
   // P10.5: the Synaptic Lathe uses its own building set, which cannot be built anywhere else.
-  if ((building.sets || []).includes("lathe") !== isLatheLayout()) return false;
-  return buildingRequirementsMet(building, requirementContext());
+  if (building.sets.includes(LATHE_SET) !== isLatheLayout()) return false;
+  return buildingRequirementsMet(building, ctx);
+}
+
+/** Buildings that act on the planet: [slot key, building]. */
+export function activeBuildingEntries() {
+  const unlocked = unlockedKeys();
+  const ctx = requirementContext();
+  return [...builtMap].map(([key, id]) => [key, buildingsById.get(id)]).filter(([key, building]) => building && !inactiveReason(key, building, unlocked, ctx));
+}
+
+/** Context of what the buildings and jobs give (js/building-effects.js, js/job-swaps.js) with the current planet. */
+export function effectContext() {
+  return swapContext([currentCapital().id, ...activeBuildingEntries().map(([, building]) => building.id)],
+    activeBranchBuildings().map((building) => (branchBuildingVariant(building, branchOffice.illegal) || building).id));
 }
 
 /** Raíz de la cadena de mejora de un edificio (p. ej. Megaforjas -> Fundiciones). Los de una misma cadena comparten el límite de colonia: mejorar sustituye al anterior, no se suman. */
@@ -592,15 +592,14 @@ export function isLimited(building) {
   return building.colonyLimit !== "none";
 }
 
-/** Building sets que solo se pueden construir en su distrito de recursos especializado a juego, nunca en las ranuras base (ver doc de BUILDINGS en planet-data.js). */
-const EXTRACTION_BUILDING_SETS = ["energy", "minerals", "food"];
+/** Building set of the Synaptic Lathe. */
+const LATHE_SET = "cosmogenesis_world";
 
 /**
  * Qué building sets admite una ranura, y una etiqueta legible de su
  * especialización (para el aviso cuando un edificio no encaja ahí).
- * sets === null significa "ranura base": admite cualquier cosa salvo los
- * building sets de extracción (energy/minerals/food), que exigen su propio
- * distrito de recursos especializado.
+ * sets === null significa que admite cualquier cosa salvo excludedSets (ranuras base,
+ * Urban Expansion).
  */
 export function slotSpecInfo(key) {
   const urbanMatch = /^urban-spec-(\d+)-\d+$/.exec(key);
@@ -628,17 +627,14 @@ export function slotSpecInfo(key) {
   }
 
   // Ranura base (base-1..5 o capital): sin especialización que la restrinja.
-  return { sets: null, label: null };
+  return { sets: null, excludedSets: ZONE_SETS.base.excludedSets, label: null };
 }
 
 /** ¿Puede este edificio construirse en esta ranura, según su especialización? */
 export function slotAcceptsBuilding(key, building) {
   const info = slotSpecInfo(key);
-  if (info.excludedSets) return !building.sets.some((set) => info.excludedSets.includes(set) || set === "lathe");
-  if (info.sets === null) {
-    if (isLatheLayout()) return building.sets.includes("lathe"); // P10.5
-    return !building.sets.some((set) => EXTRACTION_BUILDING_SETS.includes(set) || set === "lathe");
-  }
+  if (isLatheLayout() || building.sets.includes(LATHE_SET)) return isLatheLayout() && building.sets.includes(LATHE_SET); // P10.5
+  if (info.excludedSets) return !building.sets.some((set) => info.excludedSets.includes(set));
   return building.sets.some((set) => info.sets.includes(set));
 }
 
@@ -675,9 +671,9 @@ export function resolveSelectedSlot() {
  * demuela a mano. Devuelve null si está activo, o el motivo del bloqueo:
  * "locked" | "requirements" | "notPermitted".
  */
-export function inactiveReason(key, building, unlocked) {
+export function inactiveReason(key, building, unlocked, ctx = requirementContext()) {
   if (!unlocked.includes(key)) return "locked";
-  if (!isBuildingAvailable(building)) return "requirements";
+  if (!isBuildingAvailable(building, ctx)) return "requirements";
   if (!slotAcceptsBuilding(key, building)) return "notPermitted";
   return null;
 }

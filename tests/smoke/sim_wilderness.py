@@ -33,6 +33,7 @@ async def run(t):
     check("Photosynthesis Field: Solar Mycolungs, no Energy Generation", "solarMycolungs" in opts and "energyGeneration" not in opts, opts)
     urban = await pg.evaluate("async()=>(await import('./js/planet-sim-rules.js')).primaryDistrictDef().specializationOptions.map(o=>o.id)")
     check("Communal Biome specializations", urban == ["heartgrove", "moltgut", "thinkstem", "singingCliffs", "harmonicCore", "threadway", "commandBulb"], urban)
+    await pg.evaluate("()=>document.querySelector('#planet-capital-downgrade').click()")  # a hive starts with the Hive Core (tier II)
     cap = await pg.evaluate("()=>document.querySelector('#planet-capital-name').innerText")
     check("Wilderness capital tier I: Planetary Tendrils", "Planetary Tendrils" in cap, cap)
     await pg.evaluate("()=>document.querySelector('#planet-capital-upgrade').click()")

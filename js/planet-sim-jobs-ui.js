@@ -13,7 +13,7 @@ import { updatePlanetState } from "./planet-state.js";
 import { createInfoPanel, syncInfoButtons } from "./info-panels.js";
 import { refreshEconomyOnly } from "./planet-sim-production-ui.js";
 import { refresh } from "./planet-sim.js";
-import { currentCapital, sanitizeCivilians } from "./planet-sim-rules.js";
+import { sanitizeCivilians } from "./planet-sim-rules.js";
 import { jobAssignments, jobStats, jobInfo, manualJobs } from "./planet-sim-state.js";
 import { describeSwapRule, notComputedText, jobName, formatAmount, displayAmount, resourceName, jobIcon, resourceIcon } from "./planet-sim-text.js";
 
@@ -276,28 +276,27 @@ function effectPills(jobId, assignedRaw, withLabel) {
 export function renderNonResourceEffects(jobIds, conditions) {
   const nonResourceEntries = Object.keys(jobStats).filter((jobId) => Object.keys(jobStats[jobId]).length && (jobAssignments[jobId] || 0) > 0);
   const lowHappinessCrime = conditions && conditions.crime ? conditions.crime.fromHappiness : 0;
-  const capital = currentCapital();
-  const capitalArmies = capital.defenseArmies || 0;
-  if ((nonResourceEntries.length || capitalArmies || lowHappinessCrime > 0) && nonResourceEl) {
+  const buildingStats = conditions?.buildingStats || [];
+  if ((nonResourceEntries.length || buildingStats.length || lowHappinessCrime > 0) && nonResourceEl) {
     nonResourceEl.replaceChildren();
     const heading = document.createElement("p");
     heading.className = "planet-nonresource-heading";
     heading.textContent = t(getLang(), "planetSimNonResourceHeading");
     nonResourceEl.append(heading);
-    if (capitalArmies) {
-      // Ejércitos de defensa del edificio capital (P7.5): no dependen de la dotación de empleos.
+    // Defence armies and naval capacity of the capital and the buildings: they do not depend on the staffing.
+    buildingStats.forEach((building) => {
       const line = document.createElement("div");
       line.className = "planet-nonresource-line";
       const img = document.createElement("img");
       img.className = "planet-nonresource-icon";
-      img.src = `${IMAGE_BASE}${capital.img}`;
+      img.src = `${IMAGE_BASE}${building.img}`;
       img.alt = "";
       line.append(img);
       const text = document.createElement("span");
-      text.textContent = `${t(getLang(), capital.i18nKey)} —`;
-      line.append(text, statPill("defenseArmies", capitalArmies, true));
+      text.textContent = `${t(getLang(), building.i18nKey)} —`;
+      line.append(text, ...["defenseArmies", "navalCapacity"].filter((stat) => building[stat]).map((stat) => statPill(stat, building[stat], true)));
       nonResourceEl.append(line);
-    }
+    });
     nonResourceEntries.forEach((jobId) => {
       const line = document.createElement("div");
       line.className = "planet-nonresource-line";

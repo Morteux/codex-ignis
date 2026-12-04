@@ -9,15 +9,16 @@ import { RESOURCE_DISTRICT_ORDER } from "./planet-data.js";
 import { STELLARIS_ASSETS_BASE as IMAGE_BASE } from "./asset-config.js";
 import { updatePlanetState, getPlanetState } from "./planet-state.js";
 import { unmodelledRequirements } from "./building-requirements.js";
+import { buildingGives } from "./building-effects.js";
 import { allowedDesignationCategories } from "./celestial-data.js";
 import { DESIGNATIONS, DESIGNATION_CATEGORY_ORDER, DESIGNATION_CATEGORY_I18N_KEYS, getDesignation, designationAvailable } from "./designation-data.js";
 import { refresh } from "./planet-sim.js";
 import { renderCountControl } from "./planet-sim-catalog-ui.js";
 import { showNotice } from "./planet-sim-dom.js";
-import { requirementContext, currentCapital, currentCapitalSet, inactiveReason, isLimited, removeBuildingAt, unlockedKeys, isLatheLayout, secondaryDistrictDef, primaryDistrictDef, primaryMinCount, canAddDistrict, primaryOption, secondaryOption, districtDisplayName, canAddResourceDistrict, fixedPlanetSize } from "./planet-sim-rules.js";
+import { requirementContext, effectContext, isEmpireCapital, currentCapital, currentCapitalSet, inactiveReason, isLimited, removeBuildingAt, unlockedKeys, isLatheLayout, secondaryDistrictDef, primaryDistrictDef, primaryMinCount, canAddDistrict, primaryOption, secondaryOption, districtDisplayName, canAddResourceDistrict, fixedPlanetSize } from "./planet-sim-rules.js";
 import { builtMap, buildingsById, districtState, sim } from "./planet-sim-state.js";
 import { openDistrictsTab } from "./planet-sim-tabs.js";
-import { requirementOptionLabel, buildingDisplayName, zoneIcon, formatPlainCost } from "./planet-sim-text.js";
+import { requirementOptionLabel, buildingDisplayName, zoneIcon, formatBuildingCost, notComputedText } from "./planet-sim-text.js";
 import { renderStatPills } from "./planet-sim-stat-pills.js";
 import { buildingBuildDays } from "./planet-sim-build-time.js";
 
@@ -86,8 +87,16 @@ if (designationSelect) {
 
 /* ── Edificio capital ────────────────────────────────────────────────── */
 
+const empireCapitalInput = document.querySelector("#planet-empire-capital");
+if (empireCapitalInput) {
+  empireCapitalInput.addEventListener("change", () => {
+    sim.empireCapital = empireCapitalInput.checked;
+    refresh();
+  });
+}
+
 function renderCapital() {
-  const capital = currentCapital();
+  const capital = buildingGives(currentCapital(), effectContext());
   const capitalSet = currentCapitalSet();
   // P10.5: requirements the simulator does not check (Cosmogenesis ascension perk of the Lathe capitals III–IV) are shown, never block.
   const requirementNote = (entry) => {
@@ -97,13 +106,17 @@ function renderCapital() {
   if (capitalNameEl) {
     capitalNameEl.textContent = t(getLang(), capital.i18nKey);
     const note = requirementNote(capital);
-    capitalNameEl.title = [note, formatPlainCost(capital.cost)].filter(Boolean).join("\n");
+    capitalNameEl.title = [note, formatBuildingCost(capital), notComputedText(capital.info)].filter(Boolean).join("\n");
     if (note) {
       const badge = document.createElement("span");
       badge.className = "planet-capital-requirement";
       badge.textContent = ` (${note})`;
       capitalNameEl.append(badge);
     }
+  }
+  if (empireCapitalInput) {
+    empireCapitalInput.checked = isEmpireCapital();
+    empireCapitalInput.disabled = !!currentCapital().empireCapital;
   }
   if (capitalTierEl) capitalTierEl.textContent = `${capital.tier} / 5`;
   // T2606: housing, amenities, upkeep and build time of the current capital tier with their game icons.
@@ -200,7 +213,7 @@ function renderCapitalCell() {
   const capital = currentCapital();
   const cell = document.createElement("span");
   cell.className = "planet-slot is-filled is-capital";
-  const costText = formatPlainCost(capital.cost);
+  const costText = formatBuildingCost(capital);
   cell.title = `${buildingDisplayName(capital)} — ${t(getLang(), "planetSimCapitalCannotRemove")}${costText ? `\n${costText}` : ""}`;
   const img = document.createElement("img");
   img.src = `${IMAGE_BASE}${capital.img}`;

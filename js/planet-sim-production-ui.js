@@ -463,6 +463,7 @@ export function renderStats(totals) {
       else if (source.kind === "district") label = `${districtDisplayName(source.district)} ×${source.count}`;
       else if (source.kind === "technology") label = t(getLang(), "planetSimHousingTechnology")(t(getLang(), source.i18nKey));
       else if (source.kind === "building") label = `${buildingDisplayName(buildingsById.get(source.id))}${source.count > 1 ? ` ×${source.count}` : ""}`;
+      else if (source.kind === "buildings") label = t(getLang(), "conditionsStabilityBuildings");
       else if (source.kind === "planetModifier") label = t(getLang(), PLANET_MODIFIERS.find((modifier) => modifier.id === source.id).i18nKey);
       else label = t(getLang(), "planetSimDesignationHeading");
       return `${label} ${formatAmount(source.amount * EFFECT_SCALE, true)}`;
@@ -482,6 +483,7 @@ export function renderStats(totals) {
       else if (source.kind === "job") label = `${formatAmount(source.assignedRaw)} ${jobName(source.jobId)}`;
       else if (source.kind === "civilians") label = `${formatAmount(source.assignedRaw)} ${t(getLang(), source.i18nKey)}`;
       else if (source.kind === "blocker") label = t(getLang(), BLOCKERS.find((blocker) => blocker.id === source.id).i18nKey);
+      else if (source.kind === "buildings") label = t(getLang(), "conditionsStabilityBuildings");
       else if (source.kind === "planetModifier") label = t(getLang(), PLANET_MODIFIERS.find((modifier) => modifier.id === source.id).i18nKey);
       else label = t(getLang(), "planetSimDesignationHeading");
       return `${label} ${formatAmount(source.amount * EFFECT_SCALE, true)}`;

@@ -1436,6 +1436,12 @@ h1 {
     letter-spacing: .04em;
 }
 
+.planet-empire-capital {
+    color: var(--text);
+    font-size: .66rem;
+    cursor: pointer;
+}
+
 .planet-capital-buttons {
     display: flex;
     gap: .35rem;

@@ -27,6 +27,8 @@
  * (p. ej. "building_precinct_house.png", "job_technician.png"), mientras que
  * "resources/" usa mayúscula inicial (p. ej. "Energy.png", "Alloys.png").
  */
+import { GAME_BUILDINGS, ZONE_SETS } from "./game-building-data.js";
+
 /** Los efectos de edificio (empleos, vivienda, comodidades) se guardan ×100; se dividen aquí, en un único sitio. */
 export const EFFECT_SCALE = 100;
 export function divideEffect(rawAmount) {
@@ -62,53 +64,32 @@ export function calculateBuildingSlots(specializedUrbanSlots, specializedResourc
   return Math.min(BUILDING_SLOT_RULES.max, raw);
 }
 
+/** A building of the game files (js/game-building-data.js) with its id and the i18n key of its name. */
+const gameBuilding = (id) => ({ id, i18nKey: `gn:buildings/${GAME_BUILDINGS[id].game}`, ...GAME_BUILDINGS[id] });
+
 /**
- * Edificios capital por tipo de autoridad. SIEMPRE hay uno, ocupa la primera
- * ranura del distrito principal, nunca se puede demoler ni desactivar: solo
- * mejorar o degradar de nivel. Datos de la página "Capital building" de la
- * wiki. `tier` es el nivel en números (I-V) que usan los requisitos de otros
- * edificios (ver CAPITAL_TIER_2 y similares): la Mente Colmena salta del II
- * al IV y al V. `upkeep` es el mantenimiento de energía del propio edificio.
- *
- * P7.5: `defenseArmies` (ejércitos de defensa planetarios, wiki 4.5) y el empleo
- * Colonista del Refugio Colonial (estándar, individualista). Simplificaciones: no
- * se modelan los empleos secundarios condicionados a tradiciones, civismos o
- * especies (Robotista, Noble, Animador, Trabajador médico, Trabajador cultural...),
- * ni los empleos extra de la Máquina que dependen de tener 1000 o 4000 pops
- * (Replicadores adicionales), ni los ejércitos de otros capitales no incluidos aquí.
+ * Capital buildings per empire or body, by tier. There is always one, in the first slot of the primary district: it can only be
+ * upgraded or downgraded. `tier` (I–V) is what the capital requirements of other buildings read. Capitals no player has (fallen
+ * empires, pre-FTL, events) are in the catalogue instead. A hive colony starts with the Hive Core (its Colony Shelter turns into it).
  */
-export const CAPITAL_SETS = {
-  standard: [
-  { id: "colony_shelter", img: "buildings/building_colony_shelter.png", i18nKey: "buildingColonyShelter", tier: 1, housing: 300, amenities: 300, jobs: { colonist: 200 }, upkeep: { energy: -1 } },
-  { id: "planetary_administration", img: "buildings/building_capital.png", i18nKey: "buildingPlanetaryAdministration", tier: 2, housing: 1000, amenities: 1000, jobs: { politician: 200, enforcer: 100 }, defenseArmies: 4, upkeep: { energy: -5 } },
-  { id: "planetary_capital", img: "buildings/building_major_capital.png", i18nKey: "buildingPlanetaryCapital", tier: 3, housing: 1500, amenities: 1500, jobs: { politician: 300, enforcer: 200 }, defenseArmies: 8, upkeep: { energy: -8 } },
-  { id: "system_capital_complex", img: "buildings/building_system_capital.png", i18nKey: "buildingSystemCapitalComplex", tier: 4, housing: 2000, amenities: 2000, jobs: { politician: 400, enforcer: 300 }, defenseArmies: 16, upkeep: { energy: -10 } },
-  { id: "imperial_palace", img: "buildings/building_imperial_capital.png", i18nKey: "buildingImperialPalace", tier: 5, housing: 3000, amenities: 3000, jobs: { politician: 600, enforcer: 500 }, defenseArmies: 16, upkeep: { energy: -10 } }
-  ],
-  hive: [
-  { id: "colony_shelter", img: "buildings/building_colony_shelter.png", i18nKey: "buildingColonyShelter", tier: 1, housing: 300, amenities: 300, jobs: {  }, upkeep: { energy: -1 } },
-  { id: "hive_core", img: "buildings/building_hive_capital.png", i18nKey: "buildingHiveCore", tier: 2, housing: 1000, amenities: 800, jobs: { logistic_drone: 200, synapse_drone: 200, hunter_seeker_drone: 100 }, defenseArmies: 4, upkeep: { energy: -2 } },
-  { id: "hive_nexus", img: "buildings/building_hive_major_capital.png", i18nKey: "buildingHiveNexus", tier: 4, housing: 2000, amenities: 2000, jobs: { logistic_drone: 500, synapse_drone: 300, hunter_seeker_drone: 200 }, defenseArmies: 8, upkeep: { energy: -5 } },
-  { id: "hive_imperial_complex", img: "buildings/building_imperial_hive_capital.png", i18nKey: "buildingHiveImperialComplex", tier: 5, housing: 3000, amenities: 3000, jobs: { logistic_drone: 700, synapse_drone: 500, hunter_seeker_drone: 400 }, defenseArmies: 16, upkeep: { energy: -10 } }
-  ],
-  machine: [
-  { id: "deployment_post", img: "buildings/building_deployment_post.png", i18nKey: "buildingDeploymentPost", tier: 1, housing: 300, amenities: 500, jobs: { replicator: 200, hunter_seeker_drone: 100, logistic_drone: 200 }, upkeep: { energy: -1 } },
-  { id: "administrative_array", img: "buildings/building_machine_capital.png", i18nKey: "buildingAdministrativeArray", tier: 2, housing: 1000, amenities: 1000, jobs: { replicator: 200, hunter_seeker_drone: 100, logistic_drone: 300, coordinator: 200 }, defenseArmies: 4, upkeep: { energy: -5 } },
-  { id: "planetary_processor", img: "buildings/building_machine_major_capital.png", i18nKey: "buildingPlanetaryProcessor", tier: 3, housing: 1500, amenities: 1500, jobs: { replicator: 200, hunter_seeker_drone: 200, logistic_drone: 400, coordinator: 300 }, defenseArmies: 8, upkeep: { energy: -8 } },
-  { id: "primary_nexus", img: "buildings/building_machine_system_capital.png", i18nKey: "buildingPrimaryNexus", tier: 4, housing: 2000, amenities: 2000, jobs: { replicator: 200, hunter_seeker_drone: 300, logistic_drone: 500, coordinator: 400 }, defenseArmies: 16, upkeep: { energy: -10 } },
-  { id: "machine_imperial_center", img: "buildings/building_imperial_machine_capital.png", i18nKey: "buildingMachineImperialCenter", tier: 5, housing: 3000, amenities: 3000, jobs: { replicator: 400, hunter_seeker_drone: 500, logistic_drone: 600, coordinator: 500 }, defenseArmies: 16, upkeep: { energy: -10 } }
-  ],
-  // P10.6: Wilderness capitals (game files 4.5.4, common/buildings/21_wilderness_buildings.txt). Game jobs of a hive:
-  // coordinator = Synapse Drone, logistics_drone = Logistic Drone, patrol_drone = Hunter-Seeker Drone (as in the Hive
-  // Core). Costs (food, biomass) are shown in the capital tooltip; the tier V cost is the Imperial Complex one.
-  wilderness: [
-  { id: "colony_shelter_wilderness", img: "buildings/capital_wilderness_1.png", i18nKey: "buildingPlanetaryTendrils", tier: 1, housing: 300, amenities: 300, jobs: { hunter_seeker_drone: 100, logistic_drone: 200 }, upkeep: { energy: -1, food: -1 } },
-  { id: "capital_wilderness", img: "buildings/capital_wilderness_2.png", i18nKey: "buildingPlanetaryRootBundle", tier: 2, housing: 1000, amenities: 1000, jobs: { synapse_drone: 100, logistic_drone: 300, hunter_seeker_drone: 100 }, defenseArmies: 4, upkeep: { food: -5 }, cost: { food: 400, biomass: 100 } },
-  { id: "major_capital_wilderness", img: "buildings/capital_wilderness_3.png", i18nKey: "buildingPlanetaryRootComplex", tier: 3, housing: 1500, amenities: 1500, jobs: { synapse_drone: 200, logistic_drone: 400, hunter_seeker_drone: 200 }, defenseArmies: 8, upkeep: { food: -8 }, cost: { food: 600, biomass: 200 } },
-  { id: "system_capital_wilderness", img: "buildings/capital_wilderness_4.png", i18nKey: "buildingPlanetaryRootNexus", tier: 4, housing: 2000, amenities: 2000, jobs: { synapse_drone: 300, logistic_drone: 500, hunter_seeker_drone: 300 }, defenseArmies: 16, upkeep: { food: -10 }, cost: { food: 800, biomass: 400 } },
-  { id: "imperial_capital_wilderness", img: "buildings/capital_wilderness_4.png", i18nKey: "buildingHiveImperialComplex", tier: 5, housing: 3000, amenities: 3000, jobs: { hunter_seeker_drone: 400, logistic_drone: 700 }, defenseArmies: 16, upkeep: { food: -10 }, cost: { food: 2000, biomass: 800 } }
-  ]
+const CAPITAL_LINES = {
+  standard: ["colony_shelter", "planetary_administration", "planetary_capital", "system_capital_complex", "imperial_palace"],
+  hive: ["hive_core", "hive_nexus", "hive_imperial_complex"],
+  machine: ["deployment_post", "administrative_array", "planetary_processor", "primary_nexus", "machine_imperial_center"],
+  wilderness: ["colony_shelter_wilderness", "capital_wilderness", "major_capital_wilderness", "system_capital_wilderness", "imperial_capital_wilderness"],
+  habitat: ["habitat_administration", "habitat_central_control", "habitat_system_control"],
+  synapticLathe: ["processing_unit", "processing_unit_parallelized", "processing_unit_vectorial"],
+  resort: ["building_resort_capital", "building_resort_major_capital"],
+  thrall: ["building_slave_capital", "building_slave_major_capital"]
 };
+const capitalBuilding = (id) => {
+  const building = gameBuilding(id);
+  // The set already decides who has it: only what the simulator does not model is listed.
+  const requires = building.requires.filter((rule) => rule.type === "unmodelled" && rule.i18nKey !== "obtainedOther");
+  // The Imperial Palace and its variants only stand on the capital of the empire.
+  return { ...building, requires, tier: building.capital, empireCapital: building.requires.some((rule) => rule.type === "empireCapital") };
+};
+export const CAPITAL_SETS = Object.fromEntries(Object.entries(CAPITAL_LINES).map(([set, ids]) => [set, ids.map(capitalBuilding)]));
 
 /** Conjunto de capitales que corresponde a la autoridad elegida (Mente Colmena, Inteligencia de Máquina o el estándar para el resto). */
 export function capitalSetForAuthority(authorityId, originId = null) {
@@ -192,32 +173,28 @@ export const DISTRICTS = {
         i18nKey: "specializationMixedIndustry",
         img: "districts_specialization/District_specialization_industrial.png",
         housing: -200,
-        jobs: { metallurgist: 50, artisan: 50 },
-        permittedSets: ["industrial"]
+        jobs: { metallurgist: 50, artisan: 50 }
       },
       {
         id: "heavyIndustry",
         i18nKey: "specializationHeavyIndustry",
         img: "districts_specialization/District_specialization_foundry.png",
         housing: -200,
-        jobs: { metallurgist: 100 },
-        permittedSets: ["foundry"]
+        jobs: { metallurgist: 100 }
       },
       {
         id: "civilianIndustry",
         i18nKey: "specializationCivilianIndustry",
         img: "districts_specialization/District_specialization_factory.png",
         housing: -200,
-        jobs: { artisan: 100 },
-        permittedSets: ["factory"]
+        jobs: { artisan: 100 }
       },
       {
         id: "militaryDefenses",
         i18nKey: "specializationMilitaryDefenses",
         img: "districts_specialization/District_specialization_fortress.png",
         housing: -200,
-        jobs: { soldier: 100 },
-        permittedSets: ["fortress"]
+        jobs: { soldier: 100 }
       },
       {
         id: "commercialNexus",
@@ -226,7 +203,6 @@ export const DISTRICTS = {
         housing: -200,
         jobs: { trader: 100 },
         // T2528: the game's zone_trade also includes the "urban" set (Waste Reprocessing Center); its "origin" set is not added yet.
-        permittedSets: ["trade", "urban"]
       },
       // P10.2: research specializations (wiki 4.5.2 "District specialization"). The HTML marks the requirement with a
       // red cross: NOT available in a Habitat primary district (the markdown copy loses the cross). Research labs are
@@ -237,8 +213,7 @@ export const DISTRICTS = {
         img: "districts_specialization/District_specialization_research.png",
         housing: -200,
         requires: [{ type: "notCelestial", ids: ["habitat"] }],
-        jobs: { physicist: 30, biologist: 30, engineer: 30 },
-        permittedSets: ["research", "origin"]
+        jobs: { physicist: 30, biologist: 30, engineer: 30 }
       },
       {
         id: "engineeringResearch",
@@ -246,8 +221,7 @@ export const DISTRICTS = {
         img: "districts_specialization/District_specialization_engineering.png",
         housing: -200,
         requires: [{ type: "notCelestial", ids: ["habitat"] }],
-        jobs: { engineer: 100 },
-        permittedSets: ["engineering", "research", "origin"]
+        jobs: { engineer: 100 }
       },
       {
         id: "physicsResearch",
@@ -255,8 +229,7 @@ export const DISTRICTS = {
         img: "districts_specialization/District_specialization_physics.png",
         housing: -200,
         requires: [{ type: "notCelestial", ids: ["habitat"] }],
-        jobs: { physicist: 100 },
-        permittedSets: ["physics", "research", "origin"]
+        jobs: { physicist: 100 }
       },
       {
         id: "societyResearch",
@@ -264,8 +237,7 @@ export const DISTRICTS = {
         img: "districts_specialization/District_specialization_society.png",
         housing: -200,
         requires: [{ type: "notCelestial", ids: ["habitat"] }],
-        jobs: { biologist: 100 },
-        permittedSets: ["society", "research", "origin"]
+        jobs: { biologist: 100 }
       },
       // P10.9: Administrative Hub, Spiritual Enclave (urban, primary and secondary urban districts) and the primary-only
       // Archives and Urban Expansion (wiki 4.5.2 "District specialization"). administratorJobs: Bureaucrats, or the
@@ -278,8 +250,7 @@ export const DISTRICTS = {
         img: "districts_specialization/District_specialization_unity.png",
         housing: -200,
         requires: [{ type: "notEthic", ids: ["spiritualist"] }, { type: "notCivic", keys: ["civicMachineServitor"] }],
-        administratorJobs: 100,
-        permittedSets: ["unity", "origin"]
+        administratorJobs: 100
       },
       {
         id: "spiritualEnclave",
@@ -287,16 +258,14 @@ export const DISTRICTS = {
         img: "districts_specialization/District_specialization_priest.png",
         housing: -200,
         requires: [{ type: "ethic", ids: ["spiritualist"] }],
-        jobs: { priest: 100 },
-        permittedSets: ["unity", "origin"]
+        jobs: { priest: 100 }
       },
       {
         id: "urbanExpansion",
         i18nKey: "specializationUrbanExpansion",
         img: "districts_specialization/District_specialization_urban.png",
         housing: 200,
-        primaryOnly: true,
-        excludedSets: ["energy", "minerals", "food"]
+        primaryOnly: true
       },
       {
         // "+200 Bio-Trophies (if Rogue Servitor)" replaces the Bureaucrats: Bio-Trophies are not modelled (GDD §10), shown as a note.
@@ -308,8 +277,7 @@ export const DISTRICTS = {
         jobs: { biologist: 20, engineer: 20, physicist: 20 },
         administratorJobs: 40,
         administratorExcludedCivics: ["civicMachineServitor"],
-        civicNotes: { civicMachineServitor: "specNoteArchivesBioTrophies" },
-        permittedSets: ["research", "unity", "origin"]
+        civicNotes: { civicMachineServitor: "specNoteArchivesBioTrophies" }
       },
       // P10.6: Central Spire (wiki 4.5.2 "District specialization"): Relic World only, first specialization slot only (it is
       // set there when the Collapsed Spire blocker is cleared; the blocker itself is P10.8, shown as an unmodelled
@@ -324,8 +292,7 @@ export const DISTRICTS = {
         primaryOnly: true,
         requires: [{ type: "celestial", ids: ["relic"] }, { type: "notBlocker", ids: ["collapsedSpire"] }, { type: "unmodelled", i18nKey: "reqCollapsedSpireCleared" }],
         jobs: { physicist: 60, biologist: 60, engineer: 60 },
-        jobResourcePct: { physics: 15, society: 15, engineering: 15 },
-        permittedSets: ["urban", "research", "origin"]
+        jobResourcePct: { physics: 15, society: 15, engineering: 15 }
       }
     ]
   },
@@ -376,8 +343,7 @@ export const DISTRICTS = {
         i18nKey: "specializationEnergyGeneration",
         img: "districts_specialization/District_specialization_energy.png",
         requires: [NOT_WILDERNESS_ORIGIN],
-        jobs: { technician: 100 },
-        permittedSets: ["energy"]
+        jobs: { technician: 100 }
       },
       // P10.8: strategic specializations (wiki 4.5.2 "District specialization"). They need a strategic deposit
       // (js/planetary-features-data.js STRATEGIC_DEPOSITS, rule "deposit": only bodies with deposit features) and swap
@@ -388,16 +354,14 @@ export const DISTRICTS = {
         img: "districts_specialization/District_specialization_volatile_motes.png",
         requires: [{ type: "deposit", specialization: "volatileMotesHarvesting" }],
         jobs: { mote_harvester: 100 },
-        jobCategoryFlat: { technicians: { energy: -3, volatile_motes: 0.75 } },
-        permittedSets: ["energy"]
+        jobCategoryFlat: { technicians: { energy: -3, volatile_motes: 0.75 } }
       },
       {
         id: "solarFarmingBays",
         i18nKey: "specializationSolarFarmingBays",
         img: "districts_specialization/District_specialization_food.png",
         requires: [{ type: "celestial", ids: ["habitat"] }],
-        jobs: { farmer: 100 },
-        permittedSets: ["energy", "food"]
+        jobs: { farmer: 100 }
       }
     ]
   },
@@ -418,24 +382,21 @@ export const DISTRICTS = {
         i18nKey: "specializationMineralExtraction",
         img: "districts_specialization/District_specialization_minerals.png",
         requires: [NOT_WILDERNESS_ORIGIN],
-        jobs: { miner: 100 },
-        permittedSets: ["minerals"]
+        jobs: { miner: 100 }
       },
       {
         id: "subterraneanUrbanization",
         i18nKey: "specializationSubterraneanUrbanization",
         img: "districts_specialization/District_specialization_minerals.png",
         requires: [{ type: "unmodelled", i18nKey: "reqSubterraneanOrigin" }],
-        jobs: { miner: 50, trader: 50 },
-        permittedSets: ["minerals", "origin"]
+        jobs: { miner: 50, trader: 50 }
       },
       {
         id: "gravitonicMines",
         i18nKey: "specializationGravitonicMines",
         img: "districts_specialization/District_specialization_minerals.png",
         requires: [{ type: "unmodelled", i18nKey: "reqMountainsInTheSky" }],
-        jobs: { miner: 50, physicist: 50 },
-        permittedSets: ["minerals"]
+        jobs: { miner: 50, physicist: 50 }
       },
       {
         id: "rareCrystalExtraction",
@@ -443,8 +404,7 @@ export const DISTRICTS = {
         img: "districts_specialization/District_specialization_rare_crystals.png",
         requires: [{ type: "deposit", specialization: "rareCrystalExtraction" }],
         jobs: { crystal_miner: 100 },
-        jobCategoryFlat: { miners: { minerals: -2, rare_crystals: 0.75 } },
-        permittedSets: ["minerals"]
+        jobCategoryFlat: { miners: { minerals: -2, rare_crystals: 0.75 } }
       },
       {
         // "Per 100 Miners: −2 Minerals, +6 Energy" (Effects column): per staffed job of the Miners category, once for the planet.
@@ -453,8 +413,7 @@ export const DISTRICTS = {
         img: "districts_specialization/District_specialization_betharian.png",
         requires: [{ type: "deposit", specialization: "betharianProcessing" }],
         jobs: { miner: 100 },
-        jobCategoryFlat: { miners: { minerals: -2, energy: 6 } },
-        permittedSets: ["minerals"]
+        jobCategoryFlat: { miners: { minerals: -2, energy: 6 } }
       }
     ]
   },
@@ -480,8 +439,7 @@ export const DISTRICTS = {
         i18nKey: "specializationAgriculturalFocus",
         img: "districts_specialization/District_specialization_food.png",
         requires: [NOT_WILDERNESS_ORIGIN, ANGLERS_WET_CLIMATE_BLOCK],
-        jobs: { farmer: 100 },
-        permittedSets: ["food"]
+        jobs: { farmer: 100 }
       },
       {
         // P10.10: replaces Agricultural Focus with Anglers on a wet-climate world.
@@ -489,24 +447,21 @@ export const DISTRICTS = {
         i18nKey: "specializationAquaculture",
         img: "districts_specialization/District_specialization_angler.png",
         requires: ANGLERS_WET_CLIMATE,
-        jobs: { angler: 50, pearl_diver: 50 },
-        permittedSets: ["food"]
+        jobs: { angler: 50, pearl_diver: 50 }
       },
       {
         id: "agrarianVillages",
         i18nKey: "specializationAgrarianVillages",
         img: "districts_specialization/District_specialization_food.png",
         requires: [{ type: "civic", keys: ["civicAgrarianIdyll"] }, ANGLERS_WET_CLIMATE_BLOCK],
-        jobs: { farmer: 75, trader: 75 },
-        permittedSets: ["food", "origin"]
+        jobs: { farmer: 75, trader: 75 }
       },
       {
         id: "coastalHamlets",
         i18nKey: "specializationCoastalHamlets",
         img: "districts_specialization/District_specialization_food.png",
         requires: [{ type: "civic", keys: ["civicAgrarianIdyll"] }, ...ANGLERS_WET_CLIMATE],
-        jobs: { farmer: 50, artisan: 50, trader: 50 },
-        permittedSets: ["food", "origin"]
+        jobs: { farmer: 50, artisan: 50, trader: 50 }
       },
       {
         id: "exoticGasCapture",
@@ -514,8 +469,7 @@ export const DISTRICTS = {
         img: "districts_specialization/District_specialization_exotic_gases.png",
         requires: [{ type: "deposit", specialization: "exoticGasCapture" }],
         jobs: { gas_extractor: 100 },
-        jobCategoryFlat: { farmers: { food: -3, exotic_gases: 0.75 } },
-        permittedSets: ["food"]
+        jobCategoryFlat: { farmers: { food: -3, exotic_gases: 0.75 } }
       }
     ]
   }
@@ -547,13 +501,13 @@ export const WILDERNESS_DISTRICTS = {
     specializationSlots: 2,
     slotsPerSpecialization: 3,
     specializationOptions: [
-      wildernessZone("heartgrove", "specializationHeartgrove", "urban", { excludedSets: ["energy", "minerals", "food"] }),
-      wildernessZone("moltgut", "specializationMoltgut", "foundry", { jobs: { metallurgist: 100 }, permittedSets: ["foundry"] }),
-      wildernessZone("thinkstem", "specializationThinkstem", "research", { jobs: { physicist: 30, biologist: 30, engineer: 30 }, permittedSets: ["research", "origin"] }),
-      wildernessZone("singingCliffs", "specializationSingingCliffs", "unity", { administratorJobs: 100, permittedSets: ["unity", "origin"] }),
-      wildernessZone("harmonicCore", "specializationHarmonicCore", "spawning", { jobs: { physicist: 20, biologist: 20, engineer: 20 }, administratorJobs: 40, permittedSets: ["research", "unity", "origin"] }),
-      wildernessZone("threadway", "specializationThreadway", "trade", { jobs: { trader: 100 }, permittedSets: ["trade"] }),
-      wildernessZone("commandBulb", "specializationCommandBulb", "fortress", { jobs: { soldier: 100 }, permittedSets: ["fortress"] })
+      wildernessZone("heartgrove", "specializationHeartgrove", "urban", {}),
+      wildernessZone("moltgut", "specializationMoltgut", "foundry", { jobs: { metallurgist: 100 } }),
+      wildernessZone("thinkstem", "specializationThinkstem", "research", { jobs: { physicist: 30, biologist: 30, engineer: 30 } }),
+      wildernessZone("singingCliffs", "specializationSingingCliffs", "unity", { administratorJobs: 100 }),
+      wildernessZone("harmonicCore", "specializationHarmonicCore", "spawning", { jobs: { physicist: 20, biologist: 20, engineer: 20 }, administratorJobs: 40 }),
+      wildernessZone("threadway", "specializationThreadway", "trade", { jobs: { trader: 100 } }),
+      wildernessZone("commandBulb", "specializationCommandBulb", "fortress", { jobs: { soldier: 100 } })
     ]
   },
   generator: {
@@ -565,7 +519,7 @@ export const WILDERNESS_DISTRICTS = {
     cost: { minerals: 300, biomass: 50 },
     lockedTooltipKey: DISTRICTS.generator.lockedTooltipKey,
     slotsPerSpecialization: 3,
-    specializationOptions: [wildernessZone("solarMycolungs", "specializationSolarMycolungs", "energy", { jobs: { technician: 100 }, permittedSets: ["energy"] }), ...strategicOptions("generator")]
+    specializationOptions: [wildernessZone("solarMycolungs", "specializationSolarMycolungs", "energy", { jobs: { technician: 100 } }), ...strategicOptions("generator")]
   },
   mining: {
     i18nKey: "districtHollowMountain",
@@ -576,7 +530,7 @@ export const WILDERNESS_DISTRICTS = {
     cost: { minerals: 300, biomass: 50 },
     lockedTooltipKey: DISTRICTS.mining.lockedTooltipKey,
     slotsPerSpecialization: 3,
-    specializationOptions: [wildernessZone("orespine", "specializationOrespine", "minerals", { jobs: { miner: 100 }, permittedSets: ["minerals"] }), ...strategicOptions("mining")]
+    specializationOptions: [wildernessZone("orespine", "specializationOrespine", "minerals", { jobs: { miner: 100 } }), ...strategicOptions("mining")]
   },
   agriculture: {
     i18nKey: "districtOrchardForest",
@@ -587,7 +541,7 @@ export const WILDERNESS_DISTRICTS = {
     cost: { minerals: 300, biomass: 50 },
     lockedTooltipKey: DISTRICTS.agriculture.lockedTooltipKey,
     slotsPerSpecialization: 3,
-    specializationOptions: [wildernessZone("bloomloom", "specializationBloomloom", "food", { jobs: { farmer: 100 }, permittedSets: ["food"] }), ...strategicOptions("agriculture")]
+    specializationOptions: [wildernessZone("bloomloom", "specializationBloomloom", "food", { jobs: { farmer: 100 } }), ...strategicOptions("agriculture")]
   }
 };
 
@@ -747,1680 +701,31 @@ export const STAT_EFFECTS = {
   navalCapacity: { i18nKey: "statNavalCapacity", img: "modifiers/mod_navy_size_add.png" }
 };
 
-/**
- * Reglas de requisitos de los edificios (ver js/building-requirements.js).
- */
-const NOT_GESTALT = { type: "notGestalt" };
-const USES_PRIEST_JOBS = { type: "usesPriestJobs", value: true };
-const NOT_USES_PRIEST_JOBS = { type: "usesPriestJobs", value: false };
-const USES_CONSUMER_GOODS = { type: "usesConsumerGoods" };
-const CAPITAL_TIER_2 = { type: "capitalTier", min: 2 };
-const civic = (...keys) => ({ type: "civic", keys });
-const notCivic = (...keys) => ({ type: "notCivic", keys });
-const notDesignation = (...ids) => ({ type: "notDesignation", ids });
-const notCelestial = (...ids) => ({ type: "notCelestial", ids });
-const ethic = (...ids) => ({ type: "ethic", ids });
-const authority = (...ids) => ({ type: "authority", ids });
-/** P10.10: requirement the simulator does not model (origin, capital, astral action...): shown, never blocks. */
-const unmodelled = (i18nKey) => ({ type: "unmodelled", i18nKey });
-const NOT_WILDERNESS = NOT_WILDERNESS_ORIGIN;
-const NOT_COMMAND_CENTER = unmodelled("reqNotCommandCenter");
-const EXPERIMENTAL_SENTENCING = civic("civicTwistedExperimenters", "civicCorporateTwistedExperimenters", "civicHiveTwistedExperimenters");
+/** Every building of the game but the capitals above, in the order of the game files. */
+const CAPITAL_IDS = new Set(Object.values(CAPITAL_LINES).flat());
+export const BUILDINGS = Object.keys(GAME_BUILDINGS).filter((id) => !CAPITAL_IDS.has(id)).map(gameBuilding);
 
-/** P10.5: technology requirement of a Synaptic Lathe building (technologies are not modelled: shown, never blocks). */
-const LATHE_TECH = (i18nKey) => ({ type: "unmodelled", i18nKey });
+// Building sets that the slots of each district specialization permit.
+[DISTRICTS, WILDERNESS_DISTRICTS].forEach((group) => Object.values(group).forEach((district) => (district.specializationOptions || []).forEach((option) => {
+  Object.assign(option, ZONE_SETS[option.id]);
+})));
 
-/**
- * P10.5: a Synaptic Lathe building. Extra fields only these use:
- *  - stability: flat stability points (conditions panel).
- *  - upkeepMult: { buildings, districtEnergy } fraction on the upkeep of every building (capital included) and on the
- *    energy upkeep of the districts.
- *  - jobResourcePct: { all | resourceId: % } "Resources from jobs" (like the designation's).
- *  - perNeuralChips: per 100 Neural Chips (one chip job): resources ("research" = each of the three) or jobResourcePct.
- *  - infoKeys: effects the simulator does not model (purge speed, computing research speed, naval capacity...), shown.
- */
-// T2523: costs and upkeep from the 4.6.0 game files (common/buildings): 1500 alloys and 300 of the strategic resource;
-// the Validator and the Cogitator ("big" = true) cost 800 Advanced Logic and keep −8 energy and −2 of the resource.
-function latheBuilding(id, img, i18nKey, strategic, extra, big = false) {
-  return {
-    id,
-    img: `buildings/${img}`,
-    i18nKey,
-    category: "lathe",
-    jobs: {},
-    colonyLimit: 2,
-    upkeep: id === "lathe_reactor" ? { [strategic]: -4 } : big ? { energy: -8, [strategic]: -2 } : { energy: -5, [strategic]: -1 },
-    cost: { time: 480, items: [{ resource: "alloys", amount: 1500 }, { resource: strategic, amount: 300 }, { resource: "advanced_logic", amount: big ? 800 : 600 }] },
-    sets: ["lathe"],
-    ...extra
-  };
-}
-
-/**
- * T1011: a Wilderness building (game files 4.5.4, common/buildings/21_wilderness_buildings.txt). Needs the Wilderness
- * origin and, for upgrades, the capital tier of its allow (has_upgraded_capital = II, major = III, fully = IV). Game jobs
- * in the simulator's ids (Logistic Drone, research drones = Physicist / Biologist / Engineer, Coordinator = Synapse Drone
- * as in the Hive Core, Agri / Tech / Mining Drone = Farmer / Technician / Miner, Fabricator = Metallurgist, Warrior Drone
- * = Soldier); the Fallen Empire jobs of their tables are left out. Building sets: government = "origin", farming /
- * generator / mining = food / energy / minerals. Technology prerequisites are not modelled, as for the other buildings.
- * cost: [[resource, amount]...], game time in days.
- */
-function wildernessBuilding(id, img, i18nKey, category, { tier, upgradesFrom, capital, cost, time, ...extra }) {
-  const requires = [WILDERNESS_ORIGIN];
-  if (capital) requires.push({ type: "capitalTier", min: capital });
-  return {
-    id,
-    requires,
-    img: `buildings/${img}`,
-    i18nKey,
-    category,
-    ...(tier ? { tier } : {}),
-    ...(upgradesFrom ? { upgradesFrom } : {}),
-    jobs: {},
-    colonyLimit: "none",
-    cost: { time, items: cost.map(([resource, amount]) => ({ resource, amount })) },
-    ...extra
-  };
-}
-
-/** T1011: "+X per job" bonus of a whole Wilderness chain level on several jobs (planet_<category>_<resource>_produces_add). */
-const perJob = (jobIds, resource, amount) => Object.fromEntries(jobIds.map((jobId, index) => [jobId, { [Array.isArray(resource) ? resource[index] : resource]: amount }]));
-const RESEARCH_JOBS = ["physicist", "biologist", "engineer"];
-const RESEARCH_OUTPUTS = ["physics", "society", "engineering"];
-const each = (jobIds, value) => Object.fromEntries(jobIds.map((jobId) => [jobId, value]));
-
-/**
- * T1011: the Wilderness building catalogue. Left out: Subterranean Cache (storage, not modelled, GDD §10) and Planetary
- * Shield Canopy (orbital bombardment and storm damage only, like the Planetary Shield Generator the simulator does not
- * have). Avatar Cradle: its extra amenities while an Avatar Chamber / Forest / Cortex stands on the planet are not
- * modelled (infoKeys). planet_bureaucrats_produces_mult / pop_<job>_bonus_workforce_mult = job efficiency;
- * planet_pops_trade_produces_mult = "% trade from jobs" (jobResourceMult).
- */
-const WILDERNESS_BUILDINGS = [
-  wildernessBuilding("cradle_of_rebirth", "seed_cradle_2.png", "buildingCradleOfRebirth", "other", {
-    jobs: { spawning_drone: 100 }, upkeep: { food: -2 }, cost: [["food", 400], ["biomass", 400]], time: 360, sets: ["origin"], infoKeys: ["wildernessInfoSpawning"]
-  }),
-  wildernessBuilding("tendril_cradle_1", "tendril_cradle_building_1.png", "buildingTendrilCradle", "other", {
-    tier: 1, jobs: { logistic_drone: 100 }, upkeep: { minerals: -2 }, cost: [["minerals", 400], ["biomass", 100]], time: 360, sets: ["origin", "trade"]
-  }),
-  wildernessBuilding("tendril_cradle_2", "tendril_cradle_building_2.png", "buildingThreadedSpan", "other", {
-    tier: 2, upgradesFrom: "tendril_cradle_1", capital: 2, jobs: { logistic_drone: 200 }, upkeep: { minerals: -5 }, cost: [["minerals", 600], ["biomass", 200]], time: 480, sets: ["origin", "trade"]
-  }),
-  wildernessBuilding("tendril_cradle_3", "tendril_cradle_building_3.png", "buildingConveyrootNest", "other", {
-    tier: 3, upgradesFrom: "tendril_cradle_2", capital: 3, colonyLimit: 1, jobs: { logistic_drone: 400 }, jobResourceMult: { trade: 0.1 },
-    upkeep: { minerals: -8, rare_crystals: -1 }, cost: [["minerals", 800], ["biomass", 400], ["rare_crystals", 50]], time: 600, sets: ["origin", "trade"]
-  }),
-  wildernessBuilding("tendril_cradle_4", "tendril_cradle_building_4.png", "buildingPlanetaryThreadheart", "other", {
-    tier: 4, upgradesFrom: "tendril_cradle_3", capital: 4, colonyLimit: 1, jobs: { logistic_drone: 400 }, jobResourceMult: { trade: 0.15 },
-    upkeep: { minerals: -10, rare_crystals: -2 }, cost: [["minerals", 2000], ["biomass", 800], ["rare_crystals", 100]], time: 720, sets: ["origin", "trade"]
-  }),
-  wildernessBuilding("brain_node_1", "brain_node_1.png", "buildingResearchGrowth", "research", {
-    tier: 1, jobs: each(RESEARCH_JOBS, 30), upkeep: { energy: -2 }, cost: [["minerals", 400], ["biomass", 100]], time: 240, sets: ["origin", "research"]
-  }),
-  wildernessBuilding("brain_node_2", "brain_node_2.png", "buildingResearchGrove", "research", {
-    tier: 2, upgradesFrom: "brain_node_1", capital: 2, jobs: each(RESEARCH_JOBS, 60), upkeep: { energy: -5 }, cost: [["minerals", 600], ["biomass", 200]], time: 360, sets: ["origin", "research"]
-  }),
-  wildernessBuilding("brain_node_3", "brain_node_3.png", "buildingExoticResearchEnclosure", "research", {
-    tier: 3, upgradesFrom: "brain_node_2", capital: 3, colonyLimit: 1, jobs: each(RESEARCH_JOBS, 120), jobModifiers: perJob(RESEARCH_JOBS, RESEARCH_OUTPUTS, 0.25),
-    upkeep: { energy: -8, exotic_gases: -1 }, cost: [["minerals", 800], ["biomass", 400], ["exotic_gases", 50]], time: 480, sets: ["origin", "research"]
-  }),
-  wildernessBuilding("brain_node_4", "brain_node_4.png", "buildingAdvancedResearchEnclosure", "research", {
-    tier: 4, upgradesFrom: "brain_node_3", capital: 4, colonyLimit: 1, jobs: each(RESEARCH_JOBS, 120), jobModifiers: perJob(RESEARCH_JOBS, RESEARCH_OUTPUTS, 0.25),
-    jobEfficiency: each(RESEARCH_JOBS, 0.05), upkeep: { energy: -10, exotic_gases: -2 }, cost: [["minerals", 2000], ["biomass", 800], ["exotic_gases", 100]], time: 600, sets: ["origin", "research"]
-  }),
-  wildernessBuilding("commensal_clearing_1", "building_commensal_clearing_1.png", "buildingCommensalClearing", "unity", {
-    tier: 1, jobs: { synapse_drone: 100 }, upkeep: { energy: -1 }, cost: [["minerals", 200], ["biomass", 100]], time: 240, sets: ["origin", "unity"]
-  }),
-  wildernessBuilding("commensal_clearing_2", "building_commensal_clearing_2.png", "buildingCommensalGrove", "unity", {
-    tier: 2, upgradesFrom: "commensal_clearing_1", capital: 2, jobs: { synapse_drone: 200 }, upkeep: { energy: -2 }, cost: [["minerals", 400], ["biomass", 200]], time: 360, sets: ["origin", "unity"]
-  }),
-  wildernessBuilding("commensal_clearing_3", "building_commensal_clearing_3.png", "buildingCommensalValley", "unity", {
-    tier: 3, upgradesFrom: "commensal_clearing_2", capital: 3, colonyLimit: 1, jobs: { synapse_drone: 400 }, jobModifiers: { synapse_drone: { unity: 0.25 } },
-    upkeep: { energy: -5, rare_crystals: -1 }, cost: [["minerals", 600], ["biomass", 400], ["rare_crystals", 50]], time: 480, sets: ["origin", "unity"]
-  }),
-  wildernessBuilding("commensal_clearing_4", "building_commensal_clearing_4.png", "buildingCommensalBiome", "unity", {
-    tier: 4, upgradesFrom: "commensal_clearing_3", capital: 4, colonyLimit: 1, jobs: { synapse_drone: 400 }, jobModifiers: { synapse_drone: { unity: 0.25 } },
-    jobEfficiency: { synapse_drone: 0.05 }, upkeep: { energy: -8, rare_crystals: -2 }, cost: [["minerals", 800], ["biomass", 800], ["rare_crystals", 100]], time: 600, sets: ["origin", "unity"]
-  }),
-  ...[
-    ["massive_growth", "massive_growth_", "farmer", "food", "food", "exotic_gases", ["buildingNutritiousDell", "buildingNutritiousUndergrowth", "buildingContourMegaplantation", "buildingSylviculturePlantation"]],
-    ["bioelectric_stimulator", "bio_electric_stimulator_", "technician", "energy", "energy", "rare_crystals", ["buildingChloroplasticAcclimator", "buildingChloroplasticAccelerator", "buildingChloroplasticLensArray", "buildingChloroplasticCyst"]],
-    ["churning_tunnels", "churning_tunnels_", "miner", "minerals", "minerals", "volatile_motes", ["buildingLithicBore", "buildingLithicFilters", "buildingLithicMacerator", "buildingLithicBaths"]]
-  ].flatMap(([stem, icon, job, output, set, strategic, keys]) => [
-    wildernessBuilding(`${stem}_1`, `${icon}1.png`, keys[0], "resource", {
-      tier: 1, jobs: { [job]: 100 }, upkeep: { minerals: -2 }, cost: [["minerals", 400], ["biomass", 100]], time: 180, sets: [set]
-    }),
-    wildernessBuilding(`${stem}_2`, `${icon}2.png`, keys[1], "resource", {
-      tier: 2, upgradesFrom: `${stem}_1`, capital: 2, jobs: { [job]: 200 }, upkeep: { minerals: -5 }, cost: [["minerals", 600], ["biomass", 200]], time: 240, sets: [set]
-    }),
-    wildernessBuilding(`${stem}_3`, `${icon}3.png`, keys[2], "resource", {
-      tier: 3, upgradesFrom: `${stem}_2`, capital: 3, colonyLimit: 1, jobs: { [job]: 400 }, jobModifiers: { [job]: { [output]: 0.5 } },
-      upkeep: { minerals: -8, [strategic]: -1 }, cost: [["minerals", 800], ["biomass", 400], [strategic, 50]], time: 360, sets: [set]
-    }),
-    wildernessBuilding(`${stem}_4`, `${icon}4.png`, keys[3], "resource", {
-      tier: 4, upgradesFrom: `${stem}_3`, capital: 4, colonyLimit: 1, jobs: { [job]: 400 }, jobModifiers: { [job]: { [output]: 0.5 } }, jobEfficiency: { [job]: 0.05 },
-      upkeep: { minerals: -10, [strategic]: -2 }, cost: [["minerals", 2000], ["biomass", 800], [strategic, 100]], time: 480, sets: [set]
-    })
-  ]),
-  wildernessBuilding("natural_furnace_0", "natural_furnace_1.png", "buildingSmeltingPool", "foundry", {
-    tier: 1, jobs: { metallurgist: 100 }, upkeep: { energy: -2 }, cost: [["minerals", 400], ["biomass", 100]], time: 180, sets: ["origin", "foundry"]
-  }),
-  wildernessBuilding("natural_furnace_1", "natural_furnace_2.png", "buildingSmeltingKiln", "foundry", {
-    tier: 2, upgradesFrom: "natural_furnace_0", capital: 3, jobs: { metallurgist: 200 }, upkeep: { energy: -5 }, cost: [["minerals", 600], ["biomass", 200]], time: 240, sets: ["origin", "foundry"]
-  }),
-  wildernessBuilding("natural_furnace_2", "natural_furnace_3.png", "buildingSolidLightSmelter", "foundry", {
-    tier: 3, upgradesFrom: "natural_furnace_1", capital: 3, colonyLimit: 1, jobs: { metallurgist: 400 }, jobModifiers: { metallurgist: { alloys: 0.5, minerals: -2 } },
-    upkeep: { energy: -8, volatile_motes: -1 }, cost: [["minerals", 800], ["biomass", 400], ["volatile_motes", 50]], time: 360, sets: ["origin", "foundry"]
-  }),
-  wildernessBuilding("natural_furnace_3", "natural_furnace_4.png", "buildingNanoSmelter", "foundry", {
-    tier: 4, upgradesFrom: "natural_furnace_2", capital: 4, colonyLimit: 1, jobs: { metallurgist: 400 }, jobModifiers: { metallurgist: { alloys: 0.5, minerals: -2 } },
-    jobEfficiency: { metallurgist: 0.05 }, upkeep: { energy: -10, volatile_motes: -2 }, cost: [["minerals", 2000], ["biomass", 800], ["volatile_motes", 100]], time: 480, sets: ["origin", "foundry"]
-  }),
-  wildernessBuilding("avatar_chamber_1", "avatar_chamber_1.png", "buildingAvatarCradle", "housing", {
-    tier: 1, housing: 300, amenities: 400, upkeep: { food: -2 }, cost: [["minerals", 400], ["biomass", 100]], time: 360, sets: ["origin", "unity"], infoKeys: ["wildernessInfoAvatarCradle"]
-  }),
-  // The game allows one Avatar Chamber per planet (its potential excludes a planet that already has one): colonyLimit 1.
-  wildernessBuilding("avatar_chamber_2", "avatar_chamber_2.png", "buildingAvatarChamber", "housing", {
-    tier: 2, upgradesFrom: "avatar_chamber_1", capital: 2, colonyLimit: 1, housing: 300, amenities: 600, jobEfficiency: { synapse_drone: 0.05 },
-    upkeep: { food: -5 }, cost: [["minerals", 600], ["biomass", 200]], time: 360, sets: ["origin", "unity"]
-  }),
-  wildernessBuilding("avatar_chamber_3", "avatar_chamber_3.png", "buildingAvatarForest", "housing", {
-    tier: 3, upgradesFrom: "avatar_chamber_2", capital: 3, colonyLimit: 1, housing: 300, amenities: 800, jobEfficiency: { synapse_drone: 0.1 },
-    upkeep: { food: -8, volatile_motes: -1 }, cost: [["minerals", 800], ["biomass", 400], ["volatile_motes", 50]], time: 480, sets: ["origin", "unity"]
-  }),
-  wildernessBuilding("avatar_chamber_4", "avatar_chamber_4.png", "buildingAvatarCortex", "housing", {
-    tier: 4, upgradesFrom: "avatar_chamber_3", capital: 4, colonyLimit: 1, housing: 300, amenities: 1200, jobEfficiency: { synapse_drone: 0.2 },
-    upkeep: { food: -10, volatile_motes: -2 }, cost: [["minerals", 2000], ["biomass", 800], ["volatile_motes", 100]], time: 600, sets: ["origin", "unity"]
-  }),
-  wildernessBuilding("mote_aggravator", "mote_aggravator.png", "buildingChemicalDigester", "industryOutput", {
-    jobs: { chemist_drone: 200 }, upkeep: { energy: -5 }, cost: [["minerals", 600], ["biomass", 400]], time: 480, sets: ["origin", "foundry"]
-  }),
-  wildernessBuilding("churning_stomach", "churning_stomach.png", "buildingExoticGasFilters", "industryOutput", {
-    jobs: { gas_refiner_drone: 200 }, upkeep: { energy: -5 }, cost: [["minerals", 600], ["biomass", 400]], time: 480, sets: ["origin", "foundry"]
-  }),
-  wildernessBuilding("crystal_growth", "crystal_growth.png", "buildingCrystalBed", "industryOutput", {
-    jobs: { translucer_drone: 200 }, upkeep: { energy: -5 }, cost: [["minerals", 600], ["biomass", 400]], time: 480, sets: ["origin", "foundry"]
-  }),
-  wildernessBuilding("planetary_carapace", "planetary_carapace_1.png", "buildingBoneGarrison", "military", {
-    tier: 1, jobs: { soldier: 100 }, upkeep: { minerals: -5 }, cost: [["minerals", 600], ["biomass", 200]], time: 240, sets: ["origin", "fortress"]
-  }),
-  wildernessBuilding("planetary_carapace_2", "planetary_carapace_2.png", "buildingBoneFortress", "military", {
-    tier: 2, upgradesFrom: "planetary_carapace", capital: 2, jobs: { soldier: 200 }, upkeep: { minerals: -8, volatile_motes: -1 },
-    cost: [["minerals", 800], ["biomass", 400], ["volatile_motes", 50]], time: 360, sets: ["origin", "fortress"]
-  }),
-  wildernessBuilding("wilderness_storm_relief", "building_wilderness_storm_relief.png", "buildingStormReliefCenter", "other", {
-    colonyLimit: 1, amenities: 800, upkeep: { energy: -5 }, cost: [["minerals", 600], ["biomass", 200]], time: 360, sets: ["origin"], infoKeys: ["wildernessInfoStormRelief"]
-  })
-];
-
-/**
- * Catálogo de edificios.
- *
- * - jobs: { jobId: cantidad ×100 } tal cual la wiki (ver nota de escala
- *   arriba). Una copia del edificio aporta esa cantidad / 100 de cada
- *   empleo.
- * - upkeep: { resourceId: cantidad } mantenimiento POR COPIA, en números
- *   normales (negativo = consumo). Viene directo de la wiki.
- * - housing / amenities: ×100 igual que los empleos.
- * - jobModifiers: { jobId: { resourceId: cantidad } } bono por empleo (en
- *   números normales, no ×100) que se suma a la salida de TODOS los
- *   empleos de ese tipo del planeta, no solo a los que da este edificio.
- *   Solo se usa en edificios con límite de colonia 1, así que nunca se
- *   acumula. Fuente: páginas de edificios de la wiki.
- * - jobEfficiency: { jobId: fracción } eficacia laboral (+0.1 = +10%); como
- *   toda eficacia, solo multiplica la producción, no el mantenimiento.
- * - jobUpkeepMult: { jobId: fracción } cambio del mantenimiento de ese
- *   empleo (-0.1 = -10% de mantenimiento).
- * - requires: lista de reglas de requisito (ver js/building-requirements.js).
- *   Si no se cumplen, el edificio se oculta del catálogo.
- * - colonyLimit: "none" (sin límite) o 1 (máximo una copia, normalmente
- *   por pertenecer a una cadena de mejora).
- * - cost: coste de construcción de la wiki 4.5 (P7.3), solo informativo (no se
- *   simula el almacén de recursos): { time (días), items: [{ resource, amount,
- *   when?: "settled" | "nomadic" }] }. Un ítem sin `when` se paga siempre. Solo
- *   están los edificios cuya fila de la wiki se pudo leer sin ambigüedad; el resto
- *   (cadenas de Unidad, red sináptica/de enlace, red de recursos, mejoras de
- *   extracción) no tiene `cost`. Los costes de los mundos anillo no se modelan.
- * - sets: los "building sets" de este edificio (columna "Building Sets" de
- *   la wiki, páginas "Buildings", "Industry buildings" y "Resource
- *   buildings"), confirmados edificio a edificio contra la wiki. Determina
- *   en qué ranuras se puede construir (ver slotAcceptsBuilding en
- *   planet-sim.js):
- *     - "origin": edificio genérico, permitido en las 6 ranuras base y
- *       nunca restringido por ninguna especialización (la wiki lista estos
- *       edificios sin "Building Sets" propio, o solo con sets genéricos
- *       como "Government"/"Urban"/"Entertainment"/"Resort" que aquí no se
- *       modelan por separado).
- *     - "energy"/"minerals"/"food": edificios de extracción (Voltaic Yard,
- *       Quarry Depot, Hydroponics Farm); la wiki confirma que SOLO se
- *       pueden construir en su distrito de recursos especializado a juego
- *       (Generador/Minería/Agricultura), nunca en las ranuras base.
- *     - "industrial"/"foundry"/"factory": aleaciones y bienes de consumo
- *       (confirmado en "Industry buildings"); permitidos en las ranuras
- *       base y en las especializaciones urbanas Mixed/Heavy/Civilian
- *       Industry que comparten ese set.
- *     - "fortress"/"trade": Stronghold/Fortress y Zonas Comerciales
- *       (confirmado en "Buildings"); permitidos en las ranuras base y en
- *       Military Defenses / Commercial Nexus respectivamente.
- */
-export const BUILDINGS = [
-  // ── Recursos básicos (sin límite por colonia) ──────────────────────
-  {
-    id: "voltaic_yard",
-    img: "buildings/building_generator_generic.png",
-    i18nKey: "buildingVoltaicYard",
-    category: "resource",
-    jobs: { technician: 200 },
-    colonyLimit: "none",
-    upkeep: { energy: -2 },
-    cost: { time: 360, items: [{ resource: "minerals", amount: 400, when: "settled" }, { resource: "volatile_motes", amount: 40, when: "nomadic" }] },
-    sets: ["energy"]
-  },
-  {
-    id: "quarry_depot",
-    img: "buildings/building_mine_generic.png",
-    i18nKey: "buildingQuarryDepot",
-    category: "resource",
-    jobs: { miner: 200 },
-    colonyLimit: "none",
-    upkeep: { energy: -2 },
-    cost: { time: 360, items: [{ resource: "minerals", amount: 400 }] },
-    sets: ["minerals"]
-  },
-  {
-    id: "hydroponics_farm",
-    requires: [notCelestial("machine"), unmodelled("reqEmpireUsesFood")],
-    img: "buildings/building_hydroponics_farm.png",
-    i18nKey: "buildingHydroponicsFarm",
-    category: "resource",
-    jobs: { farmer: 200 },
-    colonyLimit: "none",
-    upkeep: { energy: -2 },
-    cost: { time: 360, items: [{ resource: "minerals", amount: 400, when: "settled" }, { resource: "volatile_motes", amount: 40, when: "nomadic" }] },
-    sets: ["food"]
-  },
-
-  // ── Edificios que mejoran la producción de los empleos básicos (límite 1 por colonia; +0,5 / +1 por empleo, página Resource buildings) ──
-  {
-    id: "energy_grid",
-    img: "buildings/building_energy_grid.png",
-    i18nKey: "buildingEnergyGrid",
-    category: "resource",
-    tier: 1,
-    jobs: {},
-    jobModifiers: { technician: { energy: 0.5 } },
-    colonyLimit: 1,
-    upkeep: { energy: -2 },
-    sets: ["energy"]
-  },
-  {
-    id: "energy_nexus",
-    requires: [CAPITAL_TIER_2],
-    img: "buildings/building_energy_nexus.png",
-    i18nKey: "buildingEnergyNexus",
-    category: "resource",
-    tier: 2,
-    upgradesFrom: "energy_grid",
-    jobs: {},
-    jobModifiers: { technician: { energy: 1 } },
-    colonyLimit: 1,
-    upkeep: { energy: -2, rare_crystals: -1 },
-    sets: ["energy"]
-  },
-  {
-    id: "mineral_purification_plants",
-    requires: [notCelestial("ringworld")],
-    img: "buildings/building_mineral_purification_plant.png",
-    i18nKey: "buildingMineralPurificationPlants",
-    category: "resource",
-    tier: 1,
-    jobs: {},
-    jobModifiers: { miner: { minerals: 0.5 } },
-    colonyLimit: 1,
-    upkeep: { energy: -2 },
-    sets: ["minerals"]
-  },
-  {
-    id: "mineral_purification_hubs",
-    requires: [notCelestial("ringworld"), CAPITAL_TIER_2],
-    img: "buildings/building_mineral_purification_hub.png",
-    i18nKey: "buildingMineralPurificationHubs",
-    category: "resource",
-    tier: 2,
-    upgradesFrom: "mineral_purification_plants",
-    jobs: {},
-    jobModifiers: { miner: { minerals: 1 } },
-    colonyLimit: 1,
-    upkeep: { energy: -2, volatile_motes: -1 },
-    sets: ["minerals"]
-  },
-  {
-    id: "food_processing_facilities",
-    requires: [notCelestial("machine")],
-    img: "buildings/building_food_processing_facility.png",
-    i18nKey: "buildingFoodProcessingFacilities",
-    category: "resource",
-    tier: 1,
-    jobs: {},
-    jobModifiers: { farmer: { food: 0.5 } },
-    colonyLimit: 1,
-    upkeep: { energy: -2 },
-    sets: ["food"]
-  },
-  {
-    id: "food_processing_centers",
-    requires: [notCelestial("machine"), CAPITAL_TIER_2],
-    img: "buildings/building_food_processing_center.png",
-    i18nKey: "buildingFoodProcessingCenters",
-    category: "resource",
-    tier: 2,
-    upgradesFrom: "food_processing_facilities",
-    jobs: {},
-    jobModifiers: { farmer: { food: 1 } },
-    colonyLimit: 1,
-    upkeep: { energy: -2, exotic_gases: -1 },
-    sets: ["food"]
-  },
-
-  // ── Fundición: aleaciones (sin límite por colonia) ─────────────────
-  {
-    id: "alloy_foundries",
-    img: "buildings/building_foundry_1.png",
-    i18nKey: "buildingAlloyFoundries",
-    category: "foundry",
-    tier: 1,
-    jobs: { metallurgist: 200 },
-    colonyLimit: "none",
-    upkeep: { energy: -2 },
-    cost: { time: 360, items: [{ resource: "minerals", amount: 400, when: "settled" }, { resource: "volatile_motes", amount: 40, when: "nomadic" }] },
-    sets: ["industrial", "foundry"]
-  },
-  {
-    id: "alloy_mega_forges",
-    img: "buildings/building_foundry_2.png",
-    i18nKey: "buildingAlloyMegaForges",
-    category: "foundry",
-    tier: 2,
-    upgradesFrom: "alloy_foundries",
-    jobs: { metallurgist: 400 },
-    colonyLimit: "none",
-    upkeep: { energy: -5, volatile_motes: -2 },
-    cost: { time: 480, items: [{ resource: "minerals", amount: 600, when: "settled" }, { resource: "volatile_motes", amount: 100, when: "settled" }, { resource: "volatile_motes", amount: 160, when: "nomadic" }] },
-    sets: ["industrial", "foundry"]
-  },
-  {
-    id: "alloy_nano_plants",
-    requires: [notDesignation("penalColony")],
-    img: "buildings/building_foundry_3.png",
-    i18nKey: "buildingAlloyNanoPlants",
-    category: "foundry",
-    tier: 3,
-    upgradesFrom: "alloy_mega_forges",
-    jobs: { metallurgist: 600 },
-    colonyLimit: "none",
-    upkeep: { energy: -8, volatile_motes: -4 },
-    cost: { time: 600, items: [{ resource: "minerals", amount: 800, when: "settled" }, { resource: "volatile_motes", amount: 200, when: "settled" }, { resource: "volatile_motes", amount: 280, when: "nomadic" }] },
-    sets: ["industrial", "foundry"]
-  },
-
-  // ── Eficiencia / mantenimiento de fundición (límite 1 por colonia, página Industry buildings) ──
-  {
-    id: "alloy_reclamation_plant",
-    img: "buildings/building_foundry_upkeep_1.png",
-    i18nKey: "buildingAlloyReclamationPlant",
-    category: "foundry",
-    jobs: {},
-    jobUpkeepMult: { metallurgist: -0.1 },
-    colonyLimit: 1,
-    upkeep: { energy: -5, volatile_motes: -2 },
-    cost: { time: 480, items: [{ resource: "minerals", amount: 600 }, { resource: "volatile_motes", amount: 100 }] },
-    sets: ["industrial", "foundry"]
-  },
-  {
-    id: "metallurgical_research_lab",
-    img: "buildings/building_foundry_efficiency_1.png",
-    i18nKey: "buildingMetallurgicalResearchLab",
-    category: "foundry",
-    jobs: {},
-    jobEfficiency: { metallurgist: 0.1 },
-    colonyLimit: 1,
-    upkeep: { energy: -8, volatile_motes: -4 },
-    cost: { time: 600, items: [{ resource: "minerals", amount: 800 }, { resource: "volatile_motes", amount: 200 }] },
-    sets: ["industrial", "foundry"]
-  },
-
-  // ── Fábrica: bienes de consumo (sin límite por colonia) ────────────
-  {
-    id: "civilian_industries",
-    requires: [USES_CONSUMER_GOODS],
-    img: "buildings/building_factory_1.png",
-    i18nKey: "buildingCivilianIndustries",
-    category: "factory",
-    tier: 1,
-    jobs: { artisan: 200 },
-    colonyLimit: "none",
-    upkeep: { energy: -2 },
-    cost: { time: 360, items: [{ resource: "minerals", amount: 400, when: "settled" }, { resource: "volatile_motes", amount: 40, when: "nomadic" }] },
-    sets: ["industrial", "factory"]
-  },
-  {
-    id: "civilian_fabricators",
-    requires: [USES_CONSUMER_GOODS],
-    img: "buildings/building_factory_2.png",
-    i18nKey: "buildingCivilianFabricators",
-    category: "factory",
-    tier: 2,
-    upgradesFrom: "civilian_industries",
-    jobs: { artisan: 400 },
-    colonyLimit: "none",
-    upkeep: { energy: -5, rare_crystals: -2 },
-    cost: { time: 480, items: [{ resource: "minerals", amount: 600, when: "settled" }, { resource: "rare_crystals", amount: 100, when: "settled" }, { resource: "rare_crystals", amount: 100, when: "nomadic" }, { resource: "volatile_motes", amount: 60, when: "nomadic" }] },
-    sets: ["industrial", "factory"]
-  },
-  {
-    id: "civilian_repli_complexes",
-    requires: [USES_CONSUMER_GOODS],
-    img: "buildings/building_factory_3.png",
-    i18nKey: "buildingCivilianRepliComplexes",
-    category: "factory",
-    tier: 3,
-    upgradesFrom: "civilian_fabricators",
-    jobs: { artisan: 600 },
-    colonyLimit: "none",
-    upkeep: { energy: -8, rare_crystals: -4 },
-    cost: { time: 600, items: [{ resource: "minerals", amount: 800, when: "settled" }, { resource: "rare_crystals", amount: 200, when: "settled" }, { resource: "rare_crystals", amount: 200, when: "nomadic" }, { resource: "volatile_motes", amount: 80, when: "nomadic" }] },
-    sets: ["industrial", "factory"]
-  },
-
-  // ── Eficiencia / mantenimiento de fábrica (límite 1 por colonia, página Industry buildings) ──
-  {
-    id: "recirculation_center",
-    img: "buildings/building_factory_upkeep_1.png",
-    i18nKey: "buildingRecirculationCenter",
-    category: "factory",
-    jobs: {},
-    jobUpkeepMult: { artisan: -0.1 },
-    colonyLimit: 1,
-    upkeep: { energy: -5, rare_crystals: -2 },
-    cost: { time: 480, items: [{ resource: "minerals", amount: 600 }, { resource: "rare_crystals", amount: 100 }] },
-    sets: ["industrial", "factory"]
-  },
-  {
-    id: "distributed_design_center",
-    img: "buildings/building_factory_efficiency_1.png",
-    i18nKey: "buildingDistributedDesignCenter",
-    category: "factory",
-    jobs: {},
-    jobEfficiency: { artisan: 0.1 },
-    colonyLimit: 1,
-    upkeep: { energy: -8, rare_crystals: -4 },
-    cost: { time: 600, items: [{ resource: "minerals", amount: 800 }, { resource: "rare_crystals", amount: 200 }] },
-    sets: ["industrial", "factory"]
-  },
-
-  // ── Investigación genérica (sin límite por colonia) ────────────────
-  {
-    id: "research_labs",
-    requires: [notDesignation("resortWorld", "thrallWorld", "penalColony")],
-    img: "buildings/building_research_lab_1.png",
-    i18nKey: "buildingResearchLabs",
-    category: "research",
-    tier: 1,
-    jobs: { physicist: 60, engineer: 60, biologist: 60 },
-    colonyLimit: "none",
-    upkeep: { energy: -2 },
-    cost: { time: 360, items: [{ resource: "minerals", amount: 400, when: "settled" }, { resource: "exotic_gases", amount: 40, when: "nomadic" }] },
-    sets: ["origin"]
-  },
-  {
-    id: "research_complexes",
-    requires: [notDesignation("resortWorld", "thrallWorld", "penalColony")],
-    img: "buildings/building_research_lab_2.png",
-    i18nKey: "buildingResearchComplexes",
-    category: "research",
-    tier: 2,
-    upgradesFrom: "research_labs",
-    jobs: { physicist: 120, engineer: 120, biologist: 120 },
-    colonyLimit: "none",
-    upkeep: { energy: -5, exotic_gases: -1 },
-    cost: { time: 480, items: [{ resource: "minerals", amount: 600, when: "settled" }, { resource: "exotic_gases", amount: 50, when: "settled" }, { resource: "exotic_gases", amount: 110, when: "nomadic" }] },
-    sets: ["origin"]
-  },
-  {
-    id: "advanced_research_complexes",
-    requires: [notDesignation("resortWorld", "thrallWorld", "penalColony")],
-    img: "buildings/building_research_lab_3.png",
-    i18nKey: "buildingAdvancedResearchComplexes",
-    category: "research",
-    tier: 3,
-    upgradesFrom: "research_complexes",
-    jobs: { physicist: 180, engineer: 180, biologist: 180 },
-    colonyLimit: "none",
-    upkeep: { energy: -8, exotic_gases: -2 },
-    cost: { time: 600, items: [{ resource: "minerals", amount: 800, when: "settled" }, { resource: "exotic_gases", amount: 100, when: "settled" }, { resource: "exotic_gases", amount: 180, when: "nomadic" }] },
-    sets: ["origin"]
-  },
-
-  // ── Administración civil (una por línea de mejora) ─────────────────
-  {
-    id: "precinct_houses",
-    requires: [NOT_GESTALT, notCivic("civicCivilEducation"), notDesignation("thrallWorld")],
-    img: "buildings/building_precinct_house.png",
-    i18nKey: "buildingPrecinctHouses",
-    category: "civic",
-    tier: 1,
-    jobs: { enforcer: 200 },
-    colonyLimit: 1,
-    upkeep: { energy: -2 },
-    cost: { time: 360, items: [{ resource: "minerals", amount: 400, when: "settled" }, { resource: "alloys", amount: 40, when: "nomadic" }] },
-    sets: ["origin"]
-  },
-  {
-    id: "hall_of_judgment",
-    requires: [NOT_GESTALT, notCivic("civicCivilEducation"), notDesignation("thrallWorld"), CAPITAL_TIER_2],
-    img: "buildings/building_hall_judgment.png",
-    i18nKey: "buildingHallOfJudgment",
-    category: "civic",
-    tier: 2,
-    upgradesFrom: "precinct_houses",
-    jobs: { enforcer: 500 },
-    colonyLimit: 1,
-    upkeep: { energy: -2, volatile_motes: -1 },
-    cost: { time: 480, items: [{ resource: "volatile_motes", amount: 50 }, { resource: "minerals", amount: 600, when: "settled" }, { resource: "alloys", amount: 60, when: "nomadic" }] },
-    sets: ["origin"]
-  },
-  {
-    id: "state_academy",
-    requires: [civic("civicCivilEducation"), notDesignation("thrallWorld")],
-    img: "buildings/building_state_academy.png",
-    i18nKey: "buildingStateAcademy",
-    category: "civic",
-    tier: 1,
-    jobs: { educator: 200 },
-    colonyLimit: 1,
-    upkeep: { energy: -2 },
-    cost: { time: 360, items: [{ resource: "minerals", amount: 400, when: "settled" }, { resource: "alloys", amount: 40, when: "nomadic" }] },
-    sets: ["origin"]
-  },
-  {
-    id: "center_of_guidance",
-    requires: [civic("civicCivilEducation"), notDesignation("thrallWorld"), CAPITAL_TIER_2],
-    img: "buildings/building_center_of_guidance.png",
-    i18nKey: "buildingCenterOfGuidance",
-    category: "civic",
-    tier: 2,
-    upgradesFrom: "state_academy",
-    jobs: { educator: 500 },
-    colonyLimit: 1,
-    upkeep: { energy: -2, volatile_motes: -1 },
-    cost: { time: 480, items: [{ resource: "volatile_motes", amount: 50 }, { resource: "minerals", amount: 600, when: "settled" }, { resource: "alloys", amount: 60, when: "nomadic" }] },
-    sets: ["origin"]
-  },
-  {
-    id: "administrative_offices",
-    requires: [NOT_GESTALT, NOT_USES_PRIEST_JOBS, notDesignation("penalColony", "resortWorld")],
-    img: "buildings/building_bureaucratic_1.png",
-    i18nKey: "buildingAdministrativeOffices",
-    category: "civic",
-    jobs: { bureaucrat: 200 },
-    colonyLimit: "none",
-    upkeep: { energy: -2 },
-    cost: { time: 360, items: [{ resource: "minerals", amount: 400, when: "settled" }, { resource: "rare_crystals", amount: 40, when: "nomadic" }] },
-    sets: ["origin"]
-  },
-
-  // ── Militares ───────────────────────────────────────────────────────
-  {
-    id: "stronghold",
-    requires: [notDesignation("resortWorld"), NOT_WILDERNESS],
-    img: "buildings/building_stronghold.png",
-    i18nKey: "buildingStronghold",
-    category: "military",
-    tier: 1,
-    jobs: { soldier: 200 },
-    colonyLimit: 1,
-    upkeep: { energy: -1 },
-    cost: { time: 240, items: [{ resource: "minerals", amount: 400, when: "settled" }, { resource: "volatile_motes", amount: 40, when: "nomadic" }] },
-    sets: ["fortress"]
-  },
-  {
-    id: "fortress",
-    requires: [notDesignation("resortWorld"), NOT_WILDERNESS, CAPITAL_TIER_2],
-    img: "buildings/building_fortress.png",
-    i18nKey: "buildingFortress",
-    category: "military",
-    tier: 2,
-    upgradesFrom: "stronghold",
-    jobs: { soldier: 400 },
-    colonyLimit: 1,
-    upkeep: { energy: -1, volatile_motes: -1 },
-    cost: { time: 360, items: [{ resource: "minerals", amount: 600, when: "settled" }, { resource: "volatile_motes", amount: 50, when: "settled" }, { resource: "volatile_motes", amount: 110, when: "nomadic" }] },
-    sets: ["fortress"]
-  },
-
-  // ── Otros ───────────────────────────────────────────────────────────
-  {
-    id: "commercial_zones",
-    requires: [NOT_GESTALT, NOT_COMMAND_CENTER, notDesignation("penalColony", "thrallWorld")],
-    img: "buildings/building_commercial_zone.png",
-    i18nKey: "buildingCommercialZones",
-    category: "other",
-    jobs: { trader: 200 },
-    colonyLimit: 1,
-    upkeep: { energy: -2 },
-    cost: { time: 360, items: [{ resource: "minerals", amount: 400, when: "settled" }, { resource: "rare_crystals", amount: 40, when: "nomadic" }] },
-    sets: ["trade"]
-  },
-  {
-    id: "holo_theatres",
-    requires: [NOT_GESTALT, NOT_COMMAND_CENTER, notCivic("civicDystopianSociety"), notDesignation("penalColony", "thrallWorld")],
-    img: "buildings/building_holo_theatres.png",
-    i18nKey: "buildingHoloTheatres",
-    category: "other",
-    jobs: { entertainer: 200 },
-    colonyLimit: 1,
-    upkeep: { energy: -2 },
-    cost: { time: 360, items: [{ resource: "minerals", amount: 400, when: "settled" }, { resource: "alloys", amount: 40, when: "nomadic" }] },
-    sets: ["origin"]
-  },
-
-  // ══ Edificios vinculados a éticas, autoridades y principios (requisitos de la columna Requirements de la wiki) ══
-
-  // ── Cadena del Templo (ética espiritualista; límite 1 por cadena) ──
-  {
-    id: "holotemple",
-    img: "buildings/building_holotemple.png",
-    i18nKey: "buildingHolotemple",
-    category: "unity",
-    requires: [USES_PRIEST_JOBS],
-    tier: 2,
-    upgradesFrom: "temple",
-    jobs: {},
-    jobUpkeepMult: { priest: -0.2 },
-    colonyLimit: 1,
-    upkeep: { energy: -5, rare_crystals: -1 },
-    sets: ["origin"]
-  },
-  {
-    id: "sacred_nexus",
-    img: "buildings/building_sacred_nexus.png",
-    i18nKey: "buildingSacredNexus",
-    category: "unity",
-    requires: [USES_PRIEST_JOBS],
-    tier: 3,
-    upgradesFrom: "holotemple",
-    jobs: {},
-    jobEfficiency: { priest: 0.1 },
-    colonyLimit: 1,
-    upkeep: { energy: -8, rare_crystals: -2 },
-    sets: ["origin"]
-  },
-
-  // ── Cadena de Oficinas Administrativas (no con empleos de sacerdote) ──
-  {
-    id: "administrative_park",
-    img: "buildings/building_bureaucratic_2.png",
-    i18nKey: "buildingAdministrativePark",
-    category: "civic",
-    requires: [NOT_GESTALT, NOT_USES_PRIEST_JOBS, notDesignation("penalColony", "resortWorld")],
-    tier: 2,
-    upgradesFrom: "administrative_offices",
-    jobs: {},
-    jobUpkeepMult: { bureaucrat: -0.2 },
-    colonyLimit: 1,
-    upkeep: { energy: -5, rare_crystals: -1 },
-    // T1402: 4.6.0 game files: +50 rare crystals; nomads pay 60 rare crystals instead of the minerals.
-    cost: { time: 480, items: [{ resource: "minerals", amount: 600, when: "settled" }, { resource: "rare_crystals", amount: 50, when: "settled" }, { resource: "rare_crystals", amount: 110, when: "nomadic" }] },
-    sets: ["origin"]
-  },
-  {
-    id: "administrative_complex",
-    img: "buildings/building_bureaucratic_3.png",
-    i18nKey: "buildingAdministrativeComplex",
-    category: "civic",
-    requires: [NOT_GESTALT, NOT_USES_PRIEST_JOBS, notDesignation("penalColony", "resortWorld")],
-    tier: 3,
-    upgradesFrom: "administrative_park",
-    jobs: {},
-    jobEfficiency: { bureaucrat: 0.1 },
-    colonyLimit: 1,
-    upkeep: { energy: -8, rare_crystals: -2 },
-    // T1402: 4.6.0 game files: +100 rare crystals; nomads pay 80 rare crystals instead of the minerals.
-    cost: { time: 600, items: [{ resource: "minerals", amount: 800, when: "settled" }, { resource: "rare_crystals", amount: 100, when: "settled" }, { resource: "rare_crystals", amount: 180, when: "nomadic" }] },
-    sets: ["origin"]
-  },
-
-  // ── Culto a la Muerte (principio Culto a la Muerte o su versión corporativa) ──
-  {
-    id: "sacrificial_temple",
-    img: "buildings/building_sacrificial_temple_1.png",
-    i18nKey: "buildingSacrificialTemple",
-    category: "unity",
-    requires: [civic("civicDeathCult", "civicCorporateDeathCult")],
-    tier: 1,
-    jobs: { death_priest: 100, mortal_initiate: 100 },
-    colonyLimit: 1,
-    upkeep: { energy: -2 },
-    sets: ["origin"]
-  },
-  {
-    id: "grim_holotemple",
-    img: "buildings/building_sacrificial_temple_2.png",
-    i18nKey: "buildingGrimHolotemple",
-    category: "unity",
-    requires: [civic("civicDeathCult", "civicCorporateDeathCult")],
-    tier: 2,
-    upgradesFrom: "sacrificial_temple",
-    jobs: { mortal_initiate: 200 },
-    jobEfficiency: { death_priest: 0.05 },
-    colonyLimit: 1,
-    upkeep: { energy: -5, exotic_gases: -1 },
-    sets: ["origin"]
-  },
-  {
-    id: "temple_of_grand_sacrifice",
-    img: "buildings/building_sacrificial_temple_3.png",
-    i18nKey: "buildingTempleOfGrandSacrifice",
-    category: "unity",
-    requires: [civic("civicDeathCult", "civicCorporateDeathCult")],
-    tier: 3,
-    upgradesFrom: "grim_holotemple",
-    jobs: { mortal_initiate: 400 },
-    jobEfficiency: { mortal_initiate: 0.1 },
-    colonyLimit: 1,
-    upkeep: { energy: -8, exotic_gases: -2 },
-    sets: ["origin"]
-  },
-
-  // ── Cámaras de experimentación (P10.10: principio Sentencias Experimentales y equivalentes, no ética materialista) ──
-  {
-    id: "experimentation_chambers",
-    img: "buildings/building_experimentation_chambers_1.png",
-    i18nKey: "buildingExperimentationChambers",
-    category: "research",
-    requires: [EXPERIMENTAL_SENTENCING, notDesignation("resortWorld", "thrallWorld")],
-    tier: 1,
-    jobs: { experiment_engineer: 200, test_subject: 200 },
-    colonyLimit: 1,
-    upkeep: { energy: -2 },
-    cost: { time: 360, items: [{ resource: "minerals", amount: 400, when: "settled" }, { resource: "exotic_gases", amount: 40, when: "nomadic" }] },
-    sets: ["origin"]
-  },
-  {
-    id: "experimentation_complex",
-    img: "buildings/building_experimentation_chambers_2.png",
-    i18nKey: "buildingExperimentationComplex",
-    category: "research",
-    requires: [EXPERIMENTAL_SENTENCING, notDesignation("resortWorld", "thrallWorld")],
-    tier: 2,
-    upgradesFrom: "experimentation_chambers",
-    jobs: { experiment_engineer: 200, test_subject: 400 },
-    colonyLimit: 1,
-    upkeep: { energy: -2, rare_crystals: -2 },
-    cost: { time: 480, items: [{ resource: "rare_crystals", amount: 50 }, { resource: "minerals", amount: 600, when: "settled" }, { resource: "exotic_gases", amount: 60, when: "nomadic" }] },
-    sets: ["origin"]
-  },
-  {
-    id: "experimentation_nexus",
-    img: "buildings/building_experimentation_chambers_3.png",
-    i18nKey: "buildingExperimentationNexus",
-    category: "research",
-    requires: [EXPERIMENTAL_SENTENCING, notDesignation("resortWorld", "thrallWorld")],
-    tier: 3,
-    upgradesFrom: "experimentation_complex",
-    jobs: { experiment_engineer: 200, test_subject: 600 },
-    colonyLimit: 1,
-    upkeep: { energy: -2, rare_crystals: -2, volatile_motes: -1 },
-    cost: { time: 600, items: [{ resource: "rare_crystals", amount: 100 }, { resource: "minerals", amount: 800, when: "settled" }, { resource: "exotic_gases", amount: 80, when: "nomadic" }] },
-    sets: ["origin"]
-  },
-
-  // ── Vivienda de gestalt (Mente Colmena / Inteligencia de Máquina) ──
-  {
-    id: "hive_warren",
-    img: "buildings/building_hive_warren.png",
-    i18nKey: "buildingHiveWarren",
-    category: "housing",
-    requires: [authority("hiveMind")],
-    tier: 1,
-    jobs: {},
-    housing: 1500,
-    amenities: 1500,
-    colonyLimit: 1,
-    upkeep: { energy: -2 },
-    cost: { time: 360, items: [{ resource: "minerals", amount: 400, when: "settled" }, { resource: "alloys", amount: 40, when: "nomadic" }] },
-    sets: ["origin"]
-  },
-  {
-    id: "expanded_warren",
-    img: "buildings/building_expanded_warren.png",
-    i18nKey: "buildingExpandedWarren",
-    category: "housing",
-    requires: [authority("hiveMind")],
-    tier: 2,
-    upgradesFrom: "hive_warren",
-    jobs: {},
-    housing: 3000,
-    amenities: 3000,
-    colonyLimit: 1,
-    upkeep: { energy: -3, rare_crystals: -1 },
-    cost: { time: 480, items: [{ resource: "rare_crystals", amount: 50 }, { resource: "minerals", amount: 600, when: "settled" }, { resource: "alloys", amount: 60, when: "nomadic" }] },
-    sets: ["origin"]
-  },
-  {
-    id: "drone_storage",
-    img: "buildings/building_drone_storage.png",
-    i18nKey: "buildingDroneStorage",
-    category: "housing",
-    requires: [authority("machineIntelligence")],
-    tier: 1,
-    jobs: {},
-    housing: 1500,
-    amenities: 1500,
-    colonyLimit: 1,
-    upkeep: { energy: -2 },
-    cost: { time: 360, items: [{ resource: "minerals", amount: 400, when: "settled" }, { resource: "alloys", amount: 40, when: "nomadic" }] },
-    sets: ["origin"]
-  },
-  {
-    id: "upgraded_drone_storage",
-    img: "buildings/building_drone_megastorage.png",
-    i18nKey: "buildingUpgradedDroneStorage",
-    category: "housing",
-    requires: [authority("machineIntelligence"), CAPITAL_TIER_2],
-    tier: 2,
-    upgradesFrom: "drone_storage",
-    jobs: {},
-    housing: 3000,
-    amenities: 3000,
-    colonyLimit: 1,
-    upkeep: { energy: -3, rare_crystals: -1 },
-    cost: { time: 480, items: [{ resource: "rare_crystals", amount: 50 }, { resource: "minerals", amount: 600, when: "settled" }, { resource: "alloys", amount: 60, when: "nomadic" }] },
-    sets: ["origin"]
-  },
-
-  // ── Cadena sináptica de la Mente Colmena (requiere los capitales Núcleo y Nexo de la colmena) ──
-  {
-    id: "synaptic_nodes",
-    img: "buildings/building_hive_node.png",
-    i18nKey: "buildingSynapticNodes",
-    category: "unity",
-    requires: [authority("hiveMind"), NOT_WILDERNESS],
-    tier: 1,
-    jobs: { synapse_drone: 200 },
-    colonyLimit: 1,
-    upkeep: { energy: -2 },
-    sets: ["origin"]
-  },
-  {
-    id: "synaptic_clusters",
-    img: "buildings/building_hive_cluster.png",
-    i18nKey: "buildingSynapticClusters",
-    category: "unity",
-    requires: [authority("hiveMind"), NOT_WILDERNESS, { type: "capitalTier", min: 2 }],
-    tier: 2,
-    upgradesFrom: "synaptic_nodes",
-    jobs: {},
-    jobUpkeepMult: { synapse_drone: -0.2 },
-    colonyLimit: 1,
-    upkeep: { energy: -5, exotic_gases: -1 },
-    sets: ["origin"]
-  },
-  {
-    id: "confluence_of_thought",
-    img: "buildings/building_hive_confluence.png",
-    i18nKey: "buildingConfluenceOfThought",
-    category: "unity",
-    requires: [authority("hiveMind"), NOT_WILDERNESS, { type: "capitalTier", min: 4 }],
-    tier: 3,
-    upgradesFrom: "synaptic_clusters",
-    jobs: {},
-    jobEfficiency: { synapse_drone: 0.1 },
-    colonyLimit: 1,
-    upkeep: { energy: -8, exotic_gases: -2 },
-    sets: ["origin"]
-  },
-
-  // ── Cadena de enlace de la Inteligencia de Máquina (requiere el capital Matriz Administrativa) ──
-  {
-    id: "uplink_node",
-    img: "buildings/building_autochthon_monument.png",
-    i18nKey: "buildingUplinkNode",
-    category: "unity",
-    requires: [authority("machineIntelligence"), notCivic("civicMachineServitor")],
-    tier: 1,
-    jobs: { coordinator: 200 },
-    colonyLimit: 1,
-    upkeep: { energy: -2 },
-    sets: ["origin"]
-  },
-  {
-    id: "network_junction",
-    img: "buildings/building_heritage_site.png",
-    i18nKey: "buildingNetworkJunction",
-    category: "unity",
-    requires: [authority("machineIntelligence"), notCivic("civicMachineServitor"), { type: "capitalTier", min: 2 }],
-    tier: 2,
-    upgradesFrom: "uplink_node",
-    jobs: {},
-    jobUpkeepMult: { coordinator: -0.2 },
-    colonyLimit: 1,
-    upkeep: { energy: -5, rare_crystals: -1 },
-    sets: ["origin"]
-  },
-  {
-    id: "system_conflux",
-    img: "buildings/building_hypercomms_forum.png",
-    i18nKey: "buildingSystemConflux",
-    category: "unity",
-    requires: [authority("machineIntelligence"), notCivic("civicMachineServitor"), { type: "capitalTier", min: 2 }],
-    tier: 3,
-    upgradesFrom: "network_junction",
-    jobs: {},
-    jobEfficiency: { coordinator: 0.1 },
-    colonyLimit: 1,
-    upkeep: { energy: -8, rare_crystals: -2 },
-    sets: ["origin"]
-  },
-
-  // ── Vivienda (sin empleos: vivienda y comodidades, ambos ×100) ─────
-  {
-    id: "luxury_residences",
-    requires: [NOT_GESTALT, notCivic("civicSharedBurdens"), notCelestial("habitat")],
-    img: "buildings/building_luxury_residence.png",
-    i18nKey: "buildingLuxuryResidences",
-    category: "housing",
-    tier: 1,
-    jobs: {},
-    housing: 1500,
-    amenities: 1500,
-    colonyLimit: 1,
-    upkeep: { energy: -2 },
-    cost: { time: 360, items: [{ resource: "minerals", amount: 400, when: "settled" }, { resource: "alloys", amount: 40, when: "nomadic" }] },
-    sets: ["origin"]
-  },
-  {
-    id: "paradise_domes",
-    requires: [NOT_GESTALT, notCivic("civicSharedBurdens"), notCelestial("habitat"), CAPITAL_TIER_2],
-    img: "buildings/building_paradise_dome.png",
-    i18nKey: "buildingParadiseDomes",
-    category: "housing",
-    tier: 2,
-    upgradesFrom: "luxury_residences",
-    jobs: {},
-    housing: 3000,
-    amenities: 3000,
-    colonyLimit: 1,
-    upkeep: { energy: -3, rare_crystals: -1 },
-    cost: { time: 480, items: [{ resource: "rare_crystals", amount: 50 }, { resource: "minerals", amount: 600, when: "settled" }, { resource: "alloys", amount: 60, when: "nomadic" }] },
-    sets: ["origin"]
-  },
-
-  // ── Unidad (unity) ─────────────────────────────────────────────────
-  {
-    id: "temple",
-    requires: [USES_PRIEST_JOBS],
-    img: "buildings/building_temple.png",
-    i18nKey: "buildingTemple",
-    category: "unity",
-    jobs: { priest: 200 },
-    colonyLimit: "none",
-    upkeep: { energy: -2 },
-    sets: ["origin"]
-  },
-
-  // ══ P7.8: ampliación del catálogo desde las páginas Industry/Research/Resource/Unity buildings de la wiki 4.5 (ver cabecera de la sección en el GDD) ══
-  {
-    id: "exotic_gas_refineries",
-    img: "buildings/building_refinery.png",
-    i18nKey: "buildingExoticGasRefineries",
-    category: "industryOutput",
-    jobs: {},
-    jobModifiers: {"metallurgist": {"exotic_gases": 0.1, "minerals": -0.5}, "artisan": {"exotic_gases": 0.1, "minerals": -0.5}},
-    conditionalJobModifiers: [{"when": [{"type": "civic", "keys": ["civicCatalyticProcessing", "civicCorporateCatalyticProcessing", "civicHiveCatalyticProcessing", "civicMachineCatalyticProcessing"]}], "jobModifiers": {"metallurgist": {"food": -0.5}, "artisan": {"food": -0.5}}}],
-    colonyLimit: 1,
-    upkeep: {"energy": -3},
-    cost: {"time": 480, "items": [{"resource": "minerals", "amount": 500}]},
-    sets: ["industrial", "factory", "foundry"]
-  },
-  {
-    id: "chemical_plants",
-    img: "buildings/building_chemical_plant.png",
-    i18nKey: "buildingChemicalPlants",
-    category: "industryOutput",
-    jobs: {},
-    jobModifiers: {"metallurgist": {"volatile_motes": 0.1, "minerals": -0.5}, "artisan": {"volatile_motes": 0.1, "minerals": -0.5}},
-    conditionalJobModifiers: [{"when": [{"type": "civic", "keys": ["civicCatalyticProcessing", "civicCorporateCatalyticProcessing", "civicHiveCatalyticProcessing", "civicMachineCatalyticProcessing"]}], "jobModifiers": {"metallurgist": {"food": -0.5}, "artisan": {"food": -0.5}}}],
-    colonyLimit: 1,
-    upkeep: {"energy": -3},
-    cost: {"time": 480, "items": [{"resource": "minerals", "amount": 600}]},
-    sets: ["industrial", "factory", "foundry"]
-  },
-  {
-    id: "synthetic_crystal_plants",
-    img: "buildings/building_crystal_plant.png",
-    i18nKey: "buildingSyntheticCrystalPlants",
-    category: "industryOutput",
-    jobs: {},
-    jobModifiers: {"metallurgist": {"rare_crystals": 0.1, "minerals": -0.5}, "artisan": {"rare_crystals": 0.1, "minerals": -0.5}},
-    conditionalJobModifiers: [{"when": [{"type": "civic", "keys": ["civicCatalyticProcessing", "civicCorporateCatalyticProcessing", "civicHiveCatalyticProcessing", "civicMachineCatalyticProcessing"]}], "jobModifiers": {"metallurgist": {"food": -0.5}, "artisan": {"food": -0.5}}}],
-    colonyLimit: 1,
-    upkeep: {"energy": -3},
-    cost: {"time": 480, "items": [{"resource": "minerals", "amount": 600}]},
-    sets: ["industrial", "factory", "foundry"]
-  },
-  {
-    id: "ministry_of_production",
-    img: "buildings/building_production_center.png",
-    i18nKey: "buildingMinistryOfProduction",
-    category: "industryOutput",
-    requires: [{"type": "notGestalt"}, {"type": "capitalTier", "min": 3}],
-    jobs: {"politician": 200},
-    jobModifiers: {"metallurgist": {"alloys": 0.2}, "artisan": {"consumer_goods": 0.2}},
-    colonyLimit: 1,
-    upkeep: {"energy": -5, "volatile_motes": -1},
-    cost: {"time": 480, "items": [{"resource": "minerals", "amount": 600}, {"resource": "volatile_motes", "amount": 50}]},
-    sets: ["industrial", "factory", "foundry"]
-  },
-  {
-    id: "resource_processing_center",
-    img: "buildings/building_production_center.png",
-    i18nKey: "buildingResourceProcessingCenter",
-    category: "industryOutput",
-    requires: [{"type": "ethic", "ids": ["gestaltConsciousness"]}, {"type": "capitalTier", "min": 3}],
-    jobs: {"metallurgist": 200},
-    jobModifiers: {"metallurgist": {"alloys": 0.2}, "artisan": {"consumer_goods": 0.2}},
-    colonyLimit: 1,
-    upkeep: {"energy": -5, "volatile_motes": -1},
-    cost: {"time": 480, "items": [{"resource": "minerals", "amount": 600}, {"resource": "volatile_motes", "amount": 50}]},
-    sets: ["industrial", "factory", "foundry"]
-  },
-  {
-    id: "ancient_refinery",
-    img: "buildings/building_archaeo_refinery.png",
-    i18nKey: "buildingAncientRefinery",
-    category: "industryOutput",
-    jobs: {},
-    jobModifiers: {"metallurgist": {"volatile_motes": 0.1, "exotic_gases": 0.1, "rare_crystals": 0.1, "minerals": -1}, "artisan": {"volatile_motes": 0.1, "exotic_gases": 0.1, "rare_crystals": 0.1, "minerals": -1}},
-    conditionalJobModifiers: [{"when": [{"type": "civic", "keys": ["civicCatalyticProcessing", "civicCorporateCatalyticProcessing", "civicHiveCatalyticProcessing", "civicMachineCatalyticProcessing"]}], "jobModifiers": {"metallurgist": {"food": -1.5}, "artisan": {"food": -1.5}}}],
-    jobResourceMult: {"volatile_motes": 0.1, "exotic_gases": 0.1, "rare_crystals": 0.1},
-    colonyLimit: 1,
-    upkeep: {"energy": -5},
-    cost: {"time": 600, "items": [{"resource": "minerals", "amount": 600}, {"resource": "minor_artifacts", "amount": 200}]},
-    sets: ["industrial", "factory", "foundry"]
-  },
-  {
-    id: "field_dynamics_center",
-    img: "buildings/building_physics_lab_1.png",
-    i18nKey: "buildingFieldDynamicsCenter",
-    category: "research",
-    requires: [{"type": "notDesignation", "ids": ["resortWorld", "thrallWorld", "penalColony"]}],
-    tier: 1,
-    jobs: {"physicist": 200},
-    jobModifiers: {"physicist": {"physics": 0.25}},
-    colonyLimit: 1,
-    upkeep: {"energy": -2},
-    cost: {"time": 360, "items": [{"resource": "minerals", "amount": 400}]},
-    sets: ["origin"]
-  },
-  {
-    id: "quantum_relations_annex",
-    img: "buildings/building_physics_lab_2.png",
-    i18nKey: "buildingQuantumRelationsAnnex",
-    category: "research",
-    requires: [{"type": "notDesignation", "ids": ["resortWorld", "thrallWorld", "penalColony"]}],
-    tier: 2,
-    upgradesFrom: "field_dynamics_center",
-    jobs: {"physicist": 200},
-    jobModifiers: {"physicist": {"physics": 0.5, "volatile_motes": -0.25}},
-    colonyLimit: 1,
-    upkeep: {"energy": -5, "volatile_motes": -1},
-    cost: {"time": 480, "items": [{"resource": "minerals", "amount": 600}, {"resource": "volatile_motes", "amount": 50}]},
-    sets: ["origin"]
-  },
-  {
-    id: "fundamental_research_nexus",
-    img: "buildings/building_physics_lab_3.png",
-    i18nKey: "buildingFundamentalResearchNexus",
-    category: "research",
-    requires: [{"type": "notDesignation", "ids": ["resortWorld", "thrallWorld", "penalColony"]}],
-    tier: 3,
-    upgradesFrom: "quantum_relations_annex",
-    jobs: {"physicist": 200},
-    jobModifiers: {"physicist": {"physics": 0.5, "volatile_motes": -0.25}},
-    jobEfficiency: {"physicist": 0.1},
-    colonyLimit: 1,
-    upkeep: {"energy": -8, "volatile_motes": -2},
-    cost: {"time": 600, "items": [{"resource": "minerals", "amount": 800}, {"resource": "volatile_motes", "amount": 100}]},
-    sets: ["origin"]
-  },
-  {
-    id: "xenobiological_lab",
-    img: "buildings/building_biolab_1.png",
-    i18nKey: "buildingXenobiologicalLab",
-    category: "research",
-    requires: [{"type": "notDesignation", "ids": ["resortWorld", "thrallWorld", "penalColony"]}],
-    tier: 1,
-    jobs: {"biologist": 200},
-    jobModifiers: {"biologist": {"society": 0.25}},
-    colonyLimit: 1,
-    upkeep: {"energy": -2},
-    cost: {"time": 360, "items": [{"resource": "minerals", "amount": 400}]},
-    sets: ["origin"]
-  },
-  {
-    id: "neurogenetics_institute",
-    img: "buildings/building_biolab_2.png",
-    i18nKey: "buildingNeurogeneticsInstitute",
-    category: "research",
-    requires: [{"type": "notDesignation", "ids": ["resortWorld", "thrallWorld", "penalColony"]}],
-    tier: 2,
-    upgradesFrom: "xenobiological_lab",
-    jobs: {"biologist": 200},
-    jobModifiers: {"biologist": {"society": 0.5, "exotic_gases": -0.25}},
-    colonyLimit: 1,
-    upkeep: {"energy": -5, "exotic_gases": -1},
-    cost: {"time": 480, "items": [{"resource": "minerals", "amount": 600}, {"resource": "exotic_gases", "amount": 50}]},
-    sets: ["origin"]
-  },
-  {
-    id: "life_systems_complex",
-    img: "buildings/building_biolab_3.png",
-    i18nKey: "buildingLifeSystemsComplex",
-    category: "research",
-    requires: [{"type": "notDesignation", "ids": ["resortWorld", "thrallWorld", "penalColony"]}],
-    tier: 3,
-    upgradesFrom: "neurogenetics_institute",
-    jobs: {"biologist": 200},
-    jobModifiers: {"biologist": {"society": 0.5, "exotic_gases": -0.25}},
-    jobEfficiency: {"biologist": 0.1},
-    colonyLimit: 1,
-    upkeep: {"energy": -8, "exotic_gases": -2},
-    cost: {"time": 480, "items": [{"resource": "minerals", "amount": 800}, {"resource": "exotic_gases", "amount": 100}]},
-    sets: ["origin"]
-  },
-  {
-    id: "materials_workshop",
-    img: "buildings/building_engineering_facility_1.png",
-    i18nKey: "buildingMaterialsWorkshop",
-    category: "research",
-    requires: [{"type": "notDesignation", "ids": ["resortWorld", "thrallWorld", "penalColony"]}],
-    tier: 1,
-    jobs: {"engineer": 200},
-    jobModifiers: {"engineer": {"engineering": 0.25}},
-    colonyLimit: 1,
-    upkeep: {"energy": -2},
-    cost: {"time": 360, "items": [{"resource": "minerals", "amount": 400}]},
-    sets: ["origin"]
-  },
-  {
-    id: "applied_mechanics_institute",
-    img: "buildings/building_engineering_facility_2.png",
-    i18nKey: "buildingAppliedMechanicsInstitute",
-    category: "research",
-    requires: [{"type": "notDesignation", "ids": ["resortWorld", "thrallWorld", "penalColony"]}],
-    tier: 2,
-    upgradesFrom: "materials_workshop",
-    jobs: {"engineer": 200},
-    jobModifiers: {"engineer": {"engineering": 0.5, "rare_crystals": -0.25}},
-    colonyLimit: 1,
-    upkeep: {"energy": -5, "rare_crystals": -1},
-    cost: {"time": 480, "items": [{"resource": "minerals", "amount": 600}, {"resource": "rare_crystals", "amount": 50}]},
-    sets: ["origin"]
-  },
-  {
-    id: "advanced_engineering_complex",
-    img: "buildings/building_engineering_facility_3.png",
-    i18nKey: "buildingAdvancedEngineeringComplex",
-    category: "research",
-    requires: [{"type": "notDesignation", "ids": ["resortWorld", "thrallWorld", "penalColony"]}],
-    tier: 3,
-    upgradesFrom: "applied_mechanics_institute",
-    jobs: {"engineer": 200},
-    jobModifiers: {"engineer": {"engineering": 0.5, "rare_crystals": -0.25}},
-    jobEfficiency: {"engineer": 0.1},
-    colonyLimit: 1,
-    upkeep: {"energy": -8, "rare_crystals": -2},
-    cost: {"time": 600, "items": [{"resource": "minerals", "amount": 800}, {"resource": "rare_crystals", "amount": 100}]},
-    sets: ["origin"]
-  },
-  {
-    id: "research_supply_depot",
-    img: "buildings/building_research_upkeep_1.png",
-    i18nKey: "buildingResearchSupplyDepot",
-    category: "research",
-    requires: [{"type": "notDesignation", "ids": ["resortWorld", "thrallWorld", "penalColony"]}],
-    jobs: {},
-    jobUpkeepMult: {"physicist": -0.1, "biologist": -0.1, "engineer": -0.1},
-    colonyLimit: 1,
-    upkeep: {"energy": -5, "exotic_gases": -2},
-    cost: {"time": 480, "items": [{"resource": "minerals", "amount": 600}, {"resource": "exotic_gases", "amount": 100}]},
-    sets: ["origin"]
-  },
-  {
-    id: "data_driven_theorem_facility",
-    img: "buildings/building_research_efficiency_1.png",
-    i18nKey: "buildingDataDrivenTheoremFacility",
-    category: "research",
-    requires: [{"type": "notDesignation", "ids": ["resortWorld", "thrallWorld", "penalColony"]}],
-    jobs: {},
-    jobEfficiency: {"physicist": 0.1, "biologist": 0.1, "engineer": 0.1},
-    colonyLimit: 1,
-    upkeep: {"energy": -8, "exotic_gases": -4},
-    cost: {"time": 600, "items": [{"resource": "minerals", "amount": 800}, {"resource": "exotic_gases", "amount": 200}]},
-    sets: ["origin"]
-  },
-  {
-    id: "research_institute",
-    img: "buildings/building_institute.png",
-    i18nKey: "buildingResearchInstitute",
-    category: "research",
-    requires: [{"type": "notDesignation", "ids": ["resortWorld", "thrallWorld", "penalColony"]}, {"type": "notGestalt"}, {"type": "capitalTier", "min": 3}],
-    jobs: {},
-    jobModifiers: {"physicist": {"physics": 0.5}, "biologist": {"society": 0.5}, "engineer": {"engineering": 0.5}},
-    conditionalJobModifiers: [{"when": [{"type": "notGestalt"}], "jobModifiers": {"physicist": {"consumer_goods": -1}, "biologist": {"consumer_goods": -1}, "engineer": {"consumer_goods": -1}}}, {"when": [{"type": "authority", "ids": ["hiveMind"]}], "jobModifiers": {"physicist": {"minerals": -2}, "biologist": {"minerals": -2}, "engineer": {"minerals": -2}}}, {"when": [{"type": "authority", "ids": ["machineIntelligence"]}], "jobModifiers": {"physicist": {"energy": -2}, "biologist": {"energy": -2}, "engineer": {"energy": -2}}}],
-    colonyLimit: 1,
-    upkeep: {"energy": -5, "exotic_gases": -1},
-    cost: {"time": 480, "items": [{"resource": "minerals", "amount": 600}, {"resource": "exotic_gases", "amount": 50}]},
-    sets: ["origin"]
-  },
-  {
-    id: "planetary_supercomputer",
-    img: "buildings/building_institute.png",
-    i18nKey: "buildingPlanetarySupercomputer",
-    category: "research",
-    requires: [{"type": "notDesignation", "ids": ["resortWorld", "thrallWorld", "penalColony"]}, {"type": "ethic", "ids": ["gestaltConsciousness"]}, {"type": "capitalTier", "min": 3}],
-    jobs: {},
-    jobModifiers: {"physicist": {"physics": 0.5}, "biologist": {"society": 0.5}, "engineer": {"engineering": 0.5}},
-    conditionalJobModifiers: [{"when": [{"type": "notGestalt"}], "jobModifiers": {"physicist": {"consumer_goods": -1}, "biologist": {"consumer_goods": -1}, "engineer": {"consumer_goods": -1}}}, {"when": [{"type": "authority", "ids": ["hiveMind"]}], "jobModifiers": {"physicist": {"minerals": -2}, "biologist": {"minerals": -2}, "engineer": {"minerals": -2}}}, {"when": [{"type": "authority", "ids": ["machineIntelligence"]}], "jobModifiers": {"physicist": {"energy": -2}, "biologist": {"energy": -2}, "engineer": {"energy": -2}}}],
-    colonyLimit: 1,
-    upkeep: {"energy": -5, "exotic_gases": -1},
-    cost: {"time": 480, "items": [{"resource": "minerals", "amount": 600}, {"resource": "exotic_gases", "amount": 50}]},
-    sets: ["origin"]
-  },
-  {
-    id: "vultaum_reality_computer",
-    img: "buildings/building_vultaum_reality_computer.png",
-    i18nKey: "buildingVultaumRealityComputer",
-    category: "research",
-    requires: [{"type": "notDesignation", "ids": ["resortWorld", "thrallWorld", "penalColony"]}],
-    jobs: {"physicist": 200},
-    jobModifiers: {"physicist": {"physics": 1}},
-    colonyLimit: 1,
-    upkeep: {"energy": -5},
-    cost: {"time": 480, "items": [{"resource": "minerals", "amount": 600}, {"resource": "minor_artifacts", "amount": 50}]},
-    sets: ["origin"]
-  },
-  {
-    id: "astral_siphon",
-    img: "buildings/building_astral_siphon_1.png",
-    i18nKey: "buildingAstralSiphon",
-    category: "research",
-    requires: [{"type": "notDesignation", "ids": ["resortWorld", "thrallWorld", "penalColony"]}, {"type": "unmodelled", "i18nKey": "reqAstralSiphonAction"}],
-    tier: 1,
-    jobs: {},
-    jobModifiers: {"physicist": {"physics": 0.2, "astral_threads": 0.2}},
-    conditionalJobModifiers: [{"when": [{"type": "notGestalt"}], "jobModifiers": {"physicist": {"consumer_goods": -1}}}, {"when": [{"type": "authority", "ids": ["hiveMind"]}], "jobModifiers": {"physicist": {"minerals": -2}}}, {"when": [{"type": "authority", "ids": ["machineIntelligence"]}], "jobModifiers": {"physicist": {"energy": -2}}}],
-    colonyLimit: 1,
-    upkeep: {"energy": -2},
-    cost: {"time": 360, "items": [{"resource": "minerals", "amount": 400}]},
-    sets: ["origin"]
-  },
-  {
-    id: "astral_funnel",
-    img: "buildings/building_astral_siphon_2.png",
-    i18nKey: "buildingAstralFunnel",
-    category: "research",
-    requires: [{"type": "notDesignation", "ids": ["resortWorld", "thrallWorld", "penalColony"]}],
-    tier: 2,
-    upgradesFrom: "astral_siphon",
-    jobs: {},
-    jobModifiers: {"physicist": {"physics": 0.35, "astral_threads": 0.35}},
-    conditionalJobModifiers: [{"when": [{"type": "notGestalt"}], "jobModifiers": {"physicist": {"consumer_goods": -1.5}}}, {"when": [{"type": "authority", "ids": ["hiveMind"]}], "jobModifiers": {"physicist": {"minerals": -3.0}}}, {"when": [{"type": "authority", "ids": ["machineIntelligence"]}], "jobModifiers": {"physicist": {"energy": -3.0}}}],
-    colonyLimit: 1,
-    upkeep: {"energy": -8},
-    cost: {"time": 480, "items": [{"resource": "minerals", "amount": 800}]},
-    sets: ["origin"]
-  },
-  {
-    id: "astral_nexus",
-    img: "buildings/building_astral_siphon_3.png",
-    i18nKey: "buildingAstralNexus",
-    category: "research",
-    requires: [{"type": "notDesignation", "ids": ["resortWorld", "thrallWorld", "penalColony"]}],
-    tier: 3,
-    upgradesFrom: "astral_funnel",
-    jobs: {},
-    jobModifiers: {"physicist": {"physics": 0.5, "astral_threads": 0.5}},
-    conditionalJobModifiers: [{"when": [{"type": "notGestalt"}], "jobModifiers": {"physicist": {"consumer_goods": -2}}}, {"when": [{"type": "authority", "ids": ["hiveMind"]}], "jobModifiers": {"physicist": {"minerals": -4}}}, {"when": [{"type": "authority", "ids": ["machineIntelligence"]}], "jobModifiers": {"physicist": {"energy": -4}}}],
-    colonyLimit: 1,
-    upkeep: {"energy": -8},
-    cost: {"time": 600, "items": [{"resource": "minerals", "amount": 800}]},
-    sets: ["origin"]
-  },
-  {
-    id: "bio_reactor",
-    img: "buildings/building_bio_reactor.png",
-    i18nKey: "buildingBioReactor",
-    category: "resource",
-    requires: [{"type": "notCelestial", "ids": ["machine"]}],
-    tier: 1,
-    jobs: {},
-    jobModifiers: {"farmer": {"food": -2, "energy": 2}},
-    colonyLimit: 1,
-    upkeep: {"food": -2},
-    cost: {"time": 360, "items": [{"resource": "minerals", "amount": 400}]},
-    sets: ["food"]
-  },
-  {
-    id: "advanced_bio_reactor",
-    img: "buildings/building_bio_reactor_2.png",
-    i18nKey: "buildingAdvancedBioReactor",
-    category: "resource",
-    requires: [{"type": "notCelestial", "ids": ["machine"]}, {"type": "capitalTier", "min": 2}],
-    tier: 2,
-    upgradesFrom: "bio_reactor",
-    jobs: {},
-    jobModifiers: {"farmer": {"food": -3, "energy": 2, "exotic_gases": 0.1}},
-    colonyLimit: 1,
-    upkeep: {"food": -5},
-    cost: {"time": 480, "items": [{"resource": "minerals", "amount": 600}]},
-    sets: ["food"]
-  },
-  {
-    id: "baol_organic_plant",
-    img: "buildings/building_baol_organic_plant.png",
-    i18nKey: "buildingBaolOrganicPlant",
-    category: "resource",
-    requires: [{"type": "notCelestial", "ids": ["machine"]}],
-    jobs: {"farmer": 200},
-    jobModifiers: {"farmer": {"food": 1}},
-    conditionalJobModifiers: [{"when": [{"type": "notGestalt"}], "jobModifiers": {"farmer": {"consumer_goods": 0.5}}}, {"when": [{"type": "ethic", "ids": ["gestaltConsciousness"]}], "jobModifiers": {"farmer": {"energy": 1}}}],
-    colonyLimit: 1,
-    upkeep: {"energy": -2},
-    cost: {"time": 480, "items": [{"resource": "minerals", "amount": 600}, {"resource": "minor_artifacts", "amount": 25}]},
-    sets: ["food", "factory"]
-  },
-  {
-    id: "waste_reprocessing_center",
-    img: "buildings/building_waste_reprocessing_center.png",
-    i18nKey: "buildingWasteReprocessingCenter",
-    category: "resource",
-    requires: [{"type": "ethic", "ids": ["gestaltConsciousness"]}, {"type": "unmodelled", "i18nKey": "reqCaravanDeal"}],
-    jobs: {"technician": 200},
-    produces: {"energy": 10, "minerals": 10},
-    amenities: 500,
-    colonyLimit: 1,
-    upkeep: {},
-    cost: {"time": 480, "items": [{"resource": "minerals", "amount": 100}]},
-    // T2528: building sets of the game files (4.6.0 common/buildings): urban and generator (the simulator's "energy").
-    sets: ["urban", "energy"]
-  },
-  {
-    id: "auto_curating_vault",
-    img: "buildings/building_autocurating_vault.png",
-    i18nKey: "buildingAutoCuratingVault",
-    category: "unity",
-    requires: [{"type": "notGestalt"}, {"type": "usesPriestJobs", "value": false}, {"type": "notAuthority", "ids": ["corporate"]}],
-    jobs: {},
-    jobModifiers: {"bureaucrat": {"unity": 0.25, "physics": 0.1, "society": 0.1, "engineering": 0.1, "consumer_goods": -2}},
-    colonyLimit: 1,
-    upkeep: {"energy": -5, "rare_crystals": -1},
-    cost: {"time": 480, "items": [{"resource": "minerals", "amount": 600}, {"resource": "rare_crystals", "amount": 50}]},
-    sets: ["origin"]
-  },
-  {
-    id: "autochthon_monument",
-    img: "buildings/building_autochthon_monument.png",
-    i18nKey: "buildingAutochthonMonument",
-    category: "unity",
-    requires: [{"type": "notGestalt"}, {"type": "notAuthority", "ids": ["corporate"]}, {"type": "notCivic", "keys": ["civicMemorialist", "civicEntropyDrinkers"]}],
-    tier: 1,
-    jobs: {},
-    jobResourceMult: {"unity": 0.05},
-    colonyLimit: 1,
-    upkeep: {},
-    cost: {"time": 360, "items": [{"resource": "minerals", "amount": 400}]},
-    sets: ["origin"]
-  },
-  {
-    id: "heritage_site",
-    img: "buildings/building_heritage_site.png",
-    i18nKey: "buildingHeritageSite",
-    category: "unity",
-    requires: [{"type": "notGestalt"}, {"type": "notAuthority", "ids": ["corporate"]}, {"type": "notCivic", "keys": ["civicMemorialist", "civicEntropyDrinkers"]}, {"type": "capitalTier", "min": 2}],
-    tier: 2,
-    upgradesFrom: "autochthon_monument",
-    jobs: {},
-    jobResourceMult: {"unity": 0.1},
-    colonyLimit: 1,
-    upkeep: {},
-    cost: {"time": 480, "items": [{"resource": "minerals", "amount": 600}]},
-    sets: ["origin"]
-  },
-  {
-    id: "hypercomms_forum",
-    img: "buildings/building_hypercomms_forum.png",
-    i18nKey: "buildingHypercommsForum",
-    category: "unity",
-    requires: [{"type": "notGestalt"}, {"type": "notAuthority", "ids": ["corporate"]}, {"type": "notCivic", "keys": ["civicMemorialist", "civicEntropyDrinkers"]}, {"type": "capitalTier", "min": 3}],
-    tier: 3,
-    upgradesFrom: "heritage_site",
-    jobs: {},
-    jobResourceMult: {"unity": 0.15},
-    colonyLimit: 1,
-    upkeep: {},
-    cost: {"time": 600, "items": [{"resource": "minerals", "amount": 800}]},
-    sets: ["origin"]
-  },
-  {
-    id: "corporate_culture_site",
-    img: "buildings/building_autochthon_monument.png",
-    i18nKey: "buildingCorporateCultureSite",
-    category: "unity",
-    requires: [{"type": "authority", "ids": ["corporate"]}, {"type": "notCivic", "keys": ["civicCorporateEntropyDrinkers"]}],
-    tier: 1,
-    jobs: {},
-    jobResourceMult: {"unity": 0.05},
-    colonyLimit: 1,
-    upkeep: {},
-    cost: {"time": 360, "items": [{"resource": "minerals", "amount": 400}]},
-    sets: ["origin"]
-  },
-  {
-    id: "business_management_nexus",
-    img: "buildings/building_heritage_site.png",
-    i18nKey: "buildingBusinessManagementNexus",
-    category: "unity",
-    requires: [{"type": "authority", "ids": ["corporate"]}, {"type": "notCivic", "keys": ["civicCorporateEntropyDrinkers"]}, {"type": "capitalTier", "min": 2}],
-    tier: 2,
-    upgradesFrom: "corporate_culture_site",
-    jobs: {},
-    jobResourceMult: {"unity": 0.1},
-    colonyLimit: 1,
-    upkeep: {},
-    cost: {"time": 480, "items": [{"resource": "minerals", "amount": 600}]},
-    sets: ["origin"]
-  },
-  {
-    id: "synergy_forum",
-    img: "buildings/building_hypercomms_forum.png",
-    i18nKey: "buildingSynergyForum",
-    category: "unity",
-    requires: [{"type": "authority", "ids": ["corporate"]}, {"type": "notCivic", "keys": ["civicCorporateEntropyDrinkers"]}, {"type": "capitalTier", "min": 3}],
-    tier: 3,
-    upgradesFrom: "business_management_nexus",
-    jobs: {},
-    jobResourceMult: {"unity": 0.15},
-    colonyLimit: 1,
-    upkeep: {},
-    cost: {"time": 600, "items": [{"resource": "minerals", "amount": 800}]},
-    sets: ["origin"]
-  },
-  {
-    id: "sensorium_site",
-    img: "buildings/building_sensorium_1.png",
-    i18nKey: "buildingSensoriumSite",
-    category: "unity",
-    requires: [{"type": "authority", "ids": ["hiveMind"]}, {"type": "notCivic", "keys": ["civicHiveMemorialist", "civicHiveEntropyDrinkers"]}],
-    tier: 1,
-    jobs: {},
-    jobResourceMult: {"unity": 0.05},
-    colonyLimit: 1,
-    upkeep: {},
-    cost: {"time": 360, "items": [{"resource": "minerals", "amount": 400}]},
-    sets: ["origin"]
-  },
-  {
-    id: "sensorium_center",
-    img: "buildings/building_sensorium_2.png",
-    i18nKey: "buildingSensoriumCenter",
-    category: "unity",
-    requires: [{"type": "authority", "ids": ["hiveMind"]}, {"type": "notCivic", "keys": ["civicHiveMemorialist", "civicHiveEntropyDrinkers"]}, {"type": "capitalTier", "min": 2}],
-    tier: 2,
-    upgradesFrom: "sensorium_site",
-    jobs: {},
-    jobResourceMult: {"unity": 0.1},
-    colonyLimit: 1,
-    upkeep: {},
-    cost: {"time": 480, "items": [{"resource": "minerals", "amount": 600}]},
-    sets: ["origin"]
-  },
-  {
-    id: "sensorium_complex",
-    img: "buildings/building_sensorium_3.png",
-    i18nKey: "buildingSensoriumComplex",
-    category: "unity",
-    requires: [{"type": "authority", "ids": ["hiveMind"]}, {"type": "notCivic", "keys": ["civicHiveMemorialist", "civicHiveEntropyDrinkers"]}, {"type": "capitalTier", "min": 3}],
-    tier: 3,
-    upgradesFrom: "sensorium_center",
-    jobs: {},
-    jobResourceMult: {"unity": 0.15},
-    colonyLimit: 1,
-    upkeep: {},
-    cost: {"time": 600, "items": [{"resource": "minerals", "amount": 800}]},
-    sets: ["origin"]
-  },
-  {
-    id: "simulation_site",
-    img: "buildings/building_simulation_1.png",
-    i18nKey: "buildingSimulationSite",
-    category: "unity",
-    requires: [{"type": "authority", "ids": ["machineIntelligence"]}, {"type": "notCivic", "keys": ["civicMachineMemorialist", "civicMachineEntropyDrinkers"]}],
-    tier: 1,
-    jobs: {},
-    jobResourceMult: {"unity": 0.05},
-    colonyLimit: 1,
-    upkeep: {},
-    cost: {"time": 360, "items": [{"resource": "minerals", "amount": 400}]},
-    sets: ["origin"]
-  },
-  {
-    id: "simulation_center",
-    img: "buildings/building_simulation_2.png",
-    i18nKey: "buildingSimulationCenter",
-    category: "unity",
-    requires: [{"type": "authority", "ids": ["machineIntelligence"]}, {"type": "notCivic", "keys": ["civicMachineMemorialist", "civicMachineEntropyDrinkers"]}, {"type": "capitalTier", "min": 2}],
-    tier: 2,
-    upgradesFrom: "simulation_site",
-    jobs: {},
-    jobResourceMult: {"unity": 0.1},
-    colonyLimit: 1,
-    upkeep: {},
-    cost: {"time": 480, "items": [{"resource": "minerals", "amount": 600}]},
-    sets: ["origin"]
-  },
-  {
-    id: "simulation_complex",
-    img: "buildings/building_simulation_3.png",
-    i18nKey: "buildingSimulationComplex",
-    category: "unity",
-    requires: [{"type": "authority", "ids": ["machineIntelligence"]}, {"type": "notCivic", "keys": ["civicMachineMemorialist", "civicMachineEntropyDrinkers"]}, {"type": "capitalTier", "min": 3}],
-    tier: 3,
-    upgradesFrom: "simulation_center",
-    jobs: {},
-    jobResourceMult: {"unity": 0.15},
-    colonyLimit: 1,
-    upkeep: {},
-    cost: {"time": 600, "items": [{"resource": "minerals", "amount": 800}]},
-    sets: ["origin"]
-  },
-
-  // ── P10.5: Synaptic Lathe buildings (wiki 4.5.2, Planet unique buildings) ──
-  // Only on the Synaptic Lathe ("lathe" set; it uses no other building), two per building. Upkeep −5 energy and −1 of
-  // the building's strategic resource (Expanded Reactor: no energy, −4; Validator and Cogitator: −8 and −2, 4.6.0). Effects "per 100 Neural Chips" are per copy.
-  latheBuilding("lathe_reactor", "building_lathe_reactor.png", "buildingLatheReactor", "exotic_gases", {
-    jobUpkeepMult: { all: -0.15 }, upkeepMult: { buildings: -0.15, districtEnergy: -0.15 }
-  }),
-  latheBuilding("lathe_stabilizer", "building_lathe_stabilisator.png", "buildingLatheStabilizer", "exotic_gases", { stability: 15 }),
-  latheBuilding("lathe_preserver", "building_lathe_preserver.png", "buildingLathePreserver", "exotic_gases", {
-    requires: [LATHE_TECH("reqTechSynapticPreserver")], infoKeys: ["latheInfoPreserver"]
-  }),
-  latheBuilding("lathe_sustainer", "building_lathe_life_support.png", "buildingLatheSustainer", "rare_crystals", {
-    requires: [LATHE_TECH("reqTechSynapticSustainer")], housing: 5000, amenities: 5000
-  }),
-  latheBuilding("lathe_resonator", "building_lathe_resonator.png", "buildingLatheResonator", "rare_crystals", {
-    requires: [LATHE_TECH("reqTechSynapticResonator")], jobUpkeepMult: { all: 1 }, perNeuralChips: { jobResourcePct: 1 }
-  }),
-  latheBuilding("lathe_validator", "building_lathe_validator.png", "buildingLatheValidator", "rare_crystals", {
-    requires: [LATHE_TECH("reqTechSynapticValidator")], stability: -10, infoKeys: ["latheInfoValidator"]
-  }, true),
-  latheBuilding("lathe_overclocker", "building_lathe_overclocker.png", "buildingLatheOverclocker", "volatile_motes", {
-    requires: [LATHE_TECH("reqTechSynapticOverclocker")], perNeuralChips: { research: 1, advanced_logic: 0.5 }, infoKeys: ["latheInfoOverclocker"]
-  }),
-  latheBuilding("lathe_cogitator", "building_lathe_cogitator.png", "buildingLatheCogitator", "volatile_motes", {
-    requires: [LATHE_TECH("reqTechSynapticCogitator")], jobResourcePct: { all: -35 }, amenities: -5000, infoKeys: ["latheInfoCogitator"]
-  }, true),
-
-  // ══ T1011: Wilderness origin buildings (see WILDERNESS_BUILDINGS above) ══
-  ...WILDERNESS_BUILDINGS
-];
-
-/**
- * P10.6: buildings whose game potential / allow has is_wilderness_empire = no (game files 4.5.4, matched to the game
- * buildings as in tools/extract/report_differences.py): not available to a Wilderness empire. Its own buildings are
- * WILDERNESS_BUILDINGS (T1011).
- */
-const WILDERNESS_EXCLUDED_BUILDINGS = [
-  "voltaic_yard", "quarry_depot", "hydroponics_farm", "energy_grid", "energy_nexus", "mineral_purification_plants",
-  "mineral_purification_hubs", "food_processing_facilities", "food_processing_centers", "alloy_foundries", "alloy_mega_forges",
-  "alloy_nano_plants", "alloy_reclamation_plant", "metallurgical_research_lab", "research_labs", "research_complexes",
-  "advanced_research_complexes", "stronghold", "fortress", "hive_warren", "expanded_warren", "synaptic_nodes", "synaptic_clusters",
-  "confluence_of_thought", "exotic_gas_refineries", "chemical_plants", "synthetic_crystal_plants", "resource_processing_center",
-  "field_dynamics_center", "xenobiological_lab", "neurogenetics_institute", "materials_workshop", "research_supply_depot",
-  "data_driven_theorem_facility", "planetary_supercomputer", "bio_reactor", "advanced_bio_reactor", "auto_curating_vault",
-  "sensorium_site", "sensorium_center", "sensorium_complex"
-];
-BUILDINGS.forEach((building) => {
-  if (!WILDERNESS_EXCLUDED_BUILDINGS.includes(building.id)) return;
-  const requires = building.requires || [];
-  if (!requires.includes(NOT_WILDERNESS_ORIGIN)) building.requires = [...requires, NOT_WILDERNESS_ORIGIN];
-});
-
-export const CATEGORY_ORDER = [
-  "resource",
-  "foundry",
-  "factory",
-  "industryOutput",
-  "research",
-  "civic",
-  "military",
-  "other",
-  "housing",
-  "unity",
-  "lathe"
-];
+/** Catalogue categories; the last five are buildings no player simply builds (how they are obtained is shown). */
+export const CATEGORY_ORDER = ["resource", "industryOutput", "research", "trade", "unity", "amenity", "assembly", "civic", "military", "lathe", "event", "holding", "fallen", "preFtl"];
 
 export const CATEGORY_I18N_KEYS = {
   resource: "planetSimCategoryResource",
-  foundry: "planetSimCategoryFoundry",
-  factory: "planetSimCategoryFactory",
   industryOutput: "planetSimCategoryIndustryOutput",
   research: "planetSimCategoryResearch",
+  trade: "planetSimCategoryTrade",
+  unity: "planetSimCategoryUnity",
+  amenity: "planetSimCategoryAmenity",
+  assembly: "planetSimCategoryAssembly",
   civic: "planetSimCategoryCivic",
   military: "planetSimCategoryMilitary",
-  other: "planetSimCategoryOther",
-  housing: "planetSimCategoryHousing",
-  unity: "planetSimCategoryUnity",
-  lathe: "planetSimCategoryLathe"
+  lathe: "planetSimCategoryLathe",
+  event: "planetSimCategoryEvent",
+  holding: "planetSimCategoryHolding",
+  fallen: "planetSimCategoryFallen",
+  preFtl: "planetSimCategoryPreFtl"
 };

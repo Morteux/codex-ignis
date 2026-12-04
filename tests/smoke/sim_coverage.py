@@ -4,18 +4,6 @@ import json, os, subprocess, sys
 from smoke.common import check, ROOT
 
 DATA = os.path.join(ROOT, "data", "generated", "stellaris-pc-4.6.0")
-# Buildings not in the simulator yet, by game file (T5107–T5115 empty it).
-PENDING_FILES = {
-    "common/buildings/00_capital_buildings.txt", "common/buildings/01_pop_assembly_buildings.txt", "common/buildings/02_government_buildings.txt",
-    "common/buildings/03_resource_buildings.txt", "common/buildings/04_manufacturing_buildings.txt", "common/buildings/05_research_buildings.txt",
-    "common/buildings/06_trade_buildings.txt", "common/buildings/07_amenity_buildings.txt", "common/buildings/08_unity_buildings.txt",
-    "common/buildings/09_army_buildings.txt", "common/buildings/10_deposit_buildings.txt", "common/buildings/11_primitive_buildings.txt",
-    "common/buildings/12_event_buildings.txt", "common/buildings/13_fallen_empire_buildings.txt", "common/buildings/15_overlord_holdings.txt",
-    "common/buildings/16_first_contact_buildings.txt", "common/buildings/17_paragon_buildings.txt", "common/buildings/19_cosmic_storm_buildings.txt",
-    "common/buildings/20_machine_age_buildings.txt", "common/buildings/21_grand_archive_buildings.txt", "common/buildings/21_wilderness_buildings.txt",
-    "common/buildings/22_biogenesis_buildings.txt", "common/buildings/22_extreme_frontiers_buildings.txt", "common/buildings/23_shroud_buildings.txt",
-    "common/buildings/24_nomads_buildings.txt", "common/buildings/25_forceofwill_buildings.txt",
-}
 
 
 def items(name):
@@ -31,9 +19,14 @@ async def run(t):
     jobs = {j["game"] for j in ids.sim["modules"]["game-job-data.js"]["GAME_JOBS"].values()}
     missing = [i for j in items("jobs") for i in [j["id"]] + [s["id"] for s in j["swaps"] if s["id"]] if i not in jobs]
     check("coverage (T5101): every job and job swap of the game files is in the simulator", not missing, missing)
-    missing = [b["id"] for b in items("buildings") if b["id"] not in ids.game["buildings"] and b["file"] not in PENDING_FILES]
-    check("coverage (T5101): every building of the game files is in the simulator (but the pending files)", not missing, missing)
-    stale = [s for s in ("build_sim_jobs.py",) if subprocess.run([sys.executable, os.path.join(ROOT, "tools", "extract", s), "--check"], cwd=ROOT, capture_output=True).returncode]
+    modules = ids.sim["modules"]
+    pd = modules["planet-data.js"]
+    # what the page shows: catalogue, capital lines and branch offices (legal and illegal)
+    shown = {b["game"] for b in pd["BUILDINGS"]} | {b["game"] for line in pd["CAPITAL_SETS"].values() for b in line}
+    branch = [b["id"] for b in items("buildings") if b["file"] == "common/buildings/14_branch_office_buildings.txt" and b["id"] in ids.game["buildings"]]
+    missing = [b["id"] for b in items("buildings") if b["id"] not in shown and b["id"] not in branch]
+    check("coverage (T5101): every building of the game files is in the simulator", not missing, missing)
+    stale = [s for s in ("build_sim_jobs.py", "build_sim_buildings.py") if subprocess.run([sys.executable, os.path.join(ROOT, "tools", "extract", s), "--check"], cwd=ROOT, capture_output=True).returncode]
     check("coverage (T5101): the generated simulator data is up to date with the extracted files", not stale, stale)
 
     # T5103: jobs no building gives, entered by hand and saved with the planet
@@ -45,4 +38,31 @@ async def run(t):
     check("other jobs (T5103): 300 Livestock added by hand, saved with the planet", "Livestock · created 300" in text and saved == {"livestock": 300}, (saved, text[:300]))
     names = await pg.evaluate("()=>[...document.querySelectorAll('.planet-manual-jobs-select option')].map(o=>o.textContent)")
     check("other jobs (T5103): every job has its official name", len(names) > 250 and not any("_" in n or "[" in n or "undefined" in n for n in names), [n for n in names if "_" in n or "[" in n][:10])
+    await pg.evaluate("()=>localStorage.clear()"); await pg.reload(); await pg.wait_for_timeout(500)
+
+    # T5107–T5115: what the buildings give on the planet (js/building-effects.js)
+    r = await pg.evaluate("""async()=>{
+      const S=await import('./js/planet-sim-state.js'),P=await import('./js/planet-sim.js'),E=await import('./js/planet-sim-economy.js'),D=await import('./js/planet-state.js');
+      const out={}, put=(...ids)=>{S.builtMap.clear();ids.forEach((id,i)=>S.builtMap.set(`base-${i+1}`,id));P.refresh();return E.computeTotals()};
+      S.sim.capitalTierIndex=1; S.districtState.generator.count=3; S.districtState.generator.optionId='energyGeneration';
+      let t=put(); out.pops=t.conditions.pops; out.energy=t.breakdown.energy.jobsModifier;
+      S.builtMap.set('generator-spec-1','building_automation_technician_1'); P.refresh(); t=E.computeTotals();
+      out.automated=[out.pops-t.conditions.pops, t.conditions.automatedPops, t.jobCapacities.technician/100*0.25]; S.builtMap.clear();
+      S.districtState.generator.count=0; S.districtState.generator.optionId=null;
+      out.event=put('building_great_pyramid').breakdown.food.buildingFlat;
+      out.fallen=put('building_ancient_palace').jobCapacities;
+      out.holding=put('holding_garrison').conditions.crime.fromBuildings;
+      put('paradise_domes');
+      S.sim.capitalTierIndex=0; out.capital=[];
+      for(const id of ['resortWorld','thrallWorld','']){S.sim.selectedDesignationId=id;P.refresh();out.capital.push(document.querySelector('#planet-capital-name').textContent)}
+      const box=document.querySelector('#planet-empire-capital'); box.click(); out.saved=P.capturePlanetConfig().empireCapital; box.click();
+      S.builtMap.clear(); P.refresh(); return out}""")
+    check("buildings (T5108): an Automation Building staffs 25 % of the Technicians without pops", r["automated"][0] == r["automated"][1] == r["automated"][2] > 0, r["automated"])
+    check("buildings (T5107): Planetary Administration gives +5 % efficiency to every job", r["energy"] > 0, r["energy"])
+    check("buildings (T5110, T5111, T5112): event, fallen empire and overlord buildings can be placed and count", r["event"] == 2 and any(j.startswith("fe_") for j in r["fallen"]) and r["holding"] == -10, r)
+    check("buildings (T5107): the designation gives the Resort and Thrall capitals, and back", r["capital"][0].startswith("Resort") and r["capital"][1].startswith("Governor") and "Administration" in r["capital"][2] or "Shelter" in r["capital"][2], r["capital"])
+    check("buildings (T5107): 'Empire capital' is saved with the planet", r["saved"] is True, r["saved"])
+    closed = await pg.evaluate("()=>[...document.querySelectorAll('.planet-catalog-category')].filter(d=>!d.open).map(d=>d.querySelector('summary').textContent)")
+    notes = await pg.evaluate("()=>[...document.querySelectorAll('.planet-catalog-item')].find(x=>x.textContent.includes('Great Pyramid')).title")
+    check("catalogue (T5101): buildings no player simply builds are in closed categories, with how they are obtained", {"Overlord holdings", "Fallen empires", "Pre-FTL civilizations", "From events"} <= set(closed) and "obtained from an event" in notes, (closed, notes))
     await pg.evaluate("()=>localStorage.clear()"); await pg.reload(); await pg.wait_for_timeout(500)

@@ -75,9 +75,9 @@ async def run(t):
     des = dict(await pg.evaluate("()=>[...document.querySelectorAll('#planet-designation-select option')].map(o=>[o.value,o.disabled])"))
     await pg.evaluate("""()=>{const i=document.querySelectorAll('.planet-district-card')[2].querySelector('.planet-district-cap-input');i.value='0';i.dispatchEvent(new Event('change'))}""")
     des = dict(await pg.evaluate("()=>[...document.querySelectorAll('#planet-designation-select option')].map(o=>[o.value,o.disabled])"))
-    check("Astro-Mining Bay cap 0: Mining Station locked, Research Station available", des.get("miningStation") is True and des.get("researchStation") is False, des)
+    check("Astro-Mining Bay and Research District cap 0: Mining Station and Research Station locked", des.get("miningStation") is True and des.get("researchStation") is True, des)
     txt = await pg.evaluate("()=>[...document.querySelectorAll('#planet-designation-select option')].find(o=>o.value==='researchStation').textContent")
-    check("Research Station shows its unmodelled requirement", "Requirement not modelled: Can build Zero-G Research Districts" in txt, txt)
+    check("Research Station shows its requirement (T5102: the habitat Research District)", "Can build Research District" in txt, txt)
     mopts = await pg.evaluate("()=>[...document.querySelectorAll('.planet-district-card')[2].querySelectorAll('option')].map(o=>[o.value,o.disabled,o.textContent])")
     grav = [o for o in mopts if o[0] == "gravitonicMines"]
     check("Gravitonic Mines available with its unmodelled requirement", bool(grav) and grav[0][1] is False and "Mountains in the Sky" in grav[0][2], mopts)
@@ -138,7 +138,7 @@ async def run(t):
     check("Lathe designation: +15 % resources from jobs in the modifiers", "Synaptic Lathe" in mods and "15" in mods, mods[:300])
     await designation("")
     # Synaptic Lathe buildings: own set only, one slot per Lathe district (3 here), two per building, Expanded Reactor
-    # (-15 % job / building / district energy upkeep: +1.2 capital, +22.5 districts, +6.75 chips = +30.45 energy), Neural Stabilizer +15 stability
+    # (-15 % job / building / district energy upkeep: +1.2 capital, +22.5 districts, +6.75 chips = +30.45 energy), Neural Stabilizer +10 stability
     await pg.click("#planet-tab-buildings")
     cats = await pg.evaluate("()=>[...document.querySelectorAll('.planet-catalog-category summary')].map(e=>e.innerText)")
     items = await pg.evaluate("()=>document.querySelectorAll('.planet-catalog-item').length")
@@ -154,10 +154,10 @@ async def run(t):
     check("build Neural Stabilizer", await build("Neural Stabilizer"))
     check("second Neural Stabilizer", await build("Neural Stabilizer"))
     st = await pg.evaluate("()=>document.querySelector('[data-condition=stabilityBuildings] .planet-resource-value')?.innerText")
-    check("Neural Stabilizer x2: +30 stability row", st == "+30", st)
+    check("Neural Stabilizer x2: +20 stability row (4.6.0: +10 each)", st == "+20", st)
     check("lathe: two per building and slots full", not await build("Neural Stabilizer") and not await build("Synaptic Validator"))
     title = await pg.evaluate("()=>[...document.querySelectorAll('.planet-catalog-item')].find(x=>x.querySelector('.planet-catalog-name').textContent.startsWith('Synaptic Cogitator')).title")
-    check("Synaptic Cogitator tooltip: unmodelled effects and technology", "Naval capacity" in title and "Synaptic Cogitator technology" in title, title)
+    check("Synaptic Cogitator tooltip: what is not counted and its ascension perk", "does not count" in title and "Cosmogenesis" in title, title)
     await body("Continental World")
     await pg.click("#planet-tab-buildings")
     cats = await pg.evaluate("()=>[...document.querySelectorAll('.planet-catalog-category summary')].map(e=>e.innerText)")

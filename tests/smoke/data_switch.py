@@ -33,41 +33,13 @@ async def run(t):
     import report_differences as rd
     sim = rd.load_simulator()
     m = sim["modules"]
-    buildings = {b["id"]: b for b in m["planet-data.js"]["BUILDINGS"]}
-    capitals = {b["id"]: b for chain in m["planet-data.js"]["CAPITAL_SETS"].values() for b in chain}
     districts = m["body-type-data.js"]["SPECIAL_DISTRICTS"]
-    gb, gd, gj, ge = game("buildings"), game("districts"), game("jobs"), game("ethics")
+    gd, gj, ge = game("districts"), game("jobs"), game("ethics")
 
     script = "import {DATA_COLLECTIONS as c} from './js/data-version.js'; console.log(JSON.stringify(c));"
     collections = json.loads(subprocess.run(["node", "--input-type=module", "-e", script], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
     wrong = [c for c in SWITCHED if collections[c].get("rulesetId") != RULESET or not any(s.startswith("game files 4.6.0") for s in collections[c]["sources"])]
     check("data switch (T2523): the switched collections are tagged stellaris-pc-4.6.0 with their game folders as sources", not wrong, wrong)
-
-    def cost(b):
-        return {i["resource"]: i["amount"] for i in b["cost"]["items"] if i.get("when") != "nomadic"}
-
-    pairs = {"lathe_validator": "building_lathe_validator", "lathe_cogitator": "building_lathe_cogitator", "lathe_reactor": "building_lathe_reactor",
-             "chemical_plants": "building_chemical_plant", "synthetic_crystal_plants": "building_crystal_plant",
-             "research_supply_depot": "building_research_upkeep_1", "data_driven_theorem_facility": "building_research_efficiency_1",
-             "vultaum_reality_computer": "building_vultaum_reality_computer",
-             "ministry_of_production": "building_ministry_production", "alloy_nano_plants": "building_foundry_3", "life_systems_complex": "building_biolab_3"}
-    bad = []
-    for sid, gid in pairs.items():
-        b, g = buildings[sid], gb[gid]
-        gcost = {k: v for k, v in flat(g["resources"]["cost"]).items()}
-        gcost.update({k: v for e in g["resources"]["cost"] if e.get("trigger") and "is_nomadic = no" in e["trigger"] and "ringworld_output_boost = yes" not in e["trigger"] for k, v in e.items() if k not in ("trigger", "mult")})
-        gup = {k: -v for k, v in flat(g["resources"]["upkeep"]).items()}
-        if cost(b) != gcost or b["upkeep"] != gup or b["cost"]["time"] != g["base_buildtime"]:
-            bad.append((sid, cost(b), gcost, b["upkeep"], gup, b["cost"]["time"], g["base_buildtime"]))
-    check("data switch (T2523): building costs, upkeep and build time equal the 4.6.0 game files (Lathe, chemical plants, research and foundry buildings)", not bad, bad)
-    # Efficiency buildings: every cost line has a ring world trigger; the simulator keeps the one without the boost.
-    eff = [(sid, cost(buildings[sid])) for sid, gid, res in (("metallurgical_research_lab", "building_foundry_efficiency_1", "volatile_motes"), ("distributed_design_center", "building_factory_efficiency_1", "rare_crystals"))
-           if cost(buildings[sid]) != {"minerals": next(e["minerals"] for e in gb[gid]["resources"]["cost"] if "is_nomadic = no" in e.get("trigger", "") and "boost = no" in e["trigger"]),
-                                       res: next(e[res] for e in gb[gid]["resources"]["cost"] if e.get("trigger") == "has_ringworld_output_boost = no")}]
-    check("data switch (T2523): Metallurgical Research Lab and Distributed Design Center cost minerals (not energy), as in the 4.6.0 game files", not eff, eff)
-    cap = [(sid, capitals[sid]["upkeep"], gb[gid]["upkeep"]) for sid, gid in (("administrative_array", "building_machine_capital"), ("planetary_processor", "building_machine_major_capital"))
-           if capitals[sid]["upkeep"] != {k: -v for k, v in gb[gid]["upkeep"].items()}]
-    check("data switch (T2523): machine capital upkeep equals the 4.6.0 game files", not cap, cap)
 
     dpairs = {"residentialArcology": "district_arcology_housing", "unspecializedArcology": "district_arcology_urban_1", "habitationDistrict": "district_hab_housing",
               "researchDistrict": "district_hab_science", "unspecializedNexus": "district_nexus_1", "neuralGate": "district_cosmogenesis_world_science"}
@@ -83,13 +55,6 @@ async def run(t):
     check("data switch (T2523): the Unspecialized Cluster keeps 1200 + 600 on a Hive World (triggered modifier of district_hive_1)",
           cluster and any(x.get("modifier", {}).get("planet_housing_add") == 600 for x in gd["district_hive_1"]["triggered_planet_modifier"]), districts["unspecializedCluster"]["housing"])
 
-    # T2528: building sets of the game files (simulator names: generator = "energy", farming = "food").
-    set_names = {"generator": "energy", "farming": "food"}
-    sets = {sid: (buildings[sid]["sets"], [set_names.get(x, x) for x in gb[gid]["building_sets"]]) for sid, gid in
-            (("waste_reprocessing_center", "building_waste_reprocessing_center"), ("baol_organic_plant", "building_baol_organic_plant"))}
-    commercial = next(o for o in m["planet-data.js"]["DISTRICTS"]["urban"]["specializationOptions"] if o["id"] == "commercialNexus")
-    check("data switch (T2528): Waste Reprocessing Center in the urban and generator sets, Baol Organic Plant in farming and factory, and the Commercial Nexus allows the urban set",
-          all(a == b for a, b in sets.values()) and "urban" in commercial["permittedSets"], (sets, commercial["permittedSets"]))
     icons = {e["id"]: (e.get("icon") or {}).get("asset") for e in ge.values()}
     ebad = [k for k, v in m["empire-data.js"]["ETHIC_ICONS"].items() if not k.startswith("fanatic") and k != "gestaltConsciousness"
             and v != icons.get("ethic_" + "".join("_" + c.lower() if c.isupper() else c for c in k))]
@@ -154,29 +119,6 @@ async def run(t):
            (("citySegment", "district_rw_city"), ("hiveSegment", "district_rw_hive"), ("nexusSegment", "district_rw_nexus"), ("residentialArcology", "district_arcology_housing"))}
     check("final review (T1402): ring world segment and Residential Arcology jobs equal the 4.6.0 districts (no Logistics Drones, 1 Enforcer / Coordinator / Tech-Drone)",
           all(s == g and not tj for s, g, tj in seg.values()), seg)
-    lathe = {b["id"]: b for b in m["body-type-data.js"]["SPECIAL_CAPITAL_SETS"]["synapticLathe"]}
-    costs = {"administrative_park": cost(buildings["administrative_park"]), "administrative_complex": cost(buildings["administrative_complex"]),
-             "civilian_fabricators_nomadic": {i["resource"]: i["amount"] for i in buildings["civilian_fabricators"]["cost"]["items"] if i.get("when") == "nomadic"},
-             "processing_unit_parallelized": lathe["processing_unit_parallelized"]["cost"], "processing_unit_vectorial": lathe["processing_unit_vectorial"]["cost"],
-             "colony_shelter": capitals["colony_shelter"]["upkeep"]}
-    want = {"administrative_park": {"minerals": 600, "rare_crystals": 50}, "administrative_complex": {"minerals": 800, "rare_crystals": 100},
-            "civilian_fabricators_nomadic": {"rare_crystals": 100, "volatile_motes": 60},
-            "processing_unit_parallelized": gb["building_lathe_major_capital"]["cost"], "processing_unit_vectorial": gb["building_lathe_super_capital"]["cost"],
-            "colony_shelter": {k: -v for k, v in gb["building_colony_shelter"]["upkeep"].items()}}
-    check("final review (T1402): Administrative Park / Complex rare crystals, Civilian Fabricators nomadic motes, Synaptic Lathe capital costs and Colony Shelter upkeep from 4.6.0",
-          costs == want and want["processing_unit_parallelized"] == {"alloys": 2500}, (costs, want))
-    hab = {b["id"]: b["jobsByEmpire"] for b in m["body-type-data.js"]["SPECIAL_CAPITAL_SETS"]["habitat"]}
-    hbad = []
-    for sid, gid in (("habitat_administration", "building_hab_capital"), ("habitat_central_control", "building_hab_major_capital"), ("habitat_system_control", "building_hab_system_capital")):
-        tpm = gb[gid]["triggered_planet_modifier"]
-        gestalt = next(x["modifier"] for x in tpm if (x.get("potential") or "").replace("\t", "").replace("\n", " ").strip() == "exists = owner owner = { is_gestalt = yes }")
-        machine = next(x["modifier"] for x in tpm if "is_machine_empire = yes" in (x.get("potential") or "") and "job_replicator_add" in x["modifier"] and "job_coordinator_add" in x["modifier"])
-        hive = {"synapse_drone": gestalt["job_coordinator_add"], "hunter_seeker_drone": gestalt["job_patrol_drone_add"]}
-        mach = {"coordinator": gestalt["job_coordinator_add"] + machine["job_coordinator_add"], "replicator": machine["job_replicator_add"], "hunter_seeker_drone": gestalt["job_patrol_drone_add"]}
-        if hab[sid]["hiveMind"] != hive or hab[sid]["machineIntelligence"] != mach:
-            hbad.append((sid, hab[sid], hive, mach))
-    check("final review (T1402): habitat capitals give gestalt empires their 4.6.0 Synapse Drones / Coordinators, Replicators and Hunter-Seeker Drones", not hbad, hbad)
-
     # T1402: civic icons are the game textures, designation names the game ones, and the trade designations include
     # the Logistics Drone (4.6.0 trader job group); only the two documented T2530 effects differ.
     civ_left, des_left = {}, {}

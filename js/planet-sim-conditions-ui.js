@@ -19,7 +19,7 @@ import { PLANET_TYPES } from "./celestial-data.js";
 import { getDesignation } from "./designation-data.js";
 import { refreshEconomyOnly } from "./planet-sim-production-ui.js";
 import { primaryOption, branchBuildingName, sanitizeCivilians } from "./planet-sim-rules.js";
-import { buildingsById, MANUAL_CONDITION_LIMIT, manualConditions, sim } from "./planet-sim-state.js";
+import { anyBuilding, MANUAL_CONDITION_LIMIT, manualConditions, sim } from "./planet-sim-state.js";
 import { buildingDisplayName, jobName, resourceName, formatAmount } from "./planet-sim-text.js";
 import { conceptIcon, resourceModifierIconUrl, stratumConcept } from "./concept-icons.js";
 
@@ -51,7 +51,7 @@ const MODIFIER_CATEGORIES = [
 ];
 
 export function modifierSourceName(source) {
-  if (source.kind === "building") return buildingDisplayName(buildingsById.get(source.id));
+  if (source.kind === "building") return buildingDisplayName(anyBuilding(source.id));
   if (source.kind === "designation") return t(getLang(), getDesignation(source.id).i18nKey);
   if (source.kind === "ethic") return t(getLang(), ETHIC_OPTIONS[source.id].i18nKey);
   if (source.kind === "policy") {
@@ -241,6 +241,7 @@ export function renderConditions(totals) {
   const rows = [
     c.lathe ? ["neuralChips", "conditionsNeuralChips", c.neuralChips, false] : ["civilians", "conditionsCivilians", c.civilians, false],
     ["pops", "conditionsPops", c.pops, false],
+    ...(c.automatedPops ? [["automated", "conditionsAutomated", c.automatedPops, false]] : []),
     ["housingProvided", "conditionsHousingProvided", c.housingProvided, false],
     // P10.5: only on bodies that change the pop housing usage (Machine World).
     ...(c.housingUsagePct ? [["housingUsage", "conditionsHousingUsage", -c.housingUsage, true]] : []),
@@ -303,6 +304,7 @@ export function renderConditions(totals) {
       ...(h.edicts ? [["happinessEdicts", "conditionsHappinessEdicts", h.edicts, true]] : []),
       ...(h.civics ? [["happinessCivics", "conditionsCivics", h.civics, true]] : []),
       ...(h.planetModifiers ? [["happinessPlanetModifiers", "conditionsPlanetModifiers", h.planetModifiers, true]] : []),
+      ...(h.buildings ? [["happinessBuildings", "conditionsStabilityBuildings", h.buildings, true]] : []),
       ...(h.branchOffice ? [["happinessBranchOffice", "conditionsBranchOffice", h.branchOffice, true]] : []),
       ...(h.livingStandard ? [["happinessLivingStandard", "conditionsLivingStandard", h.livingStandard, true]] : []),
       ["happinessManual", "conditionsHappinessManual", h.manual, true],
@@ -358,8 +360,8 @@ export function renderConditions(totals) {
   // P9.5: delincuencia (desviación en gestalt). Solo informativa; en rojo cuando sube.
   const cr = c.crime;
   const crimeRows = cr.gestalt
-    ? [["crimeJobs", "conditionsDeviancyJobs", cr.fromJobs], ["crime", "conditionsDeviancy", cr.total]]
-    : [["crimeHappiness", "conditionsCrimeHappiness", cr.fromHappiness], ["crimeJobs", "conditionsCrimeJobs", cr.fromJobs], ...(cr.fromEdicts ? [["crimeEdicts", "conditionsCrimeEdicts", cr.fromEdicts]] : []), ...(cr.fromCivics ? [["crimeCivics", "conditionsCivics", cr.fromCivics]] : []), ...(cr.fromModifiers ? [["crimePlanetModifiers", "conditionsPlanetModifiers", cr.fromModifiers]] : []), ...(cr.fromBranch ? [["crimeBranchOffice", "conditionsBranchOffice", cr.fromBranch]] : []), ["crime", "conditionsCrime", cr.total]];
+    ? [["crimeJobs", "conditionsDeviancyJobs", cr.fromJobs], ...(cr.fromBuildings ? [["crimeBuildings", "conditionsStabilityBuildings", cr.fromBuildings]] : []), ["crime", "conditionsDeviancy", cr.total]]
+    : [["crimeHappiness", "conditionsCrimeHappiness", cr.fromHappiness], ["crimeJobs", "conditionsCrimeJobs", cr.fromJobs], ...(cr.fromBuildings ? [["crimeBuildings", "conditionsStabilityBuildings", cr.fromBuildings]] : []), ...(cr.fromEdicts ? [["crimeEdicts", "conditionsCrimeEdicts", cr.fromEdicts]] : []), ...(cr.fromCivics ? [["crimeCivics", "conditionsCivics", cr.fromCivics]] : []), ...(cr.fromModifiers ? [["crimePlanetModifiers", "conditionsPlanetModifiers", cr.fromModifiers]] : []), ...(cr.fromBranch ? [["crimeBranchOffice", "conditionsBranchOffice", cr.fromBranch]] : []), ["crime", "conditionsCrime", cr.total]];
   crimeRows.forEach(([key, labelKey, value]) => {
     const row = document.createElement("div");
     row.className = `planet-resource-row ${value > 0 ? "is-negative" : "is-positive"}`;
@@ -460,14 +462,14 @@ function decorateConditionRows() {
  * felicidad...); manual = introducido por el usuario.
  */
 const CONDITION_SOURCES = {
-  civilians: "manual", neuralChips: "manual", pops: "derived", housingProvided: "derived", housingMissing: "derived", amenitiesProvided: "derived", amenitiesLost: "derived",
+  civilians: "manual", neuralChips: "manual", pops: "derived", automated: "derived", housingProvided: "derived", housingMissing: "derived", amenitiesProvided: "derived", amenitiesLost: "derived",
   amenitiesUsage: "estimated", amenitiesAvailable: "estimated",
   happinessBase: "derived", happinessAmenities: "estimated", happinessManual: "manual", happiness: "estimated",
   stabilityBase: "derived", stabilityAmenities: "estimated", stabilityApproval: "estimated", stabilityJobs: "derived", stabilityManual: "manual",
   stabilityHousing: "derived", stability: "estimated", stabilityEffect: "estimated",
   crimeHappiness: "estimated", crimeJobs: "derived", crime: "estimated",
   happinessEdicts: "derived", happinessBody: "derived", happinessPlanetModifiers: "derived", stabilityPlanetModifiers: "derived", crimePlanetModifiers: "derived", stabilityEdicts: "derived", stabilityCapital: "derived", stabilityBuildings: "derived", crimeEdicts: "derived",
-  happinessBranchOffice: "derived", crimeBranchOffice: "derived", happinessLivingStandard: "derived"
+  happinessBuildings: "derived", crimeBuildings: "derived", happinessBranchOffice: "derived", crimeBranchOffice: "derived", happinessLivingStandard: "derived"
 };
 const CONDITION_SOURCE_LABELS = { manual: "conditionsSourceManual", estimated: "conditionsSourceEstimated", derived: "conditionsSourceDerived" };
 const MANUAL_CONDITION_ROWS = { happinessManual: "happiness", stabilityManual: "stability" };

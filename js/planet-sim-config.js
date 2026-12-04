@@ -42,6 +42,8 @@ export function capturePlanetConfig() {
     civilians: sim.civiliansRaw,
     // T5103: optional field, jobs entered by hand (job id → ×100).
     manualJobs: { ...manualJobs },
+    // T5107: optional field, this planet is the capital of the empire.
+    empireCapital: sim.empireCapital,
     // P10.5: optional field (Synaptic Lathe).
     neuralChips: sim.neuralChipsRaw,
     // P10.8: optional field, strategic deposit chosen per strategic specialization (missing = the worst one).
@@ -76,6 +78,7 @@ export function capturePlanetConfig() {
  */
 export function applyPlanetConfig(config) {
   sim.selectedDesignationId = getDesignation(config.designationId) ? config.designationId : "";
+  sim.empireCapital = config.empireCapital === true;
 
   // Distritos: solo ids de especialización que existen.
   const urban = config.districts?.urban || {};

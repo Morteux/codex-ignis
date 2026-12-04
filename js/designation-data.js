@@ -167,7 +167,7 @@ export const DESIGNATIONS = [
   { id: "hydroponicsStation", i18nKey: "designationHydroponicsStation", category: "habitat", img: "jobs/job_farmer.png", jobEfficiency: { farmer: 0.15 }, flat: {} },
   { id: "generatorStation", i18nKey: "designationGeneratorStation", category: "habitat", img: "jobs/job_technician.png", requires: [canBuildDistrict("generator")], jobEfficiency: { technician: 0.15 }, flat: {} },
   { id: "miningStation", i18nKey: "designationMiningStation", category: "habitat", img: "jobs/job_miner.png", requires: [canBuildDistrict("mining")], jobEfficiency: { miner: 0.15 }, flat: {} },
-  { id: "researchStation", i18nKey: "designationResearchStation", category: "habitat", img: "jobs/job_biologist.png", requires: [unmodelled("reqZeroGResearchDistrict")], jobEfficiency: { biologist: 0.15, engineer: 0.15, physicist: 0.15, experiment_engineer: 0.15 }, flat: {} },
+  { id: "researchStation", i18nKey: "designationResearchStation", category: "habitat", img: "jobs/job_biologist.png", requires: [{ type: "districtBuildable", district: "agriculture" }], jobEfficiency: { biologist: 0.15, engineer: 0.15, physicist: 0.15, experiment_engineer: 0.15 }, flat: {} },
   { id: "fortressStation", i18nKey: "designationFortressStation", category: "habitat", img: "jobs/job_soldier.png", jobEfficiency: { soldier: 0.15 }, flat: {} },
   { id: "foundryStation", i18nKey: "designationFoundryStation", category: "habitat", img: "jobs/job_foundry.png", jobEfficiency: { metallurgist: 0.15 }, flat: {} },
   { id: "factoryStation", i18nKey: "designationFactoryStation", category: "habitat", img: "jobs/job_artisan.png", requires: [USES_CONSUMER_GOODS], jobEfficiency: { artisan: 0.15 }, flat: {} },

@@ -297,46 +297,6 @@ export const SPECIAL_DISTRICTS = {
 };
 
 /**
- * Capitals of special bodies (wiki 4.5.2 *Capital building*). Same shape as
- * CAPITAL_SETS in planet-data.js. Habitat upkeep is listed without a sign on
- * the wiki ("[Energy] 3; [Alloys] 5"); it is upkeep, stored as negative.
- *
- * P10.4: habitat capitals are used by every empire; jobsByEmpire is read by
- * authority (individualist = any non-gestalt authority) and gestaltAmenities is
- * added for Gestalt Consciousness. Not modelled (same as the regular capitals):
- * the "Additional jobs" (Roboticists, Medical Workers, Enforcers by civic or
- * species), Worker Cooperative Stewards, Order's Keep, the Expansion tradition
- * alloy discount, max districts per celestial body in the system, habitability
- * and the tier III/IV pop requirements (all technologies are researched).
- */
-export const SPECIAL_CAPITAL_SETS = {
-  habitat: [
-    {
-      id: "habitat_administration", i18nKey: "buildingHabitatAdministration", img: "buildings/building_capital.png", tier: 2, housing: 500, amenities: 500, gestaltAmenities: 300, defenseArmies: 4,
-      // T1402: gestalt jobs of the 4.6.0 game files (building_hab_capital...): Hunter-Seeker Drones (patrol_drone) 1 / 2 / 3,
-      // no Logistics Drones (were 2 / 3 / 3 for Machine Intelligence).
-      jobsByEmpire: { individualist: { politician: 200 }, hiveMind: { synapse_drone: 200, hunter_seeker_drone: 100 }, machineIntelligence: { coordinator: 100, replicator: 100, hunter_seeker_drone: 100 } },
-      upkeep: { energy: -3, alloys: -5 }
-    },
-    {
-      id: "habitat_central_control", i18nKey: "buildingHabitatCentralControl", img: "buildings/building_major_capital.png", tier: 3, housing: 750, amenities: 750, gestaltAmenities: 300, defenseArmies: 8,
-      jobsByEmpire: { individualist: { politician: 200, enforcer: 100 }, hiveMind: { synapse_drone: 300, hunter_seeker_drone: 200 }, machineIntelligence: { coordinator: 200, replicator: 100, hunter_seeker_drone: 200 } },
-      upkeep: { energy: -3, alloys: -5 }, cost: { minerals: 600 }, time: 480
-    },
-    {
-      id: "habitat_system_control", i18nKey: "buildingHabitatSystemControl", img: "buildings/building_system_capital.png", tier: 4, housing: 1000, amenities: 1000, gestaltAmenities: 300, defenseArmies: 16,
-      jobsByEmpire: { individualist: { politician: 200, enforcer: 200 }, hiveMind: { synapse_drone: 400, hunter_seeker_drone: 300 }, machineIntelligence: { coordinator: 300, replicator: 100, hunter_seeker_drone: 300 } },
-      upkeep: { energy: -5, alloys: -5 }, cost: { minerals: 800 }, time: 600
-    }
-  ],
-  synapticLathe: [
-    { id: "processing_unit", i18nKey: "buildingProcessingUnit", img: "buildings/building_lathe_capital.png", tier: 2, housing: 2000, amenities: 1500, stability: 10, upkeep: { energy: -8, alloys: -5 } },
-    { id: "processing_unit_parallelized", i18nKey: "buildingProcessingUnitParallelized", img: "buildings/building_lathe_major_capital.png", tier: 3, housing: 4000, amenities: 3000, stability: 10, maxDistricts: 2, requires: [{ type: "unmodelled", i18nKey: "reqCosmogenesisPerk" }], upkeep: { energy: -8, alloys: -10 }, cost: { alloys: 2500 }, time: 480 },
-    { id: "processing_unit_vectorial", i18nKey: "buildingProcessingUnitVectorial", img: "buildings/building_lathe_super_capital.png", tier: 4, housing: 10000, amenities: 5000, stability: 15, maxDistricts: 4, requires: [{ type: "unmodelled", i18nKey: "reqCosmogenesisPerk" }], upkeep: { energy: -8, alloys: -15 }, cost: { alloys: 2500 }, time: 600 }
-  ]
-};
-
-/**
  * Jobs that only special bodies create (wiki 4.5.2 *Jobs*); not in JOBS yet.
  * Outputs per pop, upkeep negative.
  */

@@ -15,7 +15,7 @@ import { unmetRequirements, unmodelledRequirements } from "./building-requiremen
 import { PLANET_TYPES } from "./celestial-data.js";
 import { getDesignation } from "./designation-data.js";
 import { primaryOption, secondaryOption, branchBuildingName, districtDisplayName } from "./planet-sim-rules.js";
-import { buildingsById } from "./planet-sim-state.js";
+import { anyBuilding } from "./planet-sim-state.js";
 
 /** Reconstruye las opciones del desplegable de designación (agrupadas por categoría y filtradas por el tipo de cuerpo celeste elegido), conservando la selección si sigue siendo válida. */
 /** Texto corto de una regla de requisito incumplida ("Requiere ética: Espiritualista"...), para el desplegable de designaciones. */
@@ -52,7 +52,7 @@ export function zoneDisplayName(optionId) {
 export function describeSwapRule(rule) {
   const names = (list) => list.join(", ");
   switch (rule.type) {
-    case "building": return t(getLang(), "jobSwapRuleBuilding") + names(rule.ids.map((id) => buildingsById.get(id) ? buildingDisplayName(buildingsById.get(id)) : id.includes("_") ? t(getLang(), `gn:buildings/${id}`) : branchBuildingName(id)));
+    case "building": return t(getLang(), "jobSwapRuleBuilding") + names(rule.ids.map((id) => anyBuilding(id) ? buildingDisplayName(anyBuilding(id)) : id.includes("_") ? t(getLang(), `gn:buildings/${id}`) : branchBuildingName(id)));
     case "zone": return t(getLang(), "jobSwapRuleZone") + names(rule.ids.map(zoneDisplayName));
     case "designation": return t(getLang(), "jobSwapRuleDesignation") + names(rule.ids.map((id) => t(getLang(), getDesignation(id).i18nKey)));
     case "planetModifier": return t(getLang(), "jobSwapRulePlanetModifier") + names(rule.ids.map((id) => { const modifier = PLANET_MODIFIERS.find((entry) => entry.id === id); return modifier ? t(getLang(), modifier.i18nKey) : id; }));
@@ -83,6 +83,9 @@ export function describeUnmetRule(rule) {
     case "celestial": return t(getLang(), "requirementCelestial") + names(rule.ids.map((id) => t(getLang(), PLANET_TYPES.find((type) => type.id === id).i18nKey)));
     case "notCelestial": return t(getLang(), "requirementNotCelestial") + names(rule.ids.map((id) => t(getLang(), PLANET_TYPES.find((type) => type.id === id).i18nKey)));
     case "notSpecies": return t(getLang(), "requirementBiologicalSpecies");
+    case "gestalt": return t(getLang(), "ethicGestaltConsciousness");
+    case "capitalTier": return `${t(getLang(), "planetSimCapitalTierWord")} ${rule.min}`;
+    case "empireCapital": return t(getLang(), "planetSimEmpireCapital");
     case "origin": case "notOrigin": return t(getLang(), rule.i18nKey);
     case "districtBuildable": return t(getLang(), "requirementDistrictBuildable") + districtDisplayName(rule.district);
     case "deposit": return t(getLang(), "requirementDeposit");
@@ -97,7 +100,7 @@ export function describeUnmetRule(rule) {
 export function notComputedText(info) {
   const entries = Object.entries(info || {});
   if (!entries.length) return "";
-  const value = (key, amount) => (/_mult$|_attraction$|happiness|_speed$|tolerance/.test(key) ? `${formatAmount(amount * 100, true)}%` : formatAmount(amount, true));
+  const value = (key, amount) => (/_mult$|_attraction$|happiness|_speed$|tolerance|_add_perc$|^habitability/.test(key) ? `${formatAmount(amount * 100, true)}%` : formatAmount(amount, true));
   return t(getLang(), "notComputedTitle") + entries.map(([key, amount]) => `${t(getLang(), `gn:modifiers/${key}`)} ${value(key, amount)}`).join("; ");
 }
 

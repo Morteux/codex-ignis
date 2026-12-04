@@ -153,6 +153,612 @@ export const TECH_UNLOCK_LINKS = {
         "name": "Multi-Dimensional Studies"
       }
     ],
+    "building_advanced_storm_attraction_center": [
+      {
+        "id": "tech_advanced_storm_manipulation",
+        "name": "Advanced Storm Manipulation"
+      }
+    ],
+    "building_advanced_storm_repellent_center": [
+      {
+        "id": "tech_advanced_storm_manipulation",
+        "name": "Advanced Storm Manipulation"
+      }
+    ],
+    "building_advanced_storm_resistant_production": [
+      {
+        "id": "tech_advanced_industrial_storm_protection",
+        "name": "Planetary Storm Nullification"
+      }
+    ],
+    "building_akx_worm_3": [
+      {
+        "id": "tech_akx_worm_3",
+        "name": "Omega Theory"
+      }
+    ],
+    "building_alpha_hub": [
+      {
+        "id": "tech_autocurating_vault",
+        "name": "Automated Curation Algorithms"
+      }
+    ],
+    "building_archaeostudies_faculty": [
+      {
+        "id": "tech_archaeostudies",
+        "name": "Archaeostudies"
+      }
+    ],
+    "building_automation_1": [
+      {
+        "id": "tech_assembly_pattern",
+        "name": "Assembly Patterns"
+      }
+    ],
+    "building_automation_2": [
+      {
+        "id": "tech_construction_templates",
+        "name": "Construction Templates"
+      }
+    ],
+    "building_automation_farmer_1": [
+      {
+        "id": "tech_assembly_pattern",
+        "name": "Assembly Patterns"
+      }
+    ],
+    "building_automation_farmer_2": [
+      {
+        "id": "tech_construction_templates",
+        "name": "Construction Templates"
+      }
+    ],
+    "building_automation_miner_1": [
+      {
+        "id": "tech_assembly_pattern",
+        "name": "Assembly Patterns"
+      }
+    ],
+    "building_automation_miner_2": [
+      {
+        "id": "tech_construction_templates",
+        "name": "Construction Templates"
+      }
+    ],
+    "building_automation_technician_1": [
+      {
+        "id": "tech_assembly_pattern",
+        "name": "Assembly Patterns"
+      }
+    ],
+    "building_automation_technician_2": [
+      {
+        "id": "tech_construction_templates",
+        "name": "Construction Templates"
+      }
+    ],
+    "building_betharian_power_plant": [
+      {
+        "id": "tech_mine_betharian",
+        "name": "Betharian Refining"
+      }
+    ],
+    "building_bio_furnace": [
+      {
+        "id": "tech_alloy_fossilization",
+        "name": "Alloy Fossilization"
+      }
+    ],
+    "building_citadel_of_faith": [
+      {
+        "id": "tech_transcendent_faith",
+        "name": "Metacognitive Faith"
+      }
+    ],
+    "building_clone_vats": [
+      {
+        "id": "tech_cloning",
+        "name": "Cloning"
+      }
+    ],
+    "building_commercial_megaplex": [
+      {
+        "id": "tech_interstellar_economics",
+        "name": "Interstellar Economics"
+      }
+    ],
+    "building_communal_housing_large": [
+      {
+        "id": "tech_paradise_dome",
+        "name": "Idyllic Architecture"
+      }
+    ],
+    "building_coordinated_fulfillment_center_1": [
+      {
+        "id": "tech_basic_industry",
+        "name": "Industrial Base"
+      }
+    ],
+    "building_coordinated_fulfillment_center_2": [
+      {
+        "id": "tech_global_production_strategy",
+        "name": "Global Production Strategy"
+      }
+    ],
+    "building_corporate_vault": [
+      {
+        "id": "tech_autocurating_vault",
+        "name": "Automated Curation Algorithms"
+      }
+    ],
+    "building_cryovault": [
+      {
+        "id": "tech_cryovault",
+        "name": "Frozen World Habitats"
+      }
+    ],
+    "building_crystal_mines": [
+      {
+        "id": "tech_mine_rare_crystals",
+        "name": "Rare Crystal Mining"
+      }
+    ],
+    "building_crystal_plant_2": [
+      {
+        "id": "tech_rare_crystals",
+        "name": "Rare Crystal Manufacturing"
+      }
+    ],
+    "building_embassy": [
+      {
+        "id": "tech_xeno_diplomacy",
+        "name": "Xeno Diplomacy"
+      }
+    ],
+    "building_farming_districts_1": [
+      {
+        "id": "tech_industrial_farming",
+        "name": "Industrial Agriculture"
+      }
+    ],
+    "building_farming_districts_2": [
+      {
+        "id": "tech_eco_simulation",
+        "name": "Eco Simulation"
+      }
+    ],
+    "building_farming_districts_3": [
+      {
+        "id": "tech_gene_crops",
+        "name": "Gene Crops"
+      }
+    ],
+    "building_farming_districts_4": [
+      {
+        "id": "tech_nano_vitality_crops",
+        "name": "Nano-Vitality Crops"
+      }
+    ],
+    "building_forever_cruise_crew_industry": [
+      {
+        "id": "tech_global_production_strategy",
+        "name": "Global Production Strategy"
+      }
+    ],
+    "building_forever_cruise_crew_resources": [
+      {
+        "id": "tech_global_production_strategy",
+        "name": "Global Production Strategy"
+      }
+    ],
+    "building_forever_cruise_crew_service": [
+      {
+        "id": "tech_interstellar_economics",
+        "name": "Interstellar Economics"
+      }
+    ],
+    "building_forever_cruise_passenger_consumer_goods": [
+      {
+        "id": "tech_luxuries_2",
+        "name": "Replicator Kiosks"
+      }
+    ],
+    "building_forever_cruise_passenger_research": [
+      {
+        "id": "tech_global_research_initiative",
+        "name": "Interplanetary Research Initiative"
+      }
+    ],
+    "building_galactic_memorial_1": [
+      {
+        "id": "tech_cultural_heritage",
+        "name": "Sociocultural History"
+      }
+    ],
+    "building_galactic_memorial_2": [
+      {
+        "id": "tech_heritage_site",
+        "name": "Heritage Sites"
+      }
+    ],
+    "building_galactic_memorial_3": [
+      {
+        "id": "tech_hypercomms_forum",
+        "name": "Local Hypercommunication"
+      }
+    ],
+    "building_galactic_stock_exchange": [
+      {
+        "id": "tech_galactic_markets",
+        "name": "Galactic Markets"
+      }
+    ],
+    "building_gas_extractors": [
+      {
+        "id": "tech_mine_exotic_gases",
+        "name": "Exotic Gas Extraction"
+      }
+    ],
+    "building_generator_districts_1": [
+      {
+        "id": "tech_power_plant_1",
+        "name": "High-Energy Capacitors"
+      }
+    ],
+    "building_generator_districts_2": [
+      {
+        "id": "tech_power_plant_2",
+        "name": "Field Modulation"
+      }
+    ],
+    "building_generator_districts_3": [
+      {
+        "id": "tech_power_plant_3",
+        "name": "Quantum Energy States"
+      }
+    ],
+    "building_generator_districts_4": [
+      {
+        "id": "tech_power_plant_4",
+        "name": "Quantum Field Manipulation"
+      }
+    ],
+    "building_grand_embassy": [
+      {
+        "id": "tech_xeno_relations",
+        "name": "Xeno Relations"
+      }
+    ],
+    "building_hyper_entertainment_forum": [
+      {
+        "id": "tech_hyper_entertainment_forum",
+        "name": "Hyper-Entertainment Forum"
+      }
+    ],
+    "building_ideological_citadel": [
+      {
+        "id": "tech_ideology_projection_2",
+        "name": "Ideological Amplification"
+      }
+    ],
+    "building_ideological_grand_creche": [
+      {
+        "id": "tech_ideology_projection_2",
+        "name": "Ideological Amplification"
+      }
+    ],
+    "building_ideological_greater_creche": [
+      {
+        "id": "tech_ideology_projection_1",
+        "name": "Ideological Projection"
+      }
+    ],
+    "building_ideological_grid": [
+      {
+        "id": "tech_ideology_projection_1",
+        "name": "Ideological Projection"
+      }
+    ],
+    "building_ideological_high_church": [
+      {
+        "id": "tech_ideology_projection_1",
+        "name": "Ideological Projection"
+      }
+    ],
+    "building_ideological_institute": [
+      {
+        "id": "tech_ideology_projection_1",
+        "name": "Ideological Projection"
+      }
+    ],
+    "building_ideological_nexus": [
+      {
+        "id": "tech_ideology_projection_2",
+        "name": "Ideological Amplification"
+      }
+    ],
+    "building_ideological_sanctum": [
+      {
+        "id": "tech_ideology_projection_2",
+        "name": "Ideological Amplification"
+      }
+    ],
+    "building_league_offices": [
+      {
+        "id": "tech_secrets_league",
+        "name": "First League Filing Offices"
+      }
+    ],
+    "building_lifecrypt_1": [
+      {
+        "id": "tech_cultural_heritage",
+        "name": "Sociocultural History"
+      }
+    ],
+    "building_lifecrypt_2": [
+      {
+        "id": "tech_heritage_site",
+        "name": "Heritage Sites"
+      }
+    ],
+    "building_lifecrypt_3": [
+      {
+        "id": "tech_hypercomms_forum",
+        "name": "Local Hypercommunication"
+      }
+    ],
+    "building_lifecrypt_corporate_1": [
+      {
+        "id": "tech_cultural_heritage",
+        "name": "Sociocultural History"
+      }
+    ],
+    "building_lifecrypt_corporate_2": [
+      {
+        "id": "tech_heritage_site",
+        "name": "Heritage Sites"
+      }
+    ],
+    "building_lifecrypt_corporate_3": [
+      {
+        "id": "tech_hypercomms_forum",
+        "name": "Local Hypercommunication"
+      }
+    ],
+    "building_lifecrypt_hive_mind_1": [
+      {
+        "id": "tech_cultural_heritage",
+        "name": "Sociocultural History"
+      }
+    ],
+    "building_lifecrypt_hive_mind_2": [
+      {
+        "id": "tech_heritage_site",
+        "name": "Heritage Sites"
+      }
+    ],
+    "building_lifecrypt_hive_mind_3": [
+      {
+        "id": "tech_hypercomms_forum",
+        "name": "Local Hypercommunication"
+      }
+    ],
+    "building_lifecrypt_machine_1": [
+      {
+        "id": "tech_cultural_heritage",
+        "name": "Sociocultural History"
+      }
+    ],
+    "building_lifecrypt_machine_2": [
+      {
+        "id": "tech_heritage_site",
+        "name": "Heritage Sites"
+      }
+    ],
+    "building_lifecrypt_machine_3": [
+      {
+        "id": "tech_hypercomms_forum",
+        "name": "Local Hypercommunication"
+      }
+    ],
+    "building_machine_assembly_complex": [
+      {
+        "id": "tech_mega_assembly",
+        "name": "Mega-Assembly Systems"
+      }
+    ],
+    "building_materiality_engine": [
+      {
+        "id": "tech_materiality_engine",
+        "name": "Materiality Engine"
+      }
+    ],
+    "building_medical_1": [
+      {
+        "id": "tech_basic_health",
+        "name": "Medical Care"
+      }
+    ],
+    "building_medical_2": [
+      {
+        "id": "tech_frontier_health",
+        "name": "Genetic Healthcare"
+      }
+    ],
+    "building_medical_3": [
+      {
+        "id": "tech_frontier_hospital",
+        "name": "Cyto-Revitalization"
+      }
+    ],
+    "building_military_academy": [
+      {
+        "id": "tech_centralized_command",
+        "name": "Centralized Command"
+      }
+    ],
+    "building_mining_districts_1": [
+      {
+        "id": "tech_mechanized_mining",
+        "name": "Mechanized Mining"
+      }
+    ],
+    "building_mining_districts_2": [
+      {
+        "id": "tech_mining_1",
+        "name": "Geothermal Fracking"
+      }
+    ],
+    "building_mining_districts_3": [
+      {
+        "id": "tech_mining_2",
+        "name": "Deep Core Mining"
+      }
+    ],
+    "building_mining_districts_4": [
+      {
+        "id": "tech_mining_3",
+        "name": "Mineral Isolation"
+      }
+    ],
+    "building_mote_harvesters": [
+      {
+        "id": "tech_mine_volatile_motes",
+        "name": "Mote Stabilization"
+      }
+    ],
+    "building_nanite_transmuter": [
+      {
+        "id": "tech_nanite_transmutation",
+        "name": "Nanite Transmutation"
+      }
+    ],
+    "building_necrophage_house_of_apotheosis": [
+      {
+        "id": "tech_glandular_acclimation",
+        "name": "Glandular Acclimation"
+      }
+    ],
+    "building_organic_paradise": [
+      {
+        "id": "tech_paradise_dome",
+        "name": "Idyllic Architecture"
+      }
+    ],
+    "building_ozone_thickener": [
+      {
+        "id": "tech_planetary_shield_generator",
+        "name": "Planetary Shields"
+      }
+    ],
+    "building_passenger_paradise": [
+      {
+        "id": "tech_paradise_dome",
+        "name": "Idyllic Architecture"
+      }
+    ],
+    "building_planetary_shield_generator": [
+      {
+        "id": "tech_planetary_shield_generator",
+        "name": "Planetary Shields"
+      }
+    ],
+    "building_psionic_suppressor": [
+      {
+        "id": "tech_psionic_suppression",
+        "name": "Psionic Suppression"
+      }
+    ],
+    "building_resource_silo": [
+      {
+        "id": "tech_basic_industry",
+        "name": "Industrial Base"
+      }
+    ],
+    "building_robot_assembly_complex": [
+      {
+        "id": "tech_robot_assembly_complex",
+        "name": "Robotic Assembly Systems"
+      }
+    ],
+    "building_robot_assembly_plant": [
+      {
+        "id": "tech_robotic_workers",
+        "name": "Artificial Workforce"
+      }
+    ],
+    "building_sentinel_posts": [
+      {
+        "id": "tech_planetary_government",
+        "name": "Unified Government"
+      }
+    ],
+    "building_shroud_observatory_2": [
+      {
+        "id": "tech_psionic_theory",
+        "name": "Psionic Theory"
+      }
+    ],
+    "building_shroud_observatory_3": [
+      {
+        "id": "tech_mine_zro",
+        "name": "Zro Distillation"
+      }
+    ],
+    "building_slave_processing": [
+      {
+        "id": "tech_neural_implants",
+        "name": "Neural Implants"
+      }
+    ],
+    "building_storm_attraction_center": [
+      {
+        "id": "tech_storm_manipulation",
+        "name": "Storm Manipulation"
+      }
+    ],
+    "building_storm_repellent_center": [
+      {
+        "id": "tech_storm_manipulation",
+        "name": "Storm Manipulation"
+      }
+    ],
+    "building_storm_resistant_production": [
+      {
+        "id": "tech_industrial_storm_protection",
+        "name": "Planetary Storm Negation"
+      }
+    ],
+    "building_subterranean_cache": [
+      {
+        "id": "tech_basic_industry",
+        "name": "Industrial Base"
+      }
+    ],
+    "building_trophy_vault": [
+      {
+        "id": "tech_autocurating_vault",
+        "name": "Automated Curation Algorithms"
+      }
+    ],
+    "building_volcanic_forge_1": [
+      {
+        "id": "tech_volcanic_forge",
+        "name": "Volcanic Forge"
+      }
+    ],
+    "building_volcanic_forge_2": [
+      {
+        "id": "tech_volcanic_forge",
+        "name": "Volcanic Forge"
+      }
+    ],
+    "building_xeno_zoo": [
+      {
+        "id": "tech_alien_life_studies",
+        "name": "Xenology"
+      }
+    ],
     "business_management_nexus": [
       {
         "id": "tech_heritage_site",
@@ -363,6 +969,12 @@ export const TECH_UNLOCK_LINKS = {
         "name": "Holographic Rituals"
       }
     ],
+    "habitat_administration": [
+      {
+        "id": "tech_habitat_1",
+        "name": "Orbital Habitats"
+      }
+    ],
     "habitat_central_control": [
       {
         "id": "tech_habitat_2",
@@ -409,6 +1021,18 @@ export const TECH_UNLOCK_LINKS = {
       {
         "id": "tech_holographic_rituals",
         "name": "Holographic Rituals"
+      }
+    ],
+    "hunting_grounds_2": [
+      {
+        "id": "tech_heritage_site",
+        "name": "Heritage Sites"
+      }
+    ],
+    "hunting_grounds_3": [
+      {
+        "id": "tech_hypercomms_forum",
+        "name": "Local Hypercommunication"
       }
     ],
     "hydroponics_farm": [
@@ -549,6 +1173,12 @@ export const TECH_UNLOCK_LINKS = {
         "name": "Neural Weaving"
       }
     ],
+    "paradise_domes": [
+      {
+        "id": "tech_paradise_dome",
+        "name": "Idyllic Architecture"
+      }
+    ],
     "planetary_administration": [
       {
         "id": "tech_planetary_government",
@@ -589,6 +1219,18 @@ export const TECH_UNLOCK_LINKS = {
       {
         "id": "tech_planetary_government",
         "name": "Unified Government"
+      }
+    ],
+    "primal_arena_2": [
+      {
+        "id": "tech_heritage_site",
+        "name": "Heritage Sites"
+      }
+    ],
+    "primal_arena_3": [
+      {
+        "id": "tech_hypercomms_forum",
+        "name": "Local Hypercommunication"
       }
     ],
     "primary_nexus": [
@@ -705,6 +1347,18 @@ export const TECH_UNLOCK_LINKS = {
         "name": "Planetary Defenses"
       }
     ],
+    "symbiosis_nexus_2": [
+      {
+        "id": "tech_heritage_site",
+        "name": "Heritage Sites"
+      }
+    ],
+    "symbiosis_nexus_3": [
+      {
+        "id": "tech_hypercomms_forum",
+        "name": "Local Hypercommunication"
+      }
+    ],
     "synaptic_clusters": [
       {
         "id": "tech_hive_cluster",
@@ -787,6 +1441,30 @@ export const TECH_UNLOCK_LINKS = {
       {
         "id": "tech_industrial_storm_protection",
         "name": "Planetary Storm Negation"
+      }
+    ],
+    "wildlife_ranch_2": [
+      {
+        "id": "tech_heritage_site",
+        "name": "Heritage Sites"
+      }
+    ],
+    "wildlife_ranch_3": [
+      {
+        "id": "tech_hypercomms_forum",
+        "name": "Local Hypercommunication"
+      }
+    ],
+    "wildlife_sanctuary_2": [
+      {
+        "id": "tech_heritage_site",
+        "name": "Heritage Sites"
+      }
+    ],
+    "wildlife_sanctuary_3": [
+      {
+        "id": "tech_hypercomms_forum",
+        "name": "Local Hypercommunication"
       }
     ],
     "xenoOutreachAgency": [

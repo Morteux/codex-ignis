@@ -39,6 +39,9 @@ TRIGGERS = {
     "is_lithoid": {"type": "species", "ids": ["lithoid"]},
     "is_infernal": {"type": "species", "ids": ["infernal"]},
     "is_robotic": {"type": "species", "ids": ["machine"]},
+    "has_upgraded_capital": {"type": "capitalTier", "min": 2},
+    "has_major_upgraded_capital": {"type": "capitalTier", "min": 3},
+    "has_fully_upgraded_capital": {"type": "capitalTier", "min": 4},
     "ringworld_output_boost": {"type": "celestial", "ids": ["ringWorld", "shatteredRingWorld"]},
 }
 ARCHETYPES = {"MACHINE": ["machine"], "LITHOID": ["lithoid"], "INFERNAL": ["infernal"], "BIOLOGICAL": ["organic"], "ROBOT": []}
@@ -55,6 +58,8 @@ DESIGNATION_MODIFIERS = {"resort_colony": "col_resort", "slave_colony": "col_sla
 # `has_climate` → celestial bodies of that climate.
 CLIMATES = {"wet": ["ocean", "continental", "tropical"], "dry": ["arid", "desert", "savanna"], "frozen": ["alpine", "arctic", "tundra"]}
 BODIES = {"pc_ringworld_habitable": "ringWorld", "pc_shattered_ring_habitable": "shatteredRingWorld"}
+# Bodies with `is_artificial_planet` in the game.
+ARTIFICIAL = ["ringWorld", "shatteredRingWorld", "habitat", "synapticLathe"]
 # Unmodelled things with an official name: key of the condition → data set.
 NAMED = {
     "has_origin": "origins", "has_tradition": "traditions", "has_active_tradition": "traditions", "has_ascension_perk": "ascension_perks",
@@ -180,6 +185,9 @@ class Translator:
             node = self.node(self.triggers[name], path + (name,))
             return node if value else neg(node)
         if isinstance(value, Block):
+            # "in the system of the empire capital": the simulator only knows whether this planet is the capital
+            if name.startswith(("capital_scope", "owner.capital_scope")) and [k for k, _, _ in value.entries] == ["is_same_value"]:
+                return {"type": "empireCapital"}
             if name == "has_zone":
                 return self.leaf("zone", "=", value.get("zone"))
             if name in PLAIN_SCOPES:
@@ -204,8 +212,8 @@ class Translator:
         if name == "always":
             return bool(value)
         if name == "exists":
-            return v in ("owner", "planet", "colony", "this", "root", "from", "carrier", "space_owner", "prev", "owner_species", "founder_species",
-                         "colony.owner", "planet.owner")
+            return v in ("owner", "planet", "colony", "this", "root", "from", "carrier", "space_owner", "solar_system", "prev", "owner_species", "founder_species",
+                         "colony.owner", "planet.owner") or (self.unmodelled() if v == "ideology" else False)
         if name == "is_country_type":
             return v == "default"
         if name == "carrier_is_type":
@@ -236,6 +244,12 @@ class Translator:
             return {"type": "celestial", "ids": [body]} if body else self.unmodelled("planet_classes", v)
         if name == "has_climate" and v in CLIMATES:
             return {"type": "celestial", "ids": CLIMATES[v]}
+        if name == "is_capital":
+            node = {"type": "empireCapital"}
+            return node if value else neg(node)
+        if name == "is_artificial":
+            node = {"type": "celestial", "ids": ARTIFICIAL}
+            return node if value else neg(node)
         if name == "is_ringworld":
             node = {"type": "celestial", "ids": ["ringWorld", "shatteredRingWorld"]}
             return node if value else neg(node)

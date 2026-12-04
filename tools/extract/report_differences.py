@@ -372,29 +372,24 @@ def sim_items(sim):
         out["jobs"][-1].game = job["game"]
         out["jobs"][-1].key = (pd["JOBS"].get(jid) or {}).get("i18nKey")
 
-    # buildings: catalogue, capitals, special capitals and branch offices (with their illegal variant)
+    # buildings: the generated ones and the branch offices (with their illegal variant, which shares the upkeep)
     def building_values(b):
-        v = {"jobs": clean(b.get("jobs")), "upkeep": {k: num(-x) for k, x in clean(b.get("upkeep")).items()}}
+        v = {"jobs": clean(b.get("jobs")), "upkeep": {k: num(x) for k, x in clean(b.get("upkeep")).items()}}
         cost = b.get("cost")
         if isinstance(cost, dict):
-            v["cost"] = clean({i["resource"]: i["amount"] for i in cost.get("items", [])})
+            v["cost"] = clean({k: cost[k] for k in ("influence", "minerals", "exotic_gases") if cost.get(k)})
             if cost.get("time") is not None:
                 v["buildtime"] = cost["time"]
         if b.get("housing") is not None:
             v["housing"] = b["housing"]
         return v
-    for b in pd["BUILDINGS"]:
-        add("buildings", b["id"], "planet-data.js BUILDINGS", b, building_values(b))
-    for set_id, chain in pd["CAPITAL_SETS"].items():
-        for b in chain:
-            add("buildings", b["id"], f"planet-data.js CAPITAL_SETS.{set_id}", b, building_values(b))
-    for set_id, chain in m["body-type-data.js"]["SPECIAL_CAPITAL_SETS"].items():
-        for b in chain:
-            add("buildings", b["id"], f"body-type-data.js SPECIAL_CAPITAL_SETS.{set_id}", b, building_values(b))
+    for bid, b in m["game-building-data.js"]["GAME_BUILDINGS"].items():  # T5107: the buildings come from the game files
+        add("buildings", bid, "game-building-data.js GAME_BUILDINGS", b)
+        out["buildings"][-1].game = b["game"]
     for b in m["branch-office-data.js"]["BRANCH_OFFICE_BUILDINGS"]:
         add("buildings", b["id"], "branch-office-data.js BRANCH_OFFICE_BUILDINGS", b, building_values(b))
         if isinstance(b.get("illegal"), dict) and b["illegal"].get("id"):
-            add("buildings", b["illegal"]["id"], "branch-office-data.js BRANCH_OFFICE_BUILDINGS (illegal)", b["illegal"], building_values(b["illegal"]))
+            add("buildings", b["illegal"]["id"], "branch-office-data.js BRANCH_OFFICE_BUILDINGS (illegal)", b["illegal"], building_values({"upkeep": b.get("upkeep"), **b["illegal"]}))
 
     # districts
     def district_values(d):
@@ -591,7 +586,8 @@ def match(set_name, sims, games):
         pairs.append((s, g, "icon" if g else None))
     order = {id(s): i for i, s in enumerate(sims)}
     pairs.sort(key=lambda p: order[id(p[0])])
-    return pairs, [g for g in games if id(g) not in used]
+    done = {g["id"] for _, g, _ in pairs if g}  # a job swap with a display job of the same id (or with no id) is the same item
+    return pairs, [g for g in games if id(g) not in used and not (g.get("swap_of") and (g["id"] in done or not g["id"]))]
 
 
 def compare(set_name, s, g):

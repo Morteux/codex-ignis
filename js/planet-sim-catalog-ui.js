@@ -8,14 +8,15 @@ import { getLang } from "./page-shell.js";
 import { BUILDINGS, CATEGORY_ORDER, CATEGORY_I18N_KEYS, RESOURCE_DISTRICT_ORDER } from "./planet-data.js";
 import { STELLARIS_ASSETS_BASE as IMAGE_BASE } from "./asset-config.js";
 import { requirementContextKey, unmodelledRequirements } from "./building-requirements.js";
+import { buildingGives } from "./building-effects.js";
 import { refresh } from "./planet-sim.js";
 import { catalogEl, districtsCatalogEl } from "./planet-sim-dom.js";
 import { renderJobsMini } from "./planet-sim-jobs-ui.js";
 import { TECH_UNLOCK_LINKS } from "./tech-unlock-links.js";
 import { renderDesignationSelect } from "./planet-sim-planet-ui.js";
-import { chainBuildingCount, slotAcceptsBuilding, resolveSelectedSlot, requirementContext, isBuildingAvailable, buildingCount, isLimited, slotSpecInfo, secondaryDistrictDef, primaryDistrictDef, districtBaseJobs, primaryMinCount, canAddDistrict, primaryOption, firstSpecializationLocked, scaleJobs, specializationJobs, specializationJobMultiplier, specializationNotes, secondaryOption, districtDisplayName, canAddResourceDistrict, districtHasNoFeature, districtCap } from "./planet-sim-rules.js";
+import { chainBuildingCount, slotAcceptsBuilding, resolveSelectedSlot, requirementContext, isBuildingAvailable, effectContext, buildingCount, isLimited, slotSpecInfo, secondaryDistrictDef, primaryDistrictDef, districtBaseJobs, primaryMinCount, canAddDistrict, primaryOption, firstSpecializationLocked, scaleJobs, specializationJobs, specializationJobMultiplier, specializationNotes, secondaryOption, districtDisplayName, canAddResourceDistrict, districtHasNoFeature, districtCap } from "./planet-sim-rules.js";
 import { districtState, builtMap, sim } from "./planet-sim-state.js";
-import { buildingDisplayName, formatBuildingCost, formatPlainCost, formatAmount, requirementOptionLabel } from "./planet-sim-text.js";
+import { buildingDisplayName, formatBuildingCost, formatPlainCost, formatAmount, requirementOptionLabel, notComputedText } from "./planet-sim-text.js";
 import { renderStatPills } from "./planet-sim-stat-pills.js";
 import { buildingBuildDays, districtBuildDays } from "./planet-sim-build-time.js";
 
@@ -43,6 +44,7 @@ function getSlotTypeSignature(key) {
 }
 
 const catalogCategoryOpenState = {};
+const CLOSED_CATEGORIES = ["event", "holding", "fallen", "preFtl"];
 
 export function renderCatalog() {
   if (!catalogEl) return;
@@ -54,19 +56,23 @@ export function renderCatalog() {
   // principios, designación, tipo de planeta o capital, se recalcula qué
   // categorías salen abiertas.
   const slotSignature = slotsFull ? null : getSlotTypeSignature(targetKey);
-  const signature = `${slotSignature}#${requirementContextKey(requirementContext())}`;
+  const requirements = requirementContext();
+  const signature = `${slotSignature}#${requirementContextKey(requirements)}`;
+  const available = BUILDINGS.filter((building) => isBuildingAvailable(building, requirements));
+  const effects = effectContext();
 
   if (signature !== sim.catalogSlotSignature) {
     sim.catalogSlotSignature = signature;
     CATEGORY_ORDER.forEach((category) => {
-      const items = BUILDINGS.filter((b) => b.category === category && isBuildingAvailable(b));
-      catalogCategoryOpenState[category] = items.some((building) => !isBuildingDisabled(building, slotsFull, targetKey));
+      const items = available.filter((b) => b.category === category);
+      // Buildings no player simply builds start closed.
+      catalogCategoryOpenState[category] = !CLOSED_CATEGORIES.includes(category) && items.some((building) => !isBuildingDisabled(building, slotsFull, targetKey));
     });
   }
 
   CATEGORY_ORDER.forEach((category) => {
     // Los edificios cuyos requisitos no se cumplen no se muestran.
-    const items = BUILDINGS.filter((b) => b.category === category && isBuildingAvailable(b));
+    const items = available.filter((b) => b.category === category);
     if (!items.length) return;
 
     const details = document.createElement("details");
@@ -85,7 +91,7 @@ export function renderCatalog() {
     list.className = "planet-catalog-list";
 
     items.forEach((building) => {
-      list.append(renderCatalogItem(building, slotsFull, targetKey));
+      list.append(renderCatalogItem(buildingGives(building, effects), slotsFull, targetKey));
     });
 
     details.append(list);
@@ -93,10 +99,10 @@ export function renderCatalog() {
   });
 }
 
-/** P10.5: unmodelled effects (infoKeys) and requirements of a building, as extra tooltip lines. */
-function buildingNotesText(building) {
-  const lines = (building.infoKeys || []).map((key) => t(getLang(), key));
-  const unmodelled = unmodelledRequirements(building).map((rule) => t(getLang(), rule.i18nKey));
+/** What the simulator does not compute (`info`, `scaled`) and the unmodelled requirements of a building, as extra tooltip lines. */
+export function buildingNotesText(building) {
+  const lines = [notComputedText(building.info), building.scaled ? t(getLang(), "buildingScaledNote") : ""].filter(Boolean);
+  const unmodelled = [...new Set(unmodelledRequirements(building).map((rule) => t(getLang(), rule.i18nKey || "reqOtherCondition")))];
   if (unmodelled.length) lines.push(t(getLang(), "requirementUnmodelled") + unmodelled.join("; "));
   return lines.length ? `\n${lines.join("\n")}` : "";
 }
