@@ -1,89 +1,63 @@
+Beginner's guide
+Tutorial
+Galaxy settings
+Preset empires
+AI players
+Stat modifiers
+Modifier
+Mechanics
+Experience
+Ironman
+Advisor
+Advisor voice
+The Advisor
+User interface
+Main interface
+Colony interface
+Diplomacy interface
+Empire interface
+Unit interface
+Hotkeys
+Console commands
+Console commands/Individual traits examples and descriptions
+Console commands/Planetary features examples and descriptions
+Console commands/Species traits examples and descriptions
+Exploration
 Celestial object
 Colonization
 Planetary features
 Planet modifiers
-Population
-Leaders
-Ethics
-Empire
-Origin
-Technology
-Physics research
-Society research
-Engineering research
-Empire modifiers
-Traditions
-The Shroud
-Ascension perks
-Ambition
-Government
-Council
-Civics
-Hive mind civics
-Machine intelligence civics
-Corporate civics
-Policies
-Diplomatic policies
-Economic policies
-Military policies
-Research policies
-Societal policies
-Edicts
-Resources
-Minor artifacts
-Astral threads
-Colony management
-Decisions
-Districts
-District specialization
-Buildings
-Capital building
-Planet unique buildings
-Empire unique buildings
-Resource buildings
-Industry buildings
-Research buildings
-Unity buildings
-Jobs
-Designation
-Holdings
-Subject empire
-Jargon
-Combat
-Warfare
-Space warfare
-Land warfare
-Ship
-Ship designer
-Core components
-Utility components
-Weapon components
-Starbase
-Orbital stations
-Orbital ring
-Deep space citadel
-Commander traits
-Guardians
-Spaceborne aliens
-Marauders
-Fallen empire
-Crisis
-Prethoryn Scourge
-Extradimensional Invaders
-Contingency
-The Synthetic Queen
+Discovery
+FTL travel
+Unique systems
 L-Cluster
-Mutations
-Offensive mutations
+Relics
+Collection
 Environmental effects
-Events
+Alpine
+Arctic
+Arid
+Continental
+Desert
+Gaia
+Ocean
+Savanna
+Tropical
+Tundra
+Tomb
+Machine
+Habitat
+Ring World
 Anomaly
 Anomaly events 1
 Anomaly events 2
 Anomaly events 3
 Anomaly events 4
 Archaeological site
-Ascension situations
+Special projects 1
+Special projects 2
+Special projects 3
+Distant Stars projects
 Astral rift
 Astral rift/Abandoned Complex
 Astral rift/Bleached Planet
@@ -92,46 +66,38 @@ Astral rift/Desert Ruins
 Astral rift/Dimensional Conflict
 Astral rift/Dimensional Dump
 Astral rift situations
-Caravan events
-Caravaneer neighbor events
-Colony events
-Cycle change events
-Diplomatic events
-Distant Stars events
-Distant Stars events 1
-Distant Stars projects
-Enclave situations
-Envoy events
-Federations events
-Golden Generation paragon events
-Horizon Signal
-Leader events
-Marauder neighbor events
-Momentum events
-Origin situations
-Paragon situations
-Planet modifier colony events
-Pre-FTL situations
-Pre-sapients coexistence events
-Precursor events 1
-Precursor events 2
-Primitive commerce events
-Quest for the Toxic God events
-Situations
-Special projects 1
-Special projects 2
-Special projects 3
-Terraforming events
-Tomb world events
-Under One Rule events
+Crisis
+Prethoryn Scourge
+Extradimensional Invaders
+Contingency
+The Synthetic Queen
+Spaceborne aliens
+Guardians
+Pre-FTL species
+Fallen empire
+Marauders
+Caravaneers
+Enclaves
+Nomads
+Mindwardens
+Pirate
 Species
-Species traits
+Population
 Species rights
+Species traits
 Biological traits
 Machine traits
-Common leader traits
-Official traits
-Scientist traits
+Trait
+Mutations
+Offensive mutations
+Genetics
+Clone army
+Cloning
+Necrophage
+Cybernetic
+Psionic
+Synthetic
+Self-Modified
 Species/Aquatic
 Species/Arthropoid
 Species/Avian
@@ -148,67 +114,82 @@ Species/Reptilian
 Species/Thermophile
 Species/Toxoid
 Species/Unplayable
+Leaders
+Common leader traits
+Commander traits
+Official traits
+Scientist traits
 Paragons
+Ethics
+Ideology
+Empire
+Origin
+Empire modifiers
+Genocidal
+Technology
+Physics research
+Society research
+Engineering research
+Traditions
+The Shroud
+Ascension perks
+Ambition
+Cycles
+Expansionist
+Isolationist
+Prosperity
+Subterfuge
+Supremacy
+Statecraft
+Gravitas
+Willpower
+Genesis
+Government
+Council
+Politics
+Civics
+Hive mind civics
+Machine intelligence civics
+Corporate civics
+Policies
+Diplomatic policies
+Economic policies
+Military policies
+Research policies
+Societal policies
+Edicts
 Factions
-Preset empires
-Arkship
-Nomads
-Mindwardens
-Exploration
-Discovery
-FTL travel
-Relics
-Collection
-Unique systems
-Pre-FTL species
-Diplomacy
-Relations
-Galactic Community
-Federation
-Intelligence
-AI personalities
-Contracts
-Enclaves
-Caravaneers
-Megastructures
-Habitat
-Elite jobs
-Specialist jobs
-Worker jobs
-Other jobs
-Job categories
-Job base modifiers
-Unique buildings
-Downloadable content
-Ancient Relics
-Apocalypse
-Astral Planes
-BioGenesis
-Cosmic Storms (DLC)
-Distant Stars
-Federations (DLC)
-First Contact (DLC)
-Galactic Paragons
-Grand Archive (DLC)
-Leviathans
-MegaCorp
-Nemesis
-Overlord (DLC)
-Shadows of the Shroud
-Synthetic Dawn
-The Machine Age
-Utopia
-Patches
-Achievements
-Easter eggs
-Developer diaries
-Beginner's guide
-Galaxy settings
-AI players
-Stat modifiers
-Hotkeys
-User interface
-Console commands
+Situations
+Ascension situations
+Enclave situations
+Origin situations
+Paragon situations
+Pre-FTL situations
+Events
+Event pictures
+Colony events
+Planet modifier colony events
+Terraforming events
+Tomb world events
+Leader events
+Golden Generation paragon events
+Diplomatic events
+Envoy events
+Federations events
+Under One Rule events
+Horizon Signal
+Precursor events 1
+Precursor events 2
+Distant Stars events
+Distant Stars events 1
+Quest for the Toxic God events
+Caravan events
+Caravaneer neighbor events
+Marauder neighbor events
+Pre-sapients coexistence events
+Primitive commerce events
+Cycle change events
+Momentum events
 42 Years and 3 Days
 Abandoned Terraforming Equipment
 An Old Container
@@ -291,37 +272,96 @@ The Lattice
 The Mechanism
 The Microverse
 The Ransomeers
-Tomb
 Underground Vault
 Unexpected Mineral Seams
 Vaults of Knowledge
 Wanderlust: Rogue Scientist
-Alpine
-Arctic
-Arid
-Continental
-Desert
-Gaia
-Ocean
-Savanna
-Tropical
-Tundra
-Ring World
-Clone army
-Necrophage
-Cybernetic
-Psionic
-Synthetic
-Genetics
-Genocidal
-Cycles
+Resources
+Minor artifacts
+Astral threads
+Colony management
+Decisions
+Districts
+District specialization
+Designation
+Capital
+Holdings
+Arkship
+Megastructures
+Industrial
+Factory
+Foundry
+Buildings
+Capital building
+Planet unique buildings
+Empire unique buildings
+Unique buildings
+Resource buildings
+Industry buildings
+Research buildings
+Unity buildings
+Jobs
+Job categories
+Job base modifiers
+Elite jobs
+Specialist jobs
+Worker jobs
+Other jobs
+4.3 Jobs
+Starbase
+Orbital stations
+Orbital ring
+Deep space citadel
+Station
 Outpost
 Waystation
-Experience
-Mechanics
+Diplomacy
+Relations
+Galactic Community
+Federation
+Subject empire
+Intelligence
+AI personalities
+Contracts
+Warfare
+Combat
+Space warfare
+Land warfare
+Ship
+Ship designer
+Core components
+Utility components
+Weapon components
+Downloadable content
+Ancient Relics
+Apocalypse
+Astral Planes
+BioGenesis
+Cosmic Storms (DLC)
+Distant Stars
+Federations (DLC)
+First Contact (DLC)
+Galactic Paragons
+Grand Archive (DLC)
+Leviathans
+MegaCorp
+Nemesis
+Overlord (DLC)
+Shadows of the Shroud
+Synthetic Dawn
+The Machine Age
+Utopia
+Stellaris
+Paradox
+Jargon
+Easter eggs
+Achievements
+Developer diaries
+Communities
+Complete Soundtrack
+Patches
 Patch 1.0.X
 Patch 1.1
-Patch 1.1.X
 Patch 1.2
 Patch 1.2.X
 Patch 1.3
