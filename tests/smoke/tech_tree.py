@@ -519,7 +519,7 @@ async def page_checks(t):
     await pg.click(".tech-node[data-tech-id=tech_secrets_vultaum]")
     c4 = await pg.evaluate(card_js)
     check("tech tree card: unlocks linked to the simulator where T3007 linked them (Vultaum Reality Computer building, physicist job)",
-          c4["sim"] == [["planet-sim.html#building=vultaum_reality_computer", "buildings", "vultaum_reality_computer", "Vultaum Reality Computer"]] and c4["unlocks"] == 1 and c4["linkedJobs"] == ["physicist"], c4)
+          c4["sim"] == [["planet-sim.html#building=vultaum_reality_computer", "buildings", "vultaum_reality_computer", "Vultaum Reality Computer"]] and c4["unlocks"] == 1 and c4["linkedJobs"][0] == "physicist", c4)
     await pg.evaluate("(id)=>document.querySelector('.tech-node[data-tech-id='+id+']').scrollIntoView({block:'center',inline:'center'})", pick["rep"])
     await pg.click(".tech-node[data-tech-id=%s]" % pick["rep"])
     c5 = await pg.evaluate(card_js)

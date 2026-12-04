@@ -46,17 +46,15 @@ async def run(t):
     check("i18n: every page downloads only the text areas it uses", loaded == expected, loaded)
     # P13.8: data files keep i18n keys, never shown text; every key they name exists in es/en/jp
     datakeys = await pg.evaluate("""async(areas)=>{const s={es:{},en:{},jp:{}};for(const f of areas){const m=await import('./js/'+f);for(const l in s)Object.assign(s[l],m.strings[l])};const bad=[];let n=0;
-        const mods=['planet-modifier-data','body-type-data','job-swap-data'];
+        const mods=['planet-modifier-data','body-type-data'];
         const keyField=/^(i18nKey|sourceKey|notModelledKeys|infoOnlyKeys)$/;
         const walk=(v,path)=>{if(Array.isArray(v))v.forEach((x,i)=>walk(x,path+'['+i+']'));else if(v&&typeof v==='object')for(const [k,x] of Object.entries(v)){
             if(/^(name|source|notModelled|infoOnly)$/.test(k))bad.push('raw text field '+path+'.'+k);
             if(keyField.test(k))for(const key of [].concat(x)){n++;for(const l of ['es','en','jp'])if(typeof s[l][key]!=='string')bad.push('missing '+l+' '+key+' @'+path)}
             else walk(x,path+'.'+k)}};
         for(const f of mods){const m=await import('./js/'+f+'.js');for(const [k,v] of Object.entries(m))walk(v,f+':'+k)}
-        const swaps=(await import('./js/job-swap-data.js')).JOB_SWAPS;
-        for(const w of swaps){n++;const key='job'+w.id.split('_').map(p=>p[0].toUpperCase()+p.slice(1)).join('');if(!(key in s.en)||!(key in s.es)||!(key in s.jp))bad.push('missing swap name '+key)}
         return {n,bad}}""", i18n_areas)
-    check("data texts: i18n keys only, all present in es/en/jp", datakeys["n"] > 300 and not datakeys["bad"], datakeys)
+    check("data texts: i18n keys only, all present in es/en/jp", datakeys["n"] > 200 and not datakeys["bad"], datakeys)
     await pg.evaluate("()=>localStorage.clear()"); await pg.reload(); await pg.wait_for_timeout(500)
     await tab("body")
     tip = await pg.evaluate("()=>[...document.querySelectorAll('.celestial-type-card')].map(c=>c.title).find(x=>x.includes('Not computed'))||''")

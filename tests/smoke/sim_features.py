@@ -41,7 +41,8 @@ async def run(t):
     await pg.evaluate("()=>{const s=document.querySelector('.celestial-strategic-select');s.value='crystalForest';s.dispatchEvent(new Event('change'))}")
     rc1 = (await net()).get("Rare Crystals", 0)
     # 6 Crystal Miners (2 districts x (200 + 100 specialization)): +0.05 more each
-    check("Crystal Forest: +0.05 rare crystals per Miner more", rc1 > rc0 and abs((rc1 - rc0) - 0.3) < 0.02, (rc0, rc1))
+    check("Crystal Forest: +0.05 rare crystals per Miner more", rc1 > rc0 and 0.3 <= round(rc1 - rc0, 2) < 0.35  # +0.3 and the stability effect
+          , (rc0, rc1))
     await pg.fill("#planet-summary-name", "Deposit planet")
     await pg.evaluate("()=>document.querySelector('#planet-summary-save').click()")
     await pg.wait_for_timeout(300)

@@ -50,6 +50,12 @@ def modifier(block):
     return out
 
 
+def merged_modifier(item, key):
+    """Every `<key> = { ... }` modifier block of an item as one (some buildings have two planet_modifier)."""
+    blocks = [b for b in item.get_all(key) if isinstance(b, Block)]
+    return modifier(Block([e for b in blocks for e in b])) if blocks else None
+
+
 def triggered_modifiers(item, key):
     """`triggered_*_modifier = { potential = {...} modifiers... }` blocks of an item (the modifiers
     may also be inside a nested `modifier = { ... }`)."""

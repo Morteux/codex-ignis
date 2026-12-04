@@ -5,7 +5,7 @@
 
 import { t } from "./i18n.js";
 import { getLang } from "./page-shell.js";
-import { JOBS, CIVILIAN_OUTPUTS, civilianOutputKind, STRATUM_I18N_KEYS, RESOURCES, EFFECT_SCALE, SPECIES_TYPES } from "./planet-data.js";
+import { CIVILIAN_OUTPUTS, civilianOutputKind, STRATUM_I18N_KEYS, RESOURCES, EFFECT_SCALE, SPECIES_TYPES } from "./planet-data.js";
 import { PLANET_MODIFIERS } from "./planet-modifier-data.js";
 import { STRATEGIC_DEPOSITS, BLOCKERS } from "./planetary-features-data.js";
 import { getStackingRules, getCalculationOrder } from "./stacking-rules.js";
@@ -71,7 +71,6 @@ export function modifierSourceName(source) {
   if (source.kind === "celestial") { const type = PLANET_TYPES.find((entry) => entry.id === source.id); return type ? t(getLang(), type.i18nKey) : source.id; }
   if (source.kind === "job") return jobName(source.id);
   if (source.kind === "branch") return branchBuildingName(source.id);
-  if (source.kind === "jobSwap") return t(getLang(), "modifierSourceJobSwap").replace("{job}", JOBS[source.id] ? jobName(source.id) : source.id);
   return source.id;
 }
 

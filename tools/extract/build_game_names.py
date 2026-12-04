@@ -9,7 +9,8 @@ python tools/extract/build_game_names.py [--data DIR] [--simulator FILE] [--game
 2. Writes js/game-names/<code>.js for each of the 10 site languages (T1503):
    - `names`: {i18n key: official name} (planet simulator, bingo);
    - `technologies`: {technology or variant id: name}, `techAreas` and `techFields`: {id: name} and
-     `unlocks`: {"<type>/<id>": name} of every js/tech-data/ file (tech tree, simulator links).
+     `unlocks`: {"<type>/<id>": name} of every js/tech-data/ file (tech tree, simulator links);
+   - `items`: {"<set>/<game id>": name} of the generated simulator data ("gn:" keys, T5101).
    Every language has the same keys; a name the game lacks in a language takes the official
    English one and its key is listed in `fallback`.
 
@@ -45,7 +46,7 @@ RESOURCE_KEYS = {
     "amenities": "PLANET_AMENITIES_TITLE", "trade": "trade", "volatile_motes": "volatile_motes",
     "rare_crystals": "rare_crystals", "exotic_gases": "exotic_gases", "minor_artifacts": "minor_artifacts",
     "astral_threads": "astral_threads", "advanced_logic": "advanced_logic", "nanites": "nanites",
-    "zro": "sr_zro", "biomass": "biomass",
+    "zro": "sr_zro", "dark_matter": "sr_dark_matter", "living_metal": "sr_living_metal", "biomass": "biomass",
 }
 # Technology area → game localisation key.
 TECH_AREA_KEYS = {"physics": "PHYSICS", "society": "SOCIETY", "engineering": "ENGINEERING"}
@@ -101,7 +102,8 @@ def read_game_folder(game_arg):
     loc = game.localisation
     fields = sorted({f["id"] for data in tech_data_files() for f in data["fields"]})
     groups = {"resources": RESOURCE_KEYS, "techAreas": TECH_AREA_KEYS, "techFields": {fid: fid for fid in fields},
-              "civicVariants": {key: key for key in CIVIC_VARIANT_KEYS}}
+              "civicVariants": {key: key for key in CIVIC_VARIANT_KEYS},
+              "modifiers": {t.split("/", 1)[1]: "mod_" + t.split("/", 1)[1] for t in item_targets(rd.newest_data_dir()) if t.startswith("modifiers/")}}
     names = {lang: {group: {item: clean(loc.get(key, lang)) for item, key in keys.items()} for group, keys in groups.items()}
              for lang in loc.languages()}
     value = {"gameVersion": game.version, "rulesetId": game.ruleset_id, "keys": groups, "names": names}
@@ -173,14 +175,37 @@ def tech_targets():
     return {"technologies": dict(sorted(techs.items())), "techAreas": areas, "techFields": fields, "unlocks": dict(sorted(unlocks.items()))}
 
 
+ITEM_FILES = ["js/game-job-data.js", "js/game-building-data.js"]
+ITEM_KEY = re.compile(r'gn:([\w]+/[\w.\-]+)')
+
+
+def item_targets(data_dir):
+    """"gn:<set>/<id>" names of the generated simulator data (T5101): every job and building, what their conditions name and
+    the game modifiers they list."""
+    out = {f"jobs/{j['id']}" for j in load_json(f"{data_dir}/jobs.json")["items"]}
+    for j in load_json(f"{data_dir}/jobs.json")["items"]:
+        out |= {f"jobs/{s['id']}" for s in j["swaps"] if s["id"]}
+    for file in ITEM_FILES:
+        if os.path.exists(f"{ROOT}/{file}"):
+            with open(f"{ROOT}/{file}", encoding="utf-8") as f:
+                src = f.read()
+            out |= set(ITEM_KEY.findall(src))
+            for info in re.findall(r'"info":\{([^}]*)\}', src):
+                out |= {f"modifiers/{m}" for m in re.findall(r'"(\w+)":', info)}
+    return {k: k for k in sorted(out)}
+
+
 def official(loc_sets, folder, lang_folder, target):
     if isinstance(target, list):  # a key grouping several items: every name, joined (T1504)
         parts = [official(loc_sets, folder, lang_folder, t) for t in target]
         return GROUP_SEPARATOR.join(parts) if all(parts) else None
     set_name, gid = target.split("/", 1)
-    if set_name in ("resources", "techAreas", "techFields", "civicVariants"):
+    if set_name in ("resources", "techAreas", "techFields", "civicVariants", "modifiers"):
         return clean(folder["names"].get(lang_folder, {}).get(set_name, {}).get(gid))
-    return clean((loc_sets.get(set_name) or {}).get(gid))
+    text = (loc_sets.get(set_name) or {}).get(gid)
+    if isinstance(text, str):  # "Overlord [foundry.GetName]"
+        text = re.sub(r"\[(\w+)\.GetName\]", lambda m: (loc_sets.get("jobs") or {}).get(m.group(1), m.group(1)), text)
+    return clean(text)
 
 
 def build(data_dir, groups, folder):
@@ -220,6 +245,9 @@ def write_module(code, groups, fallback, ruleset, folder):
              "export const techFields = " + dump(groups["techFields"]) + ";",
              "export const unlocks = " + dump(groups["unlocks"]) + ";",
              "",
+             "// Jobs, buildings, conditions and modifiers of the generated simulator data by \"<set>/<game id>\" (T5101).",
+             "export const items = " + dump(groups["items"]) + ";",
+             "",
              "// Keys the game has no string for in this language (\"<group>:<key>\" outside `names`): they carry the official English name.",
              "export const fallback = " + json.dumps(fallback, ensure_ascii=False) + ";", ""]
     os.makedirs(OUT_DIR, exist_ok=True)
@@ -243,7 +271,7 @@ def main():
         raise SystemExit(f"{GAME_FOLDER_FILE} is missing: run with --game-folder once")
     sim = rd.load_simulator(args.simulator)
     keys, unmatched = key_map(sim, load_sets(data_dir), folder)
-    groups = {"names": keys, **tech_targets()}
+    groups = {"names": keys, **tech_targets(), "items": item_targets(data_dir)}
     built, no_english = build(data_dir, groups, folder)
     if args.check:
         en = built["en"][0]["names"]

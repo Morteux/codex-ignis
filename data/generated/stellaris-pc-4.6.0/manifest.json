@@ -1,7 +1,7 @@
 {
  "rulesetId": "stellaris-pc-4.6.0",
  "gameVersion": "Corona Borealis v4.6.0 (3d1a)",
- "date": "2026-11-29",
+ "date": "2026-12-04",
  "sets": {
   "agreement_presets": {
    "file": "agreement_presets.json",
@@ -52,7 +52,7 @@
   "buildings": {
    "file": "buildings.json",
    "count": 514,
-   "warnings": 0,
+   "warnings": 5,
    "icons": {
     "unchanged": 432
    }
@@ -172,7 +172,7 @@
   "jobs": {
    "file": "jobs.json",
    "count": 369,
-   "warnings": 0,
+   "warnings": 5,
    "icons": {
     "unchanged": 228
    }
@@ -272,6 +272,16 @@
    "count": 145,
    "warnings": 0,
    "icons": {}
+  },
+  "script_values": {
+   "file": "script_values.json",
+   "count": 877,
+   "warnings": 0
+  },
+  "scripted_triggers": {
+   "file": "scripted_triggers.json",
+   "count": 1786,
+   "warnings": 7
   },
   "ship_components": {
    "file": "ship_components.json",

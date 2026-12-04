@@ -388,6 +388,7 @@ export const DISTRICTS = {
         img: "districts_specialization/District_specialization_volatile_motes.png",
         requires: [{ type: "deposit", specialization: "volatileMotesHarvesting" }],
         jobs: { mote_harvester: 100 },
+        jobCategoryFlat: { technicians: { energy: -3, volatile_motes: 0.75 } },
         permittedSets: ["energy"]
       },
       {
@@ -442,6 +443,7 @@ export const DISTRICTS = {
         img: "districts_specialization/District_specialization_rare_crystals.png",
         requires: [{ type: "deposit", specialization: "rareCrystalExtraction" }],
         jobs: { crystal_miner: 100 },
+        jobCategoryFlat: { miners: { minerals: -2, rare_crystals: 0.75 } },
         permittedSets: ["minerals"]
       },
       {
@@ -512,6 +514,7 @@ export const DISTRICTS = {
         img: "districts_specialization/District_specialization_exotic_gases.png",
         requires: [{ type: "deposit", specialization: "exoticGasCapture" }],
         jobs: { gas_extractor: 100 },
+        jobCategoryFlat: { farmers: { food: -3, exotic_gases: 0.75 } },
         permittedSets: ["food"]
       }
     ]
@@ -615,6 +618,8 @@ export const RESOURCES = {
   // P10.8: produced by selectable blockers (Nanite Harvest Basin, Shroudstone, Ruined Sanctum of the Dreamer).
   nanites: { i18nKey: "resourceNanites", img: "resources/Nanites.png" },
   zro: { i18nKey: "resourceZro", img: "resources/Zro.png" },
+  dark_matter: { i18nKey: "resourceDarkMatter", img: "resources/Dark_matter.png" },
+  living_metal: { i18nKey: "resourceLivingMetal", img: "resources/Living_metal.png" },
   // P10.6: Wilderness origin; only a cost (districts, capitals, buildings). T1011: no job or building produces it: the
   // game sets the empire stock to its Wilderness pops every month (on_biomass_monthly), shown in the conditions panel.
   biomass: { i18nKey: "resourceBiomass", img: "resources/Biomass.png" }
@@ -636,12 +641,8 @@ export const STRATUM_I18N_KEYS = {
 };
 
 /**
- * Diccionario de empleos: id -> { i18nKey, img (dentro de jobs/), stratum }.
- * Los de stratum "special" salen de las secciones "Special jobs", "Subversive
- * jobs" y "Slave jobs" de la wiki; ningún edificio, distrito ni designación
- * de este simulador los genera todavía (dependen de población sin empleo,
- * delincuencia, esclavitud o edificios no modelados), así que de momento no
- * aparecen en el panel hasta que alguna fuente les dé capacidad.
+ * Jobs: id -> { i18nKey, img, stratum, swapOf }. These have an interface name key of their own; every job of the game files
+ * joins the table when the page loads, with its icon and stratum (registerSwapJobs(), js/job-swaps.js).
  */
 export const JOBS = {
   technician: { i18nKey: "jobTechnician", img: "jobs/job_technician.png", stratum: "worker" },
@@ -704,121 +705,12 @@ export const JOBS = {
   orderly: { i18nKey: "jobOrderly", img: "jobs/job_slave_orderly.png", stratum: "worker" }
 };
 
-/**
- * Salida de recursos BASE de cada empleo (un pop trabajándolo), en números
- * normales, con el mantenimiento como valores negativos. Fuente: página
- * "Jobs" de la wiki (v4.3), columnas "Output per 100 workforce" y "Upkeep
- * per 100 workforce" (100 de plantilla = 1 empleo = 1 pop). Se usa siempre
- * el valor base del imperio individualista estándar (mantenimiento en
- * bienes de consumo); las variantes gestalt (mantenimiento en energía o
- * minerales) y las de robots no se modelan.
- *
- * Los servicios (amenities) la wiki los da ×100 ("+1250" = 12.5); aquí ya
- * están divididos entre 100, como el resto de valores de esta tabla.
- *
- * No incluidos a propósito (no los modela este simulador): intercambios de
- * empleo (job swaps: Ejecutivo, Noble, Gerente...), efectos de
- * estabilidad/delincuencia/etc. que no sean los de JOB_EFFECTS, y los
- * bonos de civismos, tradiciones, gobernantes o decisiones de las tablas
- * "base modifiers" de la wiki. Los bonos de edificios salen solo de las
- * páginas de edificios de la wiki (ver "jobModifiers", "jobEfficiency" y
- * "jobUpkeepMult" en BUILDINGS).
- */
-export const JOB_OUTPUTS = {
-  // Obreros
-  technician: { energy: 6 },
-  miner: { minerals: 4 },
-  farmer: { food: 6 },
-  // P10.2: Clerk, wiki 4.5.2 "Jobs" (+3 trade, +300 amenities = 3 per pop; its +1% trade from jobs is JOB_RESOURCE_MULT).
-  clerk: { trade: 3, amenities: 3 },
-  // P10.6: Thermoforger (Miner swap on Volcanic planets): +5 minerals +0.5 alloys, −1 energy.
-  thermoforger: { minerals: 5, alloys: 0.5, energy: -1 },
-  // P10.8: Crystal Miner (Miner swap, Rare Crystal Extraction), Mote Harvester (Technician swap, Volatile Motes Harvesting),
-  // Gas Extractor (Farmer swap, Exotic Gas Capture). T1402: +0.75 of the strategic resource and −2 minerals / −3 energy /
-  // −3 food, the planet_modifier of their 4.6.0 zones (common/zones, inline_scripts/zones/shared_*_zone.txt); was +0.5 (Jobs page).
-  crystal_miner: { minerals: 2, rare_crystals: 0.75 },
-  mote_harvester: { energy: 3, volatile_motes: 0.75 },
-  gas_extractor: { food: 3, exotic_gases: 0.75 },
-  angler: { food: 6, trade: 2 },
-  pearl_diver: { consumer_goods: 6, trade: 2, minerals: -4, food: -3 },
-  // Especialistas
-  metallurgist: { alloys: 3, minerals: -6 },
-  artisan: { consumer_goods: 6, minerals: -6 },
-  physicist: { physics: 3, consumer_goods: -1.5 },
-  engineer: { engineering: 3, consumer_goods: -1.5 },
-  biologist: { society: 3, consumer_goods: -1.5 },
-  entertainer: { amenities: 12.5, unity: 0.5, consumer_goods: -1 },
-  trader: { trade: 8, consumer_goods: -1 },
-  priest: { unity: 3, amenities: 2, consumer_goods: -2 },
-  bureaucrat: { unity: 3, consumer_goods: -2 },
-  enforcer: {},
-  educator: { unity: 2.5, consumer_goods: -1 },
-  soldier: { alloys: -1 },
-  // Culto a la Muerte (principio) y Cámaras de experimentación (ética materialista)
-  death_priest: { unity: 2, amenities: 4, society: 0.5, consumer_goods: -2 },
-  mortal_initiate: { unity: 1, society: 0.5, amenities: 2 },
-  // T2523: 4.6.0 game files (common/pop_jobs): +1 of each research type, −1 consumer goods (−0.5 more with a science ministry, not modelled).
-  experiment_engineer: { physics: 1, society: 1, engineering: 1, consumer_goods: -1 },
-  // P10.6: Thermotechnic Mentor, "+1 Research" read as +1 of each research type (same reading as above); +1 unity.
-  // Its workforce-scaling bonuses are JOB_WORKFORCE_SCALING; gestalt upkeep in GESTALT_JOB_UPKEEP (Pyroclastic Drone).
-  thermotechnic_mentor: { physics: 1, society: 1, engineering: 1, unity: 1, consumer_goods: -3 },
-  // Gestalt (el mantenimiento depende de la especie: ver GESTALT_JOB_UPKEEP)
-  synapse_drone: { unity: 3 },
-  coordinator: { unity: 3 },
-  logistic_drone: { trade: 6, amenities: 5 },
-  hunter_seeker_drone: { unity: 0.5 },
-  // La wiki también da +1 de ensamblaje de población mecánica (no modelado).
-  replicator: { alloys: -1 },
-  // T1011 (game files 4.5.4): the Spawning Drone only has upkeep (GESTALT_JOB_UPKEEP; its pop growth is not modelled);
-  // the refinery drones of a non-catalytic empire.
-  spawning_drone: {},
-  chemist_drone: { volatile_motes: 2, minerals: -10 },
-  translucer_drone: { rare_crystals: 2, minerals: -10 },
-  gas_refiner_drone: { exotic_gases: 2, minerals: -10 },
-  // Élite
-  politician: { unity: 5, amenities: 3, consumer_goods: -3 },
-  // Especiales (wiki: Special jobs, Subversive jobs y Slave jobs)
-  // Colonista: +5 servicios; el +1 de recurso depende de la especie (ver computeTotals). No se modelan su estabilidad, felicidad ni velocidad de construcción.
-  colonist: { amenities: 5 },
-  civilian: { amenities: 0.5, trade: 1 },
-  criminal: {},
-  test_subject: { physics: 0.5, society: 1, engineering: 0.5, amenities: 3, consumer_goods: -1 },
-  servant: { amenities: 4 },
-  // P19.3: branch office jobs (wiki 4.5.2 "Jobs", per 100 workforce). Not modelled: pop growth / assembly speed (Medical
-  // Worker, Augmentor, Roboticist +2 mechanical pop assembly), Augmentor cybernetic bonus, Orderly +2.5 % Experiment
-  // Engineer / Test Subject efficiency, Empathic Marketer Shroud bonus. P21.3: their job swaps (Prosperity Preacher with
-  // Manager / Steward conditions, Politician → Merchant with Corporate Embassy...) come from js/job-swap-data.js.
-  prosperity_preacher: { unity: 3, amenities: 2, consumer_goods: -2 },
-  medical_worker: { amenities: 7.5, consumer_goods: -1 },
-  augmentor: { amenities: 5, society: 1.5, engineering: 1.5, alloys: -1 },
-  roboticist: { alloys: -2 },
-  empathic_marketer: { trade: 6, consumer_goods: -1 },
-  merchant: { unity: 3.5, trade: 6, amenities: 3, consumer_goods: -3 },
-  orderly: { amenities: 5 }
-};
-
-/**
- * Efectos por empleo que no son un recurso de los que se acumulan en los
- * totales (se muestran aparte, ya multiplicados por la población asignada).
- * Valores por empleo, página "Jobs" de la wiki (v4.3):
- *  - enforcer: +0.2 estabilidad, −25 delincuencia, +1 ejércitos de defensa.
- *  - educator: −20 delincuencia, +0.5 ejércitos de defensa (el empleo de la
- *    wiki es un intercambio del Agente; sus +10% atracción de ética no se
- *    modelan).
- *  - soldier: +4 capacidad naval, +0.15 estabilidad, +1 ejércitos de defensa.
- */
-/**
- * P16.12: salida de los civiles (pops sin empleo, entrada manual), wiki 4.5.2 "Jobs" → Special jobs, salida por 100 de
- * fuerza laboral (unidades reales por pop, como JOB_OUTPUTS). Individualista: Civilian (+50 servicios, +1 comercio).
- * Gestalt: Maintenance Drone (+400 servicios, +1 comercio). No se modelan los cambios de empleo Hedonist (Pleasure
- * Seekers) ni Tourist (Resort World).
- */
+/** P16.12: civilians (pops with no job, manual count): the game job that gives their output, per kind of empire. */
 export const CIVILIAN_OUTPUTS = {
-  individualist: { i18nKey: "jobCivilian", output: { amenities: 0.5, trade: 1 } },
-  gestalt: { i18nKey: "jobMaintenanceDrone", output: { amenities: 4, trade: 1 } },
-  // T1011: a Wilderness empire has Pliable Biomass instead of Maintenance Drones (game files 4.5.4,
-  // wilderness_maintenance_drone): no output.
-  wilderness: { i18nKey: "jobPliableBiomass", output: {} }
+  individualist: { i18nKey: "jobCivilian", job: "civilian" },
+  gestalt: { i18nKey: "jobMaintenanceDrone", job: "maintenance_drone" },
+  // T1011: a Wilderness empire has Pliable Biomass instead of Maintenance Drones: no output.
+  wilderness: { i18nKey: "jobPliableBiomass", job: "wilderness_maintenance_drone" }
 };
 
 /** T1011: key of CIVILIAN_OUTPUTS for the empire. */
@@ -827,32 +719,8 @@ export function civilianOutputKind(gestalt, originId) {
   return gestalt ? "gestalt" : "individualist";
 }
 
-/** P10.2: "+X% <resource> from jobs" granted per staffed job (wiki 4.5.2 "Jobs"): fraction per job, step 4 of the calculation. */
-export const JOB_RESOURCE_MULT = {
-  clerk: { trade: 0.01 }
-};
-
 /**
- * P10.6: per-job bonuses that scale with the workforce of other jobs on the planet (wiki 4.5.2 "Jobs").
- * Thermotechnic Mentor: per 100 workforce (= 1 staffed pop) producing minerals / energy / consumer goods / alloys,
- * +0.05 unity / physics / society / engineering, up to +3 each per mentor. A job "produces" a resource when its base
- * output (JOB_OUTPUTS, after the gestalt upkeep swap) is positive for it; Thermoforgers count for minerals and alloys.
- * Applied as a per-job bonus (step 2, own breakdown line), so job efficiency and "% from jobs" apply on top.
- */
-export const JOB_WORKFORCE_SCALING = {
-  thermotechnic_mentor: { perPop: 0.05, max: 3, outputs: { minerals: "unity", energy: "physics", consumer_goods: "society", alloys: "engineering" } }
-};
-
-export const JOB_EFFECTS = {
-  enforcer: { stability: 0.2, crime: -25, defenseArmies: 1 },
-  educator: { crime: -20, defenseArmies: 0.5 },
-  soldier: { navalCapacity: 4, stability: 0.15, defenseArmies: 1 },
-  hunter_seeker_drone: { crime: -20, defenseArmies: 1 }
-};
-
-/**
- * Tipos de especie (solo cambian el mantenimiento de los empleos de
- * conciencia gestalt, ver GESTALT_JOB_UPKEEP) y el recurso que consume cada
+ * Tipos de especie (solo cambian el mantenimiento de algunos empleos y de los pops) y el recurso que consume cada
  * una: orgánica comida, litoide minerales, infernal aleaciones, máquina
  * energía. Una Inteligencia de Máquina solo puede ser especie máquina y una
  * Mente Colmena no puede serlo (ver allowedSpeciesTypes).
@@ -871,30 +739,7 @@ export function allowedSpeciesTypes(authorityId) {
   return SPECIES_TYPES.map((type) => type.id);
 }
 
-/**
- * Mantenimiento por empleo en conciencia gestalt (página "Jobs" de la wiki),
- * que sustituye al mantenimiento en bienes de consumo del imperio
- * individualista. `machine` es la cantidad cuando la especie es máquina
- * (energía) y `hive` la de las demás especies (comida, minerales o
- * aleaciones según SPECIES_TYPES). La wiki da cifras para energía y
- * minerales; para comida y aleaciones no hay cifra propia y se usa la de
- * minerales (`hive`): es una suposición.
- */
-export const GESTALT_JOB_UPKEEP = {
-  physicist: { machine: 3, hive: 4 },
-  engineer: { machine: 3, hive: 4 },
-  biologist: { machine: 3, hive: 4 },
-  experiment_engineer: { machine: 6, hive: 6 },
-  synapse_drone: { machine: 2, hive: 2 },
-  coordinator: { machine: 4, hive: 4 },
-  logistic_drone: { machine: 2, hive: 2 },
-  // P10.6: Pyroclastic Drone (gestalt Thermotechnic Mentor): the wiki gives −7 minerals for every gestalt empire.
-  thermotechnic_mentor: { fixed: { minerals: 7 } },
-  // T1011: Spawning Drone (game files 4.5.4): 5 food (organic), 5 minerals (lithoid) or 2 alloys (infernal) per job.
-  spawning_drone: { bySpecies: { organic: { food: 5 }, lithoid: { minerals: 5 }, infernal: { alloys: 2 } } }
-};
-
-/** Estadística de JOB_EFFECTS -> { i18nKey, icono (carpeta "modifiers/" de la API de assets; nombres verificados contra StellarisAssetsTree.txt) }. */
+/** Estadística de jobStats -> { i18nKey, icono (carpeta "modifiers/" de la API de assets; nombres verificados contra StellarisAssetsTree.txt) }. */
 export const STAT_EFFECTS = {
   stability: { i18nKey: "statStability", img: "modifiers/mod_planet_stability_add.png" },
   crime: { i18nKey: "statCrime", img: "modifiers/mod_planet_crime_add.png" },

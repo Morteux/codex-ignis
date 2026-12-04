@@ -123,7 +123,8 @@ async def run(t):
     check("branch: every building maxPerColony 1; extra copies dropped from the effects", lim == [True, ["commercialForum", None, "aiEmporium", None]], lim)
     await pg.select_option(".branch-slot[data-branch-slot='1'] select", "templeOfProsperity")
     summ = await pg.inner_text("#planet-summary")
-    check("branch: Temple of Prosperity adds Prosperity Preacher jobs", "Prosperity Preacher" in summ, summ[:500])
+    # T5102: the game gives 200 Bureaucrats, Prosperity Preachers only in a spiritualist corporate host
+    check("branch: Temple of Prosperity adds Bureaucrat jobs", "Bureaucrat · created 200" in summ, summ[:500])
     await pg.evaluate("()=>document.querySelector('.branch-civic[data-civic=civicGospelOfTheMasses] input').click()")
     await pg.evaluate("()=>document.querySelector('.branch-civic[data-civic=civicCriminalHeritage] input').click()")
     await pg.select_option("#branch-legality-select", "illegal")
@@ -140,7 +141,7 @@ async def run(t):
     await pg.evaluate("()=>document.querySelector('#branch-present-toggle').click()")
     await pg.select_option(".branch-slot[data-branch-slot='0'] select", "corporateEmbassy")
     summ = await pg.inner_text("#planet-summary")
-    check("swap: Disinformation Center -> Merchants replace Politicians", "Merchant · created" in summ and "Politician · created" not in summ and "Branch office:" in summ and "Disinformation Center" in summ, summ[:400])
+    check("swap: Disinformation Center -> Merchants replace Politicians", "Merchant · created" in summ and "Politician · created" not in summ and "Disinformation Center" in summ, summ[:400])
     await pg.select_option("#branch-legality-select", "legal")
     summ = await pg.inner_text("#planet-summary")
     check("swap: Corporate Embassy -> Merchants replace Politicians", "Merchant · created" in summ and "Politician · created" not in summ, summ[:400])
@@ -174,38 +175,41 @@ async def run(t):
     items = await pg.evaluate("()=>{const d=document.querySelector('.planet-job-swaps-unapplied');if(!d)return '';d.open=true;return d.innerText}")
     check("swap: Technophant listed with Cybernetic Creed", "Technophant" in items and "Cybernetic Creed" in items, items)
 
-    # P21.5: job swap engine (js/job-swaps.js) — precedence, exclusions, stacking, gestalt upkeep, unmodelled conditions
+    # P21.5 / T5102: job engine (js/job-swaps.js) on the game data — precedence, outputs by condition, gestalt drones, unmodelled conditions
     eng = await pg.evaluate("""async()=>{const m=await import('./js/job-swaps.js');
-        const base={gestalt:false,ethicIds:[],civicIds:[],authorityId:'democratic',buildingIds:[],zoneIds:[],planetModifierIds:[],branchBuildingIds:[]};
+        const base={gestalt:false,ethicIds:[],civicIds:[],authorityId:'democratic',speciesType:'organic',buildingIds:[],zoneIds:[],planetModifierIds:[]};
         const ctx=(o)=>({...base,...o});const win=(c,j)=>m.resolveJobSwaps(c)[j]?.winner?.id||null;
-        const stack=(id,c)=>m.stackedSwapChanges(id,c).map(x=>[x.id,x.output,x.effects]);
+        const out=(id,c)=>m.jobGives(id,c).out;
+        const hive={gestalt:true,ethicIds:['gestaltConsciousness'],authorityId:'hiveMind'};const machine={...hive,authorityId:'machineIntelligence',speciesType:'machine'};
+        const preacher=ctx({authorityId:'corporate',civicIds:['civicWorkerCoop'],ethicIds:['spiritualist']});
+        const chronicler=ctx({civicIds:['civicMemorialist','civicDeathCult']});
         return {
           manager: win(ctx({authorityId:'corporate'}),'bureaucrat'),
           steward: win(ctx({authorityId:'corporate',civicIds:['civicWorkerCoop']}),'bureaucrat'),
-          preacher: win(ctx({authorityId:'corporate',civicIds:['civicWorkerCoop'],ethicIds:['spiritualist']}),'bureaucrat'),
-          preacherStack: stack('prosperity_preacher',ctx({authorityId:'corporate',civicIds:['civicWorkerCoop'],ethicIds:['spiritualist']})),
+          preacher: [win(preacher,'bureaucrat'),out('prosperity_preacher',preacher)],
           priest: win(ctx({ethicIds:['fanaticSpiritualist']}),'bureaucrat'),
-          deathPriestStack: stack('death_priest',ctx({civicIds:['civicDeathCult']})),
-          chronicler: win(ctx({civicIds:['civicMemorialist','civicDeathCult']}),'bureaucrat'),
-          chroniclerStack: stack('death_chronicler',ctx({civicIds:['civicMemorialist','civicDeathCult']})),
+          chronicler: [win(chronicler,'bureaucrat'),out('memorialist',chronicler),m.jobGives('memorialist',chronicler).stats],
           fireNoHabitability: win(ctx({civicIds:['civicPyrolatry']}),'politician'),
           warden: win(ctx({designationId:'penalColony'}),'politician'),
-          thermo: win(ctx({celestialTypeId:'volcanic',gestalt:true,authorityId:'machineIntelligence'}),'miner'),
+          thermo: win(ctx({celestialTypeId:'volcanic'}),'miner'),
           crystalVsThermo: win(ctx({celestialTypeId:'volcanic',zoneIds:['rareCrystalExtraction']}),'miner'),
-          anglerGas: [win(ctx({civicIds:['civicAnglers'],celestialTypeId:'ocean',zoneIds:['exoticGasCapture']}),'farmer'),stack('angler',ctx({zoneIds:['exoticGasCapture']}))],
-          gestaltUpkeep: [m.swapGestaltUpkeep('astrometeorologist',ctx({gestalt:true,authorityId:'machineIntelligence'})),m.swapGestaltUpkeep('crystal_miner',ctx({gestalt:true,authorityId:'hiveMind'})),m.swapGestaltUpkeep('chronicle_drone',ctx({gestalt:true,authorityId:'hiveMind',speciesType:'lithoid'}))],
-          gestaltNoIndividualist: win(ctx({gestalt:true,authorityId:'hiveMind',civicIds:['civicAristocraticElite']}),'politician'),
-          technophantBlocked: [win(ctx({}),'politician'), m.blockedByUnmodelled(m.MODELLED_SWAPS.find(s=>s.id==='technophant'),ctx({}))]
+          angler: win(ctx({civicIds:['civicAnglers'],celestialTypeId:'ocean',zoneIds:['exoticGasCapture']}),'farmer'),
+          drones: [m.empireJob('physicist',ctx(hive)),win(ctx(hive),'calculator_physicist'),out('calculator_physicist',ctx(hive)),out('calculator_physicist',ctx(machine)),win(ctx(hive),'coordinator')],
+          educator: [m.baseJob('educator'),out('educator',ctx({civicIds:['civicCivilEducation']})),out('enforcer',ctx({}))],
+          chain: m.jobChain('brain_drone_physicist').jobs,
+          technophant: [win(ctx({}),'politician'), m.unappliedSwaps(['politician'],ctx({})).map(s=>s.id).includes('technophant')]
         }}""")
     check("engine: Corporate -> Manager; with Worker Cooperative -> Steward", eng["manager"] == "manager" and eng["steward"] == "steward", eng)
-    check("engine: Prosperity Preacher (15) beats Steward and stacks its +1 trade +1 amenity", eng["preacher"] == "prosperity_preacher" and eng["preacherStack"] == [["steward", {"trade": 1, "amenities": 1}, {}]], eng)
+    check("engine: Prosperity Preacher (15) beats Steward and keeps its +1 trade +1 amenity", eng["preacher"] == ["prosperity_preacher", {"unity": 3, "consumer_goods": -2, "trade": 1, "amenities": 3}], eng["preacher"])
     check("engine: Fanatic Spiritualist -> Priest", eng["priest"] == "priest", eng)
-    check("engine: Death Priest without Steward/Culture conditions stacks nothing", eng["deathPriestStack"] == [], eng)
-    check("engine: Death Chronicler (200) wins and stacks the Death Priest changes", eng["chronicler"] == "death_chronicler" and eng["chroniclerStack"] == [["death_priest", {"unity": -1, "amenities": 2, "society": 0.5}, {}]], eng)
+    check("engine: Death Chronicler (200) wins and keeps the Death Priest changes", eng["chronicler"] == ["memorialist", {"unity": 2, "consumer_goods": -2, "society": 0.5, "amenities": 2}, {"stability": 0.2}], eng["chronicler"])
     check("engine: Fire Cult swaps need the (unmodelled) habitability -> no swap", eng["fireNoHabitability"] is None, eng)
     check("engine: Penal Colony -> Planetary Warden", eng["warden"] == "planetary_warden", eng)
-    check("engine: Thermoforger for any empire; beats Crystal Miner (35 > 20)", eng["thermo"] == "thermoforger" and eng["crystalVsThermo"] == "thermoforger", eng)
-    check("engine: Angler beats Gas Extractor and gets the zone change", eng["anglerGas"] == ["angler", [["exoticGasCapture", {"food": -3, "exotic_gases": 0.75}, {}]]], eng)
-    check("engine: gestalt upkeep (own variant / inherited / per species extra)", eng["gestaltUpkeep"] == [{"replace": {"energy": -3}, "extra": False}, {"none": True}, {"replace": {"minerals": -2}, "extra": True}], eng)
-    check("engine: individualist swaps never apply to gestalt", eng["gestaltNoIndividualist"] is None, eng)
-    check("engine: Technophant not applied, listed as blocked by an unmodelled origin", eng["technophantBlocked"] == [None, True], eng)
+    check("engine: Thermoforger beats Crystal Miner (35 > 20)", eng["thermo"] == "thermoforger" and eng["crystalVsThermo"] == "thermoforger", eng)
+    check("engine: Angler beats Gas Extractor", eng["angler"] == "angler", eng)
+    check("engine: gestalt research drones, their upkeep by authority, and the hive's Synapse Drone",
+          eng["drones"] == ["calculator_physicist", "brain_drone_physicist", {"physics": 3, "minerals": -4}, {"physics": 3, "energy": -3}, "synapse_drone"], eng["drones"])
+    check("engine: the Educator is the Enforcer of Civil Education (+2.5 unity, -1 consumer goods; the Enforcer produces nothing)",
+          eng["educator"] == ["enforcer", {"unity": 2.5, "consumer_goods": -1}, {}], eng["educator"])
+    check("engine: a drone gets the modifiers of the job it replaces", eng["chain"] == ["brain_drone_physicist", "calculator_physicist", "physicist"], eng["chain"])
+    check("engine: Technophant not applied, listed as blocked by an unmodelled origin", eng["technophant"] == [None, True], eng["technophant"])

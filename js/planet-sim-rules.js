@@ -393,10 +393,9 @@ export function swapContext(buildingIds, branchBuildingIds) {
   return {
     ...requirementContext(),
     gestalt: ethicsSatisfy(state.ethicIds || [], GESTALT_CONSCIOUSNESS.id),
-    buildingIds,
+    buildingIds: [...buildingIds, ...branchBuildingIds],
     zoneIds: chosenZoneIds(),
-    planetModifierIds: activePlanetModifiers().map((modifier) => modifier.id),
-    branchBuildingIds
+    planetModifierIds: activePlanetModifiers().map((modifier) => modifier.id)
   };
 }
 

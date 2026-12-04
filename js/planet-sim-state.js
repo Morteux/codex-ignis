@@ -110,6 +110,12 @@ export const branchOffice = { present: false, illegal: false, ownerCivicIds: [],
  * computeTotals(), al calcular los recursos que produce esa población.
  */
 export const jobAssignments = {};
+/** T5103: jobs entered by hand (job id → ×100), for the ones no building or district gives; saved with the planet. */
+export const manualJobs = {};
+/** T5102: what each job has that the simulator does not compute ({ job id: { game modifier: value } }), filled by computeTotals(). */
+export const jobInfo = {};
+/** T5102: stability, crime, defence armies and naval capacity per staffed job, filled by computeTotals(). */
+export const jobStats = {};
 // P9.7: felicidad y estabilidad extra introducidas a mano (fuentes no modeladas). Por defecto 0; se guardan con el planeta.
 export const manualConditions = { happiness: 0, stability: 0 };
 

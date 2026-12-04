@@ -41,6 +41,7 @@ EXTRACTORS = {
     "astral": ["astral_rifts"],
     "shroud": ["patrons", "patron_accords", "shroud_events"],
     "subjects": ["agreement_presets", "agreement_terms", "agreement_term_values", "specialist_subject_types", "specialist_subject_perks"],
+    "scripted": ["scripted_triggers", "script_values"],
 }
 
 

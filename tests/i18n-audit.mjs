@@ -84,7 +84,7 @@ for (const page of pages) {
 // Official game names (P15): every js/game-names/<lang>.js has the same keys in every group, each
 // key of `names` belongs to a hand-written area, and the fallback list only names keys of the file.
 const gameNameFiles = fs.readdirSync(root + '/js/game-names').filter(f => f.endsWith('.js')).sort();
-const GAME_NAME_GROUPS = ['names', 'technologies', 'techAreas', 'techFields', 'unlocks'];
+const GAME_NAME_GROUPS = ['names', 'technologies', 'techAreas', 'techFields', 'unlocks', 'items'];
 const groupKeys = {};
 for (const file of gameNameFiles) {
   const module = await import(pathToFileURL(root + '/js/game-names/' + file).href);

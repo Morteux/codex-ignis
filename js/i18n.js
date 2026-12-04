@@ -142,7 +142,17 @@ export function loadLanguage(lang) {
     return pending.length ? Promise.all(pending) : null;
 }
 
+/**
+ * Official name of a game item by its key "gn:<set>/<game id>" (jobs, buildings and conditions of the generated simulator
+ * data, T5101); the id in words while the names are not loaded.
+ */
+function gameItemName(lang, key) {
+    const id = key.slice(3);
+    return gameNames[lang]?.items?.[id] ?? gameNames[FALLBACK_LANG]?.items?.[id] ?? id.replace(/^.*\/(building_|holding_)?/, "").replaceAll("_", " ");
+}
+
 export function t(lang, key) {
+    if (typeof key === "string" && key.startsWith("gn:")) return gameItemName(lang, key);
     const official = gameNames[lang]?.names?.[key];
     if (official !== undefined) return official;
     return strings[lang]?.[key] ?? strings[FALLBACK_LANG][key] ?? strings[DEFAULT_LANG][key];

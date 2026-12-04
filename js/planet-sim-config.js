@@ -3,7 +3,7 @@
  * format in js/planet-library.js).
  */
 
-import { RESOURCE_DISTRICT_ORDER } from "./planet-data.js";
+import { JOBS, RESOURCE_DISTRICT_ORDER } from "./planet-data.js";
 import { PLANET_MODIFIERS } from "./planet-modifier-data.js";
 import { STRATEGIC_DEPOSITS, BLOCKERS } from "./planetary-features-data.js";
 import { updatePlanetState, getPlanetState } from "./planet-state.js";
@@ -14,7 +14,7 @@ import { computeTotals } from "./planet-sim-economy.js";
 import { syncBranchOwner } from "./planet-sim-branch-tab.js";
 import { syncPlanetSize, renderDesignationSelect } from "./planet-sim-planet-ui.js";
 import { currentCapital, primaryMinCount, primaryOption, secondaryOption, fixedPlanetSize, totalDistrictCount, currentCapitalSet, sanitizeCivilians, unlockedKeys, inactiveReason } from "./planet-sim-rules.js";
-import { jobAssignments, builtMap, districtState, manualConditions, strategicDepositChoice, selectedBlockers, selectedPlanetModifiers, branchOffice, URBAN_MIN_COUNT, buildingsById, jobCapacityMemo, MANUAL_CONDITION_LIMIT, BRANCH_MAX_SLOTS, sim } from "./planet-sim-state.js";
+import { jobAssignments, builtMap, districtState, manualConditions, manualJobs, strategicDepositChoice, selectedBlockers, selectedPlanetModifiers, branchOffice, URBAN_MIN_COUNT, buildingsById, jobCapacityMemo, MANUAL_CONDITION_LIMIT, BRANCH_MAX_SLOTS, sim } from "./planet-sim-state.js";
 
 /**
  * Captura de la configuración del planeta para guardarlo en la biblioteca (P6,
@@ -40,6 +40,8 @@ export function capturePlanetConfig() {
     staffingOverrides,
     manualConditions: { ...manualConditions },
     civilians: sim.civiliansRaw,
+    // T5103: optional field, jobs entered by hand (job id → ×100).
+    manualJobs: { ...manualJobs },
     // P10.5: optional field (Synaptic Lathe).
     neuralChips: sim.neuralChipsRaw,
     // P10.8: optional field, strategic deposit chosen per strategic specialization (missing = the worst one).
@@ -116,6 +118,8 @@ export function applyPlanetConfig(config) {
 
   // P16.12: civiles (campo opcional; los planetas antiguos no lo tienen → 0).
   sim.civiliansRaw = sanitizeCivilians(config.civilians);
+  Object.keys(manualJobs).forEach((jobId) => { delete manualJobs[jobId]; });
+  Object.entries(config.manualJobs || {}).forEach(([jobId, raw]) => { if (JOBS[jobId] && sanitizeCivilians(raw)) manualJobs[jobId] = sanitizeCivilians(raw); });
   // P10.5: Neural Chips (optional field; older planets → 0).
   sim.neuralChipsRaw = sanitizeCivilians(config.neuralChips);
   // P10.8: strategic deposits (optional field; unknown ids are ignored, the worst deposit is used instead).

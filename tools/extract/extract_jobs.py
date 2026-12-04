@@ -2,7 +2,7 @@
 python tools/extract/extract_jobs.py [--game DIR] [--icons [DIR]]"""
 from pdx.output import DataSet, main
 from pdx.parser import Block
-from pdx.text import cond, dlc, icon, loc, modifier, resources, simple_resources, strings, triggered_modifiers
+from pdx.text import cond, dlc, icon, loc, merged_modifier, resources, simple_resources, strings, triggered_modifiers
 
 SOURCES = ["common/pop_jobs", "common/pop_categories"]
 JOB_ICONS = "gfx/interface/icons/jobs/"
@@ -34,8 +34,8 @@ def extract(game):
             "upkeep": simple_resources(res, "upkeep"),
             "resources": res,
             "overlord_resources": resources(j.get("overlord_resources")),
-            "planet_modifier": modifier(j.get("planet_modifier")),
-            "country_modifier": modifier(j.get("country_modifier")),
+            "planet_modifier": merged_modifier(j, "planet_modifier"),
+            "country_modifier": merged_modifier(j, "country_modifier"),
             "triggered_planet_modifier": triggered_modifiers(j, "triggered_planet_modifier"),
             "triggered_country_modifier": triggered_modifiers(j, "triggered_country_modifier"),
             "possible_precalc": j.get("possible_precalc"),

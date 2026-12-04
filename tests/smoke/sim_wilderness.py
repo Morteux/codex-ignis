@@ -41,7 +41,7 @@ async def run(t):
     await pg.evaluate("""()=>{const c=document.querySelectorAll('.planet-district-card')[1];[...c.querySelectorAll('.planet-count-btn')].find(b=>b.textContent==='+').click()}""")
     await pg.evaluate("""()=>{const c=document.querySelectorAll('.planet-district-card')[1];const s=c.querySelector('select');s.value='solarMycolungs';s.dispatchEvent(new Event('change'))}""")
     jobs = await pg.inner_text("body")
-    check("Photosynthesis Field + Solar Mycolungs: Technicians become Photosymbionts", "Photosymbiont" in jobs and "Replaces Technician" in jobs, "")
+    check("Photosynthesis Field + Solar Mycolungs: Tech-Drones become Photosymbionts", "Photosymbiont" in jobs and "Replaces Tech-Drone" in jobs, "")
     housing = await pg.evaluate("()=>document.querySelector('#planet-stat-housing').closest('.planet-header-stat').title")
     check("housing: Communal Biome +100, Photosynthesis Field +100", "Communal Biome ×2 +2" in housing and "Photosynthesis Field ×1 +1" in housing, housing)
     req = await pg.evaluate("""async()=>{const r=await import('./js/building-requirements.js');const d=await import('./js/planet-data.js');
@@ -68,10 +68,10 @@ async def run(t):
     swaps = await pg.evaluate("""async()=>{const s=await import('./js/job-swaps.js');s.registerSwapJobs();
         const w={ethicIds:['gestaltConsciousness'],authorityId:'hiveMind',originId:'wilderness',civicIds:[],gestalt:true};
         const m=s.swapMap(s.resolveJobSwaps(w));const h=s.swapMap(s.resolveJobSwaps({...w,originId:null}));
-        return [m.synapse_drone,m.logistic_drone,m.soldier,m.metallurgist,m.spawning_drone,m.chemist_drone,h.synapse_drone||null]}""")
-    check("symbiont swaps: Choirsymbiont, Spindlesymbiont, Tamersymbiont, Forgesymbiont, Broodsymbiont, Motesymbiont (not without the origin)",
-          swaps == ["choirsymbiont", "spindlesymbiont", "tamersymbiont", "forgesymbiont", "broodsymbiont", "motesymbiote", None], swaps)
-    civ = await pg.evaluate("""async()=>{const d=await import('./js/planet-data.js');return [d.civilianOutputKind(true,'wilderness'),d.civilianOutputKind(true,null),Object.keys(d.CIVILIAN_OUTPUTS.wilderness.output).length]}""")
+        return [m.coordinator,m.logistic_drone,m.warrior_drone,m.fabricator,m.spawning_drone,m.chemist_drone,h.coordinator||null]}""")
+    check("symbiont swaps: Choirsymbiont, Spindlesymbiont, Tamersymbiont, Forgesymbiont, Broodsymbiont, Motesymbiont (a Synapse Drone without the origin)",
+          swaps == ["choirsymbiont", "spindlesymbiont", "tamersymbiont", "forgesymbiont", "broodsymbiont", "motesymbiote", "synapse_drone"], swaps)
+    civ = await pg.evaluate("""async()=>{const d=await import('./js/planet-data.js');return [d.civilianOutputKind(true,'wilderness'),d.civilianOutputKind(true,null),Object.keys((await import('./js/job-swaps.js')).jobGives(d.CIVILIAN_OUTPUTS.wilderness.job,{}).out).length]}""")
     check("Pliable Biomass replaces the Maintenance Drone and produces nothing", civ == ["wilderness", "gestalt", 0], civ)
     biomass = await pg.evaluate("()=>document.body.textContent.includes('Biomass to the empire stock')")
     check("conditions info: Biomass stock from the pops", biomass)

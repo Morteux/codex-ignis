@@ -5,7 +5,7 @@
 
 import { t } from "./i18n.js";
 import { getLang } from "./page-shell.js";
-import { JOBS, RESOURCES, EFFECT_SCALE, RESOURCE_DISTRICT_ORDER } from "./planet-data.js";
+import { JOBS, RESOURCES, EFFECT_SCALE, RESOURCE_DISTRICT_ORDER, SPECIES_TYPES } from "./planet-data.js";
 import { jobName as jobNameIn, resourceName as resourceNameIn } from "./sim-text-helpers.js";
 import { PLANET_MODIFIERS } from "./planet-modifier-data.js";
 import { BLOCKERS } from "./planetary-features-data.js";
@@ -52,14 +52,17 @@ export function zoneDisplayName(optionId) {
 export function describeSwapRule(rule) {
   const names = (list) => list.join(", ");
   switch (rule.type) {
-    case "building": return t(getLang(), "jobSwapRuleBuilding") + names(rule.ids.map((id) => buildingsById.get(id) ? buildingDisplayName(buildingsById.get(id)) : id));
+    case "building": return t(getLang(), "jobSwapRuleBuilding") + names(rule.ids.map((id) => buildingsById.get(id) ? buildingDisplayName(buildingsById.get(id)) : id.includes("_") ? t(getLang(), `gn:buildings/${id}`) : branchBuildingName(id)));
     case "zone": return t(getLang(), "jobSwapRuleZone") + names(rule.ids.map(zoneDisplayName));
     case "designation": return t(getLang(), "jobSwapRuleDesignation") + names(rule.ids.map((id) => t(getLang(), getDesignation(id).i18nKey)));
     case "planetModifier": return t(getLang(), "jobSwapRulePlanetModifier") + names(rule.ids.map((id) => { const modifier = PLANET_MODIFIERS.find((entry) => entry.id === id); return modifier ? t(getLang(), modifier.i18nKey) : id; }));
-    case "branchBuilding": return t(getLang(), "jobSwapRuleBranch") + names(rule.ids.map(branchBuildingName));
-    case "swap": return t(getLang(), "modifierSourceJobSwap").replace("{job}", jobName(rule.id) || rule.id);
+    case "swap": return t(getLang(), "modifierSourceJobSwap").replace("{job}", jobName(rule.id));
     case "anyOf": return rule.rules.map(describeSwapRule).join(" / ");
-    case "unmodelled": return t(getLang(), "requirementUnmodelled") + t(getLang(), rule.i18nKey);
+    case "all": return rule.rules.map(describeSwapRule).join(" + ");
+    case "not": return t(getLang(), "requirementNotAll") + describeSwapRule(rule.rule);
+    case "species": return names(rule.ids.map((id) => t(getLang(), SPECIES_TYPES.find((type) => type.id === id).i18nKey)));
+    case "ethicExact": return describeUnmetRule({ ...rule, type: "ethic" });
+    case "unmodelled": return t(getLang(), "requirementUnmodelled") + t(getLang(), rule.i18nKey || "reqOtherCondition");
     case "notAuthority": return t(getLang(), "jobSwapRuleNotAuthority") + names(rule.ids.map((id) => t(getLang(), AUTHORITIES.find((a) => a.id === id).i18nKey)));
     case "tradition": return t(getLang(), "jobSwapRuleTradition");
     case "federation": return t(getLang(), "jobSwapRuleFederation");
@@ -85,8 +88,17 @@ export function describeUnmetRule(rule) {
     case "deposit": return t(getLang(), "requirementDeposit");
     case "notAll": return t(getLang(), "requirementNotAll") + rule.rules.map(ruleSubjects).join(" + ");
     case "notBlocker": return t(getLang(), "requirementNotBlocker") + rule.ids.map((id) => t(getLang(), BLOCKERS.find((blocker) => blocker.id === id).i18nKey)).join(", ");
+    case "building": case "zone": case "designation": case "planetModifier": case "species": case "ethicExact": case "anyOf": case "all": case "not": case "unmodelled": return describeSwapRule(rule);
     default: return "";
   }
+}
+
+/** T5102: game modifiers the simulator does not compute, as one line ("Not computed...: Pop Growth +10%"), or "". */
+export function notComputedText(info) {
+  const entries = Object.entries(info || {});
+  if (!entries.length) return "";
+  const value = (key, amount) => (/_mult$|_attraction$|happiness|_speed$|tolerance/.test(key) ? `${formatAmount(amount * 100, true)}%` : formatAmount(amount, true));
+  return t(getLang(), "notComputedTitle") + entries.map(([key, amount]) => `${t(getLang(), `gn:modifiers/${key}`)} ${value(key, amount)}`).join("; ");
 }
 
 export function jobIcon(jobId) {

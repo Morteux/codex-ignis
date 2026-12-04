@@ -44,7 +44,7 @@ async def run(t):
       const keys=Object.keys(s.en).filter(k=>/^(planetModifier\\w*(NotModelled\\d+|Source)|bodyInfo\\w+\\d|swapReq\\w+|swapNotModelled\\w+)$/.test(k)&&k!=='planetModifierSource');
       console.log(JSON.stringify({count:keys.length,es:keys.filter(k=>s.es[k]===s.en[k]),jp:keys.filter(k=>s.jp[k]===s.en[k])}))""")
     check("data texts (T1506): the P13.8 texts (not-modelled lines, sources, body type notes, swap conditions) are translated in es and jp",
-          data.get("count", 0) >= 240 and data.get("es") == ["planetModifierTheMemorexSource"] and data.get("jp") == [], data)
+          data.get("count", 0) >= 170 and data.get("es") == ["planetModifierTheMemorexSource"] and data.get("jp") == [], data)
 
     # T1507: no other es or jp text of the simulator, the tech tree or the shared texts is still English, apart from
     # the ones that are written the same (proper names, symbols, loanwords); game names come from js/game-names/

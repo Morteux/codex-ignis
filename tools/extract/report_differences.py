@@ -366,12 +366,11 @@ def sim_items(sim):
 
     # jobs: the planet jobs, the special body jobs and the job swaps; outputs net of upkeep
     pd = m["planet-data.js"]
-    for jid, job in pd["JOBS"].items():
-        add("jobs", jid, "planet-data.js JOBS", job, {"outputs": clean(pd["JOB_OUTPUTS"].get(jid))})
-    for jid, job in m["body-type-data.js"]["SPECIAL_BODY_JOBS"].items():
-        add("jobs", jid, "body-type-data.js SPECIAL_BODY_JOBS", job, {"outputs": clean(job.get("outputs"))})
-    for swap in m["job-swap-data.js"]["JOB_SWAPS"]:
-        add("jobs", swap["id"], "job-swap-data.js JOB_SWAPS", swap, {"outputs": clean(swap.get("output"))})
+    generated = m["game-job-data.js"]  # T5102: the jobs come from the game files
+    for jid, job in generated["GAME_JOBS"].items():
+        out["jobs"].append(SimItem(jid, "game-job-data.js GAME_JOBS", None, job.get("img"), {}))
+        out["jobs"][-1].game = job["game"]
+        out["jobs"][-1].key = (pd["JOBS"].get(jid) or {}).get("i18nKey")
 
     # buildings: catalogue, capitals, special capitals and branch offices (with their illegal variant)
     def building_values(b):
@@ -564,7 +563,11 @@ def match(set_name, sims, games):
 
     pending = []
     aliases = GAME_ID_ALIASES.get(set_name, {})
-    for s in sims:  # pass 1: id (or its alias)
+    for s in sims:  # pass 1: id (or its alias); generated items carry their game id
+        if getattr(s, "game", None) in by_id:
+            used.add(id(by_id[s.game]))
+            pairs.append((s, by_id[s.game], "id"))
+            continue
         alias = by_id.get(aliases.get(s.id))
         g = alias if alias is not None and id(alias) not in used else None
         g = g or next((by_id[p + snake(s.id)] for p in PREFIXES.get(set_name, [""]) if p + snake(s.id) in by_id and id(by_id[p + snake(s.id)]) not in used), None)
@@ -680,10 +683,17 @@ def set_context(sim, sets):
     job_map = {}
     if "jobs" in sets:
         pairs, _ = match("jobs", sim_items(sim)["jobs"], game_items("jobs", sets["jobs"], sets))
-        job_map = {g["id"]: s.id for s, g, _ in pairs if g}
+        # Only the jobs the hand-kept data (designations, edicts...) name; a drone counts as the individualist job it replaces.
+        named = sim.get("modules", {}).get("planet-data.js", {}).get("JOBS") or {s.id: s for s, _, _ in pairs}
+        job_map = {g["id"]: s.id for s, g, _ in pairs if g and s.id in named}
+        generated = sim.get("modules", {}).get("game-job-data.js", {}).get("GAME_JOBS") or {}
+        for jid, job in generated.items():
+            drone = job.get("gestalt")
+            if jid in named and drone and drone not in named:
+                job_map[generated[drone]["game"]] = jid
     CTX["job_map"] = job_map
     CTX["game_swaps"] = {j["id"]: [w["id"] for w in j.get("swaps") or []] for j in sets.get("jobs", {}).get("items", [])}
-    CTX["sim_swaps"] = {w["id"] for w in sim.get("modules", {}).get("job-swap-data.js", {}).get("JOB_SWAPS", []) if w.get("base")}
+    CTX["sim_swaps"] = {w["id"] for w in sim.get("modules", {}).get("game-job-data.js", {}).get("GAME_JOB_SWAPS", [])}
 
 
 def newest_data_dir():

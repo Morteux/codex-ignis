@@ -102,6 +102,8 @@ python tools/extract/build_bingo_game_items.py                    # casillas de 
 python tools/extract/build_game_names.py                          # nombres oficiales del juego por clave (js/game-names/<idioma>.js); --check lista los que cambian
 python tools/extract/build_civic_rules.py --report reports/stellaris-pc-4.6.0/civic_rules.md  # requisitos de los principios (js/civic-rules.js) desde potential / possible del juego; --check solo lista los que cambian
 python tools/extract/build_civic_effects.py  # efectos de los principios en el planeta (js/civic-effects-data.js); --check avisa si no está al día
+python tools/extract/build_sim_jobs.py                            # todos los empleos del juego para el simulador (js/game-job-data.js); --check avisa si no está al día
+python tools/extract/rebuild_simulator.py                         # vuelve a generar, en orden, todo lo que depende de los datos extraídos y del simulador
 python tools/extract/build_build_times.py                         # tiempos de construcción del simulador (js/build-time-data.js); --check solo lista los que faltan
 python tools/extract/export_ui_icons.py                           # iconos del juego de los conceptos del sitio (estabilidad, vivienda, estratos, mantenimiento…) a StellarisAssets; lista en ICONS.md
 python tools/extract/inventory_assets.py                          # inventario de todas las imágenes 2D del juego por categoría de StellarisAssets (archivos, MB, sprites) y lo que queda fuera

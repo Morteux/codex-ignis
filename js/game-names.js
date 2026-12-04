@@ -21,8 +21,8 @@ export function loadGameNames(lang) {
     if (!loading.has(lang)) {
         loading.set(lang, import(`./game-names/${lang}.js`)
             .then((module) => {
-                const { names, technologies, techAreas, techFields, unlocks } = module;
-                addGameNames(lang, { names, technologies, techAreas, techFields, unlocks });
+                const { names, technologies, techAreas, techFields, unlocks, items } = module;
+                addGameNames(lang, { names, technologies, techAreas, techFields, unlocks, items });
                 loaded.add(lang);
             })
             .catch((error) => console.warn(`Official game names (${lang}) not loaded; the hand-written names are shown.`, error))

@@ -30,7 +30,7 @@ for (const [id, c] of Object.entries(dv.DATA_COLLECTIONS)) {
   files.add(c.file);
 }
 // Data modules the collections do not name (they hold data of several collections or lists used by them).
-for (const extra of ["js/body-type-data.js", "js/job-swap-data.js", "js/build-time-data.js", "js/living-standard-data.js", "js/civic-rules.js", "js/data-version.js"]) {
+for (const extra of ["js/body-type-data.js", "js/game-job-data.js", "js/build-time-data.js", "js/living-standard-data.js", "js/civic-rules.js", "js/data-version.js"]) {
   if (existsSync(join(root, extra))) files.add(extra);
 }
 const report = `reports/${ruleset}/summary.json`;

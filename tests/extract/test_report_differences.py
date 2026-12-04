@@ -91,7 +91,7 @@ class ReportDifferences(unittest.TestCase):
     def test_simulator_dump(self):
         """The dump of the real simulator data has every module the report reads."""
         sim = rd.load_simulator()
-        for module in ("planet-data.js", "empire-data.js", "job-swap-data.js", "bingo-items.js", "edict-data.js"):
+        for module in ("planet-data.js", "empire-data.js", "game-job-data.js", "bingo-items.js", "edict-data.js"):
             self.assertIn(module, sim["modules"])
         self.assertEqual(len(sim["policyGroups"]), 4)
         self.assertEqual(sim["en"]["jobTechnician"], "Technician")

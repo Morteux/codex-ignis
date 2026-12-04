@@ -21499,7 +21499,7 @@
    },
    "overlord_resources": null,
    "planet_modifier": {
-    "planet_stability_add": 0.15
+    "planet_stability_add": 1
    },
    "country_modifier": {
     "country_naval_cap_add": 6
@@ -21642,7 +21642,7 @@
    },
    "overlord_resources": null,
    "planet_modifier": {
-    "planet_stability_add": 0.15
+    "planet_stability_add": 1
    },
    "country_modifier": {
     "country_naval_cap_add": 6
@@ -24062,5 +24062,11 @@
    "swaps": []
   }
  ],
- "warnings": []
+ "warnings": [
+  "common/scripted_triggers/08_scripted_triggers_shroud.txt:640: unknown variable @po_apply_pop_template_tier$TIER$_nb_pop",
+  "common/scripted_triggers/10_scripted_triggers_forceofwill.txt:1307: unknown variable @\\[(",
+  "common/scripted_triggers/10_scripted_triggers_forceofwill.txt:1320: unknown variable @\\[(",
+  "common/scripted_loc/13_scripted_loc_shroud.txt: defined_txt redefined (first in common/scripted_loc/13_scripted_loc_shroud.txt)",
+  "common/scripted_loc/15_scripted_loc_nomads.txt: GetDatabankNomadsDlc redefined (first in common/scripted_loc/15_scripted_loc_nomads.txt)"
+ ]
 }

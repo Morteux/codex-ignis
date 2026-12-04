@@ -5,57 +5,44 @@
 
 import { t } from "./i18n.js";
 import { getLang } from "./page-shell.js";
-import { JOBS, JOB_OUTPUTS, JOB_EFFECTS, JOB_STRATA, STRATUM_I18N_KEYS, STAT_EFFECTS, divideEffect } from "./planet-data.js";
-import { stackedSwapChanges, swapWeight, swapRuleMet, blockedByUnmodelled, unmodelledSwapRules, SWAP_BASES, MODELLED_SWAPS } from "./job-swaps.js";
-import { JOB_SWAPS_BY_ID } from "./job-swap-data.js";
+import { JOB_STRATA, STRATUM_I18N_KEYS, STAT_EFFECTS, divideEffect } from "./planet-data.js";
+import { GAME_JOBS } from "./game-job-data.js";
+import { swapOfBase, swapRuleMet, unappliedSwaps, unmodelledSwapRules } from "./job-swaps.js";
 import { STELLARIS_ASSETS_BASE as IMAGE_BASE } from "./asset-config.js";
 import { updatePlanetState } from "./planet-state.js";
 import { createInfoPanel, syncInfoButtons } from "./info-panels.js";
 import { refreshEconomyOnly } from "./planet-sim-production-ui.js";
-import { currentCapital } from "./planet-sim-rules.js";
-import { jobAssignments } from "./planet-sim-state.js";
-import { describeSwapRule, jobName, zoneDisplayName, formatAmount, displayAmount, resourceName, jobIcon, resourceIcon } from "./planet-sim-text.js";
+import { refresh } from "./planet-sim.js";
+import { currentCapital, sanitizeCivilians } from "./planet-sim-rules.js";
+import { jobAssignments, jobStats, jobInfo, manualJobs } from "./planet-sim-state.js";
+import { describeSwapRule, notComputedText, jobName, formatAmount, displayAmount, resourceName, jobIcon, resourceIcon } from "./planet-sim-text.js";
 
 const summaryPopulationEl = document.querySelector("#planet-jobs-counter");
 
 const nonResourceEl = document.querySelector("#planet-nonresource");
 
-/** P21.4: "Replaces <base> · weight · conditions" and the stacked changes of a swapped job row. */
+/** P21.4: "Replaces <base> · weight · conditions" of a swapped job row. */
 function renderSwapNote(jobId, swapInfo) {
-  const swap = JOB_SWAPS_BY_ID.get(jobId);
-  if (!swap || !swapInfo) return null;
-  const base = Object.keys(swapInfo.applied).find((key) => swapInfo.applied[key] === jobId);
-  const stacked = stackedSwapChanges(jobId, swapInfo.context);
-  if (!base && !stacked.length) return null;
+  const base = swapInfo && Object.keys(swapInfo.applied).find((key) => swapInfo.applied[key] === jobId && swapInfo.baseJobIds.includes(key));
+  const swap = base && swapOfBase(jobId, base);
+  if (!swap) return null;
   const note = document.createElement("div");
   note.className = "planet-job-swap-note";
-  if (base) {
-    const line = document.createElement("span");
-    // Of an "one of" condition only the met alternatives are shown.
-    const reasons = (swap.requires || []).map((rule) => (rule.type === "anyOf"
-      ? rule.rules.filter((inner) => swapRuleMet(inner, swapInfo.context)).map(describeSwapRule).join(" / ")
-      : describeSwapRule(rule))).filter(Boolean);
-    line.textContent = [t(getLang(), "jobSwapReplaces").replace("{job}", jobName(base)), t(getLang(), "jobSwapWeight").replace("{n}", String(swapWeight(swap, swapInfo.context))), ...reasons].join(" · ");
-    note.append(line);
-  }
-  if (stacked.length) {
-    const line = document.createElement("span");
-    line.textContent = t(getLang(), "jobSwapStacked") + stacked.map((change) => {
-      const label = change.kind === "zone" ? zoneDisplayName(change.id) : t(getLang(), "modifierSourceJobSwap").replace("{job}", JOBS[change.id] ? jobName(change.id) : change.id);
-      const parts = [...Object.entries(change.output).map(([resourceId, amount]) => `${formatAmount(displayAmount(resourceId, amount), true)} ${resourceName(resourceId)}`),
-        ...Object.entries(change.effects).map(([stat, amount]) => `${formatAmount(amount, true)} ${t(getLang(), STAT_EFFECTS[stat]?.i18nKey || stat)}`)];
-      return `${label} (${parts.join(", ")})`;
-    }).join("; ");
-    note.append(line);
-  }
+  const line = document.createElement("span");
+  // Of an "one of" condition only the met alternatives are shown.
+  const built = (rule) => (rule.type === "building" ? { ...rule, ids: rule.ids.filter((id) => swapInfo.context.buildingIds.includes(id)) } : rule);
+  const reasons = swap.requires.map((rule) => (rule.type === "anyOf"
+    ? rule.rules.filter((inner) => swapRuleMet(inner, swapInfo.context)).map((inner) => describeSwapRule(built(inner))).join(" / ")
+    : describeSwapRule(built(rule)))).filter(Boolean);
+  line.textContent = [t(getLang(), "jobSwapReplaces").replace("{job}", jobName(base)), t(getLang(), "jobSwapWeight").replace("{n}", String(swap.weight)), ...reasons].join(" · ");
+  note.append(line);
   return note;
 }
 
 /** P21.4: swaps of the planet's base jobs that the simulator cannot apply because a condition is not modelled. */
 export function renderUnappliedSwaps(swapInfo) {
   if (!swapInfo) return null;
-  const bases = new Set(swapInfo.baseJobIds);
-  const entries = MODELLED_SWAPS.filter((swap) => SWAP_BASES[swap.id].some((base) => bases.has(base)) && blockedByUnmodelled(swap, swapInfo.context));
+  const entries = unappliedSwaps(swapInfo.baseJobIds, swapInfo.context);
   if (!entries.length) return null;
   const box = document.createElement("details");
   box.className = "planet-job-swaps-unapplied";
@@ -65,12 +52,56 @@ export function renderUnappliedSwaps(swapInfo) {
   const list = document.createElement("ul");
   entries.forEach((swap) => {
     const item = document.createElement("li");
-    const base = SWAP_BASES[swap.id].find((id) => bases.has(id));
-    const missing = [...new Set(unmodelledSwapRules(swap.requires || [], swapInfo.context).map((rule) => t(getLang(), rule.i18nKey)))];
-    item.textContent = `${jobName(base)} → ${jobName(swap.id)}: ${t(getLang(), "requirementUnmodelled")}${missing.join(" / ")}`;
+    const missing = [...new Set(unmodelledSwapRules(swap.requires, swapInfo.context).map((rule) => t(getLang(), rule.i18nKey || "reqOtherCondition")))];
+    item.textContent = `${jobName(swap.base)} → ${jobName(swap.id)}: ${t(getLang(), "requirementUnmodelled")}${missing.join(" / ")}`;
     list.append(item);
   });
   box.append(list);
+  return box;
+}
+
+let manualJobsOpen = false;
+
+/** T5103: jobs entered by hand: the ones added, with their number (×100), and a list of every job of the game to add more. */
+export function renderManualJobs() {
+  const box = document.createElement("details");
+  box.className = "planet-job-swaps-unapplied planet-manual-jobs";
+  box.open = manualJobsOpen;
+  box.addEventListener("toggle", () => { manualJobsOpen = box.open; });
+  const summary = document.createElement("summary");
+  summary.textContent = t(getLang(), "manualJobsTitle");
+  const note = document.createElement("p");
+  note.textContent = t(getLang(), "manualJobsNote");
+  box.append(summary, note);
+  Object.entries(manualJobs).forEach(([jobId, raw]) => {
+    const label = document.createElement("label");
+    label.className = "planet-manual-job";
+    label.append(jobIcon(jobId), `${jobName(jobId)} `);
+    const input = Object.assign(document.createElement("input"), { type: "number", min: "0", step: "100", value: String(raw) });
+    input.dataset.manualJob = jobId;
+    input.setAttribute("aria-label", t(getLang(), "manualJobsCount").replace("{job}", jobName(jobId)));
+    input.addEventListener("change", () => {
+      const value = sanitizeCivilians(input.value);
+      if (value) manualJobs[jobId] = value;
+      else delete manualJobs[jobId];
+      refresh();
+    });
+    label.append(input);
+    box.append(label);
+  });
+  const select = document.createElement("select");
+  select.className = "planet-manual-jobs-select";
+  select.setAttribute("aria-label", t(getLang(), "manualJobsSelect"));
+  select.append(new Option(t(getLang(), "manualJobsSelect"), ""));
+  Object.keys(GAME_JOBS).filter((jobId) => !GAME_JOBS[jobId].swapOf && !manualJobs[jobId])
+    .map((jobId) => [jobName(jobId), jobId]).sort((a, b) => a[0].localeCompare(b[0], getLang() === "jp" ? "ja" : getLang()))
+    .forEach(([name, jobId]) => select.append(new Option(name, jobId)));
+  select.addEventListener("change", () => {
+    if (!select.value) return;
+    manualJobs[select.value] = 100;
+    refresh();
+  });
+  box.append(select);
   return box;
 }
 
@@ -97,6 +128,7 @@ export function renderJobSliderRow(jobId, capacity, unitOutputs, swapInfo) {
   const label = document.createElement("span");
   label.textContent = `${jobName(jobId)} · ${t(getLang(), "planetSimJobCreatedLabel")(formatAmount(capacity))}`;
   info.append(label);
+  info.title = notComputedText(jobInfo[jobId]);
   row.append(info);
   const swapNote = renderSwapNote(jobId, swapInfo);
   if (swapNote) row.append(swapNote);
@@ -139,7 +171,7 @@ export function renderJobSliderRow(jobId, capacity, unitOutputs, swapInfo) {
     row.classList.toggle("is-override", newAssigned < capacity);
     output.replaceChildren();
     // unitOutputs ya incluye los bonos de edificios y la eficacia de la designación.
-    Object.entries(unitOutputs || JOB_OUTPUTS[jobId] || {}).forEach(([resourceId, perJob]) => {
+    Object.entries(unitOutputs || {}).forEach(([resourceId, perJob]) => {
       const amount = perJob * divideEffect(newAssigned);
       if (Math.abs(amount) < 0.001) return;
       const pill = document.createElement("span");
@@ -216,7 +248,7 @@ export function updateJobsCounter(jobIds, jobCapacities) {
   updatePlanetState({ populationText: staffedText });
 }
 
-/** Píldoras con los efectos de JOB_EFFECTS de un empleo (estabilidad, delincuencia...), multiplicados por los empleos cubiertos (escala ×100). withLabel: añade el nombre de la estadística. */
+/** Píldoras con los efectos (jobStats) de un empleo (estabilidad, delincuencia...), multiplicados por los empleos cubiertos (escala ×100). withLabel: añade el nombre de la estadística. */
 /** Píldora de una estadística sin recurso (estabilidad, delincuencia, ejércitos de defensa...) con su signo y color. */
 function statPill(statId, amount, withLabel) {
   const stat = STAT_EFFECTS[statId];
@@ -236,13 +268,13 @@ function statPill(statId, amount, withLabel) {
   return pill;
 }
 
-/** Píldoras con los efectos de JOB_EFFECTS de un empleo, multiplicados por los empleos cubiertos (escala ×100). withLabel: añade el nombre de la estadística. */
+/** Píldoras con los efectos (jobStats) de un empleo, multiplicados por los empleos cubiertos (escala ×100). withLabel: añade el nombre de la estadística. */
 function effectPills(jobId, assignedRaw, withLabel) {
-  return Object.entries(JOB_EFFECTS[jobId] || {}).map(([statId, perJob]) => statPill(statId, perJob * divideEffect(assignedRaw), withLabel));
+  return Object.entries(jobStats[jobId] || {}).map(([statId, perJob]) => statPill(statId, perJob * divideEffect(assignedRaw), withLabel));
 }
 
 export function renderNonResourceEffects(jobIds, conditions) {
-  const nonResourceEntries = Object.keys(JOB_EFFECTS).filter((jobId) => (jobAssignments[jobId] || 0) > 0);
+  const nonResourceEntries = Object.keys(jobStats).filter((jobId) => Object.keys(jobStats[jobId]).length && (jobAssignments[jobId] || 0) > 0);
   const lowHappinessCrime = conditions && conditions.crime ? conditions.crime.fromHappiness : 0;
   const capital = currentCapital();
   const capitalArmies = capital.defenseArmies || 0;

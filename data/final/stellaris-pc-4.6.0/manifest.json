@@ -1,11 +1,11 @@
 {
  "rulesetId": "stellaris-pc-4.6.0",
  "gameVersion": "Corona Borealis v4.6.0 (3d1a)",
- "extractedOn": "2026-11-29",
+ "extractedOn": "2026-12-04",
  "extractorOutput": "data/generated/stellaris-pc-4.6.0/",
  "review": {
   "report": "reports/stellaris-pc-4.6.0/summary.json",
-  "sha256": "a7b677d929f9f53e61096bca4bc5401f8003ffe168944ce921be73c9240e6656",
+  "sha256": "40f265978ccee5bb2ff8078d758b8491c1f8e7d92786586521d01105d21b244b",
   "decisions": "DECISIONS_TO_REVIEW.md (T1402, T1403)"
  },
  "verificationSummary": {
@@ -160,13 +160,13 @@
    ]
   },
   "jobSwaps": {
-   "file": "js/job-swap-data.js",
+   "file": "js/game-job-data.js",
    "tool": "planet-sim",
    "rulesetId": "stellaris-pc-4.6.0",
    "verification": "game-data-verified",
    "sources": [
     "game files 4.6.0: common/pop_jobs",
-    "https://stellaris.paradoxwikis.com/Jobs"
+    "game files 4.6.0: common/scripted_triggers"
    ]
   },
   "stackingRules": {
@@ -246,18 +246,18 @@
   "js/celestial-data.js": "865c76c7ce96500a6a605b066f24b2983714379199bc4d1488f6fd834f64d0e2",
   "js/civic-effects-data.js": "ab4a10e2e045fa6038ba3382b543f9fff769e5ded2437f04717142229e3b3193",
   "js/civic-rules.js": "351c12b7ea1de643127474a4266602a591288e0bca2be2331e698a14325b8c77",
-  "js/data-version.js": "0876483de19525bc4f79f60c9111ff5103dffed94a070132c33cfa32fcbc06c6",
-  "js/designation-data.js": "41b880c295acc3af4ef4415dc2101c0ed40f01d18a1a146d5f7721260ef65feb",
+  "js/data-version.js": "d43f2be1e6479dab49a1343d2ad5cbc440eff1d4aef6a587d42df37eae97beee",
+  "js/designation-data.js": "51b378f61a8aba68dcb2f89ed09561b9de6238c824884244066ddd292c7db1ef",
   "js/edict-data.js": "935c198b43f788c5efdfc618f3e7a317c9d385f2ab49994faa617f4042f33f08",
   "js/empire-data.js": "a1874f7d76db5a9c7f75f1a6f107e55e2c095f0db9a25cbca6cab760e1b4723b",
-  "js/job-swap-data.js": "553ef09770fc189da657f2726a3055897253a5d9f658a843559965f818ed7b50",
+  "js/game-job-data.js": "1092cda3e22afb0c4d8e6a38061e6921f56111198fb29d00011a53d82d5574ac",
   "js/living-standard-data.js": "593e68e69c523e98437de9c29b3f879f8bf86648d6a5d2f62cd2ec69179e54fe",
-  "js/planet-data.js": "6999d5cdc6567375f419fa4212eb7b8b813807b758d316409b45badf79610b10",
+  "js/planet-data.js": "8bbe5f2ed410875178931668bcd69ec974c2be6e58673329a61ad33a341a984f",
   "js/planet-modifier-data.js": "ae0a64431dfb11a1de2f68f623c4d7bd047469d2a55fa0944df4cbc5ab924dce",
   "js/planetary-features-data.js": "1cec0269a1860619ba4e423a3b26d332c1e20e5dc41694782447a75e33853f8c",
   "js/policy-data.js": "89a5509a27cdfd4f18828042d3cc0b762d5bca54fbf2c95a146b891588b8b948",
   "js/stacking-rules.js": "dbfa43f30feb825052a710311d22b373247b26849b989e206005e13118b1c0a7",
-  "js/tech-data/stellaris-pc-4.6.0.js": "8992949be8ab0e619f3432bcf28073889cf3b5c416cf31a42b84a0409d1157a7"
+  "js/tech-data/stellaris-pc-4.6.0.js": "2dd06402c0b3de2af973e39f9938dc0d1d9754c5f78f78100d4b511fae9ee0b5"
  },
  "simulatorData": "simulator-data.json"
 }

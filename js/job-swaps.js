@@ -1,115 +1,87 @@
 /**
- * Job swap engine (P21.2, GDD §6.1). Data: js/job-swap-data.js.
+ * Job engine (T5102, GDD §6.1). Data: js/game-job-data.js, generated from the game files.
  *
- * - registerSwapJobs(): at load, every swap whose base job is in the
- *   simulator gets a JOBS entry (stratum of its base job, wiki icon, i18n key
- *   "job" + PascalCase id), its JOB_OUTPUTS / JOB_EFFECTS when the job had none
- *   (jobs that already existed keep their data) and joins the JOB_CATEGORIES
- *   of its base job ("per 100 Miners" counts the Miner swaps).
- * - resolveJobSwaps(ctx): for each base job, the swaps whose empire type fits
- *   and whose conditions are met; the highest weight wins (weight null = 0,
- *   ties: data order). Unmodelled conditions are never met.
- * - stackedSwapChanges(jobId, ctx): "With X swap conditions" output and
- *   effect changes of a swapped job (any swapped job on the planet, created
- *   by a swap or directly by a building) plus its zone change (Angler under
- *   Exotic Gas Capture).
- * - swapGestaltUpkeep(jobId, ctx): gestalt upkeep of a swapped job: its own
- *   wiki variant (`upkeepByType`) or, when the wiki lists none, the base job's
- *   (GESTALT_JOB_UPKEEP), since swapped jobs inherit the base job.
+ * - registerSwapJobs(): at load, every game job joins JOBS (js/planet-data.js); the jobs already there keep their name key.
+ * - baseJob(jobId): a job that only exists as a swap is created as its base job (Educator → Enforcer); the swap conditions
+ *   decide what it becomes.
+ * - empireJob(jobId, ctx): the job that takes its place in this empire (the drones of a gestalt empire).
+ * - resolveJobSwaps(ctx): for each base job, the swaps whose conditions are met; the highest weight wins (ties: data order).
+ * - jobGives(jobId, ctx): resources, stats (stability, crime...) and % of job output of one staffed job under the conditions
+ *   of the planet. A swapped job uses the data of its base job.
+ * - jobChain(jobId): the jobs whose modifiers it gets, nearest first: itself, the job it replaces, the individualist job of a
+ *   drone, and the economic categories ("@planet_farmers").
  *
- * ctx = requirement context (js/building-requirements.js) plus gestalt,
- * buildingIds, zoneIds, planetModifierIds, branchBuildingIds.
+ * ctx = swapContext() of js/planet-sim-rules.js. A condition the simulator does not model is never met.
  */
 
-import { JOB_SWAPS, JOB_SWAPS_BY_ID } from "./job-swap-data.js";
-import { JOBS, JOB_OUTPUTS, JOB_EFFECTS, GESTALT_JOB_UPKEEP } from "./planet-data.js";
+import { GAME_JOBS, GAME_JOB_SWAPS, JOB_CATEGORY_PARENTS } from "./game-job-data.js";
+import { JOBS } from "./planet-data.js";
 import { JOB_CATEGORIES } from "./planetary-features-data.js";
-import { buildingRequirementsMet } from "./building-requirements.js";
+import { ruleHolds } from "./building-requirements.js";
 
-import { swapJobI18nKey } from "./sim-text-helpers.js";
+const SWAPS_BY_ID = new Map();
+GAME_JOB_SWAPS.forEach((swap) => { if (!SWAPS_BY_ID.has(swap.id)) SWAPS_BY_ID.set(swap.id, swap); });
 
-const basesOf = (swap) => (Array.isArray(swap.base) ? swap.base : [swap.base]);
+/** Drone job → individualist jobs it takes the place of. */
+const DRONE_OF = {};
+Object.entries(GAME_JOBS).forEach(([id, job]) => { if (job.gestalt) DRONE_OF[job.gestalt] = [...(DRONE_OF[job.gestalt] || []), id]; });
 
-/** Swaps whose base job (one of them) is in the simulator. */
-export const MODELLED_SWAPS = JOB_SWAPS.filter((swap) => basesOf(swap).some((base) => JOBS[base] && !JOB_SWAPS_BY_ID.has(base)));
+/** Hive swaps of the Coordinator: the simulator data names the Synapse Drone for a hive. */
+const ALSO_GETS = { choirsymbiont: ["synapse_drone"], chronicle_drone: ["synapse_drone"] };
 
-/** Swapped job id -> base job ids (for modifier inheritance). */
-export const SWAP_BASES = Object.fromEntries(MODELLED_SWAPS.map((swap) => [swap.id, basesOf(swap).filter((base) => JOBS[base])]));
+const chains = new Map();
+export function jobChain(jobId) {
+  if (!chains.has(jobId)) {
+    const jobs = [jobId, ...(ALSO_GETS[jobId] || [])];
+    for (let i = 0; i < jobs.length; i += 1) {
+      const id = jobs[i];
+      [GAME_JOBS[id]?.swapOf, ...(DRONE_OF[id] || [])].forEach((next) => { if (next && !jobs.includes(next)) jobs.push(next); });
+    }
+    const categories = [];
+    for (let cat = GAME_JOBS[jobId]?.cat; cat; cat = JOB_CATEGORY_PARENTS[cat]) categories.push(`@${cat}`);
+    chains.set(jobId, { jobs, categories });
+  }
+  return chains.get(jobId);
+}
 
 let registered = false;
 export function registerSwapJobs() {
   if (registered) return;
   registered = true;
-  MODELLED_SWAPS.forEach((swap) => {
-    const base = SWAP_BASES[swap.id][0];
-    if (!JOBS[swap.id]) JOBS[swap.id] = { i18nKey: swapJobI18nKey(swap.id), img: swap.img, stratum: JOBS[base].stratum, swapOf: base };
-    else JOBS[swap.id].swapOf = base;
-    if (!JOB_OUTPUTS[swap.id]) JOB_OUTPUTS[swap.id] = { ...swap.output };
-    if (swap.effects && !JOB_EFFECTS[swap.id]) JOB_EFFECTS[swap.id] = { ...swap.effects };
+  Object.entries(GAME_JOBS).forEach(([id, job]) => {
+    JOBS[id] = { i18nKey: JOBS[id]?.i18nKey || `gn:jobs/${job.game}`, img: job.img, stratum: job.stratum, ...(job.swapOf ? { swapOf: job.swapOf } : {}) };
   });
   Object.values(JOB_CATEGORIES).forEach((jobs) => {
-    MODELLED_SWAPS.forEach((swap) => {
-      if (!jobs.includes(swap.id) && SWAP_BASES[swap.id].some((base) => jobs.includes(base))) jobs.push(swap.id);
-    });
+    const own = [...jobs];
+    Object.keys(GAME_JOBS).forEach((id) => { if (!jobs.includes(id) && jobChain(id).jobs.some((job) => own.includes(job))) jobs.push(id); });
   });
 }
 
-function empireFits(swap, ctx) {
-  switch (swap.empire || "individualist") {
-    case "any": return true;
-    case "gestalt": return !!ctx.gestalt;
-    case "machine": return ctx.authorityId === "machineIntelligence";
-    default: return !ctx.gestalt;
-  }
+export const baseJob = (jobId) => GAME_JOBS[jobId]?.swapOf || jobId;
+/** Job the empire has instead of `jobId`: the drone of a gestalt empire, the elite Enforcer of a Dystopian Society. */
+export function empireJob(jobId, ctx) {
+  if (ctx.gestalt) return GAME_JOBS[jobId]?.gestalt || jobId;
+  return (ctx.civicIds || []).includes("civicDystopianSociety") && GAME_JOBS[`dystopian_${jobId}`] ? `dystopian_${jobId}` : jobId;
 }
 
-/** One condition of a swap. Unmodelled conditions are never met (GDD §6.1). */
+/** Conditions of a swap met (js/building-requirements.js asks for the { type: "swap" } rules through ctx). */
+const swapMet = (swap, ctx) => !!swap && swap.requires.every((rule) => ruleHolds(rule, withSwaps(ctx)));
+const withSwaps = (ctx) => (ctx.swapMet ? ctx : { ...ctx, swapMet: (id) => swapMet(SWAPS_BY_ID.get(id), ctx) });
+
 export function swapRuleMet(rule, ctx) {
-  switch (rule.type) {
-    case "unmodelled": return false;
-    case "anyOf": return rule.rules.some((inner) => swapRuleMet(inner, ctx));
-    case "notAll": return !rule.rules.every((inner) => swapRuleMet(inner, ctx));
-    case "building": return rule.ids.some((id) => (ctx.buildingIds || []).includes(id));
-    case "zone": return rule.ids.some((id) => (ctx.zoneIds || []).includes(id));
-    case "designation": return rule.ids.includes(ctx.designationId);
-    case "planetModifier": return rule.ids.some((id) => (ctx.planetModifierIds || []).includes(id));
-    case "branchBuilding": return rule.ids.some((id) => (ctx.branchBuildingIds || []).includes(id));
-    case "swap": { const other = JOB_SWAPS_BY_ID.get(rule.id); return !!other && swapConditionsMet(other, ctx); }
-    default: return buildingRequirementsMet({ requires: [rule] }, ctx);
-  }
+  return ruleHolds(rule, withSwaps(ctx));
 }
 
-function swapConditionsMet(swap, ctx) {
-  return (swap.requires || []).every((rule) => swapRuleMet(rule, ctx));
-}
-
-/** The swap can apply in this empire and its conditions are met. */
-function swapActive(swap, ctx) {
-  return empireFits(swap, ctx) && swapConditionsMet(swap, ctx);
-}
-
-export function swapWeight(swap, ctx) {
-  const weight = swap.weight;
-  if (weight == null) return 0;
-  if (typeof weight === "object") return ctx.gestalt ? weight.gestalt : weight.individualist;
-  return weight;
-}
-
-/**
- * Winning swap per base job: { [baseJobId]: { winner: swap, met: [swaps by weight] } }.
- * Only modelled swaps (base job in the simulator).
- */
+/** Winning swap per base job: { [base job id]: { winner, met: [swaps by weight] } }. */
 export function resolveJobSwaps(ctx) {
   const result = {};
-  MODELLED_SWAPS.forEach((swap) => {
-    if (!swapActive(swap, ctx)) return;
-    SWAP_BASES[swap.id].forEach((base) => {
-      result[base] = result[base] || { winner: null, met: [] };
-      result[base].met.push(swap);
-    });
+  GAME_JOB_SWAPS.forEach((swap) => {
+    if (!swapMet(swap, ctx)) return;
+    result[swap.base] = result[swap.base] || { winner: null, met: [] };
+    result[swap.base].met.push(swap);
   });
   Object.values(result).forEach((entry) => {
-    entry.met.sort((a, b) => swapWeight(b, ctx) - swapWeight(a, ctx)); // stable: data order on ties
+    entry.met.sort((a, b) => b.weight - a.weight); // stable: data order on ties
     entry.winner = entry.met[0];
   });
   return result;
@@ -120,73 +92,63 @@ export function swapMap(resolved) {
   return Object.fromEntries(Object.entries(resolved).map(([base, entry]) => [base, entry.winner.id]));
 }
 
+/** Swap `jobId` as a job of `base` (some swaps have two bases), or undefined. */
+export function swapOfBase(jobId, base) {
+  return GAME_JOB_SWAPS.find((swap) => swap.id === jobId && swap.base === base);
+}
+
+const add = (target, values, factor = 1) => Object.entries(values || {}).forEach(([key, value]) => { target[key] = Math.round(((target[key] || 0) + value * factor) * 1e6) / 1e6; });
+
 /**
- * Output / effect changes stacked on a swapped job: [{ kind: "swap"|"zone", id, output, effects }].
- * A `withSwaps` entry applies when one of its swaps can apply (empire type and conditions).
+ * What one staffed job gives: { out: { resource: amount }, scaled: { resource: amount }, stats, pct, info }. `scaled` is the
+ * part that depends on the staffed jobs with a tag (ctx.tagPops, Thermotechnic Mentor). `base`: the job it is a swap of.
  */
-export function stackedSwapChanges(jobId, ctx) {
-  const swap = JOB_SWAPS_BY_ID.get(jobId);
-  if (!swap) return [];
-  const changes = [];
-  (swap.withSwaps || []).forEach((entry) => {
-    const other = entry.swaps.map((id) => JOB_SWAPS_BY_ID.get(id)).find((candidate) => candidate && swapActive(candidate, ctx));
-    if (other) changes.push({ kind: "swap", id: other.id, output: entry.output || {}, effects: entry.effects || {} });
+export function jobGives(jobId, ctx, base = baseJob(jobId)) {
+  const total = { out: {}, scaled: {}, stats: {}, pct: {}, info: {} };
+  const full = withSwaps(ctx);
+  (GAME_JOBS[base]?.gives || []).forEach((entry) => {
+    if (entry.when && !ruleHolds(entry.when, full)) return;
+    if (entry.per) {
+      add(total.scaled, entry.out, Math.min(entry.per.max, ctx.tagPops?.[entry.per.tag] || 0));
+      return;
+    }
+    add(total.out, entry.out);
+    add(total.stats, entry.stats);
+    add(total.pct, entry.pct);
+    add(total.info, entry.info);
   });
-  if (swap.withZone && (ctx.zoneIds || []).includes(swap.withZone.zone)) {
-    changes.push({ kind: "zone", id: swap.withZone.zone, output: swap.withZone.output || {}, effects: {} });
-  }
-  return changes;
+  return total;
 }
 
-const SPECIES_KEYS = ["organic", "lithoid", "infernal"];
+/** Tags of a job (a swapped job has the ones of its base job). */
+export const jobTags = (jobId) => GAME_JOBS[baseJob(jobId)]?.tags || [];
 
-/**
- * Gestalt upkeep of a swapped job. Returns null when the job is not a swap (the caller keeps GESTALT_JOB_UPKEEP),
- * otherwise { replace: { resource: amount } } (consumer goods removed, these added; amounts negative) or
- * { inherit: GESTALT_JOB_UPKEEP entry of the base job } or { none: true }.
- */
-export function swapGestaltUpkeep(jobId, ctx) {
-  const swap = JOB_SWAPS_BY_ID.get(jobId);
-  if (!swap || !SWAP_BASES[jobId]) return null;
-  const byType = swap.upkeepByType;
-  if (byType) {
-    const species = SPECIES_KEYS.some((key) => key in byType) || byType.speciesExtra;
-    const key = species ? ctx.speciesType : (ctx.authorityId === "machineIntelligence" ? "machine" : "hive");
-    const entry = byType[key];
-    if (entry) return { replace: entry, extra: !!byType.speciesExtra };
-  }
-  const inherited = SWAP_BASES[jobId].map((base) => GESTALT_JOB_UPKEEP[base]).find(Boolean);
-  return inherited ? { inherit: inherited } : { none: true };
-}
-
-/** Top-level conditions of a swap that are not met. */
-function unmetSwapRules(swap, ctx) {
-  return (swap.requires || []).filter((rule) => !swapRuleMet(rule, ctx));
-}
-
-function ruleNeedsUnmodelled(rule, ctx) {
+const needsUnmodelled = (rule, ctx) => {
   if (rule.type === "unmodelled") return true;
-  if (rule.type === "anyOf") return rule.rules.some((inner) => ruleNeedsUnmodelled(inner, ctx));
-  if (rule.type === "swap") { const other = JOB_SWAPS_BY_ID.get(rule.id); return !!other && blockedByUnmodelled(other, ctx); }
+  if (rule.type === "anyOf" || rule.type === "all") return rule.rules.some((inner) => needsUnmodelled(inner, ctx));
+  if (rule.type === "swap") return blockedByUnmodelled(SWAPS_BY_ID.get(rule.id), ctx);
   return false;
+};
+const unmetRules = (swap, ctx) => swap.requires.filter((rule) => !swapRuleMet(rule, ctx));
+
+/** Every unmet condition of the swap involves one the simulator does not model: it could apply in the game. */
+export function blockedByUnmodelled(swap, ctx) {
+  if (!swap) return false;
+  const unmet = unmetRules(swap, ctx);
+  return unmet.length > 0 && unmet.every((rule) => needsUnmodelled(rule, ctx));
 }
 
-/**
- * P21.4: the swap fits the empire and every unmet condition involves an unmodelled one (origin, unmodelled building,
- * habitability...): it could apply in the game, the simulator cannot tell. Listed in the jobs panel.
- */
-export function blockedByUnmodelled(swap, ctx) {
-  if (!empireFits(swap, ctx)) return false;
-  const unmet = unmetSwapRules(swap, ctx);
-  return unmet.length > 0 && unmet.every((rule) => ruleNeedsUnmodelled(rule, ctx));
+/** Swaps of these base jobs that are not applied only because of conditions the simulator does not model. */
+export function unappliedSwaps(baseIds, ctx) {
+  return GAME_JOB_SWAPS.filter((swap) => baseIds.includes(swap.base) && blockedByUnmodelled(swap, ctx));
 }
 
 /** Unmodelled conditions inside a rule list (flattened, swaps followed). */
 export function unmodelledSwapRules(rules, ctx) {
   return rules.flatMap((rule) => {
     if (rule.type === "unmodelled") return [rule];
-    if (rule.type === "anyOf") return unmodelledSwapRules(rule.rules, ctx);
-    if (rule.type === "swap") { const other = JOB_SWAPS_BY_ID.get(rule.id); return other ? unmodelledSwapRules(unmetSwapRules(other, ctx), ctx) : []; }
+    if (rule.type === "anyOf" || rule.type === "all") return unmodelledSwapRules(rule.rules, ctx);
+    if (rule.type === "swap") { const other = SWAPS_BY_ID.get(rule.id); return other ? unmodelledSwapRules(unmetRules(other, ctx), ctx) : []; }
     return [];
   });
 }

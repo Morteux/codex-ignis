@@ -1997,6 +1997,22 @@ h1 {
     padding: 0;
 }
 
+.planet-manual-job {
+    display: flex;
+    align-items: center;
+    gap: .3rem;
+    margin: .3rem 0;
+}
+
+.planet-manual-job input {
+    width: 5rem;
+    margin-left: auto;
+}
+
+.planet-manual-jobs-select {
+    max-width: 100%;
+}
+
 .planet-job-slider {
     flex: 2 1 10rem;
     min-width: 6rem;

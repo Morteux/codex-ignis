@@ -30,6 +30,10 @@
  *   { type: "capitalTier", min: n }          nivel del edificio capital en números (I = 1 ... V = 5)
  *   { type: "branch", value: "legal"|"illegal" }  P19: branch office legality (ctx.branchLegality)
  *   { type: "anyOf", rules: [...] }          P19: one of the rules is met (an unmodelled one counts as met)
+ *   { type: "species" | "ethicExact" | "building" | "zone" | "designation" | "planetModifier", ids }   T5101: species type,
+ *                                            exactly one of those ethics, an active building, specialization, designation or
+ *                                            planet modifier
+ *   { type: "all", rules } / { type: "not", rule }   T5101: groups; { type: "swap", id }: conditions of a job swap met
  *   { type: "origin", ids, i18nKey } / { type: "notOrigin", ids, i18nKey }   P10.6: the empire origin is (not) one of
  *                                            those (ctx.originId; only Wilderness is modelled, see ORIGINS)
  *
@@ -86,7 +90,30 @@ function ruleMet(rule, ctx) {
     case "federation": return false; // las federaciones no se modelan: lo que exige una federación no está disponible (P16)
     case "tradition": return true; // las tradiciones no se modelan: los edictos que exigen una se tratan como desbloqueados (P18, decisión de Morteux 2026-11-19)
     case "notFederation": return true; // sin federaciones, lo que se bloquea POR una federación siempre está disponible (P16)
+    case "ethicExact": return rule.ids.some((id) => (ctx.ethicIds || []).includes(id));
+    case "species": return rule.ids.includes(ctx.speciesType);
+    case "building": return rule.ids.some((id) => (ctx.buildingIds || []).includes(id));
+    case "zone": return rule.ids.some((id) => (ctx.zoneIds || []).includes(id));
+    case "designation": return rule.ids.includes(ctx.designationId);
+    case "planetModifier": return rule.ids.some((id) => (ctx.planetModifierIds || []).includes(id));
+    case "swap": return !!ctx.swapMet?.(rule.id); // conditions of a job swap (js/job-swaps.js)
+    case "all": return rule.rules.every((inner) => ruleMet(inner, ctx));
+    case "not": return !ruleMet(rule.rule, ctx);
     default: return true;
+  }
+}
+
+/**
+ * T5102: a condition of something the game gives (job output, job swap, building effect). Unlike a requirement, what the
+ * simulator does not model is never met.
+ */
+export function ruleHolds(rule, ctx) {
+  switch (rule.type) {
+    case "unmodelled": return false;
+    case "anyOf": return rule.rules.some((inner) => ruleHolds(inner, ctx));
+    case "all": return rule.rules.every((inner) => ruleHolds(inner, ctx));
+    case "not": return !ruleHolds(rule.rule, ctx);
+    default: return ruleMet(rule, ctx);
   }
 }
 
@@ -102,7 +129,7 @@ export function unmetRequirements(item, ctx) {
 
 /** Requisitos no modelados del elemento (se muestran al usuario, nunca bloquean); también los que van dentro de un "anyOf" (P19). */
 export function unmodelledRequirements(item) {
-  const collect = (rules) => rules.flatMap((rule) => (rule.type === "unmodelled" ? [rule] : rule.type === "anyOf" ? collect(rule.rules) : []));
+  const collect = (rules) => rules.flatMap((rule) => (rule.type === "unmodelled" ? [rule] : rule.type === "anyOf" || rule.type === "all" ? collect(rule.rules) : []));
   return collect(item.requires || []);
 }
 
@@ -117,6 +144,8 @@ export function requirementContextKey(ctx) {
     ctx.celestialTypeId,
     ctx.speciesType,
     ctx.capitalTierNumber,
+    (ctx.buildingIds || []).join(","),
+    (ctx.zoneIds || []).join(","),
     JSON.stringify(ctx.districtCaps || {})
   ].join("|");
 }

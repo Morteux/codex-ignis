@@ -18,7 +18,7 @@ import { renderScenarioCompare } from "./scenario-compare.js";
 import { renderStockpileTimeline } from "./stockpile-timeline.js";
 import { renderConditions, modifierSourceName } from "./planet-sim-conditions-ui.js";
 import { computeTotals } from "./planet-sim-economy.js";
-import { updateJobsCounter, renderJobsInfo, renderNonResourceEffects, renderJobSliderRow, renderUnappliedSwaps } from "./planet-sim-jobs-ui.js";
+import { updateJobsCounter, renderJobsInfo, renderNonResourceEffects, renderJobSliderRow, renderManualJobs, renderUnappliedSwaps } from "./planet-sim-jobs-ui.js";
 import { districtDisplayName, totalDistrictCount } from "./planet-sim-rules.js";
 import { buildingsById, sim } from "./planet-sim-state.js";
 import { resourceIcon, resourceName, formatAmount, displayAmount, buildingDisplayName, jobName } from "./planet-sim-text.js";
@@ -67,7 +67,7 @@ export function renderSummary(totals) {
     const empty = document.createElement("p");
     empty.className = "planet-summary-empty";
     empty.textContent = t(getLang(), "planetSimSummaryEmpty");
-    summaryEl.append(empty);
+    summaryEl.append(empty, renderManualJobs());
     renderNonResourceEffects(jobIds, totals.conditions);
     return;
   }
@@ -100,6 +100,7 @@ export function renderSummary(totals) {
   });
   const unapplied = renderUnappliedSwaps(totals.jobSwaps);
   if (unapplied) summaryEl.append(unapplied);
+  summaryEl.append(renderManualJobs());
 
   renderNonResourceEffects(jobIds, totals.conditions);
 }
@@ -132,7 +133,6 @@ export function refreshEconomyOnly() {
  */
 const BREAKDOWN_SOURCES = [
   { id: "jobsBase", pos: "breakdownJobsBasePos", neg: "breakdownJobsBaseNeg", negKind: "upkeep", short: "breakdownShortJobsBase" },
-  { id: "jobSwapStack", pos: "breakdownJobSwapStack", neg: "breakdownJobSwapStack" },
   { id: "jobsBonus", pos: "breakdownJobsBonusPos", neg: "breakdownJobsBonusNeg", posKind: "bonus", negKind: "upkeep", short: "breakdownShortJobsBuildings" },
   { id: "jobWorkforceScaling", pos: "breakdownJobWorkforceScaling", neg: "breakdownJobWorkforceScaling" },
   { id: "edictJobFlat", pos: "breakdownEdictJobFlat", neg: "breakdownEdictJobFlat", posKind: "bonus", negKind: "upkeep", short: "breakdownShortJobsEdicts" },

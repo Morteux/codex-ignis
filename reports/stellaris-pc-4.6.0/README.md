@@ -15,7 +15,7 @@ Game values that only apply under a condition (nomadic costs, gestalt jobs, trig
 | ascension_perks | — | 50 | — | — | — | no simulator data |
 | astral_rifts | — | 32 | — | — | — | no simulator data |
 | [authorities](authorities.md) | 8 | 80 | 8 | 0 | 0 | 72 |
-| [buildings](buildings.md) | 201 | 514 | 198 | 63 | 3 | 316 |
+| [buildings](buildings.md) | 201 | 514 | 198 | 62 | 3 | 316 |
 | [civics](civics.md) | 236 | 292 | 233 | 0 | 3 | 59 |
 | councilors | — | 189 | — | — | — | no simulator data |
 | crisis_levels | — | 30 | — | — | — | no simulator data |
@@ -24,7 +24,7 @@ Game values that only apply under a condition (nomadic costs, gestalt jobs, trig
 | decisions | — | 127 | — | — | — | no simulator data |
 | [deposits](deposits.md) | 67 | 592 | 67 | 0 | 0 | 525 |
 | [designations](designations.md) | 53 | 101 | 53 | 2 | 0 | 48 |
-| [districts](districts.md) | 21 | 147 | 14 | 4 | 7 | 133 |
+| [districts](districts.md) | 21 | 147 | 14 | 3 | 7 | 133 |
 | dlc | — | 37 | — | — | — | the simulator has no DLC data yet (T3502) |
 | economic_categories | — | 283 | — | — | — | not modelled (the simulator applies modifiers by job and resource) |
 | [edicts](edicts.md) | 31 | 183 | 31 | 1 | 0 | 152 |
@@ -32,7 +32,7 @@ Game values that only apply under a condition (nomadic costs, gestalt jobs, trig
 | events | — | 7223 | — | — | — | no simulator data |
 | fallen_empires | — | 6 | — | — | — | no simulator data |
 | governments | — | 170 | — | — | — | no simulator data |
-| [jobs](jobs.md) | 154 | 512 | 132 | 39 | 22 | 380 |
+| [jobs](jobs.md) | 432 | 512 | 432 | 0 | 0 | 80 |
 | leader_classes | — | 4 | — | — | — | no simulator data |
 | leader_traits | — | 797 | — | — | — | no simulator data |
 | living_standards | — | 40 | — | — | — | audited in PLANET_SIM_GDD.md §5.3; the simulator data comes with P20 |
@@ -47,6 +47,8 @@ Game values that only apply under a condition (nomadic costs, gestalt jobs, trig
 | relics | — | 68 | — | — | — | no simulator data |
 | resources | — | 27 | — | — | — | no simulator data |
 | ruler_titles | — | 145 | — | — | — | no simulator data |
+| script_values | — | 877 | — | — | — | no simulator data |
+| scripted_triggers | — | 1786 | — | — | — | no simulator data |
 | ship_components | — | 1506 | — | — | — | no simulator data |
 | ship_sizes | — | 320 | — | — | — | no simulator data |
 | shroud_events | — | 468 | — | — | — | no simulator data |

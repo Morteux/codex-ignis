@@ -17,7 +17,7 @@ class RefreshDlc(unittest.TestCase):
                     with open(os.path.join(out, f), encoding="utf-8") as fh:
                         sets[f[:-5]] = json.load(fh)
             # every set whose items (or swaps / options) carry `dlc` is covered by FIELDS
-            with_dlc = {n for n, d in sets.items() if n != "dlc" and "dlc" in json.dumps(d.get("items"))}
+            with_dlc = {n for n, d in sets.items() if n not in ("dlc", "scripted_triggers") and "dlc" in json.dumps(d.get("items"))}
             self.assertEqual(with_dlc - set(refresh_dlc.FIELDS), set())
             # the stored fields give back exactly the extractors' lists, also once they are wiped
             for name in refresh_dlc.FIELDS:

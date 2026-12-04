@@ -24667,7 +24667,9 @@
    "can_demolish": true,
    "can_be_ruined": true,
    "is_essential": false,
-   "planet_modifier": {},
+   "planet_modifier": {
+    "planet_bureaucrats_upkeep_mult": -0.1
+   },
    "country_modifier": null,
    "triggered_planet_modifier": [
     {
@@ -24758,7 +24760,9 @@
    "can_demolish": true,
    "can_be_ruined": true,
    "is_essential": false,
-   "planet_modifier": {},
+   "planet_modifier": {
+    "pop_coordinator_bonus_workforce_mult": 0.1
+   },
    "country_modifier": null,
    "triggered_planet_modifier": [],
    "triggered_country_modifier": [],
@@ -45268,7 +45272,8 @@
    "can_be_ruined": true,
    "is_essential": false,
    "planet_modifier": {
-    "monthly_loyalty": -2
+    "monthly_loyalty": -2,
+    "planet_jobs_productive_upkeep_mult": -0.05
    },
    "country_modifier": null,
    "triggered_planet_modifier": [
@@ -65665,5 +65670,11 @@
    }
   }
  ],
- "warnings": []
+ "warnings": [
+  "common/scripted_triggers/08_scripted_triggers_shroud.txt:640: unknown variable @po_apply_pop_template_tier$TIER$_nb_pop",
+  "common/scripted_triggers/10_scripted_triggers_forceofwill.txt:1307: unknown variable @\\[(",
+  "common/scripted_triggers/10_scripted_triggers_forceofwill.txt:1320: unknown variable @\\[(",
+  "common/scripted_loc/13_scripted_loc_shroud.txt: defined_txt redefined (first in common/scripted_loc/13_scripted_loc_shroud.txt)",
+  "common/scripted_loc/15_scripted_loc_nomads.txt: GetDatabankNomadsDlc redefined (first in common/scripted_loc/15_scripted_loc_nomads.txt)"
+ ]
 }

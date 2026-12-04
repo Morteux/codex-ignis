@@ -2,7 +2,7 @@
 import re
 from pdx.output import DataSet, main
 from pdx.parser import Block
-from pdx.text import cond, dlc, icon, loc, modifier, resources, simple_resources, strings, triggered_modifiers
+from pdx.text import cond, dlc, icon, loc, merged_modifier, resources, simple_resources, strings, triggered_modifiers
 
 SOURCES = ["common/buildings"]
 BUILDING_ICONS = "gfx/interface/icons/buildings/"
@@ -31,7 +31,7 @@ def extract(game):
         if not isinstance(b, Block):
             continue
         res = resources(b.get("resources"))
-        pm = modifier(b.get("planet_modifier"))
+        pm = merged_modifier(b, "planet_modifier")
         tpm = triggered_modifiers(b, "triggered_planet_modifier")
         jobs, jobs_conditional = building_jobs(pm, tpm)
         item = {
@@ -61,7 +61,7 @@ def extract(game):
             "can_be_ruined": b.get("can_be_ruined") is not False,
             "is_essential": b.get("is_essential") is True,
             "planet_modifier": pm,
-            "country_modifier": modifier(b.get("country_modifier")),
+            "country_modifier": merged_modifier(b, "country_modifier"),
             "triggered_planet_modifier": tpm,
             "triggered_country_modifier": triggered_modifiers(b, "triggered_country_modifier"),
             "potential": cond(b.get("potential")),

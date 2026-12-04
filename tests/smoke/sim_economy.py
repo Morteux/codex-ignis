@@ -25,28 +25,28 @@ async def run(t):
 
     # 2. Economy numbers with each trade policy (2 Traders = +16 trade, -2 consumer goods)
     # P20.3: Decent Conditions adds 0.33 trade per specialist (2 Traders: +0.66, pop output, also raised by stability)
-    # and 0.5 consumer goods upkeep per specialist (-1); the 2 Colonists are special stratum (no living standard upkeep).
+    # and 0.5 consumer goods upkeep per specialist (-1). T5102: the 2 Colonists are workers (+0.2 trade, -0.25 consumer goods each, +5 stability).
     await tab("planet")
     await pg.evaluate("()=>{document.querySelectorAll('#planet-catalog details').forEach(d=>d.open=true);[...document.querySelectorAll('#planet-catalog button')].find(b=>/Commercial Zones/.test(b.innerText)).click()}")
     await tab("empire")
     base = await net()
-    # P9.4: stability 62 (see 6b) gives +7.2 % to everything jobs produce, trade included (before the trade conversion).
-    S = 1.072
-    T = 16.66 * S  # trade before the conversion
+    # P9.4: stability 72 (see 6b) gives +13.2 % to everything jobs produce, trade included (before the trade conversion).
+    S = 1.132
+    T = 17.06 * S  # trade before the conversion
     check("Wealth Creation: trade 8", approx(base.get("Trade"), T / 2), base)
     energy0 = base["Energy Credits"]
-    check("consumer goods -2", approx(base.get("Consumer Goods"), -3), base)
+    check("consumer goods -2", approx(base.get("Consumer Goods"), -3.5), base)
     # T1402: the Colony Shelter costs 1 energy in 4.6.0 (energy upkeep 7).
     check("Wealth Creation: energy -7 + 8 converted", approx(energy0, -7 + T / 2), base)
     check("Consumer Benefits available", await pick_policy("Consumer Benefits"))
     n = await net()
-    check("Consumer Benefits: trade 8, goods +2, energy -8", approx(n["Trade"], T / 2) and approx(n["Consumer Goods"], -3 + T / 4) and approx(n["Energy Credits"], energy0 - T / 2), n)
+    check("Consumer Benefits: trade 8, goods +2, energy -8", approx(n["Trade"], T / 2) and approx(n["Consumer Goods"], -3.5 + T / 4) and approx(n["Energy Credits"], energy0 - T / 2), n)
     check("Marketplace of Ideas available", await pick_policy("Marketplace of Ideas"))
     n = await net()
     check("Marketplace: trade 8, unity +2", approx(n["Trade"], T / 2) and approx(n.get("Unity"), T / 8), n)
     check("Trade League selectable", await pick_policy("Trade League"))
     n = await net()
-    check("Trade League: trade 8, energy +2.4, goods +2.4, unity +1.2", approx(n["Trade"], T / 2) and approx(n["Energy Credits"], energy0 - T / 2 + 0.15 * T) and approx(n["Consumer Goods"], -3 + 0.15 * T) and approx(n.get("Unity"), 0.075 * T), n)
+    check("Trade League: trade 8, energy +2.4, goods +2.4, unity +1.2", approx(n["Trade"], T / 2) and approx(n["Energy Credits"], energy0 - T / 2 + 0.15 * T) and approx(n["Consumer Goods"], -3.5 + 0.15 * T) and approx(n.get("Unity"), 0.075 * T), n)
     fed_note = await pg.evaluate("""()=>{const c=[...document.querySelectorAll('.empire-policy-card')].find(x=>x.querySelector('strong').innerText==='Trade League');const p=c&&c.querySelector('.empire-policy-federation-note');return p?p.innerText:''}""")
     check("Trade League federation note", "Trade League federation" in fed_note, fed_note)
     check("Holy Covenant selectable", await pick_policy("Holy Covenant"))
@@ -67,8 +67,8 @@ async def run(t):
           a('civicWarmongersCorporate',['fanaticMilitarist','xenophile'],'corporate'),a('civicAnglers',['fanaticMaterialist','xenophile'],'democratic'),a('civicAnglers',['gestaltConsciousness'],'machineIntelligence')]}""")
     check("4.6.0 civic rules: Worker Cooperative corporate + fanatic egalitarian, Warmongers fanatic militarist, Anglers regular", cr == [True, False, False, True, False, False, True, True, False], cr)
     n = await net()
-    # Fanatic Egalitarian adds +10% specialist efficiency, so the 2 Traders give 17.6 trade (+0.66 living standard trade) before conversion.
-    TM = (17.6 + 0.66) * S
+    # Fanatic Egalitarian adds +10% specialist efficiency, so the 2 Traders give 17.6 trade (+0.66 living standard trade, and +0.66 of the 2 Colonists) before conversion.
+    TM = (17.6 + 0.66 + 0.66) * S
     # Corporate adds +10% trade from jobs to the kept trade.
     check("Mutual Aid: trade 25% x 1.1, energy 20% - 7", approx(n["Trade"], 0.25 * TM * 1.1) and approx(n["Energy Credits"], 0.2 * TM - 7), n)
     # P17.3: jobs "i" panel lists the current stratum efficiency (Fanatic Egalitarian +10 % specialist)
@@ -132,12 +132,12 @@ async def run(t):
     check("happiness = 70 with plentiful amenities", hap == "70", hap)
 
     stab = await pg.evaluate("()=>document.querySelector('#planet-conditions [data-condition=stability] .planet-resource-value')?.innerText")
-    check("stability = 62 (50 + 12 approval, no housing penalty)", stab == "62", stab)
+    check("stability = 72 (50 + 12 approval + 10 Colonists, no housing penalty)", stab == "72", stab)
     # P9.4: stability effect on job output (row in conditions, modifiers panel row, breakdown line)
     eff = await pg.evaluate("()=>document.querySelector('#planet-conditions [data-condition=stabilityEffect] .planet-resource-value')?.innerText")
-    check("stability effect = +7.2 %", eff == "+7.2", eff)
+    check("stability effect = +13.2 %", eff == "+13.2", eff)
     mods = await pg.evaluate("()=>[...document.querySelectorAll('#planet-modifiers .planet-modifier-row')].map(r=>r.innerText)")
-    check("modifiers panel lists the stability effect", any("Planetary condition" in m and "+7.2%" in m for m in mods), mods)
+    check("modifiers panel lists the stability effect", any("Planetary condition" in m and "+13.2%" in m for m in mods), mods)
     await tab("planet")
     await pg.evaluate("()=>[...document.querySelectorAll('#planet-production-net .planet-resource-row')].find(r=>r.querySelector('.planet-resource-name')?.innerText.trim()==='Trade')?.click()")
     bd = await pg.evaluate("()=>document.querySelector('#planet-production-net')?.innerText")
@@ -163,7 +163,7 @@ async def run(t):
     await pg.evaluate("()=>{const i=document.querySelector('#planet-conditions [data-condition=stabilityManual] input');i.value='10';i.dispatchEvent(new Event('change'))}")
     stab2 = await pg.evaluate("()=>document.querySelector('#planet-conditions [data-condition=stability] .planet-resource-value')?.innerText")
     eff2 = await pg.evaluate("()=>document.querySelector('#planet-conditions [data-condition=stabilityEffect] .planet-resource-value')?.innerText")
-    check("manual +10 stability: 72 and +13.2 % effect", stab2 == "72" and eff2 == "+13.2", (stab2, eff2))
+    check("manual +10 stability: 82 and +19.2 % effect", stab2 == "82" and eff2 == "+19.2", (stab2, eff2))
     await pg.evaluate("()=>{const i=document.querySelector('#planet-conditions [data-condition=stabilityManual] input');i.value='0';i.dispatchEvent(new Event('change'))}")
 
     # P16.12: manual civilians count as pops and their trade enters the trade conversion (Wealth Creation)

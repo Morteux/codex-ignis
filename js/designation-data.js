@@ -121,8 +121,8 @@ export const DESIGNATION_CATEGORY_I18N_KEYS = {
 // efficiency of its base job (Bureaucrat). Nest World, Machine Nexus, Resort / Pleasure World and the hive Foundry
 // World now give their job efficiency.
 export const DESIGNATIONS = [
-  { id: "unificationCenter", i18nKey: "designationUnificationCenter", category: "unity", img: "jobs/job_bureaucrat.png", requires: [NOT_WILDERNESS, notEthic("spiritualist"), notCivic("civicMachineServitor")], jobEfficiency: { bureaucrat: 0.15, coordinator: 0.15, synapse_drone: 0.15 }, flat: {} },
-  { id: "ecclesiasticalCenter", i18nKey: "designationEcclesiasticalCenter", category: "unity", img: "jobs/job_priest.png", requires: [ethic("spiritualist")], jobEfficiency: { bureaucrat: 0.15, coordinator: 0.15, synapse_drone: 0.15 }, flat: {} },
+  { id: "unificationCenter", i18nKey: "designationUnificationCenter", category: "unity", img: "jobs/job_bureaucrat.png", requires: [NOT_WILDERNESS, notEthic("spiritualist"), notCivic("civicMachineServitor")], jobEfficiency: { bureaucrat: 0.15, coordinator: 0.15 }, flat: {} },
+  { id: "ecclesiasticalCenter", i18nKey: "designationEcclesiasticalCenter", category: "unity", img: "jobs/job_priest.png", requires: [ethic("spiritualist")], jobEfficiency: { bureaucrat: 0.15, coordinator: 0.15 }, flat: {} },
   { id: "sanctuaryWorld", i18nKey: "designationSanctuaryWorld", category: "unity", img: "resources/Amenities.png", requires: [civic("civicMachineServitor")], jobEfficiency: {}, flat: {} },
   { id: "tranquilWorld", i18nKey: "designationTranquilWorld", category: "unity", img: "resources/Amenities.png", requires: [WILDERNESS], jobEfficiency: { synapse_drone: 0.1 }, flat: {} },
   // T1402: the 4.6.0 trader job group (common/static_modifiers/24_static_modifiers_jobs.txt) also holds the Logistics Drone.
@@ -172,8 +172,8 @@ export const DESIGNATIONS = [
   { id: "foundryStation", i18nKey: "designationFoundryStation", category: "habitat", img: "jobs/job_foundry.png", jobEfficiency: { metallurgist: 0.15 }, flat: {} },
   { id: "factoryStation", i18nKey: "designationFactoryStation", category: "habitat", img: "jobs/job_artisan.png", requires: [USES_CONSUMER_GOODS], jobEfficiency: { artisan: 0.15 }, flat: {} },
   { id: "industrialStation", i18nKey: "designationIndustrialStation", category: "habitat", img: "jobs/job_foundry.png", requires: [USES_CONSUMER_GOODS], jobEfficiency: { metallurgist: 0.1, artisan: 0.1 }, flat: {} },
-  { id: "unificationStation", i18nKey: "designationUnificationStation", category: "habitat", img: "jobs/job_bureaucrat.png", requires: [notEthic("spiritualist")], jobEfficiency: { bureaucrat: 0.15, coordinator: 0.15, synapse_drone: 0.15 }, flat: {} },
-  { id: "ecclesiasticalStation", i18nKey: "designationEcclesiasticalStation", category: "habitat", img: "jobs/job_priest.png", requires: [ethic("spiritualist")], jobEfficiency: { bureaucrat: 0.15, coordinator: 0.15, synapse_drone: 0.15 }, flat: {} },
+  { id: "unificationStation", i18nKey: "designationUnificationStation", category: "habitat", img: "jobs/job_bureaucrat.png", requires: [notEthic("spiritualist")], jobEfficiency: { bureaucrat: 0.15, coordinator: 0.15 }, flat: {} },
+  { id: "ecclesiasticalStation", i18nKey: "designationEcclesiasticalStation", category: "habitat", img: "jobs/job_priest.png", requires: [ethic("spiritualist")], jobEfficiency: { bureaucrat: 0.15, coordinator: 0.15 }, flat: {} },
   // P10.5: +15 % resources from jobs, −5 % job upkeep, −10 % pop housing usage; −5 % pop decline speed is not modelled (no purge).
   { id: "synapticLathe", i18nKey: "designationSynapticLathe", category: "synapticLathe", img: "planets/Planet_synaptic_lathe.png", jobEfficiency: {}, flat: {}, jobResourcePct: { all: 15 }, jobUpkeepPct: -5, popHousingUsagePct: -10 }
 ];

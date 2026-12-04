@@ -36,7 +36,6 @@ async def run(t):
     buildings = {b["id"]: b for b in m["planet-data.js"]["BUILDINGS"]}
     capitals = {b["id"]: b for chain in m["planet-data.js"]["CAPITAL_SETS"].values() for b in chain}
     districts = m["body-type-data.js"]["SPECIAL_DISTRICTS"]
-    swaps = {s["id"]: s for s in m["job-swap-data.js"]["JOB_SWAPS"]}
     gb, gd, gj, ge = game("buildings"), game("districts"), game("jobs"), game("ethics")
 
     script = "import {DATA_COLLECTIONS as c} from './js/data-version.js'; console.log(JSON.stringify(c));"
@@ -83,15 +82,6 @@ async def run(t):
     cluster = districts["unspecializedCluster"]["housing"] == gd["district_hive_1"]["planet_modifier"]["planet_housing_add"] + 600
     check("data switch (T2523): the Unspecialized Cluster keeps 1200 + 600 on a Hive World (triggered modifier of district_hive_1)",
           cluster and any(x.get("modifier", {}).get("planet_housing_add") == 600 for x in gd["district_hive_1"]["triggered_planet_modifier"]), districts["unspecializedCluster"]["housing"])
-
-    jbad = []
-    for sid in ("astral_researcher", "nanotech_researcher", "munitions_decommissioner", "dimensional_portal_researcher", "technophant", "haruspex", "culture_worker"):
-        out = {k: v for k, v in swaps[sid]["output"].items() if v > 0 and k != "amenities"}
-        produced = {k: v for k, v in flat(gj[sid]["resources"]["produces"]).items() if k != "sr_dark_matter"}
-        upkeep = flat(gj[sid]["resources"]["upkeep"])
-        if out != produced or any(swaps[sid]["output"].get(k) != -v for k, v in upkeep.items()):
-            jbad.append((sid, swaps[sid]["output"], produced, upkeep))
-    check("data switch (T2523): job swap outputs and upkeep equal the 4.6.0 game files (research swaps, Technophant, Haruspex, Culture Worker)", not jbad, jbad)
 
     # T2528: building sets of the game files (simulator names: generator = "energy", farming = "food").
     set_names = {"generator": "energy", "farming": "food"}
@@ -141,18 +131,16 @@ async def run(t):
 
     # T1402: final review against the 4.6.0 game files.
     zones = {z["id"]: z for z in sets["zones"]["items"]}
-    outputs = m["planet-data.js"]["JOB_OUTPUTS"]
+    options = {o["id"]: o for d in m["planet-data.js"]["DISTRICTS"].values() for o in d["specializationOptions"]}
     zbad = []
-    for sid, base, zid, res, base_res in (("crystal_miner", "miner", "zone_rare_crystals", "rare_crystals", "minerals"),
-                                          ("mote_harvester", "technician", "zone_volatile_motes", "volatile_motes", "energy"),
-                                          ("gas_extractor", "farmer", "zone_exotic_gases", "exotic_gases", "food")):
+    for oid, cat, zid, res, base_res in (("rareCrystalExtraction", "miners", "zone_rare_crystals", "rare_crystals", "minerals"),
+                                         ("volatileMotesHarvesting", "technicians", "zone_volatile_motes", "volatile_motes", "energy"),
+                                         ("exoticGasCapture", "farmers", "zone_exotic_gases", "exotic_gases", "food")):
         pm = zones[zid]["planet_modifier"]
-        add = next(v for k, v in pm.items() if k.endswith(res + "_produces_add"))
-        loss = next(v for k, v in pm.items() if k.endswith(base_res + "_produces_add"))
-        want = {base_res: flat(gj[base]["resources"]["produces"])[base_res] + loss, res: add}
-        if outputs[sid] != want or swaps[sid]["output"] != want:
-            zbad.append((sid, outputs[sid], swaps[sid]["output"], want))
-    check("final review (T1402): Crystal Miner, Mote Harvester and Gas Extractor = base job + the planet modifier of their 4.6.0 zone (+0.75)", not zbad, zbad)
+        want = {base_res: next(v for k, v in pm.items() if k.endswith(base_res + "_produces_add")), res: next(v for k, v in pm.items() if k.endswith(res + "_produces_add"))}
+        if options[oid]["jobCategoryFlat"] != {cat: want}:
+            zbad.append((oid, options[oid]["jobCategoryFlat"], want))
+    check("final review (T1402): the strategic specializations change their jobs as the planet modifier of their 4.6.0 zone (+0.75)", not zbad, zbad)
     sim_job = {"coordinator": "synapse_drone", "technician_drone": "technician"}
     def game_jobs(g):
         jobs = {sim_job.get(k, k): v for k, v in (g.get("jobs") or {}).items()}
@@ -201,14 +189,6 @@ async def run(t):
                     out[s.id] = diffs
     check("final review (T1402): civics (names, icons) and designations (names, effects) equal the 4.6.0 game files, but for the two T2530 ones",
           civ_left == {} and des_left == known, (civ_left, des_left))
-    jobs_left = {}
-    pairs, _ = rd.match("jobs", items["jobs"], rd.game_items("jobs", sets["jobs"], sets))
-    for s, g, _how in pairs:
-        if g and s.id in ("logistic_drone", "noble_researcher"):
-            jobs_left[s.id] = [d[0] for d in rd.compare("jobs", s, g) if d[0] == "name"]
-    check("final review (T1402): Logistic Drone and Noble Scientist carry their 4.6.0 English names",
-          jobs_left == {"logistic_drone": [], "noble_researcher": []}, jobs_left)
-
     # T1407: the edict effects equal the 4.6.0 edict modifiers (only the English spelling "Unraveling" differs).
     pairs, _ = rd.match("edicts", items["edicts"], rd.game_items("edicts", sets["edicts"], sets))
     edicts_left = {s.id: [d[0] for d in rd.compare("edicts", s, g)] for s, g, _how in pairs if g and rd.compare("edicts", s, g)}

@@ -38,8 +38,8 @@
       "simulator": 201,
       "game": 514,
       "matched": 198,
-      "differing": 63,
-      "differences": 146,
+      "differing": 62,
+      "differences": 144,
       "simulator_only": 3,
       "game_only": 316
     },
@@ -94,8 +94,8 @@
       "simulator": 21,
       "game": 147,
       "matched": 14,
-      "differing": 4,
-      "differences": 8,
+      "differing": 3,
+      "differences": 5,
       "simulator_only": 7,
       "game_only": 133
     },
@@ -138,13 +138,13 @@
       "note": "no simulator data"
     },
     "jobs": {
-      "simulator": 154,
+      "simulator": 432,
       "game": 512,
-      "matched": 132,
-      "differing": 39,
-      "differences": 93,
-      "simulator_only": 22,
-      "game_only": 380
+      "matched": 432,
+      "differing": 0,
+      "differences": 0,
+      "simulator_only": 0,
+      "game_only": 80
     },
     "leader_classes": {
       "game": 4,
@@ -220,6 +220,14 @@
     },
     "ruler_titles": {
       "game": 145,
+      "note": "no simulator data"
+    },
+    "script_values": {
+      "game": 877,
+      "note": "no simulator data"
+    },
+    "scripted_triggers": {
+      "game": 1786,
       "note": "no simulator data"
     },
     "ship_components": {
