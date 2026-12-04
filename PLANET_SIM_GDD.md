@@ -137,8 +137,8 @@ Included: edicts with at least one effect on this planet's economy or conditions
 | Peace Festivals | +5 happiness | ethics attraction | Pacifist |
 | Enhanced Surveillance | +5 stability, −10 happiness | encryption, attraction | not gestalt |
 | Tracking Implants | −10 crime, −10 happiness | encryption, attraction | not gestalt |
-| Thought Enforcement | −10 happiness | −0.3 crime per Telepath (the job is in the simulator since T5103–T5106; this effect is not applied yet), encryption | not gestalt |
-| Thought Pre-Emption | −10 % upkeep of all jobs, +5 stability (4.6.0, T1407) | −0.3 deviancy per Telepath, encryption | gestalt |
+| Thought Enforcement | −10 happiness; −30 crime per Telepath job (written in the job, §6.1) | encryption | not gestalt |
+| Thought Pre-Emption | −10 % upkeep of all jobs, +5 stability (4.6.0, T1407); −30 deviancy per Telepath job (written in the job, §6.1) | encryption | gestalt |
 | Omnifarious Acquisition (decree) | +25 % monthly minerals (settled) | nomadic effects | — |
 | Scientific Revolution (decree) | +10 % researcher efficiency (with Experiment Engineers, T1407) | +1 research alternative | — |
 | Decentralized Research | −10 % researcher efficiency (settled; with Experiment Engineers, T1407) | research stations | Galactic Curators (all variants) |

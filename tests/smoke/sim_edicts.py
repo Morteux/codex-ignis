@@ -52,3 +52,13 @@ async def run(t):
     await tab("planet")
     mods = await pg.inner_text("#planet-modifiers")
     check("modifiers panel lists edicts", all(x in mods for x in ["Forge Subsidies", "Information Quarantine", "Tracking Implants"]), mods[-600:])
+
+    # The Telepath jobs lower crime (deviancy) further under Thought Enforcement / Thought Pre-Emption
+    r = await pg.evaluate("""async()=>{
+      const {updatePlanetState}=await import('./js/planet-state.js');const {computeTotals}=await import('./js/planet-sim-economy.js');const S=await import('./js/planet-sim-state.js');
+      const jobs=(config)=>{updatePlanetState({originId:null,civicIds:[],...config});return computeTotals().conditions.crime.fromJobs};const out={};
+      const one={ethicIds:[],authorityId:null,speciesType:'organic'},hive={ethicIds:['gestaltConsciousness'],authorityId:'hiveMind',speciesType:'organic'};
+      S.manualJobs.telepath=100;out.telepath=jobs({...one,edictIds:['thoughtEnforcement']})-jobs({...one,edictIds:[]});delete S.manualJobs.telepath;
+      S.manualJobs.telepath_drone=100;out.drone=jobs({...hive,edictIds:['thoughtPreEmption']})-jobs({...hive,edictIds:[]});delete S.manualJobs.telepath_drone;
+      updatePlanetState({...one,edictIds:[]});return out}""")
+    check("Thought Enforcement / Pre-Emption: -30 crime per Telepath job", approx(r["telepath"], -30) and approx(r["drone"], -30), r)

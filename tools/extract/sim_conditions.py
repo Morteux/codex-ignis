@@ -60,6 +60,8 @@ CLIMATES = {"wet": ["ocean", "continental", "tropical"], "dry": ["arid", "desert
 BODIES = {"pc_ringworld_habitable": "ringWorld", "pc_shattered_ring_habitable": "shatteredRingWorld"}
 # Bodies with `is_artificial_planet` in the game.
 ARTIFICIAL = ["ringWorld", "shatteredRingWorld", "habitat", "synapticLathe"]
+# Edicts whose effect is written in a job (the other edicts are whole in js/edict-data.js): game id → simulator id.
+EDICTS = {"thought_enforcement": "thoughtEnforcement", "thought_enforcement_gestalt": "thoughtPreEmption"}
 # Unmodelled things with an official name: key of the condition → data set.
 NAMED = {
     "has_origin": "origins", "has_tradition": "traditions", "has_active_tradition": "traditions", "has_ascension_perk": "ascension_perks",
@@ -242,6 +244,8 @@ class Translator:
             return {"type": "origin", "ids": ["wilderness"], "i18nKey": "reqWildernessOrigin"} if v == "origin_wilderness" else self.unmodelled("origins", v)
         if name in ("has_active_building", "has_building"):
             return {"type": "building", "ids": [self.known("buildings", v) or v]}
+        if name == "has_edict" and v in EDICTS:
+            return {"type": "edict", "ids": [EDICTS[v]]}
         if name == "zone":
             zone = self.known("zones", v)
             return {"type": "zone", "ids": [zone]} if zone else self.unmodelled("zones", v)

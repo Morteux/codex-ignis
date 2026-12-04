@@ -76,7 +76,7 @@ export function renderEdictsList(container, { lang, ctx, selected, onToggle, des
       card.append(header, upkeep);
       const list = document.createElement("ul");
       list.className = "empire-effect-list";
-      edictEffectLines(lang, edict).forEach((line) => {
+      [...edictEffectLines(lang, edict), ...(edict.applied || []).map((key) => t(lang, key))].forEach((line) => {
         const item = document.createElement("li");
         item.className = "is-applied";
         item.textContent = line;

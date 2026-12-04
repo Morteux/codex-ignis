@@ -33,6 +33,7 @@
  *   { type: "species" | "ethicExact" | "building" | "zone" | "designation" | "planetModifier", ids }   T5101: species type,
  *                                            exactly one of those ethics, an active building, specialization, designation or
  *                                            planet modifier
+ *   { type: "edict", ids }                  one of those edicts is active (ctx.edictIds, only in swapContext)
  *   { type: "empireCapital" }                T5107: this planet is the capital of the empire
  *   { type: "all", rules } / { type: "not", rule }   T5101: groups; { type: "swap", id }: conditions of a job swap met
  *   { type: "origin", ids, i18nKey } / { type: "notOrigin", ids, i18nKey }   P10.6: the empire origin is (not) one of
@@ -97,6 +98,7 @@ function ruleMet(rule, ctx) {
     case "zone": return rule.ids.some((id) => (ctx.zoneIds || []).includes(id));
     case "designation": return rule.ids.includes(ctx.designationId);
     case "planetModifier": return rule.ids.some((id) => (ctx.planetModifierIds || []).includes(id));
+    case "edict": return rule.ids.some((id) => (ctx.edictIds || []).includes(id));
     case "empireCapital": return !!ctx.empireCapital; // this planet is the capital of the empire
     case "swap": return !!ctx.swapMet?.(rule.id); // conditions of a job swap (js/job-swaps.js)
     case "all": return rule.rules.every((inner) => ruleMet(inner, ctx));

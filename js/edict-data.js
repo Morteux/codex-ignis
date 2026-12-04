@@ -45,6 +45,8 @@
  *                                             standard; not job upkeep), P20.4
  *      speciesHappiness { speciesType: points } happiness points when the
  *                                             empire's species type is listed
+ *  - applied: i18n keys of effects computed elsewhere (the Telepath jobs carry
+ *    theirs, js/game-job-data.js).
  *  - info: i18n keys of effects shown on the card but not computed.
  *
  * Verification: values from the 4.6.0 game files (first transcribed from the
@@ -98,9 +100,9 @@ export const EDICTS = [
   { id: "trackingImplants", i18nKey: "edictTrackingImplants", kind: "unity", upkeep: unity(30), requires: [NOT_GESTALT],
     effects: { conditions: { crime: -10, happiness: -10 } }, info: ["edictInfoEncryption", "edictInfoAuthoritarianAttraction"] },
   { id: "thoughtEnforcement", i18nKey: "edictThoughtEnforcement", kind: "unity", upkeep: unity(30), requires: [NOT_GESTALT],
-    effects: { conditions: { happiness: -10 } }, info: ["edictInfoTelepathCrime", "edictInfoEncryption", "edictInfoGoverningAttraction"] },
+    effects: { conditions: { happiness: -10 } }, applied: ["edictInfoTelepathCrime"], info: ["edictInfoEncryption", "edictInfoGoverningAttraction"] },
   { id: "thoughtPreEmption", i18nKey: "edictThoughtPreEmption", kind: "unity", upkeep: unity(30), requires: [GESTALT],
-    effects: { jobUpkeep: { all: -0.1 }, conditions: { stability: 5 } }, info: ["edictInfoTelepathDeviancy", "edictInfoEncryption"] },
+    effects: { jobUpkeep: { all: -0.1 }, conditions: { stability: 5 } }, applied: ["edictInfoTelepathDeviancy"], info: ["edictInfoEncryption"] },
   // Pop upkeep edicts (P20.4, game files 4.5.4, unchanged in 4.6.0: common/edicts/00_edicts.txt). "planet_pops_organics_X_upkeep_mult" only
   // touches the species type upkeep of organic pops (food / minerals / alloys); machine pops pay energy, so it is applied
   // to every pop upkeep of those resources. The prerequisite technology (Gene Crops) counts as researched.
