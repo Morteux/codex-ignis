@@ -2788,6 +2788,7 @@ export const knowledgeBase = [
                     { label: "👷‍♂️Community Builds", url: "https://stellaris-build.com/", description: "Diseños de imperios creados por la comunidad." },
                     { label: "🌏Comunidad de Stellaris en Reddit", url: "https://www.reddit.com/r/Stellaris/", description: "Comunidad activa para dudas, memes y compartir partidas." },
                     { label: "🎮Stellaris en Steam", url: "https://store.steampowered.com/app/281990/Stellaris/", description: "Página de la tienda y DLCs de Steam." },
+                    { label: "▶️Canal de YouTube de @IgnisStellaris", url: "https://www.youtube.com/@IgnisStellaris", description: "Mi canal de YouTube: guías, análisis y partidas de Stellaris en español." },
                     { label: "🕹️Discord de @IgnisStellaris", url: "https://discord.com/invite/PE2vGqxZpz", description: "Servidor de Discord de la comunidad de [@IgnisStellaris](https://www.youtube.com/@IgnisStellaris)." }
                 ]
             },
@@ -2812,6 +2813,7 @@ export const knowledgeBase = [
                             { label: "👷‍♂️Community Builds", url: "https://stellaris-build.com/", description: "Empire builds created by the community." },
                             { label: "🌏Stellaris Community on Reddit", url: "https://www.reddit.com/r/Stellaris/", description: "Active community for questions, memes, and sharing gameplay experiences." },
                             { label: "🎮Stellaris on Steam", url: "https://store.steampowered.com/app/281990/Stellaris/", description: "Steam store page and DLCs." },
+                            { label: "▶️@IgnisStellaris YouTube channel", url: "https://www.youtube.com/@IgnisStellaris", description: "My YouTube channel: Stellaris guides, analysis and playthroughs in Spanish." },
                             { label: "🕹️@IgnisStellaris Discord", url: "https://discord.com/invite/PE2vGqxZpz", description: "[@IgnisStellaris](https://www.youtube.com/@IgnisStellaris)'s hispanic community Discord server." }
                         ]
                     },
@@ -2837,6 +2839,7 @@ export const knowledgeBase = [
                             { label: "👷‍♂️Community Builds", url: "https://stellaris-build.com/", description: "コミュニティによって作成された帝国設計。" },
                             { label: "🌏RedditのStellarisコミュニティ", url: "https://www.reddit.com/r/Stellaris/", description: "質問、ミーム、プレイ記録の共有などが行われている活発なコミュニティ。" },
                             { label: "🎮Steam版Stellaris", url: "https://store.steampowered.com/app/281990/Stellaris/", description: "SteamのStellaris本体およびDLCのストアページ。" },
+                            { label: "▶️@IgnisStellarisのYouTubeチャンネル", url: "https://www.youtube.com/@IgnisStellaris", description: "私のYouTubeチャンネル。スペイン語によるStellarisのガイド、分析、プレイ動画。" },
                             { label: "🕹️@IgnisStellarisのDiscord", url: "https://discord.com/invite/PE2vGqxZpz", description: "[@IgnisStellaris](https://www.youtube.com/@IgnisStellaris)のコミュニティDiscordサーバー。" }
                         ]
                     },
