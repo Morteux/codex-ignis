@@ -15,7 +15,7 @@ export const strings = {
     a11yLangSwitch: "Sélecteur de langue",
     a11yLangMore: "Autres langues du jeu",
     langMore: "Plus",
-    navShipDesigner: "Concepteur de vaisseaux et flottes",
+    navShipDesigner: "Shipyard",
     planetModifierTidalLockedNotModelled1: "−30 % de districts maximum",
     planetModifierTidalLockedNotModelled2: "Débloque la décision Construire une ferme solaire",
     planetModifierWeakMagneticFieldNotModelled1: "−5 % d'habitabilité",

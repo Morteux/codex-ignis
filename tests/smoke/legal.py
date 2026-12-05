@@ -90,7 +90,7 @@ async def run(t):
         sh = await simple.evaluate(shell_js)
         check("page shell: " + page_name + " header and footer outside <main>, labelled language buttons and brand, JP applied", sh[:4] == [True, True, "es:es:true,en:en:true,jp:ja:true", True] and sh[4] == "ja" and sh[5] == "false,false,true", sh)
     # T5011: the placeholder of the ship and fleet designer, linked from every header; its message stays in English
-    nav_names = {"es": "Diseñador de naves y flotas", "en": "Ship & Fleet Designer", "jp": "艦船・艦隊デザイナー"}
+    nav_names = {"es": "Shipyard", "en": "Shipyard", "jp": "Shipyard"}
     pages = ("index.html", "bingo.html", "planet-sim.html", "tech-tree.html", "testellaris.html", "ship-designer.html", "privacy.html", "cookies.html", "404.html")
     unlinked = [p for p in pages if 'href="ship-designer.html" data-i18n="navShipDesigner"' not in open(os.path.join(ROOT, p), encoding="utf-8").read()]
     check("ship designer: the header of every page links to ship-designer.html", not unlinked, unlinked)

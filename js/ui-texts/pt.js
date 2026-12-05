@@ -15,7 +15,7 @@ export const strings = {
     a11yLangSwitch: "Seletor de idioma",
     a11yLangMore: "Outros idiomas do jogo",
     langMore: "Mais",
-    navShipDesigner: "Projetista de naves e frotas",
+    navShipDesigner: "Shipyard",
     planetModifierTidalLockedNotModelled1: "−30% de máximo de distritos",
     planetModifierTidalLockedNotModelled2: "Libera a decisão Construção de Fazenda Iluminada",
     planetModifierWeakMagneticFieldNotModelled1: "−5% de habitabilidade",

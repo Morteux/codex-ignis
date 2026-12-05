@@ -15,7 +15,7 @@ export const strings = {
     a11yLangSwitch: "언어 선택",
     a11yLangMore: "게임의 다른 언어",
     langMore: "더 보기",
-    navShipDesigner: "함선 및 함대 설계기",
+    navShipDesigner: "Shipyard",
     planetModifierTidalLockedNotModelled1: "−30% 최대 지구",
     planetModifierTidalLockedNotModelled2: "태양광 발전소 건설 결정을 활성화",
     planetModifierWeakMagneticFieldNotModelled1: "−5% 거주 적합도",
