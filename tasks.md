@@ -1,6 +1,6 @@
 # Codex Ignis — pending tasks
 
-> Progreso: **0 / 30 tareas (0%)**
+> Progreso: **0 / 31 tareas (0%)**
 
 Design rules and decisions: `PLANET_SIM_GDD.md` (planet simulator) and `TECH_TREE_GDD.md` (tech tree, sections 30–34), `GAME_FILES_EXTRACTOR.md` (section 25) and `TESTELLARIS_GDD.md` (sections 40–43).
 **Sources:** everything comes from the game files extractor (section 25); the wiki is no longer a source (owner, 2026-11-22). **Translations:** all done at the end, in one go, in section 15, from the localisation the extractor reads; no task before it adds languages or hand-translates game names (new interface texts get es/en/jp keys in `js/i18n.js`, game names in English; Testellaris questions use the official es/en/jp names). Finished phases (P0–P8 incl. P7.10, P16.1–P16.12, P9.1–P9.7, P12.1, P13.7, P17, P18 — edicts audit in GDD §5.1, P10.1 — body types audit in GDD §4.1, P10.2, P10.3, P10.4, P10.5, P10.6 except Wilderness, P10.7, P10.8 — GDD §4.2, P10.9, P10.10 — GDD §4.2, P19.1 — branch offices audit in GDD §5.2, P19.2, P19.3, P19.4, P21 — job swaps, audit in GDD §6.1) are in git history.
@@ -93,3 +93,7 @@ Feedback from two reviewers about the wiki articles of `js/content.js` (es first
 - [ ] **T5604** (P56.4) Missing origins in the simulator (only Wilderness is modelled, GDD §10): list the origins with planet effects from the 4.6.0 files (`common/governments/civics` origins, buildings, districts, modifiers they add) and model them one by one; Nomads listed too
 - [ ] **T5605** (P56.5) Study (GDD §10 / DECISIONS_TO_REVIEW) what it takes to model two things the simulator leaves out that change planet output (owner, 2026-12-05: only these two): technologies with job efficiency and output modifiers (today only housing technologies count) and traditions. For each: the game files involved, size of the work and how to choose them in the Empire tab. Outcome: a proposal per item for the owner
 - [ ] **T5606** (P56.6) Study: reading a Stellaris save (`.sav`, zip with `gamestate`) to fill the empire and a planet in the simulator: what can be read, how often the format changes between versions, cost of keeping it working, size of the files in the browser. Outcome: a report with a go/no-go proposal for the owner, no code
+
+## 57 · Tech tree: why dangerous technologies are dangerous (owner, 2026-12-06)
+- [ ] **T5701** (P57.1) In the detail card of every dangerous technology of `tech-tree.html` (T3201), a spoiler button (closed by default, keyboard and mobile friendly) that reveals why it is dangerous: what it can trigger (e.g. a crisis or event chain) and under which conditions, taken from the game files (events, crisis triggers, `is_dangerous` checks) of each data version; texts in es/en/jp (`js/i18n-tech-tree.js`), game names official. Smoke test
+  - If the game files do not say why for some technology, mark it in `DECISIONS_TO_REVIEW.md` for the owner instead of inventing it.
