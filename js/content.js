@@ -2779,7 +2779,7 @@ export const knowledgeBase = [
             {
                 type: "links", items: [
                     { label: "📖Stellaris Wiki oficial", url: "https://stellaris.paradoxwikis.com/", description: "Wiki de referencia con todas las mecánicas, tecnologías y componentes del juego." },
-                    { label: "💻Foro oficial de Paradox", url: "https://forum.paradoxplaza.com/forum/tags/stellaris.10/", description: "Anuncios oficiales, notas de parche y discusión con desarrolladores." },
+                    { label: "💻Foro oficial de Paradox", url: "https://forum.paradoxplaza.com/forum/forums/stellaris.900/", description: "Anuncios oficiales, notas de parche y discusión con desarrolladores." },
                     { label: "🔬Árbol de tecnología de Codex Ignis", url: "tech-tree.html", description: "El árbol de tecnología de esta web: todas las tecnologías leídas de los archivos del juego, con sus prerrequisitos, costes y desbloqueos, y enlaces al simulador de planetas." },
                     { label: "🔬Stellaris Tech Tree de BloodStainedCrow", url: "https://bloodstainedcrow.github.io/stellaris-tech-tree/", description: "Visualización interactiva del árbol de tecnología del juego, inspiración del nuestro. [Versión desactualizada](https://turanar.github.io/stellaris-tech-tree/index.html)." },
                     { label: "🌌Álbum oficial", url: "https://imgur.com/a/stellaris-wallpapers-Ao8zhxE", description: "Álbum de fondos de pantalla oficiales de Stellaris." },
@@ -2804,7 +2804,7 @@ export const knowledgeBase = [
                     {
                         type: "links", items: [
                             { label: "📖Official Stellaris Wiki", url: "https://stellaris.paradoxwikis.com/", description: "Reference wiki containing all the game's mechanics, technologies, and components." },
-                            { label: "💻Official Paradox Forum", url: "https://forum.paradoxplaza.com/forum/tags/stellaris.10/", description: "Official announcements, patch notes, and discussions with developers." },
+                            { label: "💻Official Paradox Forum", url: "https://forum.paradoxplaza.com/forum/forums/stellaris.900/", description: "Official announcements, patch notes, and discussions with developers." },
                             { label: "🔬Codex Ignis Tech Tree", url: "tech-tree.html", description: "This site's technology tree: every technology read from the game files, with its prerequisites, costs and unlocks, and links to the planet simulator." },
                             { label: "🔬BloodStainedCrow's Stellaris Tech Tree", url: "https://bloodstainedcrow.github.io/stellaris-tech-tree/", description: "Interactive visualization of the game's technology tree, the inspiration for ours. [Outdated version](https://turanar.github.io/stellaris-tech-tree/index.html)." },
                             { label: "🌌Official Album", url: "https://imgur.com/a/stellaris-wallpapers-Ao8zhxE", description: "Album of official Stellaris wallpapers." },
@@ -2830,7 +2830,7 @@ export const knowledgeBase = [
                     {
                         type: "links", items: [
                             { label: "📖Stellaris公式Wiki", url: "https://stellaris.paradoxwikis.com/", description: "Stellarisのゲームシステム、テクノロジー、コンポーネントなどを網羅した情報Wiki。" },
-                            { label: "💻Paradox公式フォーラム", url: "https://forum.paradoxplaza.com/forum/tags/stellaris.10/", description: "公式発表、パッチノート、開発者との議論などを確認できます。" },
+                            { label: "💻Paradox公式フォーラム", url: "https://forum.paradoxplaza.com/forum/forums/stellaris.900/", description: "公式発表、パッチノート、開発者との議論などを確認できます。" },
                             { label: "🔬Codex Ignisのテクノロジーツリー", url: "tech-tree.html", description: "このサイトのテクノロジーツリー。ゲームファイルから読み込んだすべてのテクノロジーを、前提条件・コスト・解禁要素、惑星シミュレーターへのリンクとともに確認できます。" },
                             { label: "🔬BloodStainedCrowのStellaris Tech Tree", url: "https://bloodstainedcrow.github.io/stellaris-tech-tree/", description: "ゲーム内のテクノロジーツリーをインタラクティブに確認できます（当サイトのツリーの着想元）。[旧バージョン](https://turanar.github.io/stellaris-tech-tree/index.html)。" },
                             { label: "🌌公式アルバム", url: "https://imgur.com/a/stellaris-wallpapers-Ao8zhxE", description: "Stellaris公式壁紙のアルバム。" },
