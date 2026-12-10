@@ -5,13 +5,15 @@ differs or is specific to Codex Ignis.
 
 ## 1. Files
 
-- **Design documents:** one GDD per tool: `PLANET_SIM_GDD.md` (Architect, the planet simulator), `TECH_TREE_GDD.md`,
-  `TESTELLARIS_GDD.md`; Shipyard gets its own (T5001). They are large: read only the sections you need. Renaming them
-  to the `*_SPEC.md` convention of `web.md` is task T6001; until then they keep the `_GDD` name.
+- **DDW (design document):** Google Doc «Codex Ignis DDW», id `1zC2v7WFY77ZOKNJGCeoDp_WpFgJsLd1GScGiGfp3Tl0`.
+  Tabs: «DDW» (`t.0`, design). The «Claude» tab does not exist yet (T6001). Local export: `docs/DDW.md`.
+- **Until T6001 moves them into the DDW,** the design still lives in one GDD per tool: `PLANET_SIM_GDD.md`
+  (Architect, the planet simulator), `TECH_TREE_GDD.md`, `TESTELLARIS_GDD.md`. They are large: read only the sections
+  you need. New design (Shipyard included, T5001) goes to the DDW.
 - **Technical documents (English):** `GAME_FILES_EXTRACTOR.md` (extractor), `LOCALISATION_PLAN.md` (languages),
   `ICONS.md` (icons).
-- **Also in Spanish:** `WIKI_URLS.md`, `principios_del_juego.md`. Until section 58 of `tasks.md` translates them, the
-  GDDs and `tasks-archive.md` are partly in English: write new text in Spanish anyway.
+- **Also in Spanish:** `WIKI_URLS.md`, `principios_del_juego.md` (owner, 2026-12-10). `README.md` and
+  `tasks-archive.md` are still partly in Spanish or English until T6002 and T5803.
 
 ## 2. Verification
 
