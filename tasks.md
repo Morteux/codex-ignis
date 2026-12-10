@@ -1,54 +1,68 @@
 # Codex Ignis — tareas pendientes
 
-> Progreso: **0 / 35 tareas (0%)**
+> Progreso: **213 / 266 tareas (80%)**
 
-Flujo de trabajo, formato de este archivo y reglas: `WORKFLOW.md`. Diseño de cada herramienta: su GDD (`PLANET_SIM_GDD.md`, `TECH_TREE_GDD.md`, `TESTELLARIS_GDD.md`). Preguntas para el dueño: `DECISIONS_TO_REVIEW.md`. Secciones terminadas: `tasks-history.md`. El orden de las secciones es una propuesta.
+Leyenda: `[ ]` pendiente · `[x]` hecha · ❓ espera tu decisión. Reglas: `~/.claude/CLAUDE.md` §7. Diseño de cada herramienta: su GDD (`PLANET_SIM_GDD.md`, `TECH_TREE_GDD.md`, `TESTELLARIS_GDD.md`). Secciones terminadas: `tasks-archive.md`. Pruebas manuales: `manual-tests.md`. El orden de las secciones es una propuesta.
 
 ## 22 · Revisión de todo el sitio
 Cubre todo el sitio: wiki (`index.html`, `js/app.js`, `js/content.js`), bingo, Architect, árbol de tecnologías, páginas legales y 404. Cada fallo encontrado se arregla en su tarea (o entra como tarea nueva si es grande) y lleva su prueba.
 - [ ] **T2210** Añadir las dos capturas de bases estelares que faltan en el artículo «Diseño de naves mecánicas» (`img/naves/Base estelar artillada.png`, `img/naves/Base estelar portahangares.png`) y quitarlas de `known_missing` en la prueba
   - ❓ Bloqueada: el dueño tiene que dar las dos capturas del juego (diseños de base estelar artillada y portahangares); no están en el repositorio.
+  - Respuesta: _pendiente_
 
 ## 47 · Wiki: feedback de los revisores (dueño, 2026-12-03)
 - [ ] **T4701** Contenido que piden los revisores, escrito por el dueño: un «por qué funciona» breve de los diseños de naves (qué aporta cada tecnología, arma y componente) y un bloque de principios por artículo; el ordenador de combate de cada diseño en su pie; las crisis explicadas (sus defensas y armas → por qué el diseño recomendado las contrarresta); el artículo «Diseño de flotas de fauna espacial», que en realidad es una guía de flotas convencionales por etapa de partida (renombrarlo o reescribirlo con flotas de fauna espacial domada); un artículo sobre el crecimiento de la fauna espacial como el de naves biológicas (4.6.0 tiene `space_fauna_growth_rate_mult`, pero `ship_sizes.json` no tiene cadenas de crecimiento de fauna: buscar en los eventos y modificadores); un artículo de diplomacia (opinión, confianza, enviados, alianzas a largo plazo, entrar en federaciones y hacerlas crecer, qué hacer con un vecino genocida que no hace diplomacia)
+  - Modelo: sonnet
   - ❓ Bloqueada: el dueño escribe los textos en español; cuando lo pida, se traducen al inglés y al japonés (traducción humana, como el resto de `content.js`), con los iconos de la sección 48 donde encajen.
+  - Respuesta: _pendiente_
 
 ## 50 · Shipyard, diseñador de naves y flotas (dueño, 2026-12-03)
 Herramienta nueva del sitio, con selector de versión como el de Architect. Dos partes: un **diseñador de naves** (diseños compartidos por enlace) y un **diseñador de flotas** (cuántas naves de cada diseño caben en un límite de mando, cuánto cuestan y cuánto tardan en construirse). **No es un simulador de combate**: ni batallas ni resultados de flota contra flota (dueño).
 **Aplazada (dueño, 2026-12-03):** la herramienta no entra en la versión 1.0 del sitio; solo se hizo T5011 (página provisional); T5001–T5010 esperan a después de la 1.0.
-- [ ] **T5001** Documento de diseño `SHIPYARD_GDD.md`: alcance (las dos partes, sin simulación de combate), página `shipyard.html` (nombre y archivo según T5804), datos por versión, qué incluyen las estadísticas (valores base del casco, las secciones y los componentes; los modificadores de tecnologías, imperio y líderes fuera o como unas pocas entradas opcionales: decidirlo y anotarlo), formato del enlace, idiomas (según `LOCALISATION_PLAN.md`) y, desde los archivos del juego: cómo se calculan el tiempo de construcción, el coste y el mantenimiento de una nave, cómo construyen en paralelo varios astilleros (¿una nave por astillero a la vez?), el límite de mando (`COMMAND_LIMIT_BASE = 50` en `common/defines/00_defines.txt`) y la capacidad naval, y la fórmula de potencia de flota de los defines (`MILITARY_POWER_*`: `power = ((effective_health × damage_per_day) ^ 0.65) × 0.25` con los pesos de casco, blindaje, escudo, daño, penetración, seguimiento, alcance, misiles y defensa de punto); lo que necesite al dueño, en `DECISIONS_TO_REVIEW.md`
+- [ ] **T5001** Documento de diseño `SHIPYARD_GDD.md`: alcance (las dos partes, sin simulación de combate), página `shipyard.html` (nombre y archivo según T5804), datos por versión, qué incluyen las estadísticas (valores base del casco, las secciones y los componentes; los modificadores de tecnologías, imperio y líderes fuera o como unas pocas entradas opcionales: decidirlo y anotarlo), formato del enlace, idiomas (según `LOCALISATION_PLAN.md`) y, desde los archivos del juego: cómo se calculan el tiempo de construcción, el coste y el mantenimiento de una nave, cómo construyen en paralelo varios astilleros (¿una nave por astillero a la vez?), el límite de mando (`COMMAND_LIMIT_BASE = 50` en `common/defines/00_defines.txt`) y la capacidad naval, y la fórmula de potencia de flota de los defines (`MILITARY_POWER_*`: `power = ((effective_health × damage_per_day) ^ 0.65) × 0.25` con los pesos de casco, blindaje, escudo, daño, penetración, seguimiento, alcance, misiles y defensa de punto); lo que necesite al dueño, como tarea nueva con `❓ Bloqueada`
   - ❓ Bloqueada: aplazada hasta después de la versión 1.0 (dueño, 2026-12-03).
-  - Prueba manual: abre `SHIPYARD_GDD.md`: explica las dos partes, dice que no hay simulación de combate, qué estadísticas se calculan y cuáles no, el formato del enlace y, con el archivo del juego de cada dato, el tiempo de construcción, los astilleros en paralelo, el límite de mando y la fórmula de la potencia de flota.
+  - Respuesta: _pendiente_
+  - Nota: prueba manual al cerrarla: abre `SHIPYARD_GDD.md`: explica las dos partes, dice que no hay simulación de combate, qué estadísticas se calculan y cuáles no, el formato del enlace y, con el archivo del juego de cada dato, el tiempo de construcción, los astilleros en paralelo, el límite de mando y la fórmula de la potencia de flota.
 - [ ] **T5002** Extractor: lo que el diseñador necesita y `ship_components.json` / `ship_sizes.json` aún no tienen: las ranuras de cada plantilla de sección (tamaños de ranura de arma S/M/L/X/T/G/H/P, ranuras de utilidad y auxiliares, su posición), las ranuras de núcleo de cada tamaño de nave (reactor, propulsores, sensores, motor FTL, ordenador de combate), qué tamaños de nave puede diseñar el jugador, los campos de componentes y secciones que faltan (modificadores por tamaño de nave, `size_restriction`, mejoras de `component_set`) y los defines de T5001; extraído para 4.5.4 y 4.6.0 en `data/generated/`; pruebas con datos de muestra en `tests/fixtures/game-files/`; `GAME_FILES_EXTRACTOR.md`
   - ❓ Bloqueada: aplazada hasta después de la versión 1.0 (dueño, 2026-12-03).
-  - Prueba manual: ejecuta `python tools/extract/extract_ship_sizes.py` sobre el juego instalado: en `data/generated/stellaris-pc-4.6.0/ship_sizes.json` cada sección del acorazado lista sus ranuras (p. ej. `BATTLESHIP_MID_L3` con 3 ranuras L) y el acorazado sus ranuras de núcleo; `python -m unittest discover -s tests/extract` pasa.
+  - Respuesta: _pendiente_
+  - Nota: prueba manual al cerrarla: ejecuta `python tools/extract/extract_ship_sizes.py` sobre el juego instalado: en `data/generated/stellaris-pc-4.6.0/ship_sizes.json` cada sección del acorazado lista sus ranuras (p. ej. `BATTLESHIP_MID_L3` con 3 ranuras L) y el acorazado sus ranuras de núcleo; `python -m unittest discover -s tests/extract` pasa.
 - [ ] **T5003** Archivos de datos de la página: `js/ship-data/<rulesetId>.js` para 4.5.4 y 4.6.0 (cascos, secciones, componentes con estadísticas, coste, mantenimiento, potencia, DLC e icono, defines), generados por un script desde `data/generated/` y registrados en `js/data-version.js` con su estado de verificación (como `js/tech-data/`); nombres oficiales del juego mediante `js/game-names/`
   - ❓ Bloqueada: aplazada hasta después de la versión 1.0 (dueño, 2026-12-03).
-  - Prueba manual: ejecuta el script de T5003 dos veces: la segunda no cambia ningún archivo; `js/data-version.js` lista los datos del diseñador de las dos versiones con su estado de verificación.
+  - Respuesta: _pendiente_
+  - Nota: prueba manual al cerrarla: ejecuta el script de T5003 dos veces: la segunda no cambia ningún archivo; `js/data-version.js` lista los datos del diseñador de las dos versiones con su estado de verificación.
 - [ ] **T5004** Estructura de la página `shipyard.html` con el shell común (`js/page-shell.js`: cabecera, pie, idiomas), enlace en la cabecera de todas las páginas, metadatos (T2208) y selector de versión de datos como el de Architect (`planet-data-version-select`: versión actual por defecto, recordada, y al cambiarla se recargan los datos); interfaz en es/en/jp; `README.md`
   - ❓ Bloqueada: aplazada hasta después de la versión 1.0 (dueño, 2026-12-03).
-  - Prueba manual: abre `shipyard.html` desde la cabecera de cualquier página: sale la página con el selector de versión en 4.6.0; elige 4.5.4, recarga y sigue en 4.5.4; pulsa EN y JP y los textos cambian.
+  - Respuesta: _pendiente_
+  - Nota: prueba manual al cerrarla: abre `shipyard.html` desde la cabecera de cualquier página: sale la página con el selector de versión en 4.6.0; elige 4.5.4, recarga y sigue en 4.5.4; pulsa EN y JP y los textos cambian.
 - [ ] **T5005** Diseñador de naves: elegir el casco (tamaño de nave), una sección para cada posición, un componente para cada ranura (solo los que caben en el tamaño de la ranura y en el casco, con el DLC marcado) y los componentes de núcleo; iconos de componentes de StellarisAssets; panel de estadísticas como el del juego: tiempo de construcción, coste, mantenimiento, balance de potencia (aviso si es negativo), casco, blindaje, escudos, evasión, velocidad, daño por día por tipo, alcance, sensores, camuflaje y la potencia de flota de T5008; lo que no se modela, dicho; móvil, teclado y lectores de pantalla; es/en/jp y pruebas
   - ❓ Bloqueada: aplazada hasta después de la versión 1.0 (dueño, 2026-12-03).
-  - Prueba manual: en `shipyard.html` elige Acorazado, la sección media de 3 ranuras L y artillería cinética en cada una: las ranuras solo ofrecen armas de su tamaño y el panel muestra el coste en aleaciones, el mantenimiento, la potencia (en rojo si falta reactor) y el daño por día.
+  - Respuesta: _pendiente_
+  - Nota: prueba manual al cerrarla: en `shipyard.html` elige Acorazado, la sección media de 3 ranuras L y artillería cinética en cada una: las ranuras solo ofrecen armas de su tamaño y el panel muestra el coste en aleaciones, el mantenimiento, la potencia (en rojo si falta reactor) y el daño por día.
 - [ ] **T5006** Compartir un diseño por enlace: el diseño (versión de datos, casco, secciones, componentes) codificado en el hash de la URL, lo bastante corto para pegarlo en Discord; botón «Copiar enlace»; al abrir el enlace se recupera el diseño en su versión, y los ids que ya no existen en esa versión salen como aviso, no se pierden en silencio; pruebas
   - ❓ Bloqueada: aplazada hasta después de la versión 1.0 (dueño, 2026-12-03).
-  - Prueba manual: diseña un crucero en `shipyard.html`, pulsa «Copiar enlace» y ábrelo en otra pestaña: sale el mismo diseño en la misma versión; cambia a mano un componente del enlace por uno inexistente: sale un aviso con el hueco vacío.
+  - Respuesta: _pendiente_
+  - Nota: prueba manual al cerrarla: diseña un crucero en `shipyard.html`, pulsa «Copiar enlace» y ábrelo en otra pestaña: sale el mismo diseño en la misma versión; cambia a mano un componente del enlace por uno inexistente: sale un aviso con el hueco vacío.
 - [ ] **T5007** Diseñador de flotas: el límite de mando de la flota (campo numérico, 50 por defecto) y filas «N naves del diseño X» (diseños hechos en el diseñador de naves o abiertos desde un enlace); límite de mando usado, con aviso si se supera; totales: coste por recurso, mantenimiento mensual, capacidad naval usada, tiempo de construcción con 1, 4, 8 y 12 astilleros (reglas de T5001), casco, blindaje y escudos totales, daño por día por tipo, velocidad de la nave más lenta y potencia de flota (T5008); la flota entera también se comparte con un enlace; es/en/jp y pruebas
   - ❓ Bloqueada: aplazada hasta después de la versión 1.0 (dueño, 2026-12-03).
-  - Prueba manual: en el diseñador de flotas pon límite de mando 60, 10 corbetas de un diseño y 5 cruceros de otro: marca 10 + 20 = 30 de 60 y muestra el coste total, el mantenimiento y el tiempo de construcción con 1, 4, 8 y 12 astilleros (con 1 el más largo); con 20 cruceros sale el aviso de límite superado.
+  - Respuesta: _pendiente_
+  - Nota: prueba manual al cerrarla: en el diseñador de flotas pon límite de mando 60, 10 corbetas de un diseño y 5 cruceros de otro: marca 10 + 20 = 30 de 60 y muestra el coste total, el mantenimiento y el tiempo de construcción con 1, 4, 8 y 12 astilleros (con 1 el más largo); con 20 cruceros sale el aviso de límite superado.
 - [ ] **T5008** Estimación de la potencia de flota con la fórmula de los defines de T5001, por nave y por flota: implementarla, compararla con valores del juego (diseños con la potencia que muestra el juego, al menos uno por tipo de arma y de casco) y anotar la diferencia; si no se acerca lo suficiente, mostrarla como «estimada» con su fórmula en un panel «i», u ocultarla (decide el dueño)
   - ❓ Bloqueada: aplazada hasta después de la versión 1.0 (dueño, 2026-12-03).
   - ❓ Bloqueada (solo la comprobación): el dueño da valores de potencia de flota del juego de unos cuantos diseños (capturas del diseñador o de una flota con el mismo diseño).
-  - Prueba manual: abre en `shipyard.html` el enlace de uno de los diseños de prueba: su potencia de flota coincide con la del juego (o con la diferencia anotada en `DECISIONS_TO_REVIEW.md`), y el panel «i» explica la fórmula.
+  - Respuesta: _pendiente_
+  - Nota: prueba manual al cerrarla: abre en `shipyard.html` el enlace de uno de los diseños de prueba: su potencia de flota coincide con la del juego (o con la diferencia anotada en el GDD de Shipyard), y el panel «i» explica la fórmula.
 - [ ] **T5009** Revisión del diseñador: área de pruebas `tests/smoke/shipyard.py` (las dos versiones, las dos partes, enlaces, idiomas, sin errores de consola), la página en la prueba de todas las páginas (T2204), presupuesto de carga (`tests/load-budget.mjs`), móvil a 320 px y accesibilidad como en T2206
   - ❓ Bloqueada: aplazada hasta después de la versión 1.0 (dueño, 2026-12-03).
-  - Prueba manual: ejecuta `BLOCK_REMOTE=1 python tests/policies-smoke.py`: las líneas «shipyard: …» y «all pages (es/en/jp): shipyard.html» pasan; `node tests/load-budget.mjs .` lista la página y termina con «problems 0».
+  - Respuesta: _pendiente_
+  - Nota: prueba manual al cerrarla: ejecuta `BLOCK_REMOTE=1 python tests/policies-smoke.py`: las líneas «shipyard: …» y «all pages (es/en/jp): shipyard.html» pasan; `node tests/load-budget.mjs .` lista la página y termina con «problems 0».
 - [ ] **T5010** Integración: el resumen del diseñador en la página de inicio (`welcomeHtml`, borrador en T4902) y su enlace, `README.md` (tabla de estructura y sección propia) y, opcionalmente (dueño), los artículos de diseño de naves de la wiki enlazados al diseñador cuando el dueño tenga sus diseños como enlaces
   - ❓ Bloqueada: aplazada hasta después de la versión 1.0 (dueño, 2026-12-03).
-  - Prueba manual: abre `index.html`: el resumen de Shipyard sale con los demás y su enlace abre `shipyard.html`.
+  - Respuesta: _pendiente_
+  - Nota: prueba manual al cerrarla: abre `index.html`: el resumen de Shipyard sale con los demás y su enlace abre `shipyard.html`.
 - [ ] **T5012** Imágenes de diseños de la wiki en el idioma del lector (feedback F3 de los revisores, dueño, 2026-12-05): las imágenes de diseños de los artículos de naves y flotas salen del diseñador (generadas por idioma, o el artículo incrusta el diseño) en vez de capturas fijas del juego, para que sigan el idioma de la página
   - ❓ Bloqueada: aplazada con el diseñador hasta después de la versión 1.0 (dueño, 2026-12-05).
+  - Respuesta: _pendiente_
 
 ## 52 · Testellaris: preguntas nuevas de 4.6, con combate (dueño, 2026-12-04)
 Preguntas nuevas para el banco 4.6.0 en las cuatro categorías (Ingeniería, Física, Sociedad, Unidad) y los cinco niveles. **El combate es la prioridad**: es uno de los temas principales del canal de YouTube del dueño y el banco casi no pregunta por él (258 preguntas de `ships`, casi todas datos de componentes: tipo de daño, mejora, tecnología, alcance; casi nada de cómo funciona una batalla o una guerra). Mismas reglas que la sección 44 (`TESTELLARIS_GDD.md` §5): es/en/jp con los nombres oficiales del juego, con palabras propias, fuente citada y categorías equilibradas.
@@ -65,16 +79,27 @@ Preguntas nuevas para el banco 4.6.0 en las cuatro categorías (Ingeniería, Fí
 Feedback de dos revisores sobre los artículos de la wiki de `js/content.js` (primero es; en/jp donde el artículo está traducido, como el resto de `content.js`).
 - [ ] **T5301** «Diseño de naves mecánicas»: un botón «i» en cada diseño a partir de la fragata que abre una nota breve sobre cómo usar esa nave (estrategia, dónde y contra qué, casos típicos). Crear el bloque de nota «i» reutilizable de `content.js` (usable con teclado y en móvil, como los paneles «i» de Architect)
   - ❓ Bloqueada: el dueño escribe la nota en español de cada diseño (confirmado por el dueño, 2026-12-05; como T4701); el bloque se puede hacer antes con una nota de ejemplo.
+  - Respuesta: _pendiente_
 - [ ] **T5302** «Diseño de flota mecánica» → Mitad de juego → Solo cruceros habla de hangares, pero «Diseño de naves mecánicas» no tiene ningún crucero con hangar: añadir el diseño de crucero con hangar (componentes de los archivos del juego 4.6.0) o ajustar el texto a los diseños que hay
+  - Modelo: sonnet
   - ❓ Bloqueada: el dueño elige: añadir el diseño (y su captura) o cambiar el texto.
+  - Respuesta: _pendiente_
 - [ ] **T5303** «Diseño de flota biológica» → Final de juego: la combinación en el título, p. ej. «Tejedores + Aguijones/Heraldos», porque el título es lo primero que se lee
+  - Modelo: sonnet
 - [ ] **T5304** Mismo artículo: el porcentaje de cada unidad en cada flota (p. ej. 60 % Aguijones, 40 % Tejedores), junto a la composición
+  - Modelo: sonnet
   - ❓ Bloqueada: el dueño da los porcentajes.
+  - Respuesta: _pendiente_
 - [ ] **T5305** Escribir el artículo «Diseño de flota de fauna espacial» (ahora es un TO DO con el contenido del artículo de flota mecánica)
+  - Modelo: sonnet
   - ❓ Bloqueada: el dueño escribe el contenido (o da las flotas para escribirlo).
+  - Respuesta: _pendiente_
 - [ ] **T5306** «Flotas contra las crisis»: una imagen de cada diseño recomendado
+  - Modelo: sonnet
   - ❓ Bloqueada: el dueño da las capturas (como T2210).
+  - Respuesta: _pendiente_
 - [ ] **T5307** Texto de la wiki a partir del feedback de Discord (dueño, 2026-12-05): (a) las corbetas con láseres también son buenas contra la fauna espacial cuando el imperio no tiene drones mineros; (b) las fragatas con autocañones y posquemadores son más fuertes que el diseño de fragata actual: cambiar el diseño y su texto (confirmado por el dueño); (c) el módulo Nemesis M en corbetas es una de sus opciones más fuertes. Cada punto en el artículo donde encaje, comprobado con los archivos de componentes de 4.6.0
+  - Modelo: sonnet
   - Nota: la captura de la nueva fragata espera al dueño o al diseñador (T5012).
 
 ## 54 · Bingo: progreso guardado (dueño, 2026-12-05)
@@ -88,21 +113,97 @@ Feedback de dos revisores sobre los artículos de la wiki de `js/content.js` (pr
 - [ ] **T5602** Las opciones que necesitan el imperio (designaciones, edificios y todo lo que requiere un origen, ética, principio o autoridad) están desactivadas hasta que la pestaña Imperio cumple el requisito, con el motivo al pasar el ratón o al tocar («necesita …, ponlo en la pestaña Imperio»); hoy algunas se pueden elegir y son incompatibles. Dejar más claro desde el primer uso que primero se configura el imperio (pestaña Imperio)
 - [ ] **T5603** Plantillas de planeta: planetas preparados para un objetivo (mundo de investigación, forja de aleaciones, comercio, comida, etc.) que el usuario carga en Architect y adapta, como guía visual para especializar mundos. Plantillas hechas en Architect con los datos de 4.6.0 y guardadas como la biblioteca de planetas (`js/planet-library.js`); sustituye la idea del «asesor» (D10)
   - ❓ Bloqueada: el dueño decide la lista de plantillas y comprueba que cada una es óptima antes de publicarla.
+  - Respuesta: _pendiente_
 - [ ] **T5604** Orígenes que faltan en Architect (solo está modelado Naturaleza salvaje, GDD §10): listar los orígenes con efectos en el planeta de los archivos de 4.6.0 (orígenes de `common/governments/civics`, los edificios, distritos y modificadores que añaden) y modelarlos uno a uno; Nómadas también en la lista
-- [ ] **T5605** Estudio (GDD §10 / `DECISIONS_TO_REVIEW.md`) de lo que haría falta para modelar dos cosas que Architect deja fuera y que cambian la producción del planeta (dueño, 2026-12-05: solo estas dos): las tecnologías con modificadores de eficiencia de empleo y de producción (hoy solo cuentan las de vivienda) y las tradiciones. Para cada una: los archivos del juego implicados, el tamaño del trabajo y cómo elegirlas en la pestaña Imperio. Resultado: una propuesta por punto para el dueño
+- [ ] **T5605** Estudio (GDD §10) de lo que haría falta para modelar dos cosas que Architect deja fuera y que cambian la producción del planeta (dueño, 2026-12-05: solo estas dos): las tecnologías con modificadores de eficiencia de empleo y de producción (hoy solo cuentan las de vivienda) y las tradiciones. Para cada una: los archivos del juego implicados, el tamaño del trabajo y cómo elegirlas en la pestaña Imperio. Resultado: una propuesta por punto para el dueño
 - [ ] **T5606** Estudio: leer una partida guardada de Stellaris (`.sav`, un zip con `gamestate`) para rellenar el imperio y un planeta en Architect: qué se puede leer, cada cuánto cambia el formato entre versiones, cuánto cuesta mantenerlo y el tamaño de los archivos en el navegador. Resultado: un informe con una propuesta de sí o no para el dueño, sin código
 
 ## 57 · Árbol de tecnologías: por qué las tecnologías peligrosas son peligrosas (dueño, 2026-12-06)
 - [ ] **T5701** En la ficha de cada tecnología peligrosa de `tech-tree.html` (T3201), un botón de spoiler (cerrado por defecto, usable con teclado y en móvil) que muestra por qué es peligrosa: qué puede desencadenar (p. ej. una crisis o una cadena de eventos) y en qué condiciones, sacado de los archivos del juego (eventos, desencadenantes de crisis, comprobaciones de `is_dangerous`) de cada versión de datos; textos en es/en/jp (`js/i18n-tech-tree.js`) y nombres oficiales del juego. Con prueba
-  - Si los archivos del juego no dicen el porqué de alguna tecnología, apuntarlo en `DECISIONS_TO_REVIEW.md` para el dueño en vez de inventarlo.
+  - Si los archivos del juego no dicen el porqué de alguna tecnología, añadir una tarea con `❓ Bloqueada` para el dueño en vez de inventarlo.
 
 ## 58 · Flujo de trabajo unificado (dueño, 2026-12-10)
-Aplica las reglas de `WORKFLOW.md`: los archivos que lee o edita el dueño, en español; los que solo usa Claude, en inglés. Al traducir no cambia el contenido ni la estructura: rutas, claves, ids, código, cifras y citas de los archivos del juego se quedan tal cual, y los nombres del juego van con su nombre oficial en español (de la localización que lee el extractor), con el inglés entre paréntesis la primera vez en cada sección. Los archivos grandes se leen y se escriben por partes.
+Aplica las reglas de idioma del flujo global (`~/.claude/CLAUDE.md` §2): los archivos que lee o edita el dueño, en español; los que solo usa Claude, en inglés. Al traducir no cambia el contenido ni la estructura: rutas, claves, ids, código, cifras y citas de los archivos del juego se quedan tal cual, y los nombres del juego van con su nombre oficial en español (de la localización que lee el extractor), con el inglés entre paréntesis la primera vez en cada sección. Los archivos grandes se leen y se escriben por partes.
 - [ ] **T5801** Traducir `PLANET_SIM_GDD.md` al español
   - Modelo: sonnet
 - [ ] **T5802** Traducir `TECH_TREE_GDD.md` y `TESTELLARIS_GDD.md` al español
   - Modelo: sonnet
-- [ ] **T5803** Traducir `tasks-history.md` al español y quitar de sus tareas el alias antiguo `(P<sección>.<paso>)`
+- [ ] **T5803** Traducir `tasks-archive.md` al español y quitar de sus tareas el alias antiguo `(P<sección>.<paso>)`
   - Modelo: sonnet
-- [ ] **T5804** Architect y Shipyard con nombres unificados: el simulador de planetas pasa a ser la herramienta «Architect», igual que el diseñador de naves y flotas es «Shipyard». Nombre en la cabecera de todas las páginas, título y metadatos de la página, resumen de la página de inicio, textos de los diez idiomas, `README.md`, `WORKFLOW.md`, `CLAUDE.md` y las menciones de `tasks.md`; página `planet-sim.html` → `architect.html` y `ship-designer.html` → `shipyard.html`, con redirección permanente de las URL antiguas en `vercel.json`; `PLANET_SIM_GDD.md` → `ARCHITECT_GDD.md` con todas sus referencias. Los nombres internos de los módulos (`js/planet-sim-*.js`) y las claves de `localStorage` no cambian, para que los planetas e imperios guardados sigan cargando. Pruebas actualizadas
+- [ ] **T5804** Architect y Shipyard con nombres unificados: el simulador de planetas pasa a ser la herramienta «Architect», igual que el diseñador de naves y flotas es «Shipyard». Nombre en la cabecera de todas las páginas, título y metadatos de la página, resumen de la página de inicio, textos de los diez idiomas, `README.md`, `CLAUDE.md` y las menciones de `tasks.md`; página `planet-sim.html` → `architect.html` y `ship-designer.html` → `shipyard.html`, con redirección permanente de las URL antiguas en `vercel.json`; `PLANET_SIM_GDD.md` → `ARCHITECT_GDD.md` con todas sus referencias. Los nombres internos de los módulos (`js/planet-sim-*.js`) y las claves de `localStorage` no cambian, para que los planetas e imperios guardados sigan cargando. Pruebas actualizadas
   - Nota: un solo nombre en todos los idiomas, sin traducir: «Architect» y «Shipyard» (dueño, 2026-12-10).
+
+## 59 · Decisiones pendientes del dueño (dueño, 2026-12-10)
+Pasadas de `DECISIONS_TO_REVIEW.md` al migrar al flujo global. Cuando el dueño responde, la respuesta va al GDD de la herramienta y se hace el cambio. Las menciones antiguas a `DECISIONS_TO_REVIEW.md` en el código y los documentos se refieren a su texto completo: `git show cea40c6:DECISIONS_TO_REVIEW.md`.
+- [ ] **T5901** Página de privacidad (T4304): añadir el responsable del tratamiento y la base legal (el contacto ya está puesto)
+  - Nota: sus textos son borradores, no asesoramiento legal.
+  - ❓ Bloqueada: ¿quién es el responsable del tratamiento y cuál es la base legal?
+  - Respuesta: _pendiente_
+- [ ] **T5902** Filtro de palabras del salón de la fama (T4302): dejar definitiva la lista provisional de `api/_lib/blocked-words.js`
+  - Modelo: sonnet
+  - Nota: falso positivo conocido: los nombres que contienen «disputa».
+  - ❓ Bloqueada: el dueño revisa la lista y dice qué palabras quitar o añadir.
+  - Respuesta: _pendiente_
+- [ ] **T5903** Architect, cola de construcción (T2601): mostrar el tiempo de construcción en paralelo según cuántos edificios y distritos construye un planeta a la vez
+  - Nota: no está en los archivos del juego; sin ese dato, Architect solo da el total de construirlos uno tras otro.
+  - ❓ Bloqueada: ¿cuántos edificios y distritos construye un planeta a la vez sin bonificaciones? (comprobar en el juego)
+  - Respuesta: _pendiente_
+- [ ] **T5904** Architect, mano de obra automatizada y velocidad de construcción (T5117): confirmar o corregir cómo las combina el motor
+  - Nota: los archivos no lo dicen. Architect entiende que los empleos automatizados no reciben la eficiencia de empleo de los pops y que +15 % de velocidad de construcción divide el tiempo entre 1,15.
+  - ❓ Bloqueada: ¿es lo que muestra el juego?
+  - Respuesta: _pendiente_
+- [ ] **T5905** Guía de crecimiento de naves biológicas (T2533): corregir el aura del Gigante y comprobar los costes totales de naves
+  - Nota: la guía da +3 de crecimiento por el aura del Gigante; en los archivos de 4.6.0 el aura que pueden montar las naves biológicas da +2 (la de +3 es solo de las arcanaves). Los costes totales dependen de los diseños de las capturas.
+  - ❓ Bloqueada: ¿se corrige la guía a +2? ¿Los costes de los diseños de las capturas son correctos?
+  - Respuesta: _pendiente_
+- [ ] **T5906** Orden del bingo de orígenes (T2402): ajustarlo al de la pantalla de creación de imperio si no coincide
+  - Nota: ahora sigue el orden de los archivos del juego.
+  - ❓ Bloqueada: ¿es el orden de la pantalla de creación de imperio? (comprobar en el juego)
+  - Respuesta: _pendiente_
+- [ ] **T5907** Testellaris, DLC de algunas preguntas (T4402, T4404–T4406): corregir las etiquetas de DLC equivocadas
+  - Nota: las preguntas del Velo y psiónicas están marcadas como juego base, y el DLC de algunos modificadores, puestos del consejo y paragones se dedujo. Una etiqueta equivocada muestra la pregunta a jugadores sin ese DLC.
+  - ❓ Bloqueada: el dueño comprueba en el juego el DLC de esas preguntas.
+  - Respuesta: _pendiente_
+- [ ] **T5908** Testellaris 4.5.4 (T4408): decidir si el banco 4.5.4 deja de hacer las 17 preguntas de la wiki que se quitaron del banco 4.6.0 (`DROPPED` en `tools/testellaris/wiki_checked_460.py`)
+  - Nota: se quitaron porque los archivos ni las confirman ni las contradicen.
+  - ❓ Bloqueada: ¿se quitan también del banco 4.5.4?
+  - Respuesta: _pendiente_
+- [ ] **T5909** Principios que comparten casilla (T1504): separar o no las 11 casillas que juntan varios nombres (Pescadores / Máquinas marinas…)
+  - Nota: algunos son principios distintos en el juego. Cambia el bingo y la lista de principios de Architect.
+  - ❓ Bloqueada: ¿se separan?
+  - Respuesta: _pendiente_
+- [ ] **T5910** Menú de la cabecera (T5011): con cinco enlaces ocupa dos líneas entre unos 700 y 900 px de ancho
+  - ❓ Bloqueada: ¿se deja así o se cambia? Si se cambia, ¿cómo?
+  - Respuesta: _pendiente_
+- [ ] **T5911** Iconos de la wiki (T4803): regla «como mucho una vez por línea»
+  - Nota: se entendió por concepto, así que una línea que nombra tres tipos de arma muestra tres iconos.
+  - ❓ Bloqueada: ¿es por concepto (como ahora) o un solo icono por línea?
+  - Respuesta: _pendiente_
+- [ ] **T5912** Casilla provisional del bingo de DLC (T4602): elegir la imagen definitiva
+  - Nota: el icono del juego solo mide 48 px y se ve borroso; el logotipo es nítido pero muy ancho.
+  - ❓ Bloqueada: ¿icono, logotipo u otra imagen?
+  - Respuesta: _pendiente_
+- [ ] **T5913** Bingo de autoridades (T2406): casilla genérica «Alineamiento dictatorial» y nombre «Sin gobernante»
+  - Nota: «Sin gobernante» es un nombre nuestro para la vacante (el juego no tiene texto para ella).
+  - ❓ Bloqueada: ¿se mantiene la casilla genérica junto a sus cuatro versiones de gobernante? ¿Se queda el nombre «Sin gobernante»?
+  - Respuesta: _pendiente_
+- [ ] **T5914** Edificios ideológicos en español (T2531): arreglar «Ciudadela del Ideología», que viene así del texto del juego
+  - Nota: arreglarlo necesita un nombre escrito a mano.
+  - ❓ Bloqueada: ¿se arregla? Si es así, ¿con qué nombre?
+  - Respuesta: _pendiente_
+- [ ] **T5915** 21 imágenes sin usar (T2307): moverlas a `_to_delete/` si el dueño lo pide
+  - Modelo: sonnet
+  - Nota: en `img/`: `discord.png`, `twitch icon.png`, `youtube icon.png`, `Wallpaper banner.png`, `we want you.jpg`, `naves/Crucero portahangares con defensas de corto alcance.png`; en `img/ui/`: `blocker_frame_red`, `building_slot_bg`, `building_slot_used_bg`, `Colony_type_automated`, `Diplomacy_opinion`, `Diplomacy_restore_community`, `Faction_support`, `Focus_core`, `Focus_development`, `Job_clerk`, `Menu_icon_leaders`, `Menu_icon_technology`, `Menu_icon_traditions`, `No`, `Yes` (`.png`).
+  - ❓ Bloqueada: ¿se borran?
+  - Respuesta: _pendiente_
+- [ ] **T5916** Artículos solo en español (T2207): traducción humana al inglés y al japonés de `diseño-flotas-fauna-espacial`, `flotas-contra-crisis` y el oculto `lista-de-deseos-ignis`
+  - ❓ Bloqueada: el dueño da las traducciones humanas (o dice quién las hace).
+  - Respuesta: _pendiente_
+- [ ] **T5917** Revisión nativa de los borradores: textos de la interfaz en jp, pt, fr, de, ko, pl, ru y zh, preguntas de Testellaris en jp y textos del simulador en es
+  - Nota: los nombres del juego ya son los oficiales.
+  - ❓ Bloqueada: el dueño organiza la revisión nativa y da las correcciones.
+  - Respuesta: _pendiente_
+
+## 60 · Documentos de diseño con el nombre del flujo global (dueño, 2026-12-10)
+- [ ] **T6001** Renombrar los GDD a la convención `*_SPEC.md` de `~/.claude/workflows/web.md` (`PLANET_SIM_GDD.md` o `ARCHITECT_GDD.md` si T5804 ya está hecha, `TECH_TREE_GDD.md`, `TESTELLARIS_GDD.md` y el de Shipyard si existe), con todas sus referencias (código, pruebas, `README.md`, `CLAUDE.md`, `tasks.md`), y quitar de `CLAUDE.md` §1 la excepción de los GDD
+  - Modelo: sonnet

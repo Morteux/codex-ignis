@@ -5,3 +5,6 @@ tests/
 parser wiki/
 **/*.py
 **/__pycache__/
+
+# Files waiting for the owner's permission to delete them.
+_to_delete/

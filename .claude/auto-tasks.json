@@ -1,8 +1,12 @@
 {
   "tasksFile": "tasks.md",
+  "notesFile": "CLAUDE.md",
+  "workflows": [
+    "web"
+  ],
   "defaultModel": "opus",
   "push": true,
-  "verify": "If the task changed code or data: run `node --check <file>` on every JS file you touched, then the browser tests from the project root with `BLOCK_REMOTE=1 python tests/policies-smoke.py` (or `python3`), and fix failures until there are none; a task that adds a feature adds its checks to `tests/smoke/<area>.py`. Documentation-only tasks need no tests.",
+  "verify": "If the task changed code or data, run the verification of `CLAUDE.md` §2 and fix failures until there are none. Documentation-only tasks need no tests.",
   "allowedTools": [
     "Bash(node --check*)",
     "Bash(BLOCK_REMOTE=1 python*)",
@@ -25,6 +29,7 @@
   ],
   "commitTrailer": "Co-Authored-By: Claude <noreply@anthropic.com>",
   "rules": [
-    "Every project rule is in `CLAUDE.md` (English; loaded automatically): follow it. Files the owner reads (`tasks.md`, GDDs, `DECISIONS_TO_REVIEW.md`, `README.md`…) are written in Spanish, including every line you add to them; commits, code and comments in English. Commit scope from the list in `CLAUDE.md` §5 and the task id as the body trailer `Task: <ID>`."
-  ]
+    "Until the auto-tasks plugin reads `workflows` and the global manual-tests format: also follow `~/.claude/workflows/web.md`, and write each manual test to `manual-tests.md` with its `RESPUESTA:` line (`~/.claude/CLAUDE.md` §8), never as a `Prueba manual:` line in `tasks.md`."
+  ],
+  "stopFile": ".claude/auto-tasks/STOP"
 }

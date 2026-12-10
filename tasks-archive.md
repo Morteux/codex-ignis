@@ -1,6 +1,6 @@
-# Codex Ignis — task history
+# Codex Ignis — tareas archivadas
 
-Finished tasks moved out of `tasks.md` (2026-12-05). Older finished phases are in git history.
+Tareas terminadas que salieron de `tasks.md` (2026-12-05). Las fases anteriores están en el historial de git. Sus líneas «Prueba manual» son de tareas ya entregadas: las pruebas nuevas van a `manual-tests.md`.
 
 ## 11 · Comparison & timeline
 - [x] **T1101** (P11.1) Scenario A/B comparison with marginal-change highlighting
