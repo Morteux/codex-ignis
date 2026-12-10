@@ -1,6 +1,6 @@
 # Stellaris Wiki 4.6
 
-Pages of the Stellaris Wiki to save for game version **4.6** (441 pages, no mods or modding guides). `parser wiki/wiki_bookmarks.html` has the same folders and pages, to import in Chrome; no folder has more than 20 pages.
+Páginas de la wiki de Stellaris que hay que guardar para la versión **4.6** del juego (441 páginas, sin mods ni guías de modding). `parser wiki/wiki_bookmarks.html` tiene las mismas carpetas y páginas, para importarlas en Chrome; ninguna carpeta tiene más de 20 páginas. Los títulos de las secciones son los de la wiki (en inglés), igual que las carpetas de los marcadores.
 
 ## Getting started
 

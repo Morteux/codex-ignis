@@ -2,7 +2,7 @@
   "tasksFile": "tasks.md",
   "defaultModel": "opus",
   "push": true,
-  "verify": "Comprueba la sintaxis de cada archivo JS que hayas tocado con `node --check <archivo>`. Después ejecuta las pruebas de navegador desde la raíz con `BLOCK_REMOTE=1 python tests/policies-smoke.py` (o `python3`) y corrige los fallos hasta que no quede ninguno. Si la tarea añade funcionalidad, añade sus comprobaciones a `tests/policies-smoke.py`.",
+  "verify": "If the task changed code or data: run `node --check <file>` on every JS file you touched, then the browser tests from the project root with `BLOCK_REMOTE=1 python tests/policies-smoke.py` (or `python3`), and fix failures until there are none; a task that adds a feature adds its checks to `tests/smoke/<area>.py`. Documentation-only tasks need no tests.",
   "allowedTools": [
     "Bash(node --check*)",
     "Bash(BLOCK_REMOTE=1 python*)",
@@ -25,13 +25,6 @@
   ],
   "commitTrailer": "Co-Authored-By: Claude <noreply@anthropic.com>",
   "rules": [
-    "Código, comentarios, mensajes de commit y documentación del proyecto en inglés; solo `README.md` va en español.",
-    "Diseño y decisiones del simulador: `PLANET_SIM_GDD.md` (es grande: lee solo las secciones que necesites). En `DECISIONS_TO_REVIEW.md` apunta solo lo que necesite la respuesta del dueño (una elección suya, un dato que solo tiene él o algo que hay que comprobar en el juego): una entrada corta en su grupo, con el ID de la tarea. No apuntes lo que ya dice un GDD, los valores de los archivos del juego ni detalles técnicos; las decisiones de diseño que tomes van al GDD.",
-    "Datos del juego: el proyecto pasa a la versión 4.6.0 (`stellaris-pc-4.6.0`, decisión del dueño del 2026-11-28, T2526), instalada en `D:/Program Files (x86)/Steam/steamapps/common/Stellaris`: léela con el extractor (sección 25), nunca la modifiques. Los datos de 4.5.4 ya generados (`data/generated/stellaris-pc-4.5.4/`, árbol tecnológico y banco de Testellaris 4.5.4) se conservan tal cual, como versión anterior. Los datos actuales del simulador vienen de la wiki 4.5.2 hasta que se cambien (T2523). Nunca inventes cifras; si falta un dato, marca la tarea como bloqueada.",
-    "Todo texto nuevo de la interfaz va en `js/i18n.js` con las mismas claves en es, en y jp.",
-    "Si cambias la estructura, los archivos o lo que cubren las pruebas, actualiza `README.md`.",
-    "La sección 14 (verificación final de datos) va siempre la última.",
-    "StellarisAssets es otro repositorio git en `C:/Users/ignis/OneDrive/Documentos/StellarisAssets` (publicado en `STELLARIS_ASSETS_BASE`): los iconos exportados van ahí, en la carpeta que ya use ese tipo; haz commit ahí con `git -C \"C:/Users/ignis/OneDrive/Documentos/StellarisAssets\"` y después `git -C \"C:/Users/ignis/OneDrive/Documentos/StellarisAssets\" push`, igual que en este repositorio (si el remoto tiene commits nuevos, `pull --rebase` y vuelve a intentarlo; nunca fuerces el push) y regenera `StellarisAssetsFileTree.txt` en este proyecto.",
-    "Una tarea que depende de otra anterior del mismo archivo no se bloquea por eso: el orden del archivo ya la respeta. Bloquea solo lo que necesita al dueño."
+    "Every project rule is in `CLAUDE.md` (English; loaded automatically): follow it. Files the owner reads (`tasks.md`, GDDs, `DECISIONS_TO_REVIEW.md`, `README.md`…) are written in Spanish, including every line you add to them; commits, code and comments in English. Commit scope from the list in `CLAUDE.md` §5 and the task id as the body trailer `Task: <ID>`."
   ]
 }
