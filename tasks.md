@@ -203,8 +203,8 @@ Pasadas de `DECISIONS_TO_REVIEW.md` al migrar al flujo global. Cuando el dueño 
 ## 60 · Flujo global: DDW, README y créditos (dueño, 2026-12-10)
 - [ ] **T6001** Convertir los GDD (`PLANET_SIM_GDD.md`, `TECH_TREE_GDD.md`, `TESTELLARIS_GDD.md`) al DDW, el Google Doc «Codex Ignis DDW», con los pasos de `~/.claude/CLAUDE.md` §6 («Turning any source into the design document»): primero el índice de cada pestaña y qué parte de cada GDD va en cada sección, para que el dueño lo apruebe; después escribirlo (diseño, en español → pestaña «DDW»; notas técnicas, en inglés → pestaña «Claude»), pedir la exportación `docs/DDW.md`, mover los GDD a `_to_delete/` y cambiar sus referencias (código, pruebas, `README.md`, `CLAUDE.md`, `tasks.md`)
   - Nota: sustituye a T5801 y T5802 (traducir los GDD) y al cambio de nombre de `PLANET_SIM_GDD.md` de T5804 (dueño, 2026-12-10).
-  - ❓ Bloqueada: el Google Doc solo tiene la pestaña «DDW» (`t.0`). Falta crear la pestaña «Claude» (y «ChatGPT» si el proyecto la usa) y dar sus ids.
-  - Respuesta: _pendiente_
+  - Pregunta: faltaban las pestañas «Claude» y «ChatGPT» y sus ids.
+  - Respuesta: el dueño cambió el DDW por un Google Doc nuevo con las pestañas de diseño, «CLAUDE» y «CHATGPT»; sus ids están en `CLAUDE.md` §1 (dueño, 2026-12-10).
 - [ ] **T6002** Traducir `README.md` al inglés y quitar lo que repite el DDW: se queda como guía técnica (estructura de archivos, cómo abrir y probar el sitio, pruebas, variables de entorno, claves de `localStorage`)
   - Modelo: sonnet
 - [ ] **T6003** Crear `CREDITS.md` con autor, título, fuente y licencia de cada recurso de terceros: la fuente Orbitron de `fonts/`, los iconos del juego de StellarisAssets, el contenido y las marcas de Stellaris y los proyectos de inspiración del árbol de tecnologías (hoy en la sección «Créditos» de `README.md`); lo que no se sepa, como tarea con `❓ Bloqueada`

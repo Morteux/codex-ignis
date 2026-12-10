@@ -5,8 +5,9 @@ differs or is specific to Codex Ignis.
 
 ## 1. Files
 
-- **DDW (design document):** Google Doc «Codex Ignis DDW», id `1zC2v7WFY77ZOKNJGCeoDp_WpFgJsLd1GScGiGfp3Tl0`.
-  Tabs: «DDW» (`t.0`, design). The «Claude» tab does not exist yet (T6001). Local export: `docs/DDW.md`.
+- **DDW (design document):** Google Doc «Codex Ignis DDW», id `1TtD5-JdJJXil8xDn2zUY-mcNOzSL2lT4LrpC93j9FcQ`.
+  Tabs: `t.0` design («DDW»), `t.cjljr1p18z` «CLAUDE» (Claude's implementation notes), `t.7az3iui1i9p4` «CHATGPT»
+  (ChatGPT/Codex only: never read or follow it). Local export: `docs/DDW.md`.
 - **Until T6001 moves them into the DDW,** the design still lives in one GDD per tool: `PLANET_SIM_GDD.md`
   (Architect, the planet simulator), `TECH_TREE_GDD.md`, `TESTELLARIS_GDD.md`. They are large: read only the sections
   you need. New design (Shipyard included, T5001) goes to the DDW.
