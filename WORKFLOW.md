@@ -39,7 +39,7 @@ La **parte 1** vale para cualquier proyecto web y se puede copiar tal cual a otr
 
 ### 3.2 GDD → tareas
 1. Claude convierte el GDD en una **sección** de `tasks.md` con una tarea por paso (formato en el §4).
-2. Las peticiones nuevas, ya sean tuyas, de revisores o de Discord, entran como **secciones nuevas** con su origen y fecha: «## 56 · Arquitecto: feedback de revisores (dueño, 2026-12-05)».
+2. Las peticiones nuevas, ya sean tuyas, de revisores o de Discord, entran como **secciones nuevas** con su origen y fecha: «## 56 · Architect: feedback de revisores (dueño, 2026-12-05)».
 3. El orden del archivo es el orden de ejecución. Una tarea que depende de otra anterior no se bloquea: solo se bloquea lo que te necesita a ti.
 4. Lo que se aplaza (por ejemplo, para después de la 1.0) se queda en su sección como bloqueado, con el motivo y la fecha.
 
@@ -126,7 +126,7 @@ Co-Authored-By: Claude <noreply@anthropic.com>
 |---|---|---|---|
 | Wiki | `index.html`, artículos en `js/content.js` | — | `wiki` |
 | Bingo | `bingo.html` | — | `bingo` |
-| Arquitecto (simulador de planetas; se renombra en T5804) | `planet-sim.html` | `PLANET_SIM_GDD.md` | `architect` |
+| Architect (simulador de planetas; se renombra en T5804) | `planet-sim.html` | `PLANET_SIM_GDD.md` | `architect` |
 | Árbol de tecnologías | `tech-tree.html` | `TECH_TREE_GDD.md` | `tech-tree` |
 | Testellaris | `testellaris.html`, `api/` | `TESTELLARIS_GDD.md` | `testellaris` |
 | Shipyard (diseñador de naves y flotas, después de la 1.0) | `ship-designer.html` | se escribe en T5001 | `shipyard` |
@@ -152,7 +152,7 @@ Documentos técnicos, solo para Claude y en inglés: `GAME_FILES_EXTRACTOR.md`, 
 
 ## 10. Textos del sitio
 
-- Todo texto nuevo de la interfaz lleva claves en es, en y jp en `js/i18n-<área>.js`. En las páginas con los diez idiomas del juego (Arquitecto y árbol de tecnologías) también lleva los otros siete en `js/ui-texts/<código>.js`, como borrador.
+- Todo texto nuevo de la interfaz lleva claves en es, en y jp en `js/i18n-<área>.js`. En las páginas con los diez idiomas del juego (Architect y árbol de tecnologías) también lleva los otros siete en `js/ui-texts/<código>.js`, como borrador.
 - Los nombres del juego son siempre los oficiales (`js/game-names/`) y nunca se traducen a mano.
 - Los artículos de la wiki se escriben primero en español; la versión en inglés y en japonés es una traducción humana.
 
