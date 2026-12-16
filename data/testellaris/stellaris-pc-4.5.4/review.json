@@ -225,6 +225,16 @@
     6,
     2
    ]
+  },
+  "combat": {
+   "total": 0,
+   "tiers": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
   }
  },
  "templates": {
@@ -434,6 +444,7 @@
   "topic ships has 19 questions",
   "topic megastructures has 0 questions",
   "topic fallen_empires has 0 questions",
+  "topic combat has 0 questions",
   "topic ethics has no questions in tier 4, 5",
   "topic events has no questions in tier 1, 3",
   "topic modifiers has no questions in tier 1, 2, 3",

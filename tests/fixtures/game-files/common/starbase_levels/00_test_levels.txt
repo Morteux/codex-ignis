@@ -1,0 +1,14 @@
+starbase_level_test_port = {
+	ship_size = test_hull
+	next_level = starbase_level_test_hold
+	level_weight = 1
+	module_slots = { 1 2 }
+	building_slots = { 1 }
+}
+
+starbase_level_test_hold = {
+	ship_size = test_hull
+	level_weight = 2
+	module_slots = { 1 2 3 4 }
+	building_slots = { 1 2 }
+}

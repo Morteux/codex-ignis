@@ -1,0 +1,33 @@
+ship_design = {
+	name = "NAME_Test_Crisis_Hunter"
+	ship_size = test_hull
+	section = {
+		template = "TEST_SECTION"
+		slot = "mid"
+		component = {
+			slot = "SMALL_GUN_01"
+			template = "TEST_LASER"
+		}
+		component = {
+			slot = "SMALL_GUN_02"
+			template = "TEST_LASER"
+		}
+		component = {
+			slot = "SMALL_UTILITY_1"
+			template = "TEST_ARMOR"
+		}
+	}
+	required_component = "TEST_THRUSTER"
+}
+
+ship_design = {
+	name = "NAME_Test_Crisis_Hunter"
+	ship_size = test_hull
+	section = {
+		template = "TEST_SECTION"
+		component = {
+			slot = "SMALL_GUN_01"
+			template = "TEST_MISSILE"
+		}
+	}
+}

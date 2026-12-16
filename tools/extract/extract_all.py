@@ -42,6 +42,8 @@ EXTRACTORS = {
     "shroud": ["patrons", "patron_accords", "shroud_events"],
     "subjects": ["agreement_presets", "agreement_terms", "agreement_term_values", "specialist_subject_types", "specialist_subject_perks"],
     "scripted": ["scripted_triggers", "script_values"],
+    "combat": ["armies", "bombardment_stances", "war_goals", "casus_belli", "starbase_levels", "starbase_modules",
+               "starbase_buildings", "ship_designs", "fleet_traits"],
 }
 
 

@@ -106,6 +106,7 @@ Python 3.10 or newer; the only dependency is Pillow (icons).
 | `patrons`, `patron_accords`, `shroud_events` (T4108) | `extract_shroud.py` | `common/patrons`; the events of the `events/` files named after the Shroud, with their choices | none |
 | `agreement_presets`, `agreement_terms`, `agreement_term_values`, `specialist_subject_types`, `specialist_subject_perks` (T4108) | `extract_subjects.py` | the folders of the same names | none |
 | `resources` (icons only, T2525) | `extract_economic_categories.py` | `common/strategic_resources` | `gfx/interface/icons/resources` → `resources/` |
+| `armies`, `bombardment_stances`, `war_goals`, `casus_belli`, `starbase_levels`, `starbase_modules`, `starbase_buildings`, `ship_designs`, `fleet_traits` (T5201) | `extract_combat.py` | `common/armies`, `common/bombardment_stances`, `common/war_goals` (not `wg_example.txt`), `common/casus_belli`, `common/starbase_levels`, `common/starbase_modules`, `common/starbase_buildings` (the top-level `inline_script` entries are skipped), `common/global_ship_designs` (every `ship_design`, its ship size and how many of each component; a repeated design name gets `@2`, `@3`…), and the commander traits of `common/traits` with a `fleet_modifier` or `army_modifier` | none |
 
 Shared inputs, read by the library for every set:
 

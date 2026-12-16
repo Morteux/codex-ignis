@@ -52,7 +52,7 @@ TIERS = range(1, 6)
 TOPICS = (
     "origins", "civics", "ethics", "government", "leaders", "technology", "planets", "economy",
     "policies", "traditions", "shroud", "subjects", "modifiers", "species", "ships",
-    "megastructures", "crises", "fallen_empires", "events", "astral", "artifacts",
+    "megastructures", "crises", "fallen_empires", "events", "astral", "artifacts", "combat",
 )
 # Thematic categories (T4403, owner 2026-11-26), in the order the page shows them.
 CATEGORIES = ("engineering", "physics", "society", "unity")
@@ -60,7 +60,7 @@ CATEGORIES = ("engineering", "physics", "society", "unity")
 TOPIC_CATEGORY = {
     "economy": "engineering", "policies": "engineering", "modifiers": "engineering",
     "ships": "engineering", "megastructures": "engineering",
-    "technology": "physics", "planets": "physics", "shroud": "physics", "astral": "physics",
+    "technology": "physics", "planets": "physics", "shroud": "physics", "astral": "physics", "combat": "physics",
     "origins": "society", "civics": "society", "ethics": "society", "government": "society",
     "leaders": "society", "species": "society", "subjects": "society",
     "traditions": "unity", "crises": "unity", "fallen_empires": "unity", "events": "unity",

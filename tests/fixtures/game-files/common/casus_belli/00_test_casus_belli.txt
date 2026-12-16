@@ -1,0 +1,6 @@
+cb_test_claim = {
+	show_in_diplomacy = yes
+	potential = {
+		has_claim = yes
+	}
+}

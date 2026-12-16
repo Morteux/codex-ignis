@@ -1,0 +1,20 @@
+leader_trait_test_gunner = {
+	leader_class = { commander }
+	fleet_modifier = {
+		ship_fire_rate_mult = 0.1
+	}
+	councilor_modifier = {
+		ship_weapon_damage = 0.05
+	}
+	opposites = { leader_trait_test_coward }
+	leader_potential_add = {
+		host_has_dlc = "Test DLC"
+	}
+}
+
+leader_trait_test_quiet = {
+	leader_class = { commander }
+	councilor_modifier = {
+		ship_speed_mult = 0.1
+	}
+}

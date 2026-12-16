@@ -747,7 +747,7 @@ TEMPLATES = (gen_technologies, gen_buildings, gen_ethics, gen_civics)
 # One module per batch of section 41, each with `generate(builder)` and `CAPS` ({template: cap})
 MODULES = ("q_civics", "q_government", "q_technology", "q_planets", "q_economy", "q_policies", "q_shroud")
 # Modules that need the data sets first extracted from 4.6.0 (T4103, T4107, T4108, T4110)
-MODULES_460 = ("q_leaders", "q_traditions", "q_relics", "q_species", "q_ships", "q_crises", "q_events")
+MODULES_460 = ("q_leaders", "q_traditions", "q_relics", "q_species", "q_ships", "q_crises", "q_events", "q_combat")
 # Rulesets with their own (templates, modules, ruleset whose wiki questions are copied when the data
 # they were checked against did not change, T4110); the others run TEMPLATES and MODULES only.
 RULESETS = {

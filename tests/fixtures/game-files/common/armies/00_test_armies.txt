@@ -1,0 +1,28 @@
+test_assault_army = {
+	damage = 1.50
+	health = 1.25
+	morale = 1.00
+	collateral_damage = 0.50
+	war_exhaustion = 0.75
+	time = 90
+	prerequisites = { "tech_test" }
+	resources = {
+		category = armies
+		cost = {
+			minerals = 100
+		}
+		upkeep = {
+			energy = 1
+		}
+	}
+	potential = {
+		from = { is_sapient = yes }
+	}
+}
+
+test_defense_army = {
+	defensive = yes
+	damage = 1.00
+	health = 1.00
+	time = 0
+}

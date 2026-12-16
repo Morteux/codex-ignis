@@ -1,0 +1,20 @@
+test_gun_battery = {
+	construction_days = 180
+	section = "GUN_BATTERY_STARBASE_SECTION"
+	resources = {
+		category = starbase_modules
+		cost = {
+			alloys = 50
+		}
+		upkeep = {
+			energy = 1
+		}
+	}
+	station_modifier = {
+		starbase_defense_platform_capacity_add = 1
+	}
+}
+
+inline_script = {
+	script = test/not_a_module
+}

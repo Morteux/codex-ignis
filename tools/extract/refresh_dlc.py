@@ -46,6 +46,15 @@ FIELDS = {
     "astral_rifts": [((), ("event_weight",))],
     "patrons": [((), ("potential",))],
     "agreement_presets": [((), ("potential",))],
+    "armies": [((), ("potential", "potential_country"))],
+    "bombardment_stances": [((), ("trigger",))],
+    "war_goals": [((), ("potential", "possible"))],
+    "casus_belli": [((), ("potential", "is_valid"))],
+    "starbase_levels": [((), ())],
+    "starbase_modules": [((), ("potential", "possible"))],
+    "starbase_buildings": [((), ("potential", "possible"))],
+    "ship_designs": [((), ())],
+    "fleet_traits": [((), ("potential",))],
 }
 
 
