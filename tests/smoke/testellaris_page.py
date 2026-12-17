@@ -577,7 +577,7 @@ def source_parts_en(q):
     if src.get("file"):
         detail.append("File: %s · key: %s" % (src["file"], src["key"]))
     if src.get("kind") == "wiki":
-        text = "Taken from the Stellaris Wiki (4.5.2), article “%s”" % src["article"]
+        text = "Taken from the Stellaris Wiki (%s), article “%s”" % (src.get("version", "4.5.2"), src["article"])
         text += ", and checked against the game files of Stellaris 4.6.0." if src.get("file") else "."
     else:
         text = "Taken from the game files of Stellaris 4.6.0."
@@ -596,7 +596,9 @@ def source_in(q, shown):
 
 SOURCE_JS = """async()=>{const m=await import('./js/testellaris.js');const w={source:{kind:'wiki',article:'Ambition',section:'Galactic Nemesis'}};const g={source:{file:'common/x.txt',key:'k'}};
   const wf={source:{kind:'wiki',article:'Astral threads',section:'Astral actions',file:'common/technology/00_phys_tech.txt',key:'tech_wormhole_stabilization'}};
-  return [m.sourceText(w,'en'),m.sourceText(w,'es'),m.sourceText(w,'jp'),m.sourceText(g,'en'),m.sourceText(g,'es'),m.sourceText(g,'jp'),m.sourceParts(wf,'en')]}"""
+  const w46={source:{kind:'wiki',version:'4.6',article:'Space warfare',section:'Damage'}};
+  return [m.sourceText(w,'en'),m.sourceText(w,'es'),m.sourceText(w,'jp'),m.sourceText(g,'en'),m.sourceText(g,'es'),m.sourceText(g,'jp'),m.sourceParts(wf,'en'),
+          m.sourceText(w46,'en'),m.sourceText(w46,'es'),m.sourceText(w46,'jp')]}"""
 
 
 async def game_checks(pg, by_id):
@@ -607,6 +609,10 @@ async def game_checks(pg, by_id):
                         "Sacada de los archivos del juego de Stellaris 4.6.0. Archivo: common/x.txt · clave: k", "Stellaris 4.6.0のゲームファイルより。 ファイル：common/x.txt・キー：k"]
           and texts[6] == {"text": "Taken from the Stellaris Wiki (4.5.2), article “Astral threads”, and checked against the game files of Stellaris 4.6.0.",
                            "detail": "Section: Astral actions · File: common/technology/00_phys_tech.txt · key: tech_wormhole_stabilization"}, texts)
+    check("testellaris page (T5202): a question of the 4.6 copy of the wiki names that copy in every language, the others keep 4.5.2",
+          texts[7:10] == ["Taken from the Stellaris Wiki (4.6), article “Space warfare”. Section: Damage",
+                          "Sacada de la wiki de Stellaris (4.6), artículo «Space warfare». Sección: Damage",
+                          "Stellaris Wiki（4.6）の記事「Space warfare」より。 節：Damage"], texts[7:10])
     small = {k: {"answers": v["answers"], "correct": v["correct"]} for k, v in by_id.items()}
     await pg.evaluate("()=>localStorage.removeItem('testellaris-recent')")
     await pg.click("#tq-start-btn")

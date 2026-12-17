@@ -90,14 +90,15 @@ def find_copied(questions, wiki_dir=qb.WIKI_DIR):
     for q in questions:
         if not qb.is_wiki(q):
             continue
-        article = q["source"]["article"]
+        article = (qb.wiki_version(q["source"]), q["source"]["article"])
         if article not in articles:
-            path = qb.wiki_article_path(article, wiki_dir)
+            path = qb.wiki_article_path(article[1], qb.wiki_copy_dir(article[0], wiki_dir))
             articles[article] = set()
             if os.path.exists(path):
                 with open(path, encoding="utf-8") as f:
                     articles[article] = _runs(_words(f.read()))
         runs = articles[article]
+        article = article[1]
         for field, texts in (("text", [q["text"]["en"]]), ("answers", q["answers"]["en"]), ("explanation", [q["explanation"]["en"]])):
             if any(_runs(_words(t)) & runs for t in texts):
                 out.append((q["id"], f"{field} copies {COPY_WORDS} or more words in a row of the wiki article {article!r}"))
@@ -214,6 +215,7 @@ def report(bank, wiki_dir=qb.WIKI_DIR):
             "topics": dict(sorted(wiki_topics.items())),
             "dlcQuestions": sum(1 for q in wiki if q["dlc"]),
             "checkedAgainstData": sum(1 for q in wiki if "file" in q["source"]),
+            "copies": dict(sorted(collections.Counter(qb.wiki_version(q["source"]) for q in wiki).items())),
         },
         "duplicates": [list(p) for p in find_duplicates(questions)],
         "ambiguous": [list(p) for p in find_ambiguous(questions)],
@@ -244,6 +246,8 @@ def print_report(r):
     w = r["wiki"]
     print(f"wiki questions: {w['count']} (" + ", ".join(f"T{t}: {w['tiers'][t]}" for t in qb.TIERS)
           + f"), {w['dlcQuestions']} need a DLC, {w['checkedAgainstData']} checked against the extractor data")
+    if w["copies"]:
+        print("wiki copies: " + ", ".join(f"{k}: {v}" for k, v in w["copies"].items()))
     if w["topics"]:
         print("wiki topics: " + ", ".join(f"{k}: {v}" for k, v in w["topics"].items()))
     for a, b in r["duplicates"]:

@@ -1,19 +1,19 @@
 {
  "rulesetId": "stellaris-pc-4.6.0",
- "count": 5885,
+ "count": 5946,
  "tiers": {
-  "1": 684,
-  "2": 927,
-  "3": 1236,
-  "4": 1927,
-  "5": 1111
+  "1": 690,
+  "2": 937,
+  "3": 1255,
+  "4": 1940,
+  "5": 1124
  },
  "baseGameTiers": {
-  "1": 591,
-  "2": 625,
-  "3": 624,
-  "4": 978,
-  "5": 510
+  "1": 595,
+  "2": 635,
+  "3": 640,
+  "4": 990,
+  "5": 519
  },
  "topics": {
   "origins": {
@@ -57,29 +57,29 @@
    ]
   },
   "leaders": {
-   "total": 275,
+   "total": 273,
    "tiers": [
     27,
     24,
     16,
-    165,
+    163,
     43
    ]
   },
   "technology": {
-   "total": 952,
+   "total": 949,
    "tiers": [
     73,
-    121,
+    119,
     146,
-    373,
+    372,
     239
    ]
   },
   "planets": {
-   "total": 404,
+   "total": 402,
    "tiers": [
-    95,
+    93,
     48,
     95,
     132,
@@ -87,9 +87,9 @@
    ]
   },
   "economy": {
-   "total": 491,
+   "total": 490,
    "tiers": [
-    78,
+    77,
     121,
     136,
     97,
@@ -197,20 +197,20 @@
    ]
   },
   "events": {
-   "total": 236,
+   "total": 237,
    "tiers": [
     0,
     1,
     23,
-    106,
+    107,
     106
    ]
   },
   "astral": {
-   "total": 69,
+   "total": 67,
    "tiers": [
     2,
-    19,
+    17,
     7,
     32,
     9
@@ -227,13 +227,13 @@
    ]
   },
   "combat": {
-   "total": 473,
+   "total": 543,
    "tiers": [
-    94,
-    96,
-    95,
-    92,
-    96
+    103,
+    110,
+    114,
+    107,
+    109
    ]
   }
  },
@@ -254,7 +254,7 @@
   "best_tracking": 17,
   "blocker_districts": 15,
   "blocker_time": 15,
-  "branch_office": 34,
+  "branch_office": 33,
   "branch_office_criminal": 11,
   "branch_office_job": 25,
   "branch_office_requirement": 4,
@@ -322,7 +322,7 @@
   "ethic_raises": 5,
   "event_choice": 25,
   "event_dlc": 25,
-  "event_option": 81,
+  "event_option": 82,
   "faction_ship": 26,
   "faction_toughest": 12,
   "fastest_hull": 4,
@@ -330,7 +330,7 @@
   "fe_authority": 2,
   "fe_civic": 4,
   "fe_ethic": 5,
-  "feature_blocker": 65,
+  "feature_blocker": 63,
   "feature_district": 25,
   "feature_district_amount": 20,
   "feature_world": 20,
@@ -356,7 +356,7 @@
   "is_mega": 18,
   "is_perk": 15,
   "is_relic": 12,
-  "is_rift": 17,
+  "is_rift": 15,
   "is_species_trait": 20,
   "is_tree": 12,
   "job_base_output": 11,
@@ -439,12 +439,12 @@
   "tech_not_needed": 34,
   "tech_prerequisite": 120,
   "tech_rare": 34,
-  "tech_same_area": 66,
+  "tech_same_area": 64,
   "tech_starting": 13,
   "tech_tier": 200,
   "tech_two_prerequisites": 21,
   "tech_unlocks": 55,
-  "tech_unlocks_building": 34,
+  "tech_unlocks_building": 33,
   "tech_weight": 20,
   "technology_perk": 6,
   "title_gov": 12,
@@ -452,8 +452,8 @@
   "tradition_amount": 15,
   "tradition_in": 20,
   "tradition_raises": 13,
-  "trait_class": 41,
-  "trait_destiny": 21,
+  "trait_class": 40,
+  "trait_destiny": 20,
   "trait_negative": 10,
   "trait_opposite": 20,
   "trait_raises": 26,
@@ -468,73 +468,74 @@
   "weapon_range": 30,
   "weapon_tracking": 14,
   "weapon_vs": 29,
-  "wiki": 934,
+  "wiki": 1004,
   "world_climate": 9,
   "zone_job": 25
  },
  "correctPosition": [
-  1438,
-  1500,
   1451,
-  1496
+  1520,
+  1471,
+  1504
  ],
- "dlcQuestions": 2557,
+ "dlcQuestions": 2567,
  "categories": {
   "engineering": {
-   "total": 1543,
+   "total": 1559,
    "tiers": [
-    159,
-    217,
-    271,
-    578,
-    318
+    160,
+    219,
+    276,
+    582,
+    322
    ]
   },
   "physics": {
-   "total": 1385,
+   "total": 1400,
    "tiers": [
-    158,
-    216,
-    300,
-    450,
-    261
+    159,
+    219,
+    305,
+    453,
+    264
    ]
   },
   "society": {
-   "total": 1493,
+   "total": 1510,
    "tiers": [
-    205,
-    278,
-    317,
-    450,
-    243
+    207,
+    281,
+    323,
+    453,
+    246
    ]
   },
   "unity": {
-   "total": 1464,
+   "total": 1477,
    "tiers": [
-    162,
-    216,
-    348,
-    449,
-    289
+    164,
+    218,
+    351,
+    452,
+    292
    ]
   }
  },
  "categoryTolerance": 0.2,
  "categoryBalance": [],
  "wiki": {
-  "count": 934,
+  "count": 1004,
   "tiers": {
-   "1": 156,
-   "2": 110,
-   "3": 103,
-   "4": 375,
-   "5": 190
+   "1": 165,
+   "2": 124,
+   "3": 122,
+   "4": 390,
+   "5": 203
   },
   "topics": {
    "artifacts": 4,
    "astral": 18,
+   "combat": 70,
    "crises": 98,
    "economy": 6,
    "events": 59,
@@ -549,8 +550,12 @@
    "technology": 31,
    "traditions": 322
   },
-  "dlcQuestions": 549,
-  "checkedAgainstData": 298
+  "dlcQuestions": 562,
+  "checkedAgainstData": 325,
+  "copies": {
+   "4.5.2": 934,
+   "4.6": 70
+  }
  },
  "duplicates": [],
  "ambiguous": [],

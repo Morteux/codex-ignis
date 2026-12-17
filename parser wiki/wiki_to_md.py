@@ -21,6 +21,8 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import email
+import email.policy
 import re
 from urllib.parse import unquote, urlsplit
 import sys
@@ -543,8 +545,23 @@ def drop_empty_sections(blocks: list[str]) -> list[str]:
     return result
 
 
+def read_page(path: Path) -> str:
+    """HTML of a saved page: the file itself, or the text/html part of an .mhtml archive ("Save page
+    as… single file"), with its original URL added as the "saved from url" comment page_url reads."""
+    if path.suffix.lower() != ".mhtml":
+        return path.read_text(encoding="utf-8", errors="replace")
+    msg = email.message_from_bytes(path.read_bytes(), policy=email.policy.default)
+    for part in msg.walk():
+        if part.get_content_type() == "text/html":
+            raw = part.get_payload(decode=True)
+            html = raw.decode(part.get_content_charset() or "utf-8", errors="replace")
+            url = msg.get("Snapshot-Content-Location") or part.get("Content-Location") or ""
+            return (f"<!-- saved from url=({len(url):04d}){url} -->\n" if url else "") + html
+    raise ValueError("no text/html part in the archive")
+
+
 def convert_file(path: Path) -> tuple[str, str]:
-    raw = path.read_text(encoding="utf-8", errors="replace")
+    raw = read_page(path)
     soup = BeautifulSoup(raw, PARSER)
     title = page_title(soup, path)
     url = page_url(soup, raw)
@@ -587,8 +604,9 @@ def main(argv=None) -> int:
         return 1
 
     files = sorted(
-        p for p in src.rglob("*.htm*")
-        if dst not in p.parents and not any(part.endswith("_files") for part in p.parts)
+        p for p in src.rglob("*")
+        if p.suffix.lower() in (".htm", ".html", ".mhtml")
+        and dst not in p.parents and not any(part.endswith("_files") for part in p.parts)
     )
     if not files:
         print(f"No .html files found in {src}", file=sys.stderr)

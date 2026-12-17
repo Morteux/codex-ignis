@@ -15,12 +15,18 @@ las de las tareas que se cierren desde ahora.
   ordenadores de combate, cascos, rasgos de comandante, tradiciones, fauna espacial…) en las cuatro categorías.
   Comprueba que se entienden en es/en/jp y que la respuesta correcta te parece correcta.
   - RESPUESTA:
+- **T5202** *preguntas de combate de la wiki 4.6*: en Testellaris, versión 4.6.0, juega hasta que salga una pregunta
+  de combate de la wiki (retirada de emergencia, doctrinas de guerra, ejércitos de asalto, ciudadelas del espacio
+  profundo, guardianes…). Al responder, la fuente debería decir «wiki de Stellaris (4.6)»; las preguntas de la wiki
+  antiguas siguen diciendo «(4.5.2)». Comprueba que se entienden en es/en/jp.
+  - RESPUESTA:
 
 ## Lo comprueba Claude (no lo pruebas tú)
 
 | Fecha | Qué | Resultado |
 | --- | --- | --- |
 | 2026-12-16 | T5201: 473 preguntas `combat` en el banco 4.6.0, de 20 a 24 por categoría y nivel; banco válido, equilibrado, sin duplicados ni ambigüedades; sus datos comprobados otra vez contra los del extractor (`tests/testellaris/test_q_combat.py`) y el extractor nuevo (`tests/extract/test_combat.py`) | OK |
+| 2026-12-17 | T5202: 70 preguntas `combat` de la copia 4.6 de la wiki en el banco 4.6.0, en las cuatro categorías y los cinco niveles; válidas contra esa copia, sin duplicados, ambigüedades ni texto copiado; sus cifras comprobadas con los datos de 4.6.0 (`tests/testellaris/test_wiki_46.py`); la fuente dice «(4.6)» en es/en/jp (`tests/smoke/testellaris_page.py`) | OK |
 
 ## Pendiente de entrega
 

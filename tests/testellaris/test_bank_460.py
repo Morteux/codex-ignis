@@ -44,7 +44,8 @@ class Bank460Test(BankCase):
     def test_wiki_copies_hold_on_460(self):
         """T4110: the wiki questions whose cited data did not change; T4408: plus the checked list."""
         checked = gq.WIKI_CHECKED[RULESET]
-        wiki = {q["id"]: q for q in self.bank["questions"] if q["id"].split(".")[1] == qb.WIKI_TEMPLATE}
+        wiki = {q["id"]: q for q in self.bank["questions"]
+                if q["id"].split(".")[1] == qb.WIKI_TEMPLATE and qb.wiki_version(q["source"]) == qb.WIKI_VERSION}
         copies = gq.wiki_copies(self.d, "stellaris-pc-4.5.4", checked)
         self.assertEqual(sorted(wiki), sorted(q["id"] for q in copies))
         unchanged = {q["id"] for q in gq.wiki_copies(self.d, "stellaris-pc-4.5.4")}

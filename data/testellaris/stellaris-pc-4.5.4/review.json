@@ -434,7 +434,10 @@
    "traditions": 323
   },
   "dlcQuestions": 554,
-  "checkedAgainstData": 282
+  "checkedAgainstData": 282,
+  "copies": {
+   "4.5.2": 951
+  }
  },
  "duplicates": [],
  "ambiguous": [],

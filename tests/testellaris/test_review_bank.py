@@ -90,8 +90,13 @@ class ReviewTest(unittest.TestCase):
         w.update(tier=3, dlc=["Nemesis"], source={"kind": "wiki", "article": "Ambition", "section": "Galactic Nemesis", "file": "common/x.txt", "key": "x"})
         r = rb.report(bank(a, w), wiki_dir=None)
         self.assertEqual(r["count"], 2)
-        self.assertEqual(r["wiki"], {"count": 1, "tiers": {1: 0, 2: 0, 3: 1, 4: 0, 5: 0}, "topics": {"crises": 1}, "dlcQuestions": 1, "checkedAgainstData": 1})
+        self.assertEqual(r["wiki"], {"count": 1, "tiers": {1: 0, 2: 0, 3: 1, 4: 0, 5: 0}, "topics": {"crises": 1}, "dlcQuestions": 1,
+                                     "checkedAgainstData": 1, "copies": {"4.5.2": 1}})
         self.assertEqual(r["copied"], [])
+        # T5202: the questions of the 4.6 copy of the wiki are counted by copy
+        w46 = question("combat.wiki.v", ["I", "J", "K", "L"], text="Which of these is a third thing?")
+        w46["source"] = {"kind": "wiki", "version": "4.6", "article": "Space warfare", "section": "Damage"}
+        self.assertEqual(rb.report(bank(a, w, w46), wiki_dir=None)["wiki"]["copies"], {"4.5.2": 1, "4.6": 1})
 
     def test_copied_wiki_text_is_found(self):
         if not os.path.isdir(qb.WIKI_DIR):

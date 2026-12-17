@@ -79,9 +79,13 @@ export function format(text, values) {
     return text.replace(/\{(\w+)\}/g, (match, name) => (name in values ? values[name] : match));
 }
 
-/** The chosen game version (ruleset id) and version of the local wiki copy (GDD §5.3). */
+/**
+ * The chosen game version (ruleset id) and the copy of the wiki a question comes from (GDD §5.3):
+ * its `source.version` ("4.6", T5202), or the 4.5.2 copy when it names none.
+ */
 export const currentRuleset = () => rulesetId;
 export const WIKI_VERSION = "4.5.2";
+export const wikiVersionOf = (source) => source.version || WIKI_VERSION;
 
 /**
  * Source of a question (T4503, GDD §5.3): an explanatory sentence ("Taken from the game files of
@@ -92,7 +96,7 @@ export function sourceParts(question, lang) {
     const source = question.source;
     const wiki = source.kind === "wiki";
     const sentenceKey = wiki ? (source.file ? "tqSourceWikiChecked" : "tqSourceWiki") : "tqSourceGame";
-    const text = format(t(lang, sentenceKey), { article: source.article, game: versionOf(question.rulesetId || rulesetId), wiki: WIKI_VERSION });
+    const text = format(t(lang, sentenceKey), { article: source.article, game: versionOf(question.rulesetId || rulesetId), wiki: wikiVersionOf(source) });
     const details = [];
     if (wiki) details.push(format(t(lang, "tqSourceSection"), { section: source.section }));
     if (source.file) details.push(format(t(lang, "tqSourceFile"), { file: source.file, key: source.key }));

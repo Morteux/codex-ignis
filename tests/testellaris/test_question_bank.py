@@ -95,6 +95,22 @@ class ValidatorTest(unittest.TestCase):
         self.assertTrue(any("not in the local copy" in e for e in qb.validate(bank(q("No Such Article", "x")), set(), qb.WIKI_DIR)))
         self.assertTrue(any("has no section" in e for e in qb.validate(bank(q("Ambition", "No such section")), set(), qb.WIKI_DIR)))
 
+    def test_wiki_copy_version(self):
+        """T5202: a wiki source names its copy in `version` (4.6); without it, the 4.5.2 copy."""
+        wiki = {"kind": "wiki", "article": "Ambition", "section": "Galactic Nemesis"}
+        self.assertEqual(qb.validate(bank(variant(id="crises.wiki.x", topic="crises", source=dict(wiki, version="4.6"))), set()), [])
+        self.assertInvalid(bank(variant(id="crises.wiki.x", topic="crises", source=dict(wiki, version="4.7"))), "unknown wiki copy")
+        self.assertEqual((qb.wiki_version(wiki), qb.wiki_version(dict(wiki, version="4.6"))), ("4.5.2", "4.6"))
+        self.assertEqual(qb.wiki_copy_dir("4.6", "/w/markdown/v4-5-2"), "/w/markdown/v4-6")
+        new = qb.wiki_copy_dir("4.6")
+        if not os.path.isdir(new):
+            self.skipTest("no local 4.6 copy of the wiki")
+        q = lambda version, article, section: variant(id="combat.wiki.x", topic="combat", source={
+            "kind": "wiki", "article": article, "section": section, **({"version": version} if version else {})})
+        self.assertEqual(qb.validate(bank(q("4.6", "Space warfare", "Damage")), set(), qb.WIKI_DIR), [])
+        # the article is only in the 4.6 copy: without `version` it is looked for in 4.5.2
+        self.assertTrue(any("not in the local copy" in e for e in qb.validate(bank(q(None, "Space warfare", "Damage")), set(), qb.WIKI_DIR)))
+
     def test_correct_answer(self):
         for c in (-1, 4, "0", None):
             self.assertInvalid(bank(variant(correct=c)), "correct")

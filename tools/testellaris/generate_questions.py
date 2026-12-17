@@ -22,6 +22,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(HERE), "extract"))
 import question_bank as qb  # noqa: E402
 import rules  # noqa: E402
 import wiki_checked_460  # noqa: E402
+import wiki_46  # noqa: E402
 from pdx.parser import Block, parse  # noqa: E402
 
 LOC_FILES = {"es": "spanish", "en": "english", "jp": "japanese"}
@@ -755,6 +756,8 @@ RULESETS = {
 }
 # Rulesets whose other copied wiki questions were checked by hand (T4408): {ruleset: checked list}
 WIKI_CHECKED = {"stellaris-pc-4.6.0": wiki_checked_460}
+# Rulesets with wiki questions of their own, from a newer copy of the wiki (T5202): {ruleset: module with QUESTIONS}
+WIKI_OWN = {"stellaris-pc-4.6.0": wiki_46}
 # Fields of a data item that do not change what a question about it says
 IGNORED_FIELDS = ("icon", "game_order")
 
@@ -903,6 +906,9 @@ def generate(data_dir, existing=None, cap=CAP):
     if wiki_from:  # the wiki questions of this bank are the copies of the older one, made again each run
         own = {q["id"] for q in hand}
         hand += [q for q in wiki_copies(d, wiki_from, WIKI_CHECKED.get(d.ruleset)) if q["id"] not in own]
+    if d.ruleset in WIKI_OWN:  # written from the newer copy of the wiki, made again each run (T5202)
+        own = {q["id"] for q in hand}
+        hand += [json.loads(json.dumps(q)) for q in WIKI_OWN[d.ruleset].QUESTIONS if q["id"] not in own]
     ids = {q["id"] for q in hand}
     questions = [q for q in questions if q["id"] not in ids]
     if wiki_from:  # the banks of RULESETS are balanced by category in every tier (T4110)

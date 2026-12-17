@@ -13,7 +13,8 @@ class Combat460(BankCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.combat = [q for q in cls.bank["questions"] if q["topic"] == "combat"]
+        # the generated ones (q_combat); the wiki 4.6 questions of the topic are tested in test_wiki_46
+        cls.combat = [q for q in cls.bank["questions"] if q["topic"] == "combat" and not qb.is_wiki(q)]
         cls.comps = {}
         for c in cls.d.items("ship_components"):
             n = cls.d.label("ship_components", c["id"])

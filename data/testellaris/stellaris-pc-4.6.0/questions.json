@@ -2,7 +2,7 @@
  "rulesetId": "stellaris-pc-4.6.0",
  "gameVersion": "Corona Borealis v4.6.0 (3d1a)",
  "generator": "tools/testellaris/generate_questions.py",
- "count": 5885,
+ "count": 5946,
  "questions": [
   {
    "id": "artifacts.action_cost.artifact_celebrate_diversity",
@@ -7393,50 +7393,6 @@
    }
   },
   {
-   "id": "astral.is_rift.desert_ruins",
-   "tier": 2,
-   "topic": "astral",
-   "category": "physics",
-   "dlc": [
-    "Astral Planes"
-   ],
-   "source": {
-    "file": "common/astral_rifts/00_astral_rifts.txt",
-    "key": "desert_ruins"
-   },
-   "text": {
-    "es": "¿Cuál de estas es una grieta astral?",
-    "en": "Which of these is an astral rift?",
-    "jp": "次のうちアストラル・リフトはどれ？"
-   },
-   "answers": {
-    "es": [
-     "Departamento de innovación trascendental",
-     "Burocracia colonial",
-     "Teoría omega",
-     "Ruinas del desierto"
-    ],
-    "en": [
-     "Transcendental Innovation Department",
-     "Colonial Bureaucracy",
-     "Omega Theory",
-     "Desert Ruins"
-    ],
-    "jp": [
-     "超越的革新部門",
-     "植民地官僚制度",
-     "オメガ理論",
-     "砂漠の廃墟"
-    ]
-   },
-   "correct": 3,
-   "explanation": {
-    "es": "Ruinas del desierto es una grieta astral.",
-    "en": "Desert Ruins is an astral rift.",
-    "jp": "「砂漠の廃墟」はアストラル・リフトです。"
-   }
-  },
-  {
    "id": "astral.is_rift.entangled_dark_matter",
    "tier": 2,
    "topic": "astral",
@@ -7522,50 +7478,6 @@
     "es": "Génesis es una grieta astral.",
     "en": "Genesis is an astral rift.",
     "jp": "「創始」はアストラル・リフトです。"
-   }
-  },
-  {
-   "id": "astral.is_rift.psionic_stranger",
-   "tier": 2,
-   "topic": "astral",
-   "category": "physics",
-   "dlc": [
-    "Astral Planes"
-   ],
-   "source": {
-    "file": "common/astral_rifts/00_astral_rifts.txt",
-    "key": "psionic_stranger"
-   },
-   "text": {
-    "es": "¿Cuál de estas es una grieta astral?",
-    "en": "Which of these is an astral rift?",
-    "jp": "次のうちアストラル・リフトはどれ？"
-   },
-   "answers": {
-    "es": [
-     "Cascos de crucero mejorados",
-     "Energía de fisión",
-     "Ser psiónico desconocido",
-     "El Soñador"
-    ],
-    "en": [
-     "Improved Cruiser Hulls",
-     "Fission Power",
-     "Psionic Stranger",
-     "The Dreamer"
-    ],
-    "jp": [
-     "改良型巡洋艦船体",
-     "核分裂発電",
-     "サイオニック・ストレンジャー",
-     "夢見る者"
-    ]
-   },
-   "correct": 2,
-   "explanation": {
-    "es": "Ser psiónico desconocido es una grieta astral.",
-    "en": "Psionic Stranger is an astral rift.",
-    "jp": "「サイオニック・ストレンジャー」はアストラル・リフトです。"
    }
   },
   {
@@ -42257,6 +42169,3166 @@
    "icon": "ship_components/ship_part_torpedo_1.png"
   },
   {
+   "id": "combat.wiki.after_retreat",
+   "tier": 2,
+   "topic": "combat",
+   "category": "physics",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Space warfare",
+    "section": "Emergency retreat"
+   },
+   "text": {
+    "es": "¿Qué le pasa a una flota justo después de una retirada de emergencia?",
+    "en": "What happens to a fleet right after an emergency retreat?",
+    "jp": "緊急撤退した直後の艦隊はどうなる？"
+   },
+   "answers": {
+    "es": [
+     "Desaparece un tiempo y vuelve sola a su base",
+     "Aparece al instante en la capital, lista para combatir",
+     "Se queda en el sistema, pero invulnerable",
+     "Se disuelve y sus naves pasan a la reserva"
+    ],
+    "en": [
+     "It goes missing for a while and returns to its home base on its own",
+     "It appears in the capital at once, ready to fight",
+     "It stays in the system but cannot be harmed",
+     "It is disbanded and its ships go to the reserve"
+    ],
+    "jp": [
+     "しばらく行方不明になり、自動で母港に戻る",
+     "即座に首都に現れて戦闘可能になる",
+     "星系に留まるが無敵になる",
+     "解散して艦は予備に回る"
+    ]
+   },
+   "correct": 0,
+   "explanation": {
+    "es": "Queda desaparecida en combate durante unos meses mientras regresa a su base: no se la puede controlar ni atacar.",
+    "en": "It is missing in action for some months while it heads home: it can be neither controlled nor attacked.",
+    "jp": "母港に戻るまで数か月間「戦闘中行方不明」となり、操作も攻撃もできません。"
+   }
+  },
+  {
+   "id": "combat.wiki.armageddon_tomb",
+   "tier": 2,
+   "topic": "combat",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Land warfare",
+    "section": "Orbital bombardment",
+    "file": "common/policies/00_policies.txt",
+    "key": "orbital_bombardment_armageddon"
+   },
+   "text": {
+    "es": "¿Con qué actitud de bombardeo orbital puede un planeta convertirse en un mundo tumba si muere su último pop?",
+    "en": "With which orbital bombardment stance can a planet become a Tomb World if its last pop dies?",
+    "jp": "最後の人口が死ぬと惑星が墓所惑星になり得る軌道爆撃の方針は？"
+   },
+   "answers": {
+    "es": [
+     "Selectivo",
+     "Indiscriminado",
+     "Armagedón",
+     "Ninguna de ellas"
+    ],
+    "en": [
+     "Selective",
+     "Indiscriminate",
+     "Armageddon",
+     "None of them"
+    ],
+    "jp": [
+     "精密",
+     "無差別",
+     "終末",
+     "どれでもない"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "Armagedón no respeta a los últimos pops; Selectivo e Indiscriminado siempre dejan supervivientes.",
+    "en": "Armageddon spares no pops; Selective and Indiscriminate always leave survivors.",
+    "jp": "終末は最後の人口も容赦しません。精密と無差別は必ず生存者を残します。"
+   }
+  },
+  {
+   "id": "combat.wiki.army_broken_morale",
+   "tier": 4,
+   "topic": "combat",
+   "category": "engineering",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Land warfare",
+    "section": "Combat"
+   },
+   "text": {
+    "es": "¿Cuánto daño pierde un ejército cuya moral ha llegado a 0 %?",
+    "en": "How much damage does an army lose when its morale has dropped to 0 %?",
+    "jp": "士気が0 %になった陸軍はダメージがどれだけ下がる？"
+   },
+   "answers": {
+    "es": [
+     "−25 %",
+     "−50 %",
+     "−75 %",
+     "−100 %"
+    ],
+    "en": [
+     "−25 %",
+     "−50 %",
+     "−75 %",
+     "−100 %"
+    ],
+    "jp": [
+     "−25 %",
+     "−50 %",
+     "−75 %",
+     "−100 %"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "Un −75 %; por debajo del 50 % de moral ya pierde un −25 %.",
+    "en": "−75 %; below 50 % morale it already loses −25 %.",
+    "jp": "−75 %です。士気が50 %未満になった時点で既に−25 %になります。"
+   }
+  },
+  {
+   "id": "combat.wiki.army_landing_days",
+   "tier": 3,
+   "topic": "combat",
+   "category": "engineering",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Land warfare",
+    "section": "Combat"
+   },
+   "text": {
+    "es": "¿Cuántos días tardan en aterrizar los ejércitos que están en órbita de un planeta?",
+    "en": "How many days do armies in orbit take to land on a planet?",
+    "jp": "軌道上の陸軍が惑星に降下するまで何日かかる？"
+   },
+   "answers": {
+    "es": [
+     "1 día",
+     "5 días",
+     "10 días",
+     "30 días"
+    ],
+    "en": [
+     "1 day",
+     "5 days",
+     "10 days",
+     "30 days"
+    ],
+    "jp": [
+     "1日",
+     "5日",
+     "10日",
+     "30日"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "Tardan 10 días en llegar a tierra.",
+    "en": "They take 10 days to reach the ground.",
+    "jp": "地上に着くまで10日かかります。"
+   }
+  },
+  {
+   "id": "combat.wiki.army_starting_xp",
+   "tier": 4,
+   "topic": "combat",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Land warfare",
+    "section": "Army rank",
+    "file": "common/governments/civics/03_corporate_civics.txt",
+    "key": "civic_private_military_companies"
+   },
+   "text": {
+    "es": "¿Qué civismo hace que los ejércitos empiecen con 100 puntos de experiencia?",
+    "en": "Which civic makes armies start with 100 experience?",
+    "jp": "陸軍が経験値100で始まるようにする国是は？"
+   },
+   "answers": {
+    "es": [
+     "Cultura guerrera",
+     "Servicio ciudadano",
+     "Almirantazgo distinguido",
+     "Compañías militares privadas"
+    ],
+    "en": [
+     "Warrior Culture",
+     "Citizen Service",
+     "Distinguished Admiralty",
+     "Private Military Companies"
+    ],
+    "jp": [
+     "戦士の文化",
+     "市民軍役",
+     "高名な艦隊司令部",
+     "民間軍事会社"
+    ]
+   },
+   "correct": 3,
+   "explanation": {
+    "es": "«Compañías militares privadas» (y «Fuerza de legiones» en las mentes colmena); «Cultura guerrera» solo sube el daño.",
+    "en": "Private Military Companies (and Strength of Legions for hive minds); Warrior Culture only raises damage.",
+    "jp": "「民間軍事会社」（集合意識なら「群れの強さ」）です。「戦士の文化」はダメージを上げるだけです。"
+   }
+  },
+  {
+   "id": "combat.wiki.army_targeting",
+   "tier": 5,
+   "topic": "combat",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Land warfare",
+    "section": "Combat"
+   },
+   "text": {
+    "es": "En el combate terrestre, ¿qué ejércitos tienen el doble de probabilidad de ser elegidos como blanco?",
+    "en": "In ground combat, which armies are twice as likely to be picked as a target?",
+    "jp": "地上戦で、2倍の確率で標的に選ばれる陸軍は？"
+   },
+   "answers": {
+    "es": [
+     "Los de menos del 50 % de vida",
+     "Los que se han retirado a la reserva",
+     "Los que acaban de aterrizar",
+     "Los de élite"
+    ],
+    "en": [
+     "Those under 50 % health",
+     "Those that fell back to the reserve",
+     "Those that just landed",
+     "Elite ones"
+    ],
+    "jp": [
+     "体力50 %未満の部隊",
+     "予備に退いた部隊",
+     "降下したばかりの部隊",
+     "精鋭部隊"
+    ]
+   },
+   "correct": 0,
+   "explanation": {
+    "es": "Los de menos del 50 % de vida; los que se retiraron a la reserva tienen la mitad de probabilidad.",
+    "en": "Those under 50 % health; those that fell back to the reserve are half as likely.",
+    "jp": "体力50 %未満の部隊です。予備に退いた部隊は確率が半分になります。"
+   }
+  },
+  {
+   "id": "combat.wiki.artillery_range",
+   "tier": 2,
+   "topic": "combat",
+   "category": "physics",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Space warfare",
+    "section": "Positioning"
+   },
+   "text": {
+    "es": "¿Qué ordenador de combate mantiene la nave al alcance máximo de sus armas?",
+    "en": "Which combat computer keeps a ship at the maximum range of its weapons?",
+    "jp": "艦を兵器の最大射程に保つ戦闘コンピュータは？"
+   },
+   "answers": {
+    "es": [
+     "Ordenador de combate (enjambre)",
+     "Ordenador de combate (línea)",
+     "Ordenador de combate (artillería)",
+     "Ordenador de combate (asedio)"
+    ],
+    "en": [
+     "Combat Computer (Swarm)",
+     "Combat Computer (Line)",
+     "Combat Computer (Artillery)",
+     "Combat Computer (Siege)"
+    ],
+    "jp": [
+     "基本型戦闘コンピュータ (突進)",
+     "基本型戦闘コンピュータ (戦列)",
+     "基本型戦闘コンピュータ (砲撃)",
+     "基本型戦闘コンピュータ (包囲)"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "El de artillería mantiene la distancia al alcance máximo y retrocede si el blanco se acerca.",
+    "en": "Artillery keeps its distance at maximum range and backs off if the target comes closer.",
+    "jp": "砲撃型は最大射程で距離を保ち、目標が近づくと後退します。"
+   }
+  },
+  {
+   "id": "combat.wiki.assault_transport",
+   "tier": 1,
+   "topic": "combat",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Land warfare",
+    "section": "Assault armies"
+   },
+   "text": {
+    "es": "¿Cómo llega un ejército de asalto a un planeta enemigo?",
+    "en": "How does an assault army reach an enemy planet?",
+    "jp": "強襲陸戦隊はどうやって敵の惑星へ向かう？"
+   },
+   "answers": {
+    "es": [
+     "En su propia nave de transporte",
+     "A bordo de una fragata de la flota",
+     "En la nave colonia más cercana",
+     "Teletransportado desde la base estelar"
+    ],
+    "en": [
+     "Aboard its own transport ship",
+     "Aboard a fleet frigate",
+     "In the nearest colony ship",
+     "Teleported from the starbase"
+    ],
+    "jp": [
+     "専用の輸送艦に乗って",
+     "艦隊のフリゲートに乗って",
+     "最寄りの入植船に乗って",
+     "宇宙基地から転送されて"
+    ]
+   },
+   "correct": 0,
+   "explanation": {
+    "es": "Cada ejército de asalto tiene su transporte: no lleva armas, pero recibe las mejores defensas y utilidades.",
+    "en": "Each assault army has its own transport: it is unarmed but gets the best defenses and utilities.",
+    "jp": "強襲陸戦隊はそれぞれ輸送艦を持ちます。武装はありませんが、最新の防御・補助装備が付きます。"
+   }
+  },
+  {
+   "id": "combat.wiki.asteroid_hives_counter",
+   "tier": 3,
+   "topic": "combat",
+   "category": "physics",
+   "dlc": [
+    "Leviathans Story Pack"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Guardians",
+    "section": "Asteroid Hives"
+   },
+   "text": {
+    "es": "Los asteroides colmena solo luchan con naves de ataque y no tienen defensa de punto. ¿Qué flota va mejor contra ellos?",
+    "en": "Asteroid Hives fight only with strike craft and have no point defense. Which fleet works best against them?",
+    "jp": "アステロイドハイヴは艦載機だけで戦い、近接防御を持たない。どの艦隊が最も有効？"
+   },
+   "answers": {
+    "es": [
+     "Acorazados de artillería con armas cinéticas",
+     "Corbetas con torpedos",
+     "Destructores de vigilancia con láseres",
+     "Portanaves con defensa de punto"
+    ],
+    "en": [
+     "Artillery battleships with kinetic weapons",
+     "Corvettes with torpedoes",
+     "Picket destroyers with lasers",
+     "Carriers with point defense"
+    ],
+    "jp": [
+     "実弾兵器を積んだ砲撃型の戦艦",
+     "魚雷を積んだコルベット",
+     "レーザーを積んだ前哨型の駆逐艦",
+     "近接防御を積んだ空母"
+    ]
+   },
+   "correct": 3,
+   "explanation": {
+    "es": "Portanaves: sus naves de ataque derriban primero a las enemigas y después atacan las colmenas, y la defensa de punto para el resto.",
+    "en": "Carriers: their strike craft shoot down the enemy ones first and then hit the hives, and point defense stops the rest.",
+    "jp": "空母です。艦載機がまず敵の艦載機を撃墜してからハイヴを攻撃し、残りは近接防御が止めます。"
+   }
+  },
+  {
+   "id": "combat.wiki.asteroid_hives_wake",
+   "tier": 2,
+   "topic": "combat",
+   "category": "unity",
+   "dlc": [
+    "Leviathans Story Pack"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Guardians",
+    "section": "Asteroid Hives"
+   },
+   "text": {
+    "es": "¿Qué despierta a los asteroides colmena?",
+    "en": "What wakes the Asteroid Hives?",
+    "jp": "アステロイドハイヴを目覚めさせるのは？"
+   },
+   "answers": {
+    "es": [
+     "Explorar su sistema",
+     "Colonizar un planeta cercano",
+     "Entrar con una nave de guerra",
+     "Construir estaciones mineras en su sistema"
+    ],
+    "en": [
+     "Surveying their system",
+     "Colonizing a nearby planet",
+     "Entering with a warship",
+     "Building mining stations in their system"
+    ],
+    "jp": [
+     "その星系を調査すること",
+     "近くの惑星に入植すること",
+     "軍艦で進入すること",
+     "その星系に採掘ステーションを建てること"
+    ]
+   },
+   "correct": 3,
+   "explanation": {
+    "es": "Las estaciones mineras: cuantas más, antes despiertan. Minar con hábitats evita la pelea.",
+    "en": "Mining stations: the more there are, the sooner they wake. Mining with habitats avoids the fight.",
+    "jp": "採掘ステーションです。数が多いほど早く目覚めます。居住地で採掘すれば戦闘を避けられます。"
+   }
+  },
+  {
+   "id": "combat.wiki.big_ships_evasion",
+   "tier": 3,
+   "topic": "combat",
+   "category": "physics",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Space warfare",
+    "section": "Accuracy, Tracking, Evasion"
+   },
+   "text": {
+    "es": "¿Qué naves evitan disparar a blancos con más de un 70 % de evasión mientras haya otros?",
+    "en": "Which ships avoid firing at targets with over 70 % evasion while there are others?",
+    "jp": "他に標的がある限り、回避率70 %超の目標への射撃を避ける艦は？"
+   },
+   "answers": {
+    "es": [
+     "Corbeta",
+     "Fragata",
+     "Destructor",
+     "Acorazado"
+    ],
+    "en": [
+     "Corvette",
+     "Frigate",
+     "Destroyer",
+     "Battleship"
+    ],
+    "jp": [
+     "コルベット",
+     "フリゲート",
+     "駆逐艦",
+     "戦艦"
+    ]
+   },
+   "correct": 3,
+   "explanation": {
+    "es": "Las naves de tamaño 8 o más, como acorazados y titanes, buscan blancos menos evasivos.",
+    "en": "Ships of size 8 or more, such as battleships and titans, look for less evasive targets.",
+    "jp": "戦艦やタイタンなどサイズ8以上の艦は、回避率の低い目標を探します。"
+   }
+  },
+  {
+   "id": "combat.wiki.black_hole_disengage",
+   "tier": 4,
+   "topic": "combat",
+   "category": "physics",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Space warfare",
+    "section": "Ship disengagement"
+   },
+   "text": {
+    "es": "¿Cómo cambia la probabilidad de retirarse del combate en un sistema con un agujero negro?",
+    "en": "How does the chance to disengage change in a system with a black hole?",
+    "jp": "ブラックホールのある星系では戦闘離脱の確率はどう変わる？"
+   },
+   "answers": {
+    "es": [
+     "Sube un 50 %",
+     "No cambia",
+     "Baja un 50 %",
+     "Baja un 100 %"
+    ],
+    "en": [
+     "+50 %",
+     "It does not change",
+     "−50 %",
+     "−100 %"
+    ],
+    "jp": [
+     "+50 %",
+     "変わらない",
+     "−50 %",
+     "−100 %"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "Baja un 50 %, y el salto FTL de emergencia tarda un 50 % más en cargarse.",
+    "en": "It drops by 50 %, and the emergency FTL jump takes 50 % longer to charge.",
+    "jp": "50 %下がり、緊急FTLジャンプの準備も50 %長くかかります。"
+   }
+  },
+  {
+   "id": "combat.wiki.carrier_range",
+   "tier": 4,
+   "topic": "combat",
+   "category": "physics",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Space warfare",
+    "section": "Positioning"
+   },
+   "text": {
+    "es": "En una nave con cazas, ¿qué ordenador de combate calcula su distancia solo con el alcance de los cazas?",
+    "en": "On a ship with strike craft, which combat computer sets its distance from the strike craft range alone?",
+    "jp": "艦載機を積んだ艦で、艦載機の射程だけで距離を決める戦闘コンピュータは？"
+   },
+   "answers": {
+    "es": [
+     "Ordenador de combate (portanaves)",
+     "Ordenador de combate (artillería)",
+     "Ordenador de combate (línea)",
+     "Ordenador de combate (vigilancia)"
+    ],
+    "en": [
+     "Combat Computer (Carrier)",
+     "Combat Computer (Artillery)",
+     "Combat Computer (Line)",
+     "Combat Computer (Picket)"
+    ],
+    "jp": [
+     "基本型戦闘コンピュータ (空母)",
+     "基本型戦闘コンピュータ (砲撃)",
+     "基本型戦闘コンピュータ (戦列)",
+     "基本型戦闘コンピュータ (前哨)"
+    ]
+   },
+   "correct": 0,
+   "explanation": {
+    "es": "El de portanaves; los demás no cuentan los cazas. Sin cazas, se comporta como el de artillería.",
+    "en": "Carrier; the others leave strike craft out. Without strike craft it acts like Artillery.",
+    "jp": "空母型です。他の型は艦載機を計算に入れません。艦載機がなければ砲撃型と同じ動きをします。"
+   }
+  },
+  {
+   "id": "combat.wiki.citadel_hull",
+   "tier": 3,
+   "topic": "combat",
+   "category": "engineering",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Starbase",
+    "section": "Level",
+    "file": "common/ship_sizes/00_starbases.txt",
+    "key": "starbase_citadel"
+   },
+   "text": {
+    "es": "¿Cuántos puntos de casco tiene de base una base estelar de nivel «Ciudadela»?",
+    "en": "How many base hull points does a Citadel starbase have?",
+    "jp": "「シタデル」の宇宙基地の基本船体値は？"
+   },
+   "answers": {
+    "es": [
+     "20 000",
+     "40 000",
+     "80 000",
+     "100 000"
+    ],
+    "en": [
+     "20,000",
+     "40,000",
+     "80,000",
+     "100,000"
+    ],
+    "jp": [
+     "20,000",
+     "40,000",
+     "80,000",
+     "100,000"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "80 000: cada nivel dobla el casco del anterior, desde los 5000 del puesto de avanzada.",
+    "en": "80,000: each level doubles the hull of the one before, from 5,000 for an outpost.",
+    "jp": "80,000です。前哨地の5,000から、レベルごとに船体値が倍になります。"
+   }
+  },
+  {
+   "id": "combat.wiki.colossus_exhaustion",
+   "tier": 5,
+   "topic": "combat",
+   "category": "unity",
+   "dlc": [
+    "Apocalypse"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Warfare",
+    "section": "War exhaustion",
+    "file": "common/ascension_perks/00_ascension_perks.txt",
+    "key": "ap_colossus"
+   },
+   "text": {
+    "es": "¿Cuánto reduce el cansancio bélico que se acumula la ventaja de ascensión «Proyecto Coloso»?",
+    "en": "How much does the Colossus Project ascension perk cut the war exhaustion gained?",
+    "jp": "昇華特典「コロッサスプロジェクト」は戦争疲弊の蓄積をどれだけ減らす？"
+   },
+   "answers": {
+    "es": [
+     "−5 %",
+     "−15 %",
+     "−25 %",
+     "−50 %"
+    ],
+    "en": [
+     "−5 %",
+     "−15 %",
+     "−25 %",
+     "−50 %"
+    ],
+    "jp": [
+     "−5 %",
+     "−15 %",
+     "−25 %",
+     "−50 %"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "Un −15 %, y además −5 % al mantenimiento de las naves.",
+    "en": "−15 %, and −5 % ship upkeep as well.",
+    "jp": "−15 %で、さらに艦の維持費も−5 %です。"
+   }
+  },
+  {
+   "id": "combat.wiki.damage_order",
+   "tier": 1,
+   "topic": "combat",
+   "category": "physics",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Space warfare",
+    "section": "Damage"
+   },
+   "text": {
+    "es": "Cuando una nave recibe disparos, ¿qué capa de protección se gasta primero?",
+    "en": "When a ship is hit, which layer of protection is used up first?",
+    "jp": "艦が攻撃を受けたとき、最初に削られる防御層は？"
+   },
+   "answers": {
+    "es": [
+     "El casco",
+     "El blindaje",
+     "Los escudos",
+     "Las tres a la vez"
+    ],
+    "en": [
+     "Hull",
+     "Armor",
+     "Shields",
+     "All three at once"
+    ],
+    "jp": [
+     "船体",
+     "装甲",
+     "シールド",
+     "3つ同時"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "Primero los escudos, luego el blindaje y por último el casco; a 0 de casco la nave se destruye.",
+    "en": "Shields first, then armor, then hull; at 0 hull the ship is destroyed.",
+    "jp": "シールド、装甲、船体の順に削られ、船体が0になると艦は破壊されます。"
+   }
+  },
+  {
+   "id": "combat.wiki.defender_crisis_damage",
+   "tier": 2,
+   "topic": "combat",
+   "category": "unity",
+   "dlc": [
+    "Nomads"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Crisis",
+    "section": "Damage modifiers",
+    "file": "common/ascension_perks/00_ascension_perks.txt",
+    "key": "ap_defender_of_the_galaxy"
+   },
+   "text": {
+    "es": "¿Qué ventaja de ascensión da +50 % de daño contra las crisis de final de partida?",
+    "en": "Which ascension perk gives +50 % damage against endgame crises?",
+    "jp": "終盤の危機に対するダメージを+50 %する昇華特典は？"
+   },
+   "answers": {
+    "es": [
+     "Proyección de fuerza galáctica",
+     "Proyecto Coloso",
+     "Defensor de la galaxia",
+     "Némesis galáctica"
+    ],
+    "en": [
+     "Galactic Force Projection",
+     "Colossus Project",
+     "Defender of the Galaxy",
+     "Galactic Nemesis"
+    ],
+    "jp": [
+     "銀河規模の戦力投射",
+     "コロッサスプロジェクト",
+     "銀河の番人",
+     "銀河の大敵"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "«Defensor de la galaxia»: +50 % de daño contra cada crisis de final de partida, como el Azote prethoryn o la Contingencia.",
+    "en": "Defender of the Galaxy: +50 % damage against every endgame crisis, such as the Prethoryn Scourge or the Contingency.",
+    "jp": "「銀河の番人」です。プレスリンの災厄やコンティンジェンシーなど、終盤の危機すべてに+50 %です。"
+   }
+  },
+  {
+   "id": "combat.wiki.devouring_swarm_hull",
+   "tier": 3,
+   "topic": "combat",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Space warfare",
+    "section": "Damage",
+    "file": "common/governments/civics/02_gestalt_civics.txt",
+    "key": "civic_hive_devouring_swarm"
+   },
+   "text": {
+    "es": "¿Qué civismo da +25 % a los puntos de casco de las naves?",
+    "en": "Which civic gives ships +25 % hull points?",
+    "jp": "艦の船体値を+25 %する国是は？"
+   },
+   "answers": {
+    "es": [
+     "Fuerza de legiones",
+     "Enjambre devorador",
+     "Purificadores fanáticos",
+     "Exterminador decidido"
+    ],
+    "en": [
+     "Strength of Legions",
+     "Devouring Swarm",
+     "Fanatic Purifiers",
+     "Determined Exterminator"
+    ],
+    "jp": [
+     "群れの強さ",
+     "貪食する群れ",
+     "狂信的な浄化主義",
+     "断固たる殺戮機械"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "«Enjambre devorador» endurece sus naves (+25 % de casco) y además las regenera.",
+    "en": "Devouring Swarm toughens its ships (+25 % hull) and also makes them regenerate.",
+    "jp": "「貪食する群れ」は艦を強化し（船体+25 %）、さらに回復させます。"
+   }
+  },
+  {
+   "id": "combat.wiki.disengage_threshold",
+   "tier": 2,
+   "topic": "combat",
+   "category": "physics",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Space warfare",
+    "section": "Ship disengagement"
+   },
+   "text": {
+    "es": "¿A partir de cuánto casco perdido intenta una nave retirarse del combate?",
+    "en": "After losing how much of its hull does a ship try to disengage from battle?",
+    "jp": "艦は船体をどれだけ失うと戦闘離脱を試みる？"
+   },
+   "answers": {
+    "es": [
+     "25 %",
+     "50 %",
+     "75 %",
+     "90 %"
+    ],
+    "en": [
+     "25 %",
+     "50 %",
+     "75 %",
+     "90 %"
+    ],
+    "jp": [
+     "25 %",
+     "50 %",
+     "75 %",
+     "90 %"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "Al perder la mitad del casco; si toda la flota se retira, hace una retirada de emergencia.",
+    "en": "Once it has lost half its hull; if the whole fleet disengages, it makes an emergency retreat.",
+    "jp": "船体の半分を失うと試みます。艦隊全体が離脱すると緊急撤退になります。"
+   }
+  },
+  {
+   "id": "combat.wiki.dreadnought_repair",
+   "tier": 5,
+   "topic": "combat",
+   "category": "unity",
+   "dlc": [
+    "Leviathans Story Pack"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Guardians",
+    "section": "Automated Dreadnought"
+   },
+   "text": {
+    "es": "¿Cuánta investigación de ingeniería cuesta reparar el Acorazado automatizado para usarlo?",
+    "en": "How much engineering research does repairing the Automated Dreadnought for your own use cost?",
+    "jp": "自律巨大戦艦を修理して使うには工学研究がいくつ必要？"
+   },
+   "answers": {
+    "es": [
+     "10 000",
+     "25 000",
+     "50 000",
+     "100 000"
+    ],
+    "en": [
+     "10 000",
+     "25 000",
+     "50 000",
+     "100 000"
+    ],
+    "jp": [
+     "10 000",
+     "25 000",
+     "50 000",
+     "100 000"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "50 000. Pierde los refuerzos de dificultad de los guardianes; también se puede desguazar por energía y aleaciones.",
+    "en": "50,000. It loses the guardian difficulty bonuses; it can also be scrapped for energy and alloys.",
+    "jp": "50,000です。ガーディアンの難易度ボーナスは失われます。解体してエネルギーと合金にもできます。"
+   }
+  },
+  {
+   "id": "combat.wiki.dsc_prerequisite",
+   "tier": 3,
+   "topic": "combat",
+   "category": "engineering",
+   "dlc": [
+    "BioGenesis"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Deep space citadel",
+    "section": "Deep space citadel",
+    "file": "common/technology/00_biogenesis_tech.txt",
+    "key": "tech_deep_space_citadel"
+   },
+   "text": {
+    "es": "¿Qué tecnología de bases estelares hace falta antes de investigar la Ciudadela del espacio profundo?",
+    "en": "Which starbase technology is needed before researching Deep Space Citadel?",
+    "jp": "深宇宙シタデルを研究する前に必要な宇宙基地の技術は？"
+   },
+   "answers": {
+    "es": [
+     "Bastión estelar",
+     "Puerto estelar",
+     "Fortaleza estelar",
+     "Ciudadela"
+    ],
+    "en": [
+     "Starhold",
+     "Starport",
+     "Star Fortress",
+     "Citadel"
+    ],
+    "jp": [
+     "星系軍港の建設",
+     "星系港の建設",
+     "星系要塞の建設",
+     "シタデルの建設"
+    ]
+   },
+   "correct": 0,
+   "explanation": {
+    "es": "«Bastión estelar». Sin BioGenesis solo los imperios caídos tienen ciudadelas, y se pueden capturar.",
+    "en": "Starhold. Without BioGenesis only Fallen Empires have citadels, and they can be captured.",
+    "jp": "「星系軍港の建設」です。BioGenesisがなければシタデルを持つのは没落帝国だけで、奪取できます。"
+   }
+  },
+  {
+   "id": "combat.wiki.dsc_tiers",
+   "tier": 1,
+   "topic": "combat",
+   "category": "engineering",
+   "dlc": [
+    "BioGenesis"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Deep space citadel",
+    "section": "Levels",
+    "file": "common/ship_sizes/00_space_citadel.txt",
+    "key": "starbase_deep_space_citadel_3"
+   },
+   "text": {
+    "es": "¿Cuántos niveles tiene una Ciudadela del espacio profundo?",
+    "en": "How many tiers does a Deep Space Citadel have?",
+    "jp": "深宇宙シタデルには何段階ある？"
+   },
+   "answers": {
+    "es": [
+     "3",
+     "2",
+     "4",
+     "5"
+    ],
+    "en": [
+     "3",
+     "2",
+     "4",
+     "5"
+    ],
+    "jp": [
+     "3",
+     "2",
+     "4",
+     "5"
+    ]
+   },
+   "correct": 0,
+   "explanation": {
+    "es": "Tres: se construye en el nivel I y se mejora a II y III, cada uno con más casco y más ranuras.",
+    "en": "Three: it is built at tier I and upgraded to II and III, each with more hull and more slots.",
+    "jp": "3段階です。Iで建造し、IIとIIIに改良します。段階ごとに船体とスロットが増えます。"
+   }
+  },
+  {
+   "id": "combat.wiki.emergency_ftl_damage",
+   "tier": 5,
+   "topic": "combat",
+   "category": "engineering",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Space warfare",
+    "section": "Emergency retreat"
+   },
+   "text": {
+    "es": "Una nave que sufre daños en un salto FTL de emergencia, ¿cuánto de su casco puede llegar a perder?",
+    "en": "A ship damaged by an emergency FTL jump can lose up to how much of its hull?",
+    "jp": "緊急FTLジャンプで損傷した艦は、船体の最大どれだけを失う可能性がある？"
+   },
+   "answers": {
+    "es": [
+     "25 %",
+     "50 %",
+     "75 %",
+     "100 %"
+    ],
+    "en": [
+     "25 %",
+     "50 %",
+     "75 %",
+     "100 %"
+    ],
+    "jp": [
+     "25 %",
+     "50 %",
+     "75 %",
+     "100 %"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "Hasta un 75 % del casco, con una probabilidad del 25 % por nave.",
+    "en": "Up to 75 % of its hull, with a 25 % chance per ship.",
+    "jp": "1隻あたり25 %の確率で、船体の最大75 %を失います。"
+   }
+  },
+  {
+   "id": "combat.wiki.emergency_ftl_days",
+   "tier": 3,
+   "topic": "combat",
+   "category": "engineering",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Space warfare",
+    "section": "Emergency retreat"
+   },
+   "text": {
+    "es": "¿Cuántos días tiene que llevar una flota en combate antes de poder hacer una retirada de emergencia?",
+    "en": "How many days must a fleet be in combat before it can make an emergency retreat?",
+    "jp": "艦隊が緊急撤退できるようになるまで、戦闘を何日続ける必要がある？"
+   },
+   "answers": {
+    "es": [
+     "3 días",
+     "7 días",
+     "14 días",
+     "30 días"
+    ],
+    "en": [
+     "3 days",
+     "7 days",
+     "14 days",
+     "30 days"
+    ],
+    "jp": [
+     "3日",
+     "7日",
+     "14日",
+     "30日"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "Hacen falta 14 días de combate; por eso una flota pequeña recién llegada puede ser aniquilada antes de huir.",
+    "en": "It takes 14 days of combat, which is why a small fleet that just arrived can be wiped out before it escapes.",
+    "jp": "戦闘開始から14日が必要です。そのため到着したばかりの小艦隊は逃げる前に全滅することがあります。"
+   }
+  },
+  {
+   "id": "combat.wiki.emergency_ftl_lost",
+   "tier": 4,
+   "topic": "combat",
+   "category": "engineering",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Space warfare",
+    "section": "Emergency retreat"
+   },
+   "text": {
+    "es": "En una retirada de emergencia, ¿qué probabilidad tiene cada nave de perderse para siempre en el salto?",
+    "en": "In an emergency retreat, what chance does each ship have of being lost for good in the jump?",
+    "jp": "緊急撤退のジャンプで、各艦が永久に失われる確率は？"
+   },
+   "answers": {
+    "es": [
+     "1 %",
+     "5 %",
+     "10 %",
+     "25 %"
+    ],
+    "en": [
+     "1 %",
+     "5 %",
+     "10 %",
+     "25 %"
+    ],
+    "jp": [
+     "1 %",
+     "5 %",
+     "10 %",
+     "25 %"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "Un 5 %; además, un 25 % de las naves sufre daños en el casco.",
+    "en": "5 %; on top of that, 25 % of the ships take hull damage.",
+    "jp": "5 %です。さらに25 %の艦が船体にダメージを受けます。"
+   }
+  },
+  {
+   "id": "combat.wiki.eternal_vigilance_dsc",
+   "tier": 3,
+   "topic": "combat",
+   "category": "unity",
+   "dlc": [
+    "BioGenesis"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Deep space citadel",
+    "section": "Deep space citadel",
+    "file": "common/ascension_perks/00_ascension_perks.txt",
+    "key": "ap_eternal_vigilance"
+   },
+   "text": {
+    "es": "¿Qué ventaja de ascensión permite una Ciudadela del espacio profundo más por sistema?",
+    "en": "Which ascension perk allows one more Deep Space Citadel per system?",
+    "jp": "星系ごとの深宇宙シタデルを1つ増やす昇華特典は？"
+   },
+   "answers": {
+    "es": [
+     "Proyección de fuerza galáctica",
+     "Proyecto Coloso",
+     "Defensor de la galaxia",
+     "Vigilancia eterna"
+    ],
+    "en": [
+     "Galactic Force Projection",
+     "Colossus Project",
+     "Defender of the Galaxy",
+     "Eternal Vigilance"
+    ],
+    "jp": [
+     "銀河規模の戦力投射",
+     "コロッサスプロジェクト",
+     "銀河の番人",
+     "恒久警戒態勢"
+    ]
+   },
+   "correct": 3,
+   "explanation": {
+    "es": "«Vigilancia eterna»; el origen «Ciudadela de luz estelar» también suma una.",
+    "en": "Eternal Vigilance; the Starlit Citadel origin adds one too.",
+    "jp": "「恒久警戒態勢」です。起源「星明かりのシタデル」でも1つ増えます。"
+   }
+  },
+  {
+   "id": "combat.wiki.evasion_cap",
+   "tier": 3,
+   "topic": "combat",
+   "category": "engineering",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Space warfare",
+    "section": "Accuracy, Tracking, Evasion"
+   },
+   "text": {
+    "es": "¿Cuál es la evasión máxima que puede tener una nave?",
+    "en": "What is the most evasion a ship can have?",
+    "jp": "艦の回避率の上限は？"
+   },
+   "answers": {
+    "es": [
+     "50 %",
+     "75 %",
+     "90 %",
+     "100 %"
+    ],
+    "en": [
+     "50 %",
+     "75 %",
+     "90 %",
+     "100 %"
+    ],
+    "jp": [
+     "50 %",
+     "75 %",
+     "90 %",
+     "100 %"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "El tope es un 90 %, así que el seguimiento por encima de 90 no sirve de nada.",
+    "en": "It is capped at 90 %, so tracking above 90 is wasted.",
+    "jp": "上限は90 %です。そのため90を超える追尾性能は意味がありません。"
+   }
+  },
+  {
+   "id": "combat.wiki.evasive_stance",
+   "tier": 3,
+   "topic": "combat",
+   "category": "physics",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Space warfare",
+    "section": "Emergency retreat"
+   },
+   "text": {
+    "es": "¿Qué hace una flota en actitud evasiva en cuanto puede hacer una retirada de emergencia?",
+    "en": "What does a fleet in evasive stance do as soon as an emergency retreat is possible?",
+    "jp": "回避態勢の艦隊は、緊急撤退が可能になるとどうする？"
+   },
+   "answers": {
+    "es": [
+     "Lucha hasta el final",
+     "Se retira sola",
+     "Carga contra el enemigo más cercano",
+     "Se oculta hasta que acaba la batalla"
+    ],
+    "en": [
+     "It fights to the end",
+     "It retreats on its own",
+     "It charges the nearest enemy",
+     "It hides until the battle ends"
+    ],
+    "jp": [
+     "最後まで戦う",
+     "自動的に撤退する",
+     "最も近い敵に突撃する",
+     "戦闘が終わるまで隠れる"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "En actitud evasiva la flota se retira automáticamente en cuanto la opción está disponible.",
+    "en": "In evasive stance the fleet retreats automatically as soon as the option is there.",
+    "jp": "回避態勢では、選択肢が使えるようになるとすぐ自動的に撤退します。"
+   }
+  },
+  {
+   "id": "combat.wiki.fastest_repair",
+   "tier": 1,
+   "topic": "combat",
+   "category": "physics",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Space warfare",
+    "section": "Damage"
+   },
+   "text": {
+    "es": "¿Cuál es la forma más rápida de reparar el casco y el blindaje de una flota?",
+    "en": "What is the fastest way to repair a fleet's hull and armor?",
+    "jp": "艦隊の船体と装甲を最も早く修理する方法は？"
+   },
+   "answers": {
+    "es": [
+     "Atracar en una base estelar mejorada",
+     "Quedarse quieta en el espacio profundo",
+     "Hacer una retirada de emergencia",
+     "Orbitar un planeta enemigo"
+    ],
+    "en": [
+     "Docking at an upgraded starbase",
+     "Staying still in deep space",
+     "Making an emergency retreat",
+     "Orbiting an enemy planet"
+    ],
+    "jp": [
+     "強化された宇宙基地に停泊する",
+     "深宇宙で静止する",
+     "緊急撤退する",
+     "敵の惑星を周回する"
+    ]
+   },
+   "correct": 0,
+   "explanation": {
+    "es": "Atracar en una base estelar mejorada; la autorreparación de algunos componentes o rasgos es más lenta.",
+    "en": "Docking at an upgraded starbase; self-repair from components or traits is slower.",
+    "jp": "強化された宇宙基地への停泊です。部品や特性による自己修復はより遅いです。"
+   }
+  },
+  {
+   "id": "combat.wiki.fleet_logistics_naval",
+   "tier": 3,
+   "topic": "combat",
+   "category": "unity",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Ship",
+    "section": "Naval capacity",
+    "file": "common/traditions/00_supremacy.txt",
+    "key": "tr_supremacy_fleet_logistical_corps"
+   },
+   "text": {
+    "es": "¿Qué tradición aumenta un 20 % la capacidad naval?",
+    "en": "Which tradition raises naval capacity by 20 %?",
+    "jp": "艦隊上限を20 %増やす伝統は？"
+   },
+   "answers": {
+    "es": [
+     "Cuerpo de logística de la flota",
+     "Juegos de guerra",
+     "Fervor defensivo",
+     "Rendirse no es una opción"
+    ],
+    "en": [
+     "Fleet Logistics Corps",
+     "War Games",
+     "Defensive Zeal",
+     "Never Surrender"
+    ],
+    "jp": [
+     "宇宙軍兵站部隊",
+     "ウォーゲーム",
+     "防衛の熱意",
+     "断じて降伏しない"
+    ]
+   },
+   "correct": 0,
+   "explanation": {
+    "es": "«Cuerpo de logística de la flota», de las tradiciones de supremacía; también abarata el mantenimiento de las naves.",
+    "en": "Fleet Logistics Corps, from the Supremacy traditions; it also lowers ship upkeep.",
+    "jp": "覇道の伝統の「宇宙軍兵站部隊」です。艦の維持費も下げます。"
+   }
+  },
+  {
+   "id": "combat.wiki.fleet_supremacy_xp",
+   "tier": 3,
+   "topic": "combat",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Ship",
+    "section": "Ship rank",
+    "file": "common/edicts/00_edicts.txt",
+    "key": "fleet_supremacy"
+   },
+   "text": {
+    "es": "¿Qué edicto hace que las naves nuevas empiecen con 100 puntos de experiencia?",
+    "en": "Which edict makes new ships start with 100 experience?",
+    "jp": "新造艦が経験値100で始まるようにする布告は？"
+   },
+   "answers": {
+    "es": [
+     "Decreto: Una flota grandiosa",
+     "Blindaje reactivo volátil",
+     "Supremacía de la flota",
+     "Gases exóticos potenciaescudos"
+    ],
+    "en": [
+     "Decree: A Grand Fleet",
+     "Volatile Reactive Armor",
+     "Fleet Supremacy",
+     "Exotic Gases for Shield Boost"
+    ],
+    "jp": [
+     "布告：大艦隊",
+     "揮発性粉末の反応装甲化",
+     "覇権艦隊",
+     "エキゾチックガスによるシールド強化"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "«Supremacía de la flota» da +100 de experiencia inicial y construye las naves algo más rápido.",
+    "en": "Fleet Supremacy gives +100 starting experience and builds ships a little faster.",
+    "jp": "「覇権艦隊」は初期経験値+100を与え、建造も少し速くします。"
+   }
+  },
+  {
+   "id": "combat.wiki.force_disparity",
+   "tier": 2,
+   "topic": "combat",
+   "category": "physics",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Space warfare",
+    "section": "Force Disparity"
+   },
+   "text": {
+    "es": "Cuando dos flotas de distinto tamaño combaten, ¿quién recibe una bonificación a la cadencia de tiro?",
+    "en": "When two fleets of different sizes fight, which one gets a fire rate bonus?",
+    "jp": "規模の異なる2艦隊が戦うとき、発射速度ボーナスを得るのは？"
+   },
+   "answers": {
+    "es": [
+     "La flota más grande",
+     "La flota más pequeña",
+     "Las dos por igual",
+     "La que defiende su territorio"
+    ],
+    "en": [
+     "The larger fleet",
+     "The smaller fleet",
+     "Both equally",
+     "The one defending its territory"
+    ],
+    "jp": [
+     "大きい方の艦隊",
+     "小さい方の艦隊",
+     "両方とも同じ",
+     "自領を守る側"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "La más pequeña: maniobra y apunta mejor contra una masa de naves. No basta para ganar sin ventaja técnica.",
+    "en": "The smaller one: it manoeuvres and aims more easily at a mass of ships. It is not enough to win without a tech edge.",
+    "jp": "小さい方です。大艦隊相手には機動と照準がしやすいためですが、技術の差がなければ勝つには足りません。"
+   }
+  },
+  {
+   "id": "combat.wiki.gestalt_no_surrender",
+   "tier": 3,
+   "topic": "combat",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Land warfare",
+    "section": "Orbital bombardment"
+   },
+   "text": {
+    "es": "Los mundos de los imperios con qué ética nunca se rinden por un bombardeo orbital?",
+    "en": "Worlds of empires with which ethic never surrender to orbital bombardment?",
+    "jp": "どの倫理観の帝国の惑星は軌道爆撃で決して降伏しない？"
+   },
+   "answers": {
+    "es": [
+     "Pacifista",
+     "Militarista",
+     "Xenófobo",
+     "Conciencia gestalt"
+    ],
+    "en": [
+     "Pacifist",
+     "Militarist",
+     "Xenophobe",
+     "Gestalt Consciousness"
+    ],
+    "jp": [
+     "平和主義",
+     "軍国主義",
+     "排他主義",
+     "ゲシュタルト意識"
+    ]
+   },
+   "correct": 3,
+   "explanation": {
+    "es": "Con la conciencia gestalt no hay rendición: hay que invadir el mundo.",
+    "en": "Gestalt Consciousness worlds never surrender: they have to be invaded.",
+    "jp": "ゲシュタルト意識の惑星は降伏しないため、侵攻する必要があります。"
+   }
+  },
+  {
+   "id": "combat.wiki.ground_combat_width",
+   "tier": 5,
+   "topic": "combat",
+   "category": "engineering",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Land warfare",
+    "section": "Combat"
+   },
+   "text": {
+    "es": "En el combate terrestre, ¿cuántos ejércitos de cada bando pueden luchar a la vez en un planeta de tamaño 20?",
+    "en": "In ground combat, how many armies per side can fight at once on a size 20 planet?",
+    "jp": "地上戦で、サイズ20の惑星では各陣営何部隊が同時に戦える？"
+   },
+   "answers": {
+    "es": [
+     "5",
+     "9",
+     "10",
+     "20"
+    ],
+    "en": [
+     "5",
+     "9",
+     "10",
+     "20"
+    ],
+    "jp": [
+     "5",
+     "9",
+     "10",
+     "20"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "Cinco más un quinto del tamaño del planeta: 5 + 4 = 9. El resto espera en la reserva.",
+    "en": "Five plus a fifth of the planet size: 5 + 4 = 9. The rest wait in reserve.",
+    "jp": "5に惑星サイズの5分の1を足した数で、5 + 4 = 9です。残りは予備に控えます。"
+   }
+  },
+  {
+   "id": "combat.wiki.guardian_ai_power",
+   "tier": 5,
+   "topic": "combat",
+   "category": "physics",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Guardians",
+    "section": "Guardians"
+   },
+   "text": {
+    "es": "¿Qué poder de flota necesita un imperio de la IA para atacar a un guardián?",
+    "en": "What fleet power does an AI empire need before it attacks a guardian?",
+    "jp": "AI国家がガーディアンを攻撃するのに必要な艦隊戦力は？"
+   },
+   "answers": {
+    "es": [
+     "10k",
+     "20k",
+     "80k",
+     "40k"
+    ],
+    "en": [
+     "10k",
+     "20k",
+     "80k",
+     "40k"
+    ],
+    "jp": [
+     "10k",
+     "20k",
+     "80k",
+     "40k"
+    ]
+   },
+   "correct": 3,
+   "explanation": {
+    "es": "Al menos 40k; los guardianes además se refuerzan según la dificultad de la partida.",
+    "en": "At least 40k; guardians also grow stronger with the game difficulty.",
+    "jp": "40k以上です。ガーディアンはゲームの難易度に応じて強化もされます。"
+   }
+  },
+  {
+   "id": "combat.wiki.guardian_skull",
+   "tier": 1,
+   "topic": "combat",
+   "category": "unity",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Guardians",
+    "section": "Guardians"
+   },
+   "text": {
+    "es": "¿Qué icono marca a un guardián en el mapa y en el poder de flota?",
+    "en": "Which icon marks a guardian on the map and in its fleet power?",
+    "jp": "マップと艦隊戦力でガーディアンを示すアイコンは？"
+   },
+   "answers": {
+    "es": [
+     "Una calavera",
+     "Una corona",
+     "Una estrella",
+     "Un signo de exclamación"
+    ],
+    "en": [
+     "A skull",
+     "A crown",
+     "A star",
+     "An exclamation mark"
+    ],
+    "jp": [
+     "ドクロ",
+     "王冠",
+     "星",
+     "感嘆符"
+    ]
+   },
+   "correct": 0,
+   "explanation": {
+    "es": "Una calavera: su fuerza exacta no se muestra, así que conviene atacarlos a mitad o al final de la partida.",
+    "en": "A skull: its exact strength is not shown, so it is best fought in the mid or late game.",
+    "jp": "ドクロです。正確な強さは表示されないので、中盤から終盤に戦うのが無難です。"
+   }
+  },
+  {
+   "id": "combat.wiki.hit_and_run_ftl",
+   "tier": 4,
+   "topic": "combat",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Space warfare",
+    "section": "Emergency retreat",
+    "file": "common/policies/00_policies.txt",
+    "key": "hit_and_run_doctrine"
+   },
+   "text": {
+    "es": "¿Qué doctrina de guerra reduce un 25 % el riesgo de daños en el salto FTL de emergencia?",
+    "en": "Which war doctrine cuts the damage risk of an emergency FTL jump by 25 %?",
+    "jp": "緊急FTLジャンプの損傷リスクを25 %減らす戦争ドクトリンは？"
+   },
+   "answers": {
+    "es": [
+     "Defensa en profundidad",
+     "Despliegue rápido",
+     "Sin retirada",
+     "Guerrilla"
+    ],
+    "en": [
+     "Defense in Depth",
+     "Rapid Deployment",
+     "No Retreat",
+     "Hit and Run"
+    ],
+    "jp": [
+     "縦深防御",
+     "早期展開",
+     "無撤退",
+     "一撃離脱"
+    ]
+   },
+   "correct": 3,
+   "explanation": {
+    "es": "«Guerrilla»: también hace más probable retirarse del combate (+33 %).",
+    "en": "Hit and Run: it also makes disengaging more likely (+33 %).",
+    "jp": "「一撃離脱」です。戦闘離脱の確率も+33 %上がります。"
+   }
+  },
+  {
+   "id": "combat.wiki.hit_chance",
+   "tier": 4,
+   "topic": "combat",
+   "category": "physics",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Space warfare",
+    "section": "Accuracy, Tracking, Evasion"
+   },
+   "text": {
+    "es": "Un arma con 90 % de precisión y 20 % de seguimiento dispara a una nave con 50 % de evasión. ¿Qué probabilidad tiene de acertar?",
+    "en": "A weapon with 90 % accuracy and 20 % tracking fires at a ship with 50 % evasion. What is its chance to hit?",
+    "jp": "命中率90 %、追尾性能20 %の兵器が回避率50 %の艦を撃つ。命中確率は？"
+   },
+   "answers": {
+    "es": [
+     "40 %",
+     "60 %",
+     "70 %",
+     "90 %"
+    ],
+    "en": [
+     "40 %",
+     "60 %",
+     "70 %",
+     "90 %"
+    ],
+    "jp": [
+     "40 %",
+     "60 %",
+     "70 %",
+     "90 %"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "El seguimiento anula 20 puntos de evasión; quedan 30, que se restan de la precisión: 90 − 30 = 60 %.",
+    "en": "Tracking cancels 20 points of evasion; the other 30 come off the accuracy: 90 − 30 = 60 %.",
+    "jp": "追尾性能が回避率を20ポイント打ち消し、残り30が命中率から引かれます：90 − 30 = 60 %。"
+   }
+  },
+  {
+   "id": "combat.wiki.hull_fire_rate",
+   "tier": 5,
+   "topic": "combat",
+   "category": "physics",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Space warfare",
+    "section": "Damage"
+   },
+   "text": {
+    "es": "Una nave ha perdido el 40 % de su casco. ¿Cuánto baja por ello su cadencia de tiro?",
+    "en": "A ship has lost 40 % of its hull. How much does its fire rate drop because of it?",
+    "jp": "船体の40 %を失った艦は、そのせいで発射速度がどれだけ下がる？"
+   },
+   "answers": {
+    "es": [
+     "0 %",
+     "10 %",
+     "20 %",
+     "40 %"
+    ],
+    "en": [
+     "0 %",
+     "10 %",
+     "20 %",
+     "40 %"
+    ],
+    "jp": [
+     "0 %",
+     "10 %",
+     "20 %",
+     "40 %"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "Baja la mitad del porcentaje de casco perdido: 40 % / 2 = 20 %.",
+    "en": "It drops by half the share of hull lost: 40 % / 2 = 20 %.",
+    "jp": "失った船体の割合の半分だけ下がります：40 % ÷ 2 = 20 %。"
+   }
+  },
+  {
+   "id": "combat.wiki.invasion_needs_starbase",
+   "tier": 1,
+   "topic": "combat",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Land warfare",
+    "section": "Land warfare"
+   },
+   "text": {
+    "es": "¿Qué hay que ocupar antes de poder invadir un planeta enemigo?",
+    "en": "What must be occupied before an enemy planet can be invaded?",
+    "jp": "敵の惑星に侵攻する前に占領しなければならないものは？"
+   },
+   "answers": {
+    "es": [
+     "La base estelar del sistema",
+     "La capital del enemigo",
+     "Todos los planetas del sistema",
+     "Una plataforma de defensa"
+    ],
+    "en": [
+     "The system's starbase",
+     "The enemy capital",
+     "Every planet in the system",
+     "A defense platform"
+    ],
+    "jp": [
+     "星系の宇宙基地",
+     "敵の首都",
+     "星系内のすべての惑星",
+     "防衛プラットフォーム"
+    ]
+   },
+   "correct": 0,
+   "explanation": {
+    "es": "Solo se puede invadir un mundo cuando la base estelar de su sistema está ocupada.",
+    "en": "A world can only be invaded once its system's starbase is occupied.",
+    "jp": "星系の宇宙基地を占領して初めて、その惑星に侵攻できます。"
+   }
+  },
+  {
+   "id": "combat.wiki.kinetic_strength",
+   "tier": 1,
+   "topic": "combat",
+   "category": "physics",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Space warfare",
+    "section": "Damage",
+    "file": "common/component_templates/00_weapons_projectile.txt",
+    "key": "SMALL_MASS_DRIVER_1"
+   },
+   "text": {
+    "es": "Por regla general, ¿contra qué son más eficaces las armas cinéticas?",
+    "en": "As a rule, what are kinetic weapons best against?",
+    "jp": "一般に、実弾兵器が最も効果を発揮する相手は？"
+   },
+   "answers": {
+    "es": [
+     "Los escudos",
+     "El blindaje",
+     "Los cazas",
+     "Los ejércitos"
+    ],
+    "en": [
+     "Shields",
+     "Armor",
+     "Strike craft",
+     "Armies"
+    ],
+    "jp": [
+     "シールド",
+     "装甲",
+     "艦載機",
+     "陸軍"
+    ]
+   },
+   "correct": 0,
+   "explanation": {
+    "es": "Las cinéticas rompen bien los escudos y mal el blindaje; las de energía, al revés.",
+    "en": "Kinetics break shields well and armor poorly; energy weapons are the opposite.",
+    "jp": "実弾兵器はシールドに強く装甲に弱く、エネルギー兵器はその逆です。"
+   }
+  },
+  {
+   "id": "combat.wiki.line_median_range",
+   "tier": 5,
+   "topic": "combat",
+   "category": "physics",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Space warfare",
+    "section": "Positioning"
+   },
+   "text": {
+    "es": "Una nave con ordenador de combate de línea lleva cuatro armas de alcance 30, 30, 120 y 150. ¿A qué distancia intenta combatir?",
+    "en": "A ship with a Line combat computer carries four weapons with ranges 30, 30, 120 and 150. At what distance does it try to fight?",
+    "jp": "戦列型戦闘コンピュータの艦が射程30、30、120、150の兵器4つを積んでいる。どの距離で戦おうとする？"
+   },
+   "answers": {
+    "es": [
+     "30",
+     "75",
+     "120",
+     "150"
+    ],
+    "en": [
+     "30",
+     "75",
+     "120",
+     "150"
+    ],
+    "jp": [
+     "30",
+     "75",
+     "120",
+     "150"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "Usa la mediana de los alcances; con un número par de armas toma la mayor de las dos centrales: 120.",
+    "en": "It uses the median range; with an even number of weapons it takes the longer of the two middle ones: 120.",
+    "jp": "射程の中央値を使います。兵器が偶数なら中央2つのうち長い方を取るので120です。"
+   }
+  },
+  {
+   "id": "combat.wiki.low_health_target",
+   "tier": 3,
+   "topic": "combat",
+   "category": "physics",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Space warfare",
+    "section": "Targeting"
+   },
+   "text": {
+    "es": "Al elegir blanco en combate, ¿qué naves enemigas tienen prioridad?",
+    "en": "When ships pick targets in combat, which enemy ships are favoured?",
+    "jp": "戦闘で目標を選ぶとき、優先される敵艦は？"
+   },
+   "answers": {
+    "es": [
+     "Las que han perdido la mitad de su vida",
+     "Las que tienen más escudos",
+     "Las más lejanas",
+     "Las naves civiles desarmadas"
+    ],
+    "en": [
+     "Those down to half their health",
+     "Those with the strongest shields",
+     "The farthest ones",
+     "Unarmed civilian ships"
+    ],
+    "jp": [
+     "体力が半分以下の艦",
+     "シールドが最も強い艦",
+     "最も遠い艦",
+     "非武装の民間船"
+    ]
+   },
+   "correct": 0,
+   "explanation": {
+    "es": "Las que bajan del 50 % de vida reciben más peso; las desarmadas y las lejanas, menos.",
+    "en": "Those below 50 % health get more weight; unarmed and distant ones get less.",
+    "jp": "体力50 %未満の艦は優先度が上がり、非武装艦や遠い艦は下がります。"
+   }
+  },
+  {
+   "id": "combat.wiki.midgame_crisis",
+   "tier": 1,
+   "topic": "combat",
+   "category": "unity",
+   "dlc": [
+    "Distant Stars Story Pack"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Crisis",
+    "section": "Midgame crises"
+   },
+   "text": {
+    "es": "¿Cuál de estas es una crisis de mitad de partida?",
+    "en": "Which of these is a midgame crisis?",
+    "jp": "次のうち、中盤の危機はどれ？"
+   },
+   "answers": {
+    "es": [
+     "Azote prethoryn",
+     "Contingencia",
+     "La Tempestad gris",
+     "Inesperados"
+    ],
+    "en": [
+     "Prethoryn Scourge",
+     "The Contingency",
+     "The Gray Tempest",
+     "The Unbidden"
+    ],
+    "jp": [
+     "プレスリンの災厄",
+     "コンティンジェンシー",
+     "グレイ・テンペスト",
+     "招かれざるもの"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "La Tempestad gris (Distant Stars) llega a mitad de partida; las otras tres son crisis de final de partida.",
+    "en": "The Gray Tempest (Distant Stars) comes in the midgame; the other three are endgame crises.",
+    "jp": "グレイ・テンペスト（Distant Stars）は中盤に来ます。他の3つは終盤の危機です。"
+   }
+  },
+  {
+   "id": "combat.wiki.military_power_hull",
+   "tier": 5,
+   "topic": "combat",
+   "category": "engineering",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Space warfare",
+    "section": "Ship military power"
+   },
+   "text": {
+    "es": "Al calcular el poder militar de una nave, los escudos y el blindaje cuentan por completo. ¿Con qué peso cuentan los puntos de casco?",
+    "en": "When a ship's military power is worked out, shields and armor count in full. What weight do hull points get?",
+    "jp": "艦の軍事力の計算ではシールドと装甲は等倍で数えられる。船体値の重みは？"
+   },
+   "answers": {
+    "es": [
+     "0,25",
+     "0,5",
+     "1",
+     "2"
+    ],
+    "en": [
+     "0.25",
+     "0.5",
+     "1",
+     "2"
+    ],
+    "jp": [
+     "0.25",
+     "0.5",
+     "1",
+     "2"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "El casco cuenta a medias (0,5); la velocidad no cuenta.",
+    "en": "Hull counts half (0.5); speed does not count at all.",
+    "jp": "船体は半分（0.5）として数えられ、速度は計算に含まれません。"
+   }
+  },
+  {
+   "id": "combat.wiki.missile_retarget",
+   "tier": 5,
+   "topic": "combat",
+   "category": "engineering",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Space warfare",
+    "section": "Targeting"
+   },
+   "text": {
+    "es": "Si un misil pierde su blanco, la primera vez siempre busca otro. ¿Qué probabilidad tiene de encontrarlo la segunda vez?",
+    "en": "When a missile loses its target it always finds another the first time. What chance does it have the second time?",
+    "jp": "ミサイルは目標を失うと1回目は必ず別の目標を探す。2回目に見つける確率は？"
+   },
+   "answers": {
+    "es": [
+     "30 %",
+     "50 %",
+     "65 %",
+     "100 %"
+    ],
+    "en": [
+     "30 %",
+     "50 %",
+     "65 %",
+     "100 %"
+    ],
+    "jp": [
+     "30 %",
+     "50 %",
+     "65 %",
+     "100 %"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "Un 65 %; cada nuevo intento baja 35 puntos (100, 65, 30 y 0).",
+    "en": "65 %; each new try is 35 points lower (100, 65, 30, then 0).",
+    "jp": "65 %です。試行ごとに35ポイント下がります（100、65、30、0）。"
+   }
+  },
+  {
+   "id": "combat.wiki.missiles_ignore",
+   "tier": 2,
+   "topic": "combat",
+   "category": "physics",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Space warfare",
+    "section": "Damage",
+    "file": "common/component_templates/00_weapons_missiles.txt",
+    "key": "MISSILE_1"
+   },
+   "text": {
+    "es": "¿Qué capa de protección ignoran los misiles y los torpedos?",
+    "en": "Which layer of protection do missiles and torpedoes ignore?",
+    "jp": "ミサイルと魚雷が無視する防御層は？"
+   },
+   "answers": {
+    "es": [
+     "El blindaje",
+     "Los escudos",
+     "El casco",
+     "Ninguna"
+    ],
+    "en": [
+     "Armor",
+     "Shields",
+     "Hull",
+     "None"
+    ],
+    "jp": [
+     "装甲",
+     "シールド",
+     "船体",
+     "なし"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "Atraviesan los escudos y dañan directamente el blindaje o el casco.",
+    "en": "They pass through shields and hit armor or hull directly.",
+    "jp": "シールドを貫通し、装甲や船体に直接ダメージを与えます。"
+   }
+  },
+  {
+   "id": "combat.wiki.naval_capacity_civic",
+   "tier": 3,
+   "topic": "combat",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Ship",
+    "section": "Naval capacity",
+    "file": "common/governments/civics/00_civics.txt",
+    "key": "civic_fanatic_purifiers"
+   },
+   "text": {
+    "es": "¿Cuál de estos civismos aumenta más la capacidad naval?",
+    "en": "Which of these civics raises naval capacity the most?",
+    "jp": "これらの国是のうち、艦隊上限を最も増やすのは？"
+   },
+   "answers": {
+    "es": [
+     "Servicio ciudadano",
+     "Purificadores fanáticos",
+     "Contratistas navales",
+     "Almirantazgo distinguido"
+    ],
+    "en": [
+     "Citizen Service",
+     "Fanatic Purifiers",
+     "Naval Contractors",
+     "Distinguished Admiralty"
+    ],
+    "jp": [
+     "市民軍役",
+     "狂信的な浄化主義",
+     "艦船請負業者",
+     "高名な艦隊司令部"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "«Purificadores fanáticos» da +33 %; «Servicio ciudadano» y «Contratistas navales», +15 %; «Almirantazgo distinguido», nada.",
+    "en": "Fanatic Purifiers gives +33 %; Citizen Service and Naval Contractors +15 %; Distinguished Admiralty none.",
+    "jp": "「狂信的な浄化主義」は+33 %、「市民軍役」と「艦船請負業者」は+15 %、「高名な艦隊司令部」は0です。"
+   }
+  },
+  {
+   "id": "combat.wiki.naval_capacity_overflow",
+   "tier": 3,
+   "topic": "combat",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Ship",
+    "section": "Naval capacity"
+   },
+   "text": {
+    "es": "Un imperio supera su capacidad naval en un 50 %. ¿Qué pasa con el mantenimiento de cada nave?",
+    "en": "An empire is 50 % over its naval capacity. What happens to the upkeep of each ship?",
+    "jp": "帝国が艦隊上限を50 %超えている。各艦の維持費はどうなる？"
+   },
+   "answers": {
+    "es": [
+     "Nada",
+     "Sube un 25 %",
+     "Sube un 50 %",
+     "Se dobla"
+    ],
+    "en": [
+     "Nothing",
+     "It rises by 25 %",
+     "It rises by 50 %",
+     "It doubles"
+    ],
+    "jp": [
+     "変わらない",
+     "25 %上がる",
+     "50 %上がる",
+     "2倍になる"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "El sobrecoste es proporcional al exceso: un 50 % de más cuesta un 50 % más por nave.",
+    "en": "The extra cost matches the excess: 50 % over costs 50 % more per ship.",
+    "jp": "超過分に比例して上がります。50 %超過なら各艦の維持費は50 %増えます。"
+   }
+  },
+  {
+   "id": "combat.wiki.never_surrender",
+   "tier": 3,
+   "topic": "combat",
+   "category": "unity",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Warfare",
+    "section": "War exhaustion",
+    "file": "common/traditions/00_unyielding.txt",
+    "key": "tr_unyielding_never_surrender"
+   },
+   "text": {
+    "es": "¿Qué tradición reduce un 25 % el cansancio bélico que se acumula?",
+    "en": "Which tradition cuts the war exhaustion gained by 25 %?",
+    "jp": "戦争疲弊の蓄積を25 %減らす伝統は？"
+   },
+   "answers": {
+    "es": [
+     "Juegos de guerra",
+     "Rendirse no es una opción",
+     "Cuerpo de logística de la flota",
+     "Armadores maestros"
+    ],
+    "en": [
+     "War Games",
+     "Never Surrender",
+     "Fleet Logistics Corps",
+     "Master Shipwrights"
+    ],
+    "jp": [
+     "ウォーゲーム",
+     "断じて降伏しない",
+     "宇宙軍兵站部隊",
+     "熟練造船工"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "«Rendirse no es una opción», de las tradiciones de fortificación.",
+    "en": "Never Surrender, from the Fortification traditions.",
+    "jp": "要塞化の伝統の「断じて降伏しない」です。"
+   }
+  },
+  {
+   "id": "combat.wiki.no_retreat_cooldown",
+   "tier": 5,
+   "topic": "combat",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Space warfare",
+    "section": "Emergency retreat",
+    "file": "common/policies/00_policies.txt",
+    "key": "no_retreat_doctrine"
+   },
+   "text": {
+    "es": "¿Cuánto alarga la doctrina «Sin retirada» la carga del salto FTL de emergencia?",
+    "en": "How much longer does the No Retreat doctrine make the emergency FTL jump take to charge?",
+    "jp": "「無撤退」ドクトリンは緊急FTLジャンプの準備時間をどれだけ延ばす？"
+   },
+   "answers": {
+    "es": [
+     "+25 %",
+     "+50 %",
+     "+100 %",
+     "0 %"
+    ],
+    "en": [
+     "+25 %",
+     "+50 %",
+     "+100 %",
+     "0 %"
+    ],
+    "jp": [
+     "+25 %",
+     "+50 %",
+     "+100 %",
+     "0 %"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "Un +50 %, lo mismo que combatir junto a un agujero negro; a cambio, las naves disparan un 33 % más rápido.",
+    "en": "+50 %, the same as fighting by a black hole; in return, ships fire 33 % faster.",
+    "jp": "+50 %で、ブラックホールの近くで戦うのと同じです。その代わり艦の発射速度が33 %上がります。"
+   }
+  },
+  {
+   "id": "combat.wiki.no_retreat_doctrine",
+   "tier": 2,
+   "topic": "combat",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Space warfare",
+    "section": "Ship disengagement",
+    "file": "common/policies/00_policies.txt",
+    "key": "no_retreat_doctrine"
+   },
+   "text": {
+    "es": "¿Con qué doctrina de guerra las naves nunca se retiran del combate?",
+    "en": "Under which war doctrine do ships never disengage from battle?",
+    "jp": "どの戦争ドクトリンでは艦が決して戦闘離脱しない？"
+   },
+   "answers": {
+    "es": [
+     "Guerrilla",
+     "Sin retirada",
+     "Defensa en profundidad",
+     "Despliegue rápido"
+    ],
+    "en": [
+     "Hit and Run",
+     "No Retreat",
+     "Defense in Depth",
+     "Rapid Deployment"
+    ],
+    "jp": [
+     "一撃離脱",
+     "無撤退",
+     "縦深防御",
+     "早期展開"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "«Sin retirada» anula la retirada a cambio de +33 % de cadencia de tiro.",
+    "en": "No Retreat removes disengagement in exchange for +33 % fire rate.",
+    "jp": "「無撤退」は離脱を無くす代わりに発射速度+33 %を得ます。"
+   }
+  },
+  {
+   "id": "combat.wiki.opus_sentinel",
+   "tier": 4,
+   "topic": "combat",
+   "category": "unity",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Guardians",
+    "section": "Opus Sentinel"
+   },
+   "text": {
+    "es": "¿Cuándo aparece en la galaxia el guardián Centinela de opus?",
+    "en": "When does the Opus Sentinel guardian appear in the galaxy?",
+    "jp": "ガーディアン「オプス・センチネル」が銀河に現れるのはいつ？"
+   },
+   "answers": {
+    "es": [
+     "Anillo fracturado",
+     "Restablecimiento completo",
+     "Moradores del vacío",
+     "Ciudadela de luz estelar"
+    ],
+    "en": [
+     "Shattered Ring",
+     "Hard Reset",
+     "Void Dwellers",
+     "Starlit Citadel"
+    ],
+    "jp": [
+     "砕けたリング",
+     "強制リセット",
+     "宇宙生まれ",
+     "星明かりのシタデル"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "Cuando un imperio tiene el origen «Restablecimiento completo»: guarda un mundo máquina cerca de su capital.",
+    "en": "When an empire has the Hard Reset origin: it guards a machine world near that empire's capital.",
+    "jp": "起源「強制リセット」の国家がいる時です。その首都の近くで機械惑星を守っています。"
+   }
+  },
+  {
+   "id": "combat.wiki.outpost_hull",
+   "tier": 2,
+   "topic": "combat",
+   "category": "engineering",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Starbase",
+    "section": "Level",
+    "file": "common/ship_sizes/00_starbases.txt",
+    "key": "starbase_outpost"
+   },
+   "text": {
+    "es": "¿Cuántos puntos de casco tiene de base un «Puesto de avanzada», el nivel más bajo de base estelar?",
+    "en": "How many base hull points does an Outpost, the lowest starbase level, have?",
+    "jp": "宇宙基地の最低レベル「前哨地」の基本船体値は？"
+   },
+   "answers": {
+    "es": [
+     "1000",
+     "5000",
+     "10 000",
+     "20 000"
+    ],
+    "en": [
+     "1,000",
+     "5,000",
+     "10,000",
+     "20,000"
+    ],
+    "jp": [
+     "1,000",
+     "5,000",
+     "10,000",
+     "20,000"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "5000; un «Puerto estelar» ya tiene 10 000.",
+    "en": "5,000; a Starport already has 10,000.",
+    "jp": "5,000です。「星系港」なら10,000になります。"
+   }
+  },
+  {
+   "id": "combat.wiki.psi_jump_disengage",
+   "tier": 4,
+   "topic": "combat",
+   "category": "engineering",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Space warfare",
+    "section": "Ship disengagement",
+    "file": "common/component_templates/00_utilities_drives.txt",
+    "key": "PSI_JUMP_DRIVE_1"
+   },
+   "text": {
+    "es": "¿Cuántas oportunidades de retirarse del combate da a una nave el «Motor de salto psi I»?",
+    "en": "How many disengagement opportunities does the Psi Jump Drive give a ship?",
+    "jp": "「PSIジャンプドライブ」は艦に何回の戦闘離脱機会を与える？"
+   },
+   "answers": {
+    "es": [
+     "0",
+     "1",
+     "2",
+     "3"
+    ],
+    "en": [
+     "0",
+     "1",
+     "2",
+     "3"
+    ],
+    "jp": [
+     "0",
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "Da 2; el «Motor de salto I» y los hiperimpulsos dan 1.",
+    "en": "It gives 2; the Jump Drive and the hyper drives give 1.",
+    "jp": "2回です。「ジャンプドライブ」とハイパードライブは1回です。"
+   }
+  },
+  {
+   "id": "combat.wiki.reactive_armor_edict",
+   "tier": 2,
+   "topic": "combat",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Space warfare",
+    "section": "Damage",
+    "file": "common/edicts/01_campaigns.txt",
+    "key": "motes_armor"
+   },
+   "text": {
+    "es": "¿Qué edicto aumenta un 25 % el blindaje de las naves?",
+    "en": "Which edict raises ship armor by 25 %?",
+    "jp": "艦の装甲を25 %高める布告は？"
+   },
+   "answers": {
+    "es": [
+     "Gases exóticos potenciaescudos",
+     "Blindaje reactivo volátil",
+     "Supremacía de la flota",
+     "Decreto: Una flota grandiosa"
+    ],
+    "en": [
+     "Exotic Gases for Shield Boost",
+     "Volatile Reactive Armor",
+     "Fleet Supremacy",
+     "Decree: A Grand Fleet"
+    ],
+    "jp": [
+     "エキゾチックガスによるシールド強化",
+     "揮発性粉末の反応装甲化",
+     "覇権艦隊",
+     "布告：大艦隊"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "«Blindaje reactivo volátil», con motas volátiles; el de gases exóticos hace lo mismo con los escudos.",
+    "en": "Volatile Reactive Armor, which uses volatile motes; the exotic gases one does the same for shields.",
+    "jp": "「揮発性粉末の反応装甲化」です。エキゾチックガスの布告はシールドに同じ効果を与えます。"
+   }
+  },
+  {
+   "id": "combat.wiki.reanimated_naval_cap",
+   "tier": 5,
+   "topic": "combat",
+   "category": "society",
+   "dlc": [
+    "Necroids Species Pack"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Guardians",
+    "section": "Guardians"
+   },
+   "text": {
+    "es": "¿Cuánta capacidad naval ocupa un guardián revivido?",
+    "en": "How much naval capacity does a revived guardian take up?",
+    "jp": "蘇らせたガーディアンは艦隊上限をどれだけ使う？"
+   },
+   "answers": {
+    "es": [
+     "250",
+     "50",
+     "100",
+     "500"
+    ],
+    "en": [
+     "250",
+     "50",
+     "100",
+     "500"
+    ],
+    "jp": [
+     "250",
+     "50",
+     "100",
+     "500"
+    ]
+   },
+   "correct": 0,
+   "explanation": {
+    "es": "250. No se puede unir a otras flotas ni recibir comandante, y se mantiene con mucha comida en vez de aleaciones y energía.",
+    "en": "250. It cannot join other fleets or take a commander, and it is kept with plenty of food instead of alloys and energy.",
+    "jp": "250です。他の艦隊と合流できず指揮官も付けられません。合金やエネルギーではなく大量の食料で維持します。"
+   }
+  },
+  {
+   "id": "combat.wiki.reanimators_guardian",
+   "tier": 4,
+   "topic": "combat",
+   "category": "society",
+   "dlc": [
+    "Necroids Species Pack"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Guardians",
+    "section": "Guardians"
+   },
+   "text": {
+    "es": "¿Qué puede hacer un imperio con el civismo «Reanimadores» tras destruir a un guardián orgánico?",
+    "en": "What can an empire with the Reanimators civic do after destroying an organic guardian?",
+    "jp": "国是「蘇生者」の国家は、有機ガーディアンを倒した後に何ができる？"
+   },
+   "answers": {
+    "es": [
+     "Convertirlo en una reliquia",
+     "Revivirlo como una flota propia",
+     "Reclutar ejércitos con sus restos",
+     "Venderlo al enclave de conservadores"
+    ],
+    "en": [
+     "Turn it into a relic",
+     "Revive it as a fleet of its own",
+     "Recruit armies from its remains",
+     "Sell it to the Curator enclave"
+    ],
+    "jp": [
+     "遺物に変える",
+     "自国の艦隊として蘇らせる",
+     "その残骸から陸戦隊を徴兵する",
+     "キュレーターの居留地に売る"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "Revivirlo con un proyecto especial de 10 000 de investigación social; la ventaja «Mecanomancia» también lo permite.",
+    "en": "Revive it with a 10,000 society research special project; the Mechromancy perk allows it too.",
+    "jp": "社会学研究10,000の特別プロジェクトで蘇らせます。特典「メクロマンシー」でも可能です。"
+   }
+  },
+  {
+   "id": "combat.wiki.relentless_aggression",
+   "tier": 4,
+   "topic": "combat",
+   "category": "unity",
+   "dlc": [
+    "Nemesis"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Warfare",
+    "section": "War exhaustion",
+    "file": "common/menace_perks/00_menace_perks.txt",
+    "key": "menp_relentless_aggression"
+   },
+   "text": {
+    "es": "¿Cuál de estos efectos reduce más el cansancio bélico que se acumula?",
+    "en": "Which of these cuts the war exhaustion gained the most?",
+    "jp": "次のうち、戦争疲弊の蓄積を最も減らすのは？"
+   },
+   "answers": {
+    "es": [
+     "Rendirse no es una opción",
+     "Proyecto Coloso",
+     "Agresión implacable",
+     "Fervor nacionalista"
+    ],
+    "en": [
+     "Never Surrender",
+     "Colossus Project",
+     "Relentless Aggression",
+     "Nationalistic Zeal"
+    ],
+    "jp": [
+     "断じて降伏しない",
+     "コロッサスプロジェクト",
+     "容赦ない侵略",
+     "熱狂的国家主義"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "«Agresión implacable» (Némesis galáctica) da −75 %; «Rendirse no es una opción», −25 %; «Fervor nacionalista», −20 %; el Proyecto Coloso, −15 %.",
+    "en": "Relentless Aggression (Galactic Nemesis) gives −75 %; Never Surrender −25 %; Nationalistic Zeal −20 %; Colossus Project −15 %.",
+    "jp": "「容赦ない侵略」（銀河の大敵）は−75 %、「断じて降伏しない」は−25 %、「熱狂的国家主義」は−20 %、コロッサスプロジェクトは−15 %です。"
+   }
+  },
+  {
+   "id": "combat.wiki.shield_gases_edict",
+   "tier": 3,
+   "topic": "combat",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Space warfare",
+    "section": "Damage",
+    "file": "common/edicts/01_campaigns.txt",
+    "key": "shield_gases"
+   },
+   "text": {
+    "es": "¿Cuánto aumenta los escudos de las naves el edicto «Gases exóticos potenciaescudos»?",
+    "en": "How much does the Exotic Gases for Shield Boost edict raise ship shields?",
+    "jp": "布告「エキゾチックガスによるシールド強化」は艦のシールドをどれだけ高める？"
+   },
+   "answers": {
+    "es": [
+     "+5 %",
+     "+10 %",
+     "+25 %",
+     "+50 %"
+    ],
+    "en": [
+     "+5 %",
+     "+10 %",
+     "+25 %",
+     "+50 %"
+    ],
+    "jp": [
+     "+5 %",
+     "+10 %",
+     "+25 %",
+     "+50 %"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "Un +25 %; la tecnología repetible «Armónicos de escudos» da +5 % cada vez.",
+    "en": "+25 %; the repeatable Shield Harmonics technology gives +5 % each time.",
+    "jp": "+25 %です。反復技術「シールドハーモニクス」は1回ごとに+5 %です。"
+   }
+  },
+  {
+   "id": "combat.wiki.shields_regenerate",
+   "tier": 2,
+   "topic": "combat",
+   "category": "physics",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Space warfare",
+    "section": "Damage"
+   },
+   "text": {
+    "es": "Fuera de un astillero, ¿qué capa de protección de una nave se regenera siempre por sí sola?",
+    "en": "Away from a shipyard, which layer of protection of a ship always regenerates on its own?",
+    "jp": "造船所の外で、艦のどの防御層が常に自然に回復する？"
+   },
+   "answers": {
+    "es": [
+     "El casco",
+     "El blindaje",
+     "Los escudos",
+     "Ninguna"
+    ],
+    "en": [
+     "Hull",
+     "Armor",
+     "Shields",
+     "None"
+    ],
+    "jp": [
+     "船体",
+     "装甲",
+     "シールド",
+     "なし"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "Los escudos gastan energía del reactor pero siempre se regeneran; casco y blindaje necesitan reparación.",
+    "en": "Shields draw reactor power but always regenerate; hull and armor need repairs.",
+    "jp": "シールドは反応炉の電力を使いますが常に回復します。船体と装甲は修理が必要です。"
+   }
+  },
+  {
+   "id": "combat.wiki.siege_charge",
+   "tier": 4,
+   "topic": "combat",
+   "category": "physics",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Space warfare",
+    "section": "Positioning"
+   },
+   "text": {
+    "es": "¿Qué ordenador de combate lanza la nave a toda velocidad hasta quedar casi pegada al blanco?",
+    "en": "Which combat computer sends a ship at full speed until it is almost on top of its target?",
+    "jp": "艦を全速で目標のすぐ近くまで突進させる戦闘コンピュータは？"
+   },
+   "answers": {
+    "es": [
+     "Ordenador de combate (vigilancia)",
+     "Ordenador de combate (artillería)",
+     "Ordenador de combate (portanaves)",
+     "Ordenador de combate (asedio)"
+    ],
+    "en": [
+     "Combat Computer (Picket)",
+     "Combat Computer (Artillery)",
+     "Combat Computer (Carrier)",
+     "Combat Computer (Siege)"
+    ],
+    "jp": [
+     "基本型戦闘コンピュータ (前哨)",
+     "基本型戦闘コンピュータ (砲撃)",
+     "基本型戦闘コンピュータ (空母)",
+     "基本型戦闘コンピュータ (包囲)"
+    ]
+   },
+   "correct": 3,
+   "explanation": {
+    "es": "El de asedio (la wiki lo llama «Torpedo») carga hasta una distancia de 10.",
+    "en": "Siege (the wiki calls it \"Torpedo\") charges in to a distance of 10.",
+    "jp": "包囲型（ウィキでは「Torpedo」）は距離10まで突撃します。"
+   }
+  },
+  {
+   "id": "combat.wiki.skrand_insight",
+   "tier": 5,
+   "topic": "combat",
+   "category": "unity",
+   "dlc": [
+    "Galactic Paragons"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Crisis",
+    "section": "Damage modifiers",
+    "file": "common/static_modifiers/19_static_modifiers_paragon.txt",
+    "key": "crisis_studied"
+   },
+   "text": {
+    "es": "¿Cuánto daño extra contra las crisis da el modificador «Entendimiento de Skrand sobre la crisis»?",
+    "en": "How much extra damage against crises does the Skrand Crisis Insight modifier give?",
+    "jp": "修正「スクランドの危機洞察力」は危機に対するダメージをどれだけ上げる？"
+   },
+   "answers": {
+    "es": [
+     "+10 %",
+     "+20 %",
+     "+25 %",
+     "+50 %"
+    ],
+    "en": [
+     "+10 %",
+     "+20 %",
+     "+25 %",
+     "+50 %"
+    ],
+    "jp": [
+     "+10 %",
+     "+20 %",
+     "+25 %",
+     "+50 %"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "Un +20 %, como la resolución del comité de amenazas galácticas.",
+    "en": "+20 %, the same as the Galactic Threats Committee resolution.",
+    "jp": "+20 %で、銀河脅威委員会の決議と同じです。"
+   }
+  },
+  {
+   "id": "combat.wiki.starbase_inhibitor",
+   "tier": 2,
+   "topic": "combat",
+   "category": "physics",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Starbase",
+    "section": "Warfare behavior"
+   },
+   "text": {
+    "es": "¿Qué hace el inhibidor FTL de una base estelar mejorada a las naves enemigas?",
+    "en": "What does the FTL inhibitor of an upgraded starbase do to enemy ships?",
+    "jp": "強化された宇宙基地のFTL抑制装置は敵艦に何をする？"
+   },
+   "answers": {
+    "es": [
+     "Les impide entrar en el sistema",
+     "Solo pueden salir por la hiperruta por la que llegaron",
+     "Les quita los escudos",
+     "Les impide la retirada de emergencia"
+    ],
+    "en": [
+     "It stops them entering the system",
+     "They can only leave by the hyperlane they came in on",
+     "It strips their shields",
+     "It stops their emergency retreat"
+    ],
+    "jp": [
+     "星系への侵入を防ぐ",
+     "来たハイパーレーンからしか出られない",
+     "シールドを無効化する",
+     "緊急撤退を不可能にする"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "Hasta que la base quede inutilizada u ocupada, el enemigo solo puede irse por donde vino.",
+    "en": "Until the starbase is disabled or occupied, the enemy can only leave the way it came.",
+    "jp": "基地が無力化または占領されるまで、敵は来た道からしか出られません。"
+   }
+  },
+  {
+   "id": "combat.wiki.starbase_repair_delay",
+   "tier": 4,
+   "topic": "combat",
+   "category": "engineering",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Space warfare",
+    "section": "Damage"
+   },
+   "text": {
+    "es": "Tras un combate, sin naves de guerra enemigas en el sistema, ¿cuántos días tarda una base estelar en empezar a repararse sola?",
+    "en": "After a battle, with no hostile warships in the system, how many days until a starbase starts repairing itself?",
+    "jp": "戦闘後、星系に敵の軍艦がいない場合、宇宙基地が自己修復を始めるまで何日かかる？"
+   },
+   "answers": {
+    "es": [
+     "6 días",
+     "14 días",
+     "30 días",
+     "90 días"
+    ],
+    "en": [
+     "6 days",
+     "14 days",
+     "30 days",
+     "90 days"
+    ],
+    "jp": [
+     "6日",
+     "14日",
+     "30日",
+     "90日"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "30 días; las naves atracadas en una base mejorada se reparan antes.",
+    "en": "30 days; ships docked at an upgraded starbase are repaired sooner.",
+    "jp": "30日です。強化された宇宙基地に停泊した艦はもっと早く修理されます。"
+   }
+  },
+  {
+   "id": "combat.wiki.station_food",
+   "tier": 2,
+   "topic": "combat",
+   "category": "engineering",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Orbital stations",
+    "section": "Orbital stations",
+    "file": "common/ship_sizes/00_ship_sizes.txt",
+    "key": "mining_station"
+   },
+   "text": {
+    "es": "¿Cuánta comida cuesta una Estación minera a un imperio con naves biológicas?",
+    "en": "How much food does a Mining Station cost an empire with biological ships?",
+    "jp": "生体艦の国家にとって、採掘ステーションのコストは食料いくつ？"
+   },
+   "answers": {
+    "es": [
+     "125",
+     "75",
+     "100",
+     "150"
+    ],
+    "en": [
+     "125",
+     "75",
+     "100",
+     "150"
+    ],
+    "jp": [
+     "125",
+     "75",
+     "100",
+     "150"
+    ]
+   },
+   "correct": 0,
+   "explanation": {
+    "es": "125 de comida: los 100 del coste base multiplicados por 1,25.",
+    "en": "125 food: the base 100 multiplied by 1.25.",
+    "jp": "食料125です。基本の100に1.25を掛けた値です。"
+   }
+  },
+  {
+   "id": "combat.wiki.station_minerals",
+   "tier": 1,
+   "topic": "combat",
+   "category": "engineering",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Orbital stations",
+    "section": "Orbital stations",
+    "file": "common/ship_sizes/00_ship_sizes.txt",
+    "key": "mining_station"
+   },
+   "text": {
+    "es": "¿Cuántos minerales cuesta una Estación minera a un imperio con naves mecánicas?",
+    "en": "How many minerals does a Mining Station cost an empire with mechanical ships?",
+    "jp": "機械艦の国家にとって、採掘ステーションのコストは鉱物いくつ？"
+   },
+   "answers": {
+    "es": [
+     "50",
+     "75",
+     "150",
+     "100"
+    ],
+    "en": [
+     "50",
+     "75",
+     "150",
+     "100"
+    ],
+    "jp": [
+     "50",
+     "75",
+     "150",
+     "100"
+    ]
+   },
+   "correct": 3,
+   "explanation": {
+    "es": "100 minerales, y 1 de energía al mes de mantenimiento; las de investigación cuestan lo mismo.",
+    "en": "100 minerals, plus 1 energy a month in upkeep; research stations cost the same.",
+    "jp": "鉱物100で、維持費は月にエネルギー1です。研究ステーションも同じです。"
+   }
+  },
+  {
+   "id": "combat.wiki.status_quo_months",
+   "tier": 4,
+   "topic": "combat",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Warfare",
+    "section": "Ending wars"
+   },
+   "text": {
+    "es": "Cuando un bando llega al 100 % de cansancio bélico, ¿cuántos meses después se le puede imponer un statu quo?",
+    "en": "Once one side reaches 100 % war exhaustion, how many months later can a status quo be forced on it?",
+    "jp": "一方の戦争疲弊が100 %に達してから何か月後に現状維持を強制できる？"
+   },
+   "answers": {
+    "es": [
+     "6 meses",
+     "12 meses",
+     "24 meses",
+     "60 meses"
+    ],
+    "en": [
+     "6 months",
+     "12 months",
+     "24 months",
+     "60 months"
+    ],
+    "jp": [
+     "6か月",
+     "12か月",
+     "24か月",
+     "60か月"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "A los 24 meses; si los dos bandos están al 100 %, el statu quo llega solo pasado ese plazo.",
+    "en": "After 24 months; if both sides are at 100 %, the status quo comes on its own after that time.",
+    "jp": "24か月後です。両陣営が100 %なら、その期間の後に自動で現状維持になります。"
+   }
+  },
+  {
+   "id": "combat.wiki.swarm_range",
+   "tier": 3,
+   "topic": "combat",
+   "category": "physics",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Space warfare",
+    "section": "Positioning"
+   },
+   "text": {
+    "es": "¿Qué ordenador de combate hace que la nave rodee a su blanco al alcance de su arma más corta?",
+    "en": "Which combat computer makes a ship circle its target at the range of its shortest weapon?",
+    "jp": "艦が最も射程の短い兵器の距離で目標の周りを回るようにする戦闘コンピュータは？"
+   },
+   "answers": {
+    "es": [
+     "Ordenador de combate (artillería)",
+     "Ordenador de combate (enjambre)",
+     "Ordenador de combate (vigilancia)",
+     "Ordenador de combate (portanaves)"
+    ],
+    "en": [
+     "Combat Computer (Artillery)",
+     "Combat Computer (Swarm)",
+     "Combat Computer (Picket)",
+     "Combat Computer (Carrier)"
+    ],
+    "jp": [
+     "基本型戦闘コンピュータ (砲撃)",
+     "基本型戦闘コンピュータ (突進)",
+     "基本型戦闘コンピュータ (前哨)",
+     "基本型戦闘コンピュータ (空母)"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "El de enjambre carga contra el blanco y lo rodea al alcance mínimo; el de artillería se queda al máximo.",
+    "en": "Swarm charges and circles at the minimum range; Artillery stays at the maximum.",
+    "jp": "突進型は目標に突撃し最短射程で周回します。砲撃型は最大射程に留まります。"
+   }
+  },
+  {
+   "id": "combat.wiki.war_exhaustion_civic",
+   "tier": 4,
+   "topic": "combat",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Warfare",
+    "section": "War exhaustion",
+    "file": "common/governments/civics/00_civics.txt",
+    "key": "civic_nationalistic_zeal"
+   },
+   "text": {
+    "es": "¿Qué civismo reduce un 20 % el cansancio bélico que se acumula?",
+    "en": "Which civic cuts the war exhaustion gained by 20 %?",
+    "jp": "戦争疲弊の蓄積を20 %減らす国是は？"
+   },
+   "answers": {
+    "es": [
+     "Cultura guerrera",
+     "Fervor nacionalista",
+     "Servicio ciudadano",
+     "Almirantazgo distinguido"
+    ],
+    "en": [
+     "Warrior Culture",
+     "Nationalistic Zeal",
+     "Citizen Service",
+     "Distinguished Admiralty"
+    ],
+    "jp": [
+     "戦士の文化",
+     "熱狂的国家主義",
+     "市民軍役",
+     "高名な艦隊司令部"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "«Fervor nacionalista» da −20 %; «Cultura guerrera», −10 %.",
+    "en": "Nationalistic Zeal gives −20 %; Warrior Culture −10 %.",
+    "jp": "「熱狂的国家主義」は−20 %、「戦士の文化」は−10 %です。"
+   }
+  },
+  {
    "id": "crises.event_dlc.crisis.8158",
    "tier": 3,
    "topic": "crises",
@@ -53504,49 +56576,6 @@
     "jp": "「民間研究機関」は巨大企業が支社に建てる建造物です。"
    },
    "icon": "buildings/building_private_research_initiative.png"
-  },
-  {
-   "id": "economy.branch_office.building_private_security",
-   "tier": 1,
-   "topic": "economy",
-   "category": "engineering",
-   "dlc": [],
-   "source": {
-    "file": "common/buildings/14_branch_office_buildings.txt",
-    "key": "building_private_security"
-   },
-   "text": {
-    "es": "¿Cuál de estos es un edificio de sucursal?",
-    "en": "Which of these is a branch office building?",
-    "jp": "次のうち支社の建造物はどれ？"
-   },
-   "answers": {
-    "es": [
-     "Concentrador alfa",
-     "Compañía de seguridad privada",
-     "Reactor ampliado",
-     "Nodo de enlace simple"
-    ],
-    "en": [
-     "Alpha Hub",
-     "Private Security Company",
-     "Expanded Reactor",
-     "Simple Uplink Node"
-    ],
-    "jp": [
-     "アルファ・ハブ",
-     "民間警備会社",
-     "拡張された反応炉",
-     "単純アップリンクノード"
-    ]
-   },
-   "correct": 1,
-   "explanation": {
-    "es": "Compañía de seguridad privada es un edificio que una megacorporación construye en sus sucursales.",
-    "en": "Private Security Company is a building a megacorporation builds in its branch offices.",
-    "jp": "「民間警備会社」は巨大企業が支社に建てる建造物です。"
-   },
-   "icon": "buildings/building_private_security.png"
   },
   {
    "id": "economy.branch_office.building_private_shipyards",
@@ -80549,6 +83578,48 @@
    }
   },
   {
+   "id": "events.event_option.colony.9855",
+   "tier": 4,
+   "topic": "events",
+   "category": "unity",
+   "dlc": [],
+   "source": {
+    "file": "events/colony_events_3.txt",
+    "key": "colony.9855"
+   },
+   "text": {
+    "es": "¿Cuál de estas opciones ofrece el evento «Cruzando la frontera dimensional»?",
+    "en": "Which of these choices does the event Crossing the Dimensional Border offer?",
+    "jp": "イベント「次元間の密入国」にある選択肢はどれ？"
+   },
+   "answers": {
+    "es": [
+     "Aislad y estudiad los sonidos alienígenas.",
+     "Sellad la entrada.",
+     "Inquietante. Suprimid los hallazgos.",
+     "Dejad que vengan."
+    ],
+    "en": [
+     "Isolate and study the alien sounds.",
+     "Seal the entrance.",
+     "Disturbing. Suppress the findings.",
+     "Allow them through."
+    ],
+    "jp": [
+     "異星人の生み出した音を分離して研究しよう。",
+     "この入口を封鎖しろ。",
+     "不気味だな。 発見を隠匿しろ。",
+     "自由にさせてやろう。"
+    ]
+   },
+   "correct": 3,
+   "explanation": {
+    "es": "«Dejad que vengan.» es una opción del evento «Cruzando la frontera dimensional».",
+    "en": "“Allow them through.” is a choice of the event Crossing the Dimensional Border.",
+    "jp": "「自由にさせてやろう。」はイベント「次元間の密入国」の選択肢です。"
+   }
+  },
+  {
    "id": "events.event_option.colony.9880",
    "tier": 4,
    "topic": "events",
@@ -104448,50 +107519,6 @@
    }
   },
   {
-   "id": "leaders.trait_class.leader_trait_maven_of_war",
-   "tier": 4,
-   "topic": "leaders",
-   "category": "society",
-   "dlc": [
-    "Galactic Paragons"
-   ],
-   "source": {
-    "file": "common/traits/00_admiral_traits.txt",
-    "key": "leader_trait_maven_of_war"
-   },
-   "text": {
-    "es": "¿Cuál de estos rasgos de líder es de la clase Comandante?",
-    "en": "Which of these leader traits belongs to the Commander class?",
-    "jp": "「司令官」クラスの指導者特性はどれ？"
-   },
-   "answers": {
-    "es": [
-     "Centrado en la forja",
-     "Arquitecto de la guerra",
-     "Trampero talentoso",
-     "En busca de la verdad"
-    ],
-    "en": [
-     "Forge Focused",
-     "Architect of War",
-     "Gifted Trapper",
-     "Truth Seeker"
-    ],
-    "jp": [
-     "鍛造優先",
-     "戦争設計者",
-     "才能あるトラッパー",
-     "真理の探求者"
-    ]
-   },
-   "correct": 1,
-   "explanation": {
-    "es": "Arquitecto de la guerra es un rasgo de la clase Comandante.",
-    "en": "Architect of War is a trait of the Commander class.",
-    "jp": "「戦争設計者」は「司令官」の特性です。"
-   }
-  },
-  {
    "id": "leaders.trait_class.leader_trait_nomadic_princess_2",
    "tier": 4,
    "topic": "leaders",
@@ -106131,48 +109158,6 @@
     "es": "Cazador de trofeos es un rasgo de destino; los otros son rasgos de veterano.",
     "en": "Trophy Hunter is a destiny trait; the others are veteran traits.",
     "jp": "「トロフィーハンター」は運命の特性で、他はベテラン特性です。"
-   }
-  },
-  {
-   "id": "leaders.trait_destiny.leader_trait_tzrynn_tithe",
-   "tier": 4,
-   "topic": "leaders",
-   "category": "society",
-   "dlc": [],
-   "source": {
-    "file": "common/traits/00_general_traits.txt",
-    "key": "leader_trait_tzrynn_tithe"
-   },
-   "text": {
-    "es": "¿Cuál de estos rasgos de líder es un rasgo de destino?",
-    "en": "Which of these leader traits is a destiny trait?",
-    "jp": "次の指導者特性のうち運命の特性はどれ？"
-   },
-   "answers": {
-    "es": [
-     "Prospector",
-     "Mentor sabio",
-     "Diezmo Tzynn",
-     "Artillero"
-    ],
-    "en": [
-     "Prospector",
-     "Wise Mentor",
-     "Tzynn Tithe",
-     "Artillerist"
-    ],
-    "jp": [
-     "探鉱者",
-     "賢明な指導者",
-     "ツィン税",
-     "砲兵"
-    ]
-   },
-   "correct": 2,
-   "explanation": {
-    "es": "Diezmo Tzynn es un rasgo de destino; los otros son rasgos de veterano.",
-    "en": "Tzynn Tithe is a destiny trait; the others are veteran traits.",
-    "jp": "「ツィン税」は運命の特性で、他はベテラン特性です。"
    }
   },
   {
@@ -134411,49 +137396,6 @@
    "icon": "planetary_features/D_deep_sinkhole.png"
   },
   {
-   "id": "planets.feature_blocker.d_collapsed_spire",
-   "tier": 1,
-   "topic": "planets",
-   "category": "physics",
-   "dlc": [],
-   "source": {
-    "file": "common/deposits/06_ancient_relics_deposits.txt",
-    "key": "d_collapsed_spire"
-   },
-   "text": {
-    "es": "¿Cuál de estos rasgos planetarios es un obstáculo?",
-    "en": "Which of these planetary features is a blocker?",
-    "jp": "次の惑星の特徴のうち障害物はどれ？"
-   },
-   "answers": {
-    "es": [
-     "Plantas de pantano",
-     "Fauna invasiva",
-     "Cráter velado",
-     "Torre derrumbada"
-    ],
-    "en": [
-     "Bogplants",
-     "Invasive Fauna",
-     "Shrouded Crater",
-     "Collapsed Spire"
-    ],
-    "jp": [
-     "湿地植物",
-     "侵入生物",
-     "ひと噛みのクレーター",
-     "崩壊したタワー"
-    ]
-   },
-   "correct": 3,
-   "explanation": {
-    "es": "Torre derrumbada es un obstáculo.",
-    "en": "Collapsed Spire is a blocker.",
-    "jp": "「崩壊したタワー」は障害物です。"
-   },
-   "icon": "planetary_features/D_broken_spire.png"
-  },
-  {
    "id": "planets.feature_blocker.d_crumbling_mining_tunnels",
    "tier": 1,
    "topic": "planets",
@@ -134839,49 +137781,6 @@
     "jp": "「枯渇した採石場」は障害物です。"
    },
    "icon": "planetary_features/D_empty_quarry.png"
-  },
-  {
-   "id": "planets.feature_blocker.d_exterminators_ruins",
-   "tier": 1,
-   "topic": "planets",
-   "category": "physics",
-   "dlc": [],
-   "source": {
-    "file": "common/deposits/01_blocker_deposits.txt",
-    "key": "d_exterminators_ruins"
-   },
-   "text": {
-    "es": "¿Cuál de estos rasgos planetarios es un obstáculo?",
-    "en": "Which of these planetary features is a blocker?",
-    "jp": "次の惑星の特徴のうち障害物はどれ？"
-   },
-   "answers": {
-    "es": [
-     "Puerto libre",
-     "Astillero caído",
-     "Dunas de polvo estelar",
-     "Antigua ciudad orgánica"
-    ],
-    "en": [
-     "Freeport",
-     "Fallen Shipyard",
-     "Stardust Dunes",
-     "Former Organic City"
-    ],
-    "jp": [
-     "自由港",
-     "墜落した造船所",
-     "星屑の砂丘",
-     "旧有機生命体都市"
-    ]
-   },
-   "correct": 3,
-   "explanation": {
-    "es": "Antigua ciudad orgánica es un obstáculo.",
-    "en": "Former Organic City is a blocker.",
-    "jp": "「旧有機生命体都市」は障害物です。"
-   },
-   "icon": "planetary_features/D_city_ruins.png"
   },
   {
    "id": "planets.feature_blocker.d_forgotten_civilization",
@@ -216732,92 +219631,6 @@
    "icon": "technologies/tech_assisted_detection.png"
   },
   {
-   "id": "technology.tech_same_area.tech_autonomous_agents",
-   "tier": 2,
-   "topic": "technology",
-   "category": "physics",
-   "dlc": [],
-   "source": {
-    "file": "common/technology/00_soc_tech.txt",
-    "key": "tech_autonomous_agents"
-   },
-   "text": {
-    "es": "¿Cuál de estas tecnologías es de la misma área de investigación que Agentes autónomos?",
-    "en": "Which of these technologies belongs to the same research area as Autonomous Agents?",
-    "jp": "技術「自律エージェント」と同じ研究分野の技術はどれ？"
-   },
-   "answers": {
-    "es": [
-     "Especialistas artificiales",
-     "Cepos gravitatorios",
-     "Transmisión enzimática",
-     "Energía de fusión en frío"
-    ],
-    "en": [
-     "Artificial Specialists",
-     "Gravity Snares",
-     "Enzymatic Webcaster",
-     "Cold Fusion Power"
-    ],
-    "jp": [
-     "人工専門家",
-     "重力罠",
-     "酵素ウェブキャスター",
-     "常温核融合発電"
-    ]
-   },
-   "correct": 2,
-   "explanation": {
-    "es": "Agentes autónomos y Transmisión enzimática son de la misma área; las otras tres, de otras.",
-    "en": "Autonomous Agents and Enzymatic Webcaster share a research area; the other three do not.",
-    "jp": "「自律エージェント」と「酵素ウェブキャスター」は同じ分野で、他の3つは別の分野です。"
-   },
-   "icon": "technologies/tech_autonomous_agents.png"
-  },
-  {
-   "id": "technology.tech_same_area.tech_biomechanics",
-   "tier": 4,
-   "topic": "technology",
-   "category": "physics",
-   "dlc": [],
-   "source": {
-    "file": "common/technology/00_synthetic_dawn_tech.txt",
-    "key": "tech_biomechanics"
-   },
-   "text": {
-    "es": "¿Cuál de estas tecnologías es de la misma área de investigación que Biomecánica?",
-    "en": "Which of these technologies belongs to the same research area as Biomechanics?",
-    "jp": "技術「バイオメカニクス」と同じ研究分野の技術はどれ？"
-   },
-   "answers": {
-    "es": [
-     "Copias identitarias",
-     "Emisores de arcos concentrados",
-     "Sacrificio del nodo avanzado",
-     "Reprocesador planetario"
-    ],
-    "en": [
-     "Identity Copies",
-     "Focused Arc Emitters",
-     "Advanced Node Culling",
-     "Planetary Reprocessor"
-    ],
-    "jp": [
-     "自我の複製",
-     "収束アーク放射器",
-     "高度なノード淘汰",
-     "惑星再処理機"
-    ]
-   },
-   "correct": 2,
-   "explanation": {
-    "es": "Biomecánica y Sacrificio del nodo avanzado son de la misma área; las otras tres, de otras.",
-    "en": "Biomechanics and Advanced Node Culling share a research area; the other three do not.",
-    "jp": "「バイオメカニクス」と「高度なノード淘汰」は同じ分野で、他の3つは別の分野です。"
-   },
-   "icon": "technologies/tech_biomechanics.png"
-  },
-  {
    "id": "technology.tech_same_area.tech_capital_productivity_2",
    "tier": 3,
    "topic": "technology",
@@ -232834,49 +235647,6 @@
     "jp": "「享楽再処理場」には技術「レプリケーター自動端末」が必要です。"
    },
    "icon": "technologies/tech_luxuries_2.png"
-  },
-  {
-   "id": "technology.tech_unlocks_building.tech_mechanized_mining",
-   "tier": 2,
-   "topic": "technology",
-   "category": "physics",
-   "dlc": [],
-   "source": {
-    "file": "common/technology/00_eng_tech.txt",
-    "key": "tech_mechanized_mining"
-   },
-   "text": {
-    "es": "¿Cuál de estos edificios requiere la tecnología Minería mecanizada?",
-    "en": "Which of these buildings requires the technology Mechanized Mining?",
-    "jp": "技術「機械化採掘」が必要な建造物はどれ？"
-   },
-   "answers": {
-    "es": [
-     "Depósito de canteras en la superficie",
-     "Horno fundidor",
-     "Filtros de gases exóticos",
-     "Digestivo químico"
-    ],
-    "en": [
-     "Surface Quarry Depot",
-     "Smelting Kiln",
-     "Exotic Gas Filters",
-     "Chemical Digester"
-    ],
-    "jp": [
-     "地表採石補給所",
-     "製錬炉",
-     "エキゾチックガスフィルター",
-     "化学消化槽"
-    ]
-   },
-   "correct": 0,
-   "explanation": {
-    "es": "Depósito de canteras en la superficie requiere la tecnología Minería mecanizada.",
-    "en": "Surface Quarry Depot requires the technology Mechanized Mining.",
-    "jp": "「地表採石補給所」には技術「機械化採掘」が必要です。"
-   },
-   "icon": "technologies/tech_mechanized_mining.png"
   },
   {
    "id": "technology.tech_unlocks_building.tech_mining_3",

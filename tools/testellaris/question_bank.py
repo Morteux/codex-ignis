@@ -70,10 +70,12 @@ assert set(TOPIC_CATEGORY) == set(TOPICS) and set(TOPIC_CATEGORY.values()) <= se
 FIELDS = {"id", "tier", "topic", "category", "dlc", "source", "text", "answers", "correct", "explanation", "icon", "resource"}
 REQUIRED = FIELDS - {"icon", "resource"}
 SOURCE_FIELDS = {"file", "key", "loc"}
-WIKI_SOURCE_FIELDS = {"kind", "article", "section"} | SOURCE_FIELDS
+WIKI_SOURCE_FIELDS = {"kind", "article", "section", "version"} | SOURCE_FIELDS
 WIKI_TEMPLATE = "wiki"
-# Local copy of the community wiki (owner, section 44): one Markdown file per article.
+# Local copies of the community wiki (owner, section 44; 4.6 since T5202): one Markdown file per article,
+# one folder per copy. A wiki source names its copy in `version`; without it, the 4.5.2 copy (WIKI_VERSION).
 WIKI_VERSION = "4.5.2"
+WIKI_COPIES = {"4.5.2": "v4-5-2", "4.6": "v4-6"}
 WIKI_DIR = os.path.join(os.path.dirname(ROOT), "Codex Ignis Wiki", "markdown", "v4-5-2").replace("\\", "/")
 HEADING_RE = re.compile(r"^#{1,6}\s+(.+?)\s*#*\s*$", re.M)
 ID_RE = re.compile(r"^([a-z_]+)\.([a-z0-9_]+)\.([A-Za-z0-9_.:@-]+)$")
@@ -106,6 +108,16 @@ def dlc_names(ruleset_id=DEFAULT_RULESET):
 
 
 _headings = {}
+
+
+def wiki_version(src):
+    """Copy of the wiki a wiki source comes from (WIKI_VERSION when it names none)."""
+    return src.get("version", WIKI_VERSION)
+
+
+def wiki_copy_dir(version, wiki_dir=WIKI_DIR):
+    """Folder of a copy of the wiki: `wiki_dir` is the folder of the 4.5.2 copy, the others are its siblings."""
+    return f"{os.path.dirname(wiki_dir)}/{WIKI_COPIES[version]}" if wiki_dir else wiki_dir
 
 
 def wiki_article_path(article, wiki_dir=WIKI_DIR):
@@ -182,10 +194,13 @@ def validate_question(q, known_dlc=None, wiki_dir=None):
                 err("wiki source checked against the data needs both a game file and a key")
             if "loc" in src and not _text(src["loc"]):
                 err("source loc must be a localisation key")
+            if "version" in src and src["version"] not in WIKI_COPIES:
+                err(f"unknown wiki copy {src['version']!r} (one of {', '.join(WIKI_COPIES)})")
             if not wiki_id and m:
                 err(f"wiki question needs the template {WIKI_TEMPLATE!r} in its id")
-            if wiki_dir and os.path.isdir(wiki_dir):
-                heads = wiki_headings(src["article"], wiki_dir)
+            folder = wiki_copy_dir(wiki_version(src), wiki_dir) if wiki_version(src) in WIKI_COPIES else None
+            if folder and os.path.isdir(folder):
+                heads = wiki_headings(src["article"], folder)
                 if heads is None:
                     err(f"wiki article {src['article']!r} is not in the local copy")
                 elif src["section"].strip() not in heads:
