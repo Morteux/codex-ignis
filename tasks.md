@@ -1,6 +1,6 @@
 # Codex Ignis — tareas pendientes
 
-> Progreso: **215 / 267 tareas (81%)**
+> Progreso: **216 / 267 tareas (81%)**
 
 Leyenda: `[ ]` pendiente · `[x]` hecha · ❓ espera tu decisión. Reglas: `~/.claude/CLAUDE.md` §7. Diseño de cada herramienta: su GDD (`PLANET_SIM_GDD.md`, `TECH_TREE_GDD.md`, `TESTELLARIS_GDD.md`). Secciones terminadas: `tasks-archive.md`. Pruebas manuales: `manual-tests.md`. El orden de las secciones es una propuesta.
 
@@ -109,10 +109,10 @@ Feedback de dos revisores sobre los artículos de la wiki de `js/content.js` (pr
   - Nota: la captura de la nueva fragata espera al dueño o al diseñador (T5012).
 
 ## 54 · Bingo: progreso guardado (dueño, 2026-12-05)
-- [ ] **T5401** Guardar en el navegador las casillas marcadas de cada bingo (`localStorage`, una clave por id de bingo de `js/bingo-data.js`) y recuperarlas al abrir la página; un botón «borrar» vacía el bingo actual. Actualizar las páginas de cookies y privacidad (`cookies.html`, `privacy.html`) si enumeran lo que guarda el sitio
+- [x] **T5401** Guardar en el navegador las casillas marcadas de cada bingo (`localStorage`, una clave por id de bingo de `js/bingo-data.js`) y recuperarlas al abrir la página; un botón «borrar» vacía el bingo actual. Actualizar las páginas de cookies y privacidad (`cookies.html`, `privacy.html`) si enumeran lo que guarda el sitio
   - Nota: hecho y probado (código, privacidad del 18-12-2026, README, `tests/smoke/bingo.py`); `cookies.html` no enumera lo que se guarda y no cambia. Solo falta pasarlo al DDW.
-  - ❓ Bloqueada: falta pasar al DDW: el bingo guarda en `localStorage` las casillas marcadas de cada bingo (clave `codex-ignis-bingo-<id>`, lista de ids; se borra al quedar vacío) y el botón «Borrar» desmarca sin confirmación el bingo visible
-  - Respuesta: _pendiente_
+  - Pregunta: falta pasar al DDW: el bingo guarda en `localStorage` las casillas marcadas de cada bingo (clave `codex-ignis-bingo-<id>`, lista de ids; se borra al quedar vacío) y el botón «Borrar» desmarca sin confirmación el bingo visible
+  - Respuesta: pasado al DDW, sección «Bingo» (dueño, 2026-12-18)
 
 ## 55 · Árbol de tecnologías: selección de DLC (dueño, 2026-12-05)
 - [ ] **T5501** El filtro de DLC de `tech-tree.html` (T3203) permite marcar y desmarcar cualquier conjunto de DLC (hoy: un DLC o todos), para que un jugador vea las tecnologías exactamente de los DLC que tiene; el juego base siempre incluido; la elección se guarda en el hash de la URL o en `localStorage`
