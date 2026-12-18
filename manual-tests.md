@@ -26,12 +26,21 @@ las de las tareas que se cierren desde ahora.
   Stellaris (4.6)». Comprueba que se entienden en es/en/jp y que la respuesta correcta te parece correcta.
   - RESPUESTA:
 
+## Bingo
+
+- **T5401** *casillas guardadas*: abre el bingo en el despliegue de pruebas, marca unas casillas en dos bingos
+  distintos y recarga la página (o ciérrala y vuelve a abrirla); las casillas marcadas de cada bingo deberían seguir
+  marcadas. Pulsa «Borrar» en uno de ellos: se desmarcan todas sus casillas, pero el otro bingo conserva las suyas.
+  En la página de privacidad, «Datos guardados en tu navegador» menciona ahora las casillas del bingo (es/en/jp).
+  - RESPUESTA:
+
 ## Lo comprueba Claude (no lo pruebas tú)
 
 | Fecha | Qué | Resultado |
 | --- | --- | --- |
 | 2026-12-16 | T5201: 473 preguntas `combat` en el banco 4.6.0, de 20 a 24 por categoría y nivel; banco válido, equilibrado, sin duplicados ni ambigüedades; sus datos comprobados otra vez contra los del extractor (`tests/testellaris/test_q_combat.py`) y el extractor nuevo (`tests/extract/test_combat.py`) | OK |
 | 2026-12-17 | T5202: 70 preguntas `combat` de la copia 4.6 de la wiki en el banco 4.6.0, en las cuatro categorías y los cinco niveles; válidas contra esa copia, sin duplicados, ambigüedades ni texto copiado; sus cifras comprobadas con los datos de 4.6.0 (`tests/testellaris/test_wiki_46.py`); la fuente dice «(4.6)» en es/en/jp (`tests/smoke/testellaris_page.py`) | OK |
+| 2026-12-18 | T5401: las casillas de cada bingo se guardan en `localStorage` (una clave por bingo), sobreviven a una recarga, «Borrar» vacía solo el bingo visible y un valor guardado roto carga el bingo vacío (`tests/smoke/bingo.py`) | OK |
 
 ## Pendiente de entrega
 

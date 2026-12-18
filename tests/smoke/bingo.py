@@ -56,6 +56,10 @@ async def run(t):
     await bingo.route("https://morteux.github.io/**", fake_assets)
     await bingo.goto("file://" + ROOT + "/bingo.html")
     await bingo.wait_for_timeout(400)
+    # T5401: start without marks saved by an earlier run
+    await bingo.evaluate("()=>Object.keys(localStorage).filter(k=>k.startsWith('codex-ignis-bingo-')).forEach(k=>localStorage.removeItem(k))")
+    await bingo.reload()
+    await bingo.wait_for_timeout(400)
     await bingo.click(".lang-btn[data-lang=en]")
     sizes = await bingo.evaluate("async()=>{const m=await import('./js/bingo-items.js');return [m.ORIGIN_BINGO.length,m.PRINCIPLE_BINGO.length,m.ORIGIN_BINGO.map(e=>e.i18nKey).concat(m.PRINCIPLE_BINGO.map(e=>e.i18nKey))]}")
     # P24.1: generic engine — the selector lists every bingo of BINGOS, each one with its data
@@ -288,6 +292,26 @@ async def run(t):
     await bingo.reload()
     await bingo.wait_for_timeout(300)
     check("bingo: after a reload the grid matches the selected type", len(await bingo.evaluate(cards_js)) == (sizes[1] if await bingo.evaluate("()=>document.querySelector('#bingo-type').value") == "principles" else sizes[0]))
+    # T5401: the marks of each bingo are saved in localStorage (one key per bingo id) and survive a reload;
+    # the clear button empties only the visible bingo
+    stored = await bingo.evaluate("()=>Object.fromEntries(Object.keys(localStorage).filter(k=>k.startsWith('codex-ignis-bingo-')).map(k=>[k,JSON.parse(localStorage.getItem(k))]))")
+    check("bingo (T5401): one localStorage key per marked bingo, with the ids of its marked cells",
+          set(stored) >= {"codex-ignis-bingo-" + b for b in ("origins", "principles", "ethics", "authorities", "technologies", "dlc")}
+          and len(stored["codex-ignis-bingo-origins"]) == 1 and len(stored["codex-ignis-bingo-dlc"]) == 2, stored)
+    reloaded = [i for i, c in enumerate(await bingo.evaluate(cards_js)) if c[2]]
+    check("bingo (T5401): the marks survive a reload", await bingo.evaluate("()=>document.querySelector('#bingo-type').value") == "origins" and reloaded == [1], reloaded)
+    await bingo.select_option("#bingo-type", "dlc")
+    dlc_marked = await bingo.evaluate("()=>document.querySelectorAll('#bingo-grid .bingo-card.is-marked').length")
+    check("bingo (T5401): the clear button has its translated label", await bingo.evaluate("()=>document.querySelector('#bingo-clear').textContent") == "Clear")
+    await bingo.click("#bingo-clear")
+    after = await bingo.evaluate("()=>[document.querySelectorAll('#bingo-grid .bingo-card.is-marked').length,localStorage.getItem('codex-ignis-bingo-dlc'),localStorage.getItem('codex-ignis-bingo-origins')]")
+    check("bingo (T5401): clear unmarks the visible bingo and removes its key, other bingos keep theirs", dlc_marked == 2 and after[0] == 0 and after[1] is None and after[2], (dlc_marked, after))
+    await bingo.evaluate("()=>localStorage.setItem('codex-ignis-bingo-principles','not json')")
+    await bingo.reload()
+    await bingo.wait_for_timeout(300)
+    await bingo.select_option("#bingo-type", "principles")
+    check("bingo (T5401): a broken stored value loads as an empty bingo", await bingo.evaluate("()=>document.querySelectorAll('#bingo-grid .bingo-card.is-marked').length") == 0)
+    await bingo.evaluate("()=>Object.keys(localStorage).filter(k=>k.startsWith('codex-ignis-bingo-')).forEach(k=>localStorage.removeItem(k))")
     check("bingo: no page errors", not bingo_errors, bingo_errors)
     check("bingo: no local resource failed to load", not bingo_missing, bingo_missing)
     await bingo.close()

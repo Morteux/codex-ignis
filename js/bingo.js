@@ -4,7 +4,8 @@
  * Every bingo is one entry of BINGOS (js/bingo-data.js): the selector lists them all and the
  * board is built from the entry's layout ("grid", "ordered" or "shape"), icon size and items.
  * Each cell is a button: greyscale by default, in colour once clicked (click again to unmark).
- * The marks survive language changes and switching bingos during the visit, but not a reload.
+ * The marks of each bingo are kept in localStorage (one key per bingo id, T5401), so they survive
+ * reloads; the clear button unmarks every cell of the visible bingo.
  *
  * The download button draws a PNG of the visible bingo with its current marks: "grid" and
  * "ordered" bingos in a fixed number of columns (layout.columns), "shape" bingos with their
@@ -33,10 +34,14 @@ const grid = document.querySelector("#bingo-grid");
 const emptyMessage = document.querySelector("#bingo-empty");
 const downloadButton = document.querySelector("#bingo-download");
 const downloadStatus = document.querySelector("#bingo-download-status");
+const clearButton = document.querySelector("#bingo-clear");
+
+/** localStorage key of a bingo's marks: a JSON array of the ids of its marked cells. */
+const STORAGE_PREFIX = "codex-ignis-bingo-";
 
 let currentLang = getLang();
 let currentBingo = BINGOS[0];
-// Marked cells per bingo, for the whole visit ("<bingo id>:<item id>").
+// Marked cells per bingo id (Set of item ids), read from localStorage the first time a bingo is shown.
 const markedState = new Map();
 
 /** Identity of an item inside its bingo: its `id`, or its i18n key when it has none. */
@@ -49,8 +54,30 @@ function itemName(item) {
     return item.variantKey ? `${name} (${t(currentLang, item.variantKey)})` : name;
 }
 
-function cardKey(bingo, item) {
-    return `${bingo.id}:${itemId(item)}`;
+/** Marked item ids of a bingo, loaded from localStorage once (an unreadable value counts as empty). */
+function marksOf(bingo) {
+    let marks = markedState.get(bingo.id);
+    if (marks) return marks;
+    marks = new Set();
+    try {
+        const stored = JSON.parse(localStorage.getItem(STORAGE_PREFIX + bingo.id) || "[]");
+        if (Array.isArray(stored)) stored.forEach((id) => typeof id === "string" && marks.add(id));
+    } catch {
+        // Storage blocked or a broken value: start with no marks.
+    }
+    markedState.set(bingo.id, marks);
+    return marks;
+}
+
+/** Writes a bingo's marks to localStorage (the key is removed when no cell is marked). */
+function saveMarks(bingo) {
+    const marks = marksOf(bingo);
+    try {
+        if (marks.size) localStorage.setItem(STORAGE_PREFIX + bingo.id, JSON.stringify([...marks]));
+        else localStorage.removeItem(STORAGE_PREFIX + bingo.id);
+    } catch {
+        // Storage blocked or full: the marks still last for the visit.
+    }
 }
 
 /**
@@ -92,8 +119,8 @@ function buildCard(bingo, item, position) {
     if (item.dlc) card.dataset.dlc = item.dlc;
     if (item.frame) card.dataset.frame = item.frame;
 
-    const key = cardKey(bingo, item);
-    const isMarked = markedState.get(key) || false;
+    const id = itemId(item);
+    const isMarked = marksOf(bingo).has(id);
     card.classList.toggle("is-marked", isMarked);
     card.setAttribute("aria-pressed", String(isMarked));
 
@@ -128,7 +155,10 @@ function buildCard(bingo, item, position) {
     card.addEventListener("click", () => {
         const nowMarked = card.classList.toggle("is-marked");
         card.setAttribute("aria-pressed", String(nowMarked));
-        markedState.set(key, nowMarked);
+        const marks = marksOf(bingo);
+        if (nowMarked) marks.add(id);
+        else marks.delete(id);
+        saveMarks(bingo);
     });
 
     return card;
@@ -174,6 +204,7 @@ function renderGrid() {
     grid.hidden = !hasEntries;
     if (emptyMessage) emptyMessage.hidden = hasEntries;
     if (downloadButton) downloadButton.disabled = !hasEntries;
+    if (clearButton) clearButton.disabled = !hasEntries;
 
     cells.forEach(({ item, position }) => grid.append(buildCard(bingo, item, position)));
 }
@@ -355,6 +386,14 @@ if (downloadButton) {
         } finally {
             downloadButton.disabled = !grid.querySelector(".bingo-card");
         }
+    });
+}
+
+if (clearButton) {
+    clearButton.addEventListener("click", () => {
+        marksOf(currentBingo).clear();
+        saveMarks(currentBingo);
+        renderGrid();
     });
 }
 
