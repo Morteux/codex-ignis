@@ -1,6 +1,6 @@
 # Codex Ignis — tareas pendientes
 
-> Progreso: **214 / 267 tareas (80%)**
+> Progreso: **215 / 267 tareas (81%)**
 
 Leyenda: `[ ]` pendiente · `[x]` hecha · ❓ espera tu decisión. Reglas: `~/.claude/CLAUDE.md` §7. Diseño de cada herramienta: su GDD (`PLANET_SIM_GDD.md`, `TECH_TREE_GDD.md`, `TESTELLARIS_GDD.md`). Secciones terminadas: `tasks-archive.md`. Pruebas manuales: `manual-tests.md`. El orden de las secciones es una propuesta.
 
@@ -78,7 +78,8 @@ Preguntas nuevas para el banco 4.6.0 en las cuatro categorías (Ingeniería, Fí
   - Páginas (2026-12-04): 95 guardadas en `Codex Ignis Wiki/v4-6` como `.mhtml`, todas con su artículo; el dueño puede añadir más, se usan las que haya. `parser wiki/wiki_to_md.py` solo lee `.html`: hacer que lea también `.mhtml` (tomar la parte `text/html`; probado a mano con las 57 primeras, se convierten bien).
   - Solo 40 están verificadas para 4.6 por la wiki (37 dicen 4.5, el resto son más antiguas o no lo dicen): lo que dice un artículo se comprueba con los archivos de 4.6.0, y se deja fuera si lo contradicen.
   - Nota (2026-12-17): hecha la parte de combate. `parser wiki` lee `.mhtml` (95 páginas en `Codex Ignis Wiki/markdown/v4-6`); las fuentes de la wiki llevan `version: "4.6"`, el validador busca el artículo en esa copia y la página dice «wiki de Stellaris (4.6)». 70 preguntas `combat` (`tools/testellaris/wiki_46.py`) de Space warfare, Land warfare, Warfare, Ship, Starbase, Crisis, Guardians, Deep space citadel y Orbital stations, en las cuatro categorías y los cinco niveles. Lo que contradicen los datos de 4.6.0 se dejó fuera (lista en el archivo). El resto de artículos sigue en T5203.
-- [ ] **T5203** Más preguntas de la wiki 4.6 (sigue T5202): los artículos de combate que faltan (Ship designer, Weapon / Utility / Core components, Spaceborne aliens) y los demás artículos nuevos de la copia 4.6 que la 4.5.2 no tenía (68 en total: Diplomacy, Federation, Galactic Community, Megastructures, Nomads, Situations, Enclaves, Paragons…), todas las categorías y niveles, con las mismas reglas (`wiki_46.py`, `version: "4.6"`, datos comprobados con los de 4.6.0)
+- [x] **T5203** Más preguntas de la wiki 4.6 (sigue T5202): los artículos de combate que faltan (Ship designer, Weapon / Utility / Core components, Spaceborne aliens) y los demás artículos nuevos de la copia 4.6 que la 4.5.2 no tenía (68 en total: Diplomacy, Federation, Galactic Community, Megastructures, Nomads, Situations, Enclaves, Paragons…), todas las categorías y niveles, con las mismas reglas (`wiki_46.py`, `version: "4.6"`, datos comprobados con los de 4.6.0)
+  - Nota (2026-12-17): 131 preguntas más en `wiki_46.py` (201 en total) de 44 de los 68 artículos, en las cuatro categorías y los cinco niveles, cada una en su tema (`combat`, `government`, `megastructures`, `events`, `crises`, `leaders`…). Fuera: lo que contradicen los datos de 4.6.0 y los artículos sin nada que preguntar (tutoriales, índices, páginas de DLC y listas largas); la lista está en el archivo.
 
 ## 53 · Wiki: feedback de los revisores, segunda ronda (dueño, 2026-12-05)
 Feedback de dos revisores sobre los artículos de la wiki de `js/content.js` (primero es; en/jp donde el artículo está traducido, como el resto de `content.js`).

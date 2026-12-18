@@ -20,6 +20,11 @@ las de las tareas que se cierren desde ahora.
   profundo, guardianes…). Al responder, la fuente debería decir «wiki de Stellaris (4.6)»; las preguntas de la wiki
   antiguas siguen diciendo «(4.5.2)». Comprueba que se entienden en es/en/jp.
   - RESPUESTA:
+- **T5203** *más preguntas de la wiki 4.6*: en Testellaris, versión 4.6.0, juega un par de partidas; deberían salir
+  preguntas nuevas de la wiki (4.6) sobre armas y componentes de nave, fauna espacial, diplomacia y Comunidad
+  Galáctica, megaestructuras, situaciones, enclaves, crisis, paragones, reliquias…, todas con la fuente «wiki de
+  Stellaris (4.6)». Comprueba que se entienden en es/en/jp y que la respuesta correcta te parece correcta.
+  - RESPUESTA:
 
 ## Lo comprueba Claude (no lo pruebas tú)
 

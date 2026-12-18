@@ -89,6 +89,47 @@ class Wiki46(BankCase):
         self.assertGreater(stats["shield_damage"], stats["armor_damage"])
         self.assertEqual(self.item("ship_components", "MISSILE_1")["stats"]["shield_penetration"], 1)
 
+    def test_figures_of_the_other_articles(self):
+        """T5203: what the questions of the other 4.6-only articles take from the 4.6.0 data."""
+        sizes = {k: self.item("ship_sizes", k) for k in ("corvette", "destroyer", "cruiser", "battleship")}
+        self.assertEqual([s["size_multiplier"] for s in sizes.values()], [5, 10, 20, 40])
+        self.assertEqual(self.item("ship_sizes", "ember_cruiser")["resources"]["cost"], [{"entropy_crystals": 225}])
+        self.assertEqual(self.item("ship_sizes", "offspring_corvette")["resources"]["upkeep"][0]["mult"], 2)
+        cables = self.item("ship_components", "BOARDING_CABLES_MODULES")["ship_modifier"]
+        self.assertEqual((cables["ship_steal_defeated_ship_chance"], cables["fleet_capture_defeated_leader_chance"]), (0.05, 0.005))
+        plasma = self.item("ship_components", "SMALL_PLASMA_1")["stats"]
+        self.assertEqual((plasma["shield_damage"], plasma["armor_damage"], plasma["hull_damage"]), (0.25, 2, 1.5))
+        perdition = self.item("ship_components", "PERDITION_BEAM_TITAN")["stats"]
+        self.assertEqual((perdition["shield_damage"], perdition["armor_damage"], perdition["hull_damage"]), (0.75, 1.5, 1.25))
+        arc = self.item("ship_components", "ARC_EMITTER_1")["stats"]
+        self.assertEqual((arc["shield_penetration"], arc["armor_penetration"], arc["accuracy"]), (1, 1, 1))
+        self.assertEqual(self.item("ship_components", "SWARMER_MISSILE_1")["stats"]["cooldown"] * 2, self.item("ship_components", "MISSILE_1")["stats"]["cooldown"])
+        pd, flak = self.item("ship_components", "POINT_DEFENCE_1")["stats"], self.item("ship_components", "FLAK_BATTERY_1")["stats"]
+        self.assertGreater(pd["armor_damage"], flak["armor_damage"])
+        self.assertLess(pd["tracking"], flak["tracking"])
+        self.assertEqual(self.item("ascension_perks", "ap_archaeoengineers")["modifier"]["weapon_archaeotech_weapon_damage_mult"], 0.33)
+        rubricator = self.item("relics", "r_rubricator")
+        self.assertEqual(rubricator["passive"][0]["modifier"]["weapon_archaeotech_weapon_damage_mult"], 0.15)
+        self.assertEqual(rubricator["activation_duration"], 3600)
+        self.assertEqual(self.item("static_modifiers", "crystal_hunting_buff")["modifier"]["damage_vs_country_type_crystal_mult"], 0.33)
+        self.assertEqual(self.item("static_modifiers", "drone_mining_techniques")["modifier"]["station_gatherers_minerals_produces_mult"], 0.1)
+        habitat = self.item("megastructures", "habitat_central_complex")
+        self.assertEqual([(c.get("influence"), c.get("alloys"), c.get("food"), c.get("mult")) for c in habitat["resources"]["cost"]],
+                         [(200, None, None, None), (None, 1500, None, None), (None, 1500, None, 0.5), (None, None, 1500, 1.75)])
+        self.assertEqual(habitat["build_time"], 1800)
+        self.assertEqual(self.item("megastructures", "grand_archive_0")["upkeep"], {"energy": 10})
+        self.assertEqual(self.item("megastructures", "galactic_halls_0_empty")["resources"]["cost"], [{"alloys": 2500, "unity": 5000, "influence": 500}])
+        self.assertEqual(self.item("megastructures", "shroud_seal")["resources"]["cost"], [{"alloys": 500, "sr_zro": 100}])
+        ring = self.item("ship_sizes", "orbital_ring_tier_1")
+        self.assertEqual([(c.get("influence"), c.get("alloys")) for c in ring["resources"]["cost"][:2]], [(50, None), (None, 1000)])
+        self.assertEqual(ring["base_buildtime"], 720)
+        self.assertEqual(self.item("leader_traits", "leader_trait_meticulous")["modifier"]["ship_anomaly_generation_chance_mult"], 0.1)
+        theory = self.item("leader_traits", "leader_trait_expertise_military_theory")["councilor_modifier"]
+        self.assertEqual(theory["category_military_theory_research_speed_mult"], 0.15)
+        self.assertEqual(self.item("leader_traits", "leader_trait_gale_speed")["councilor_modifier"]["ship_speed_mult"], 0.1)
+        self.assertEqual(self.item("councilors", "councilor_executive_astrologist")["modifier"]["cycle_positive_effects_bonus_mult"], 0.13)
+        self.assertEqual(self.item("councilors", "councilor_chief_medium")["modifier"]["cycle_negative_effects_bonus_mult"], -0.13)
+
 
 if __name__ == "__main__":
     unittest.main()

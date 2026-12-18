@@ -2,7 +2,7 @@
  "rulesetId": "stellaris-pc-4.6.0",
  "gameVersion": "Corona Borealis v4.6.0 (3d1a)",
  "generator": "tools/testellaris/generate_questions.py",
- "count": 5946,
+ "count": 6072,
  "questions": [
   {
    "id": "artifacts.action_cost.artifact_celebrate_diversity",
@@ -722,51 +722,6 @@
     "jp": "「古代規格外砲台群」はアーケオテクノロジーです。"
    },
    "icon": "technologies/tech_archaeo_mass_drivers.png"
-  },
-  {
-   "id": "artifacts.archaeotech.tech_archaeo_missiles",
-   "tier": 2,
-   "topic": "artifacts",
-   "category": "unity",
-   "dlc": [
-    "Ancient Relics Story Pack"
-   ],
-   "source": {
-    "file": "common/technology/00_ancient_relics_tech.txt",
-    "key": "tech_archaeo_missiles"
-   },
-   "text": {
-    "es": "¿Cuál de estas tecnologías es una arqueotecnología?",
-    "en": "Which of these technologies is an archaeotechnology?",
-    "jp": "次の技術のうちアーケオテクノロジーはどれ？"
-   },
-   "answers": {
-    "es": [
-     "Adaptación al mundo tumba",
-     "Heraldos",
-     "Núcleos fisibles",
-     "Lanzador de nubes de nanomisiles antiguo"
-    ],
-    "en": [
-     "Tomb World Adaptation",
-     "Harbingers",
-     "Fissile Cores",
-     "Ancient Nano-Missile Cloud Launcher"
-    ],
-    "jp": [
-     "死の惑星への適応",
-     "ハーヴィンジャー",
-     "核分裂コア",
-     "古代ナノミサイル・ランチャー"
-    ]
-   },
-   "correct": 3,
-   "explanation": {
-    "es": "Lanzador de nubes de nanomisiles antiguo es una arqueotecnología.",
-    "en": "Ancient Nano-Missile Cloud Launcher is an archaeotechnology.",
-    "jp": "「古代ナノミサイル・ランチャー」はアーケオテクノロジーです。"
-   },
-   "icon": "technologies/tech_archaeo_missiles.png"
   },
   {
    "id": "artifacts.archaeotech.tech_archaeo_overcharger",
@@ -2420,94 +2375,6 @@
     "es": "«Realizar ingeniería inversa a tecnología arcana» cuesta 500 artefactos menores; los demás son edictos.",
     "en": "Reverse-Engineer Arcane Technology costs 500 Minor Artifacts; the others are edicts.",
     "jp": "「古代技術の解析」は小型アーティファクト500個を使います。他は布告です。"
-   }
-  },
-  {
-   "id": "artifacts.is_action.artifact_baol_research",
-   "tier": 2,
-   "topic": "artifacts",
-   "category": "unity",
-   "dlc": [
-    "Ancient Relics Story Pack"
-   ],
-   "source": {
-    "file": "common/artifact_actions/artifact_actions.txt",
-    "key": "artifact_baol_research"
-   },
-   "text": {
-    "es": "¿Cuál de estas es una acción que se paga con artefactos menores?",
-    "en": "Which of these is an action paid with Minor Artifacts?",
-    "jp": "次のうち小型アーティファクトで実行する活動はどれ？"
-   },
-   "answers": {
-    "es": [
-     "Secretos de los baol",
-     "Retransmisión Autoritaria",
-     "Implantes de rastreo",
-     "Blindaje reactivo volátil"
-    ],
-    "en": [
-     "Secrets of the Baol",
-     "Authoritarian Broadcasting",
-     "Tracking Implants",
-     "Volatile Reactive Armor"
-    ],
-    "jp": [
-     "バオルの秘密",
-     "権威主義の放送",
-     "追跡インプラント",
-     "揮発性粉末の反応装甲化"
-    ]
-   },
-   "correct": 0,
-   "explanation": {
-    "es": "«Secretos de los baol» cuesta 750 artefactos menores; los demás son edictos.",
-    "en": "Secrets of the Baol costs 750 Minor Artifacts; the others are edicts.",
-    "jp": "「バオルの秘密」は小型アーティファクト750個を使います。他は布告です。"
-   }
-  },
-  {
-   "id": "artifacts.is_action.artifact_celebrate_diversity",
-   "tier": 2,
-   "topic": "artifacts",
-   "category": "unity",
-   "dlc": [
-    "Ancient Relics Story Pack"
-   ],
-   "source": {
-    "file": "common/artifact_actions/artifact_actions.txt",
-    "key": "artifact_celebrate_diversity"
-   },
-   "text": {
-    "es": "¿Cuál de estas es una acción que se paga con artefactos menores?",
-    "en": "Which of these is an action paid with Minor Artifacts?",
-    "jp": "次のうち小型アーティファクトで実行する活動はどれ？"
-   },
-   "answers": {
-    "es": [
-     "Manejo localizado de la volatilidad",
-     "Velo de obsidiana",
-     "Cristalización espontánea",
-     "Celebrar diversidad"
-    ],
-    "en": [
-     "Volatile Compartment Reclamation",
-     "Obsidian Veil",
-     "Spontaneous Crystallization",
-     "Celebrate Diversity"
-    ],
-    "jp": [
-     "揮発性区画の再利用",
-     "黒曜石のベール",
-     "自然結晶化",
-     "多様性の賛美"
-    ]
-   },
-   "correct": 3,
-   "explanation": {
-    "es": "«Celebrar diversidad» cuesta 100 artefactos menores; los demás son edictos.",
-    "en": "Celebrate Diversity costs 100 Minor Artifacts; the others are edicts.",
-    "jp": "「多様性の賛美」は小型アーティファクト100個を使います。他は布告です。"
    }
   },
   {
@@ -6330,6 +6197,188 @@
     "es": "Puede dar investigación, velocidad, una tecnología avanzada o incluso un edificio de los imperios caídos.",
     "en": "It can give research, speed, a half-researched technology or even a Fallen Empire building.",
     "jp": "研究値や速度、技術の進捗、没落した帝国の建造物まで得られます。"
+   }
+  },
+  {
+   "id": "artifacts.wiki.collection_rarity",
+   "tier": 2,
+   "topic": "artifacts",
+   "category": "unity",
+   "dlc": [
+    "Grand Archive"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Collection",
+    "section": "Rarity"
+   },
+   "text": {
+    "es": "¿Cuántas rarezas de especímenes hay?",
+    "en": "How many specimen rarities are there?",
+    "jp": "標本のレア度は何段階？"
+   },
+   "answers": {
+    "es": [
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "en": [
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "jp": [
+     "2",
+     "3",
+     "4",
+     "5"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "4, que marcan la fuerza, el mantenimiento y el precio de venta.",
+    "en": "4, which set strength, upkeep and sell value.",
+    "jp": "4段階で、効果・維持費・売値に影響します。"
+   }
+  },
+  {
+   "id": "artifacts.wiki.collection_slots",
+   "tier": 3,
+   "topic": "artifacts",
+   "category": "unity",
+   "dlc": [
+    "Grand Archive"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Collection",
+    "section": "List of specimens"
+   },
+   "text": {
+    "es": "Los especímenes se dividen en tres categorías. ¿Cuántos espacios de exposición tiene cada una?",
+    "en": "Specimens are split into three categories. How many exhibit slots does each have?",
+    "jp": "標本は3つの分野に分かれる。各分野の展示枠はいくつ？"
+   },
+   "answers": {
+    "es": [
+     "3",
+     "6",
+     "9",
+     "12"
+    ],
+    "en": [
+     "3",
+     "6",
+     "9",
+     "12"
+    ],
+    "jp": [
+     "3",
+     "6",
+     "9",
+     "12"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "9; los imperios genocidas ganan unidad al desbloquear 3, 5 y 9.",
+    "en": "9; genocidal empires gain unity on unlocking 3, 5 and 9.",
+    "jp": "9つです。ジェノサイド国家は3・5・9枠の解放時に統合力を得ます。"
+   }
+  },
+  {
+   "id": "artifacts.wiki.relic_cooldown",
+   "tier": 2,
+   "topic": "artifacts",
+   "category": "unity",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Relics",
+    "section": "Relics",
+    "file": "common/relics/relics.txt",
+    "key": "r_rubricator"
+   },
+   "text": {
+    "es": "¿Cuánto dura el tiempo de espera del triunfo de la mayoría de las reliquias?",
+    "en": "How long is the Triumph cooldown of most relics?",
+    "jp": "ほとんどの聖遺物の勝利効果のクールダウンは？"
+   },
+   "answers": {
+    "es": [
+     "1 año",
+     "5 años",
+     "10 años",
+     "20 años"
+    ],
+    "en": [
+     "1 year",
+     "5 years",
+     "10 years",
+     "20 years"
+    ],
+    "jp": [
+     "1年",
+     "5年",
+     "10年",
+     "20年"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "10 años, y mientras dura no se puede activar ninguna otra reliquia.",
+    "en": "10 years, and meanwhile no other relic can be activated.",
+    "jp": "10年で、その間は他の聖遺物も起動できません。"
+   }
+  },
+  {
+   "id": "artifacts.wiki.relic_steal_chance",
+   "tier": 3,
+   "topic": "artifacts",
+   "category": "unity",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Relics",
+    "section": "Relics"
+   },
+   "text": {
+    "es": "Al invadir y capturar la capital de otro imperio, ¿qué probabilidad hay de robarle una reliquia (sin ventajas extra)?",
+    "en": "When invading and capturing another empire's capital, what chance is there of stealing one of its relics (without extra bonuses)?",
+    "jp": "他国の首都を侵攻して占領したとき、聖遺物を奪う確率は？（追加ボーナスなし）"
+   },
+   "answers": {
+    "es": [
+     "5 %",
+     "10 %",
+     "25 %",
+     "50 %"
+    ],
+    "en": [
+     "5 %",
+     "10 %",
+     "25 %",
+     "50 %"
+    ],
+    "jp": [
+     "5 %",
+     "10 %",
+     "25 %",
+     "50 %"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "Un 10 %, salvo con algún casus belli especial.",
+    "en": "10 %, except with the Claim the Galatron casus belli.",
+    "jp": "10 %です。ただし特定の開戦事由では除きます。"
    }
   },
   {
@@ -42213,6 +42262,456 @@
    }
   },
   {
+   "id": "combat.wiki.aliens_crystal_hunter",
+   "tier": 3,
+   "topic": "combat",
+   "category": "unity",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Spaceborne aliens",
+    "section": "Crystalline entities",
+    "file": "common/static_modifiers/01_static_modifiers.txt",
+    "key": "crystal_hunting_buff"
+   },
+   "text": {
+    "es": "Un imperio militarista que completa el primer contacto con las entidades cristalinas puede elegir «Cazador de cristales». ¿Qué da?",
+    "en": "A Militarist empire that completes first contact with the Crystalline Entities can choose Crystal Hunter. What does it give?",
+    "jp": "結晶生命体とファーストコンタクトを終えた軍国主義国家が選べる「結晶ハンター」の効果は？"
+   },
+   "answers": {
+    "es": [
+     "+10 % de daño contra ellas",
+     "+20 % de daño contra ellas",
+     "+25 % de blindaje",
+     "+33 % de daño contra ellas"
+    ],
+    "en": [
+     "+10 % damage against them",
+     "+20 % damage against them",
+     "+25 % armor",
+     "+33 % damage against them"
+    ],
+    "jp": [
+     "彼らへのダメージ+10 %",
+     "彼らへのダメージ+20 %",
+     "装甲+25 %",
+     "彼らへのダメージ+33 %"
+    ]
+   },
+   "correct": 3,
+   "explanation": {
+    "es": "+33 % de daño contra las entidades cristalinas. Los demás pueden investigar «Meta en cristales» o el «Blindaje imbuido de cristales».",
+    "en": "+33 % damage against Crystalline Entities. Others can research for Crystal Focus or Crystal-Infused Plating.",
+    "jp": "結晶生命体へのダメージ+33 %です。他の国家は研究で「結晶フォーカス」か「結晶含有外板」を得られます。"
+   }
+  },
+  {
+   "id": "combat.wiki.aliens_cutholoid",
+   "tier": 3,
+   "topic": "combat",
+   "category": "unity",
+   "dlc": [
+    "Grand Archive"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Spaceborne aliens",
+    "section": "Cutholoids"
+   },
+   "text": {
+    "es": "La primera vez que se explora un asteroide donde se esconde un cutoloide, ¿qué le pasa a la nave científica?",
+    "en": "What happens to a science ship that surveys, for the first time, an asteroid where a Cutholoid hides?",
+    "jp": "カサロイドが潜む小惑星を初めて調査すると、科学船はどうなる？"
+   },
+   "answers": {
+    "es": [
+     "Nada",
+     "Gana un rasgo",
+     "Se la traga, salvo que vaya camuflada",
+     "Huye al sistema de origen"
+    ],
+    "en": [
+     "Nothing",
+     "It gains a trait",
+     "It is swallowed, unless it is cloaked",
+     "It flees to the home system"
+    ],
+    "jp": [
+     "何も起きない",
+     "特性を得る",
+     "遮蔽していない限り飲み込まれる",
+     "母星系へ逃げる"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "Se la traga con su líder; hay 5 años para rescatarlos con una flota o con una nave científica y «Cepos gravitatorios».",
+    "en": "It is swallowed with its leader; there are 5 years to rescue them with a fleet or a science ship with Gravity Snares.",
+    "jp": "指導者ごと飲み込まれます。5年以内に艦隊か、「重力罠」を持つ科学船で救出できます。"
+   }
+  },
+  {
+   "id": "combat.wiki.aliens_drone_mining",
+   "tier": 3,
+   "topic": "combat",
+   "category": "engineering",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Spaceborne aliens",
+    "section": "Ancient mining drones",
+    "file": "common/static_modifiers/01_static_modifiers.txt",
+    "key": "drone_mining_techniques"
+   },
+   "text": {
+    "es": "Tras el primer contacto con los antiguos drones mineros, el modificador «Técnicas de drones mineros» da más minerales. ¿De dónde?",
+    "en": "After first contact with the Ancient Mining Drones, the Drone Mining Techniques modifier gives more minerals. From what?",
+    "jp": "古代の採掘ドローンとのファーストコンタクト後、「ドローン採掘技術」で鉱物が増えるのはどこから？"
+   },
+   "answers": {
+    "es": [
+     "+10 % de los trabajos de minero",
+     "+10 % de las estaciones mineras",
+     "+25 % de los asteroides",
+     "+5 % de todo el imperio"
+    ],
+    "en": [
+     "+10 % from miner jobs",
+     "+10 % from mining stations",
+     "+25 % from asteroids",
+     "+5 % empire-wide"
+    ],
+    "jp": [
+     "鉱山労働者の職から+10 %",
+     "採掘ステーションから+10 %",
+     "小惑星から+25 %",
+     "国家全体で+5 %"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "+10 % de las estaciones mineras; la otra opción es «Destructor de drones», +33 % de daño contra ellos.",
+    "en": "+10 % from mining stations; the other choice is Drone Destroyer, +33 % damage against them.",
+    "jp": "採掘ステーションから+10 %です。もう一方の選択肢「ドローン・デストロイヤー」は彼らへのダメージ+33 %です。"
+   }
+  },
+  {
+   "id": "combat.wiki.aliens_enigmatic_cache",
+   "tier": 5,
+   "topic": "combat",
+   "category": "society",
+   "dlc": [
+    "Distant Stars Story Pack"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Spaceborne aliens",
+    "section": "Enigmatic Cache"
+   },
+   "text": {
+    "es": "Mientras el Alijo enigmático (BALDOR) orbita una de tus colonias, ¿qué le da?",
+    "en": "While the Enigmatic Cache (BALDOR) orbits one of your colonies, what does it give it?",
+    "jp": "謎のキャッシュ（BALDOR）が植民地を周回している間、その植民地が得るものは？"
+   },
+   "answers": {
+    "es": [
+     "+10 % de estabilidad",
+     "+30 % de investigación de los trabajos",
+     "+50 % de crecimiento de población",
+     "+20 % de aleaciones"
+    ],
+    "en": [
+     "+10 % stability",
+     "+30 % research from jobs",
+     "+50 % pop growth",
+     "+20 % alloys"
+    ],
+    "jp": [
+     "安定度+10 %",
+     "職からの研究+30 %",
+     "人口増加+50 %",
+     "合金+20 %"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "+30 % de investigación de los trabajos, pero −10 % de felicidad a las poblaciones xenófobas.",
+    "en": "+30 % research from jobs, but −10 % happiness for Xenophobe pops.",
+    "jp": "職からの研究+30 %ですが、排他主義の人口の幸福度は−10 %になります。"
+   }
+  },
+  {
+   "id": "combat.wiki.aliens_ghost_ship",
+   "tier": 1,
+   "topic": "combat",
+   "category": "unity",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Spaceborne aliens",
+    "section": "Ghost ship"
+   },
+   "text": {
+    "es": "¿Qué es en realidad la «nave fantasma» que patrulla el sistema Hillos?",
+    "en": "What actually is the Ghost Ship that patrols the Hillos system?",
+    "jp": "ヒロス星系を巡回する「幽霊船」の正体は？"
+   },
+   "answers": {
+    "es": [
+     "Un guardián",
+     "Un acorazado pirata",
+     "Un enjambre de nanorrobots",
+     "Una nave científica neutral"
+    ],
+    "en": [
+     "A guardian",
+     "A pirate battleship",
+     "A nanite swarm",
+     "A neutral science ship"
+    ],
+    "jp": [
+     "ガーディアン",
+     "海賊の戦艦",
+     "ナノマシンの群れ",
+     "中立の科学船"
+    ]
+   },
+   "correct": 3,
+   "explanation": {
+    "es": "Una nave científica neutral, única en la galaxia; si se la ataca se destruye sin más.",
+    "en": "A neutral science ship, the only one of its kind; if attacked it is simply destroyed.",
+    "jp": "中立の科学船で、銀河に1隻だけです。攻撃すればそのまま破壊されます。"
+   }
+  },
+  {
+   "id": "combat.wiki.aliens_ore_grinder",
+   "tier": 5,
+   "topic": "combat",
+   "category": "unity",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Spaceborne aliens",
+    "section": "Ancient mining drones"
+   },
+   "text": {
+    "es": "¿Qué da destruir la trituradora de mineral de la base de los antiguos drones mineros?",
+    "en": "What does destroying the Home Base Ore Grinder of the Ancient Mining Drones grant?",
+    "jp": "古代の採掘ドローンの本拠地「鉱石粉砕機」を破壊すると得られるものは？"
+   },
+   "answers": {
+    "es": [
+     "4000 minerales y 500 aleaciones",
+     "1000 aleaciones",
+     "10 de materia oscura",
+     "Una tecnología de láser"
+    ],
+    "en": [
+     "4,000 minerals and 500 alloys",
+     "1,000 alloys",
+     "10 Dark Matter",
+     "A laser technology"
+    ],
+    "jp": [
+     "鉱物4,000と合金500",
+     "合金1,000",
+     "ダークマター10",
+     "レーザー技術"
+    ]
+   },
+   "correct": 0,
+   "explanation": {
+    "es": "4000 minerales y 500 aleaciones (y una reliquia con Ancient Relics). La guardan 20 destructores y 30 drones.",
+    "en": "4,000 minerals and 500 alloys (and a relic with Ancient Relics). 20 destroyers and 30 drones guard it.",
+    "jp": "鉱物4,000と合金500です（Ancient Relicsがあれば聖遺物も）。駆逐艦20隻とドローン30機が守っています。"
+   }
+  },
+  {
+   "id": "combat.wiki.aliens_pirates_trade",
+   "tier": 4,
+   "topic": "combat",
+   "category": "engineering",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Spaceborne aliens",
+    "section": "Space pirates"
+   },
+   "text": {
+    "es": "Los piratas espaciales aparecen cada 10 años para los imperios con un mundo que produzca al menos cuánto comercio (si no son máquinas)?",
+    "en": "Space pirates appear every 10 years for empires with a world producing at least how much trade (if they are not machines)?",
+    "jp": "宇宙海賊は10年ごとに出現する。対象は交易値をいくつ以上生む惑星を持つ国家？（機械国家以外）"
+   },
+   "answers": {
+    "es": [
+     "100",
+     "200",
+     "300",
+     "500"
+    ],
+    "en": [
+     "100",
+     "200",
+     "300",
+     "500"
+    ],
+    "jp": [
+     "100",
+     "200",
+     "300",
+     "500"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "300 de comercio (100 para los imperios de máquinas), y un sistema sin dueño en su frontera.",
+    "en": "300 trade (100 if the empire is a machine one); a system with no owner must also border them.",
+    "jp": "交易値300（機械国家は100）で、国境に無所有の星系があることも条件です。"
+   }
+  },
+  {
+   "id": "combat.wiki.aliens_tiyanki_tech",
+   "tier": 2,
+   "topic": "combat",
+   "category": "unity",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Spaceborne aliens",
+    "section": "Tiyanki"
+   },
+   "text": {
+    "es": "¿Qué tecnología desbloquea completar el primer contacto con los tiyanki?",
+    "en": "Which technology does completing first contact with the Tiyanki unlock?",
+    "jp": "ティヤンキとのファーストコンタクト完了で解放される技術は？"
+   },
+   "answers": {
+    "es": [
+     "Blindaje imbuido de cristales",
+     "Ajuste de frecuencia",
+     "Activación de portales",
+     "Hábitats orbitales"
+    ],
+    "en": [
+     "Crystal-Infused Plating",
+     "Frequency Tuning",
+     "Gateway Activation",
+     "Orbital Habitats"
+    ],
+    "jp": [
+     "結晶含有外板",
+     "周波数同期",
+     "ゲートウェイ起動",
+     "軌道上居住地"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "«Ajuste de frecuencia», que lleva al «Succionador de energía». Los tiyanki son pacíficos y migratorios.",
+    "en": "Frequency Tuning, which leads to the Energy Siphon. The Tiyanki are peaceful and migratory.",
+    "jp": "「周波数同期」で、「エネルギー吸収装置」につながります。ティヤンキは平和的な渡りの生物です。"
+   }
+  },
+  {
+   "id": "combat.wiki.aliens_vluur",
+   "tier": 4,
+   "topic": "combat",
+   "category": "physics",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Spaceborne aliens",
+    "section": "VLUUR"
+   },
+   "text": {
+    "es": "VLUUR, la nube de vacío errante, tiene escudos fuertes y mucha evasión, pero poco casco. ¿Con qué armas se vence con facilidad?",
+    "en": "VLUUR, the roaming Void Cloud, has strong shields and high evasion but little hull. Which weapons defeat it easily?",
+    "jp": "放浪するボイドクラウドVLUURは強力なシールドと高い回避率を持つが船体は弱い。簡単に倒せる兵器は？"
+   },
+   "answers": {
+    "es": [
+     "Láseres",
+     "Lanzas",
+     "Misiles",
+     "Torpedos"
+    ],
+    "en": [
+     "Lasers",
+     "Lances",
+     "Missiles",
+     "Torpedoes"
+    ],
+    "jp": [
+     "レーザー",
+     "ランス",
+     "ミサイル",
+     "魚雷"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "Misiles: atraviesan los escudos y nunca fallan. Su tormenta da −50 % de velocidad subluz y −15 % de cadencia en su sistema.",
+    "en": "Missiles: they go through shields and never miss. Its storm gives −50 % sublight speed and −15 % fire rate in its system.",
+    "jp": "ミサイルです。シールドを貫通し、必ず命中します。その嵐は星系内で亜光速−50 %、連射速度−15 %をもたらします。"
+   }
+  },
+  {
+   "id": "combat.wiki.aliens_voidworm_troika",
+   "tier": 4,
+   "topic": "combat",
+   "category": "unity",
+   "dlc": [
+    "Grand Archive"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Spaceborne aliens",
+    "section": "Voidworms"
+   },
+   "text": {
+    "es": "¿Cuántos gusanos del vacío adultos de 65 años tienen que juntarse para fundirse en una troika?",
+    "en": "How many 65-year-old Voidworm adults must be together to fuse into a Troika?",
+    "jp": "トロイカに融合するには、65歳のボイドワーム成体が何体必要？"
+   },
+   "answers": {
+    "es": [
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "en": [
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "jp": [
+     "2",
+     "3",
+     "4",
+     "5"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "3, en la misma flota o en el vivero. La troika puede usar el bombardeo orbital de esporas.",
+    "en": "3, in the same fleet or in the Vivarium. The Troika can use the spores orbital bombardment.",
+    "jp": "同じ艦隊かビバリウムにいる3体です。トロイカは胞子の軌道爆撃を使えます。"
+   }
+  },
+  {
    "id": "combat.wiki.armageddon_tomb",
    "tier": 2,
    "topic": "combat",
@@ -42840,6 +43339,140 @@
     "es": "Un −15 %, y además −5 % al mantenimiento de las naves.",
     "en": "−15 %, and −5 % ship upkeep as well.",
     "jp": "−15 %で、さらに艦の維持費も−5 %です。"
+   }
+  },
+  {
+   "id": "combat.wiki.core_field_emitters_stack",
+   "tier": 3,
+   "topic": "combat",
+   "category": "physics",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Core components",
+    "section": "Field emitters"
+   },
+   "text": {
+    "es": "Si una flota lleva dos emisores de campo con el mismo efecto, ¿cómo se suman?",
+    "en": "If a fleet carries two field emitters with the same effect, how do they add up?",
+    "jp": "同じ効果のフィールド発生装置を艦隊が2つ積むと、効果はどうなる？"
+   },
+   "answers": {
+    "es": [
+     "No se acumulan",
+     "Se suman por completo",
+     "El segundo cuenta la mitad",
+     "Se anulan"
+    ],
+    "en": [
+     "They do not stack",
+     "They add up in full",
+     "The second counts half",
+     "They cancel out"
+    ],
+    "jp": [
+     "重複しない",
+     "全て加算される",
+     "2つ目は半分になる",
+     "打ち消し合う"
+    ]
+   },
+   "correct": 0,
+   "explanation": {
+    "es": "No se acumulan: vale más llevar emisores distintos en naves distintas.",
+    "en": "They do not stack: it is better to carry different emitters on different ships.",
+    "jp": "重複しません。別々の艦に別々の装置を積む方が有効です。"
+   }
+  },
+  {
+   "id": "combat.wiki.core_metabolism_cost",
+   "tier": 3,
+   "topic": "combat",
+   "category": "engineering",
+   "dlc": [
+    "BioGenesis"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Core components",
+    "section": "Power generation"
+   },
+   "text": {
+    "es": "Las naves biológicas usan metabolismos en vez de reactores y los pagan con comida. ¿Cuánto más caros son?",
+    "en": "Biological ships use metabolisms instead of reactors and pay for them in food. How much more do they cost?",
+    "jp": "生体艦は反応炉の代わりに代謝器官を使い、食料で支払う。反応炉と比べたコストは？"
+   },
+   "answers": {
+    "es": [
+     "Lo mismo",
+     "1,5 veces",
+     "2 veces",
+     "3,5 veces"
+    ],
+    "en": [
+     "The same",
+     "1.5 times",
+     "2 times",
+     "3.5 times"
+    ],
+    "jp": [
+     "同じ",
+     "1.5倍",
+     "2倍",
+     "3.5倍"
+    ]
+   },
+   "correct": 3,
+   "explanation": {
+    "es": "3,5 veces; pasa igual con los demás componentes centrales biológicos.",
+    "en": "3.5 times; the same goes for the other biological core components.",
+    "jp": "3.5倍です。他の生体コア部品も同じです。"
+   }
+  },
+  {
+   "id": "combat.wiki.core_tactical_jump",
+   "tier": 4,
+   "topic": "combat",
+   "category": "physics",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Core components",
+    "section": "FTL"
+   },
+   "text": {
+    "es": "Tras un salto táctico, la flota se recarga durante 200 días. ¿Qué sufre mientras tanto?",
+    "en": "After a tactical jump the fleet recharges for 200 days. What does it suffer meanwhile?",
+    "jp": "戦術ジャンプの後、艦隊は200日間再充電する。その間に受ける影響は？"
+   },
+   "answers": {
+    "es": [
+     "No puede entrar en combate",
+     "−50 % de velocidad subluz y de daño de armas",
+     "−50 % de escudos",
+     "Pierde su comandante"
+    ],
+    "en": [
+     "It cannot fight",
+     "−50 % sublight speed and weapons damage",
+     "−50 % shields",
+     "It loses its Commander"
+    ],
+    "jp": [
+     "戦闘できない",
+     "亜光速と兵器ダメージ−50 %",
+     "シールド−50 %",
+     "司令官を失う"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "−50 % de velocidad subluz y de daño: saltar al lado del enemigo tiene un precio.",
+    "en": "−50 % sublight speed and weapons damage: jumping next to the enemy has a price.",
+    "jp": "亜光速と兵器ダメージが−50 %になります。敵の目前に飛ぶには代償があります。"
    }
   },
   {
@@ -44833,6 +45466,370 @@
    }
   },
   {
+   "id": "combat.wiki.sd_auto_design",
+   "tier": 2,
+   "topic": "combat",
+   "category": "physics",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Ship designer",
+    "section": "Ship designer"
+   },
+   "text": {
+    "es": "¿Qué no tiene en cuenta el diseño automático de naves?",
+    "en": "What does the ship auto-design not take into account?",
+    "jp": "艦船の自動設計が考慮しないものは？"
+   },
+   "answers": {
+    "es": [
+     "Las últimas tecnologías",
+     "La función de la nave",
+     "Las flotas enemigas a las que te enfrentas",
+     "La energía del reactor"
+    ],
+    "en": [
+     "The latest technologies",
+     "The ship's role",
+     "The enemy fleets you face",
+     "The reactor's power"
+    ],
+    "jp": [
+     "最新の技術",
+     "艦の役割",
+     "相手にする敵艦隊",
+     "反応炉の電力"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "Las flotas enemigas: puede poner láseres avanzados contra un enemigo lleno de escudos al que los misiles harían más daño.",
+    "en": "The enemy fleets: it may fit advanced lasers against a shield-heavy enemy that missiles would hurt more.",
+    "jp": "敵艦隊です。ミサイルの方が効くシールド重視の敵にも、高性能レーザーを積むことがあります。"
+   }
+  },
+  {
+   "id": "combat.wiki.sd_bio_elder_reactor",
+   "tier": 4,
+   "topic": "combat",
+   "category": "physics",
+   "dlc": [
+    "BioGenesis"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Ship designer",
+    "section": "Biological ships"
+   },
+   "text": {
+    "es": "¿Cuánto aumenta la energía del reactor de una nave biológica en su última etapa de crecimiento?",
+    "en": "How much does a biological ship's reactor output rise in its last (Elder) growth stage?",
+    "jp": "生体艦の反応炉出力は最終成長段階でどれだけ増える？"
+   },
+   "answers": {
+    "es": [
+     "+10 %",
+     "+25 %",
+     "+50 %",
+     "+100 %"
+    ],
+    "en": [
+     "+10 %",
+     "+25 %",
+     "+50 %",
+     "+100 %"
+    ],
+    "jp": [
+     "+10 %",
+     "+25 %",
+     "+50 %",
+     "+100 %"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "Un +50 %; en la etapa intermedia es un +25 %.",
+    "en": "+50 %; in the middle (Mature) stage it is +25 %.",
+    "jp": "+50 %です。中間の成長段階では+25 %です。"
+   }
+  },
+  {
+   "id": "combat.wiki.sd_corvette_size",
+   "tier": 2,
+   "topic": "combat",
+   "category": "engineering",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Ship designer",
+    "section": "Ship size",
+    "file": "common/ship_sizes/00_ship_sizes.txt",
+    "key": "corvette"
+   },
+   "text": {
+    "es": "¿Qué tamaño de nave tiene una corbeta? (Es el que usan las armas que hacen más daño según el tamaño del blanco.)",
+    "en": "What ship size does a Corvette have? (Weapons that deal more damage by target size use it.)",
+    "jp": "コルベットの艦サイズは？（目標のサイズに応じて追加ダメージを与える兵器が使う値）"
+   },
+   "answers": {
+    "es": [
+     "1",
+     "5",
+     "10",
+     "20"
+    ],
+    "en": [
+     "1",
+     "5",
+     "10",
+     "20"
+    ],
+    "jp": [
+     "1",
+     "5",
+     "10",
+     "20"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "5; un destructor tiene 10, un crucero 20 y un acorazado 40.",
+    "en": "5; a Destroyer has 10, a Cruiser 20 and a Battleship 40.",
+    "jp": "5です。駆逐艦は10、巡洋艦は20、戦艦は40です。"
+   }
+  },
+  {
+   "id": "combat.wiki.sd_defense_no_evasion",
+   "tier": 2,
+   "topic": "combat",
+   "category": "physics",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Ship designer",
+    "section": "Defensive Structures"
+   },
+   "text": {
+    "es": "¿Qué no tienen nunca las plataformas de defensa, las bases estelares y las demás estructuras defensivas?",
+    "en": "What do defense platforms, starbases and the other defensive structures never have?",
+    "jp": "防衛プラットフォームや宇宙基地などの防衛施設が決して持たないものは？"
+   },
+   "answers": {
+    "es": [
+     "Escudos",
+     "Blindaje",
+     "Armas",
+     "Evasión"
+    ],
+    "en": [
+     "Shields",
+     "Armor",
+     "Weapons",
+     "Evasion"
+    ],
+    "jp": [
+     "シールド",
+     "装甲",
+     "兵器",
+     "回避率"
+    ]
+   },
+   "correct": 3,
+   "explanation": {
+    "es": "Evasión (ni probabilidad de retirarse): cualquier arma con buena precisión les acierta siempre.",
+    "en": "Evasion (nor disengagement chance): any accurate weapon always hits them.",
+    "jp": "回避率（と戦闘離脱率）です。命中率の高い兵器なら必ず当たります。"
+   }
+  },
+  {
+   "id": "combat.wiki.sd_ember_cruiser",
+   "tier": 5,
+   "topic": "combat",
+   "category": "engineering",
+   "dlc": [
+    "Infernals Species Pack"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Ship designer",
+    "section": "Mechanical ships",
+    "file": "common/ship_sizes/28_infernals_ships.txt",
+    "key": "ember_cruiser"
+   },
+   "text": {
+    "es": "¿Cuánto cuesta construir un «Crucero de ascua», el que desbloquea el nivel 3 de crisis de «Hipertermia galáctica»?",
+    "en": "How much does an Ember Cruiser, unlocked by Galactic Hyperthermia crisis level 3, cost to build?",
+    "jp": "「銀河の超高温化」の危機レベル3で解放される「燠火巡洋艦」の建造コストは？"
+   },
+   "answers": {
+    "es": [
+     "100 de entropía cristalizada",
+     "150 de entropía cristalizada",
+     "225 de entropía cristalizada",
+     "300 aleaciones"
+    ],
+    "en": [
+     "100 Crystallized Entropy",
+     "150 Crystallized Entropy",
+     "225 Crystallized Entropy",
+     "300 Alloys"
+    ],
+    "jp": [
+     "結晶化したエントロピー100",
+     "結晶化したエントロピー150",
+     "結晶化したエントロピー225",
+     "合金300"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "225 de entropía cristalizada, un coste fijo que no cambian los componentes que lleve.",
+    "en": "225 Crystallized Entropy, a fixed cost that its components do not change.",
+    "jp": "結晶化したエントロピー225です。搭載する部品によって変わらない固定コストです。"
+   }
+  },
+  {
+   "id": "combat.wiki.sd_negative_power",
+   "tier": 1,
+   "topic": "combat",
+   "category": "physics",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Ship designer",
+    "section": "Power"
+   },
+   "text": {
+    "es": "¿Qué pasa con un diseño de nave cuyo balance de energía es negativo?",
+    "en": "What happens to a ship design with a negative power balance?",
+    "jp": "電力収支がマイナスの艦船設計はどうなる？"
+   },
+   "answers": {
+    "es": [
+     "Sus armas disparan más despacio",
+     "Pierde evasión",
+     "Cuesta más mantenimiento",
+     "No se puede aprobar"
+    ],
+    "en": [
+     "Its weapons fire more slowly",
+     "It loses evasion",
+     "It costs more upkeep",
+     "It cannot be approved"
+    ],
+    "jp": [
+     "兵器の連射速度が落ちる",
+     "回避率が下がる",
+     "維持費が増える",
+     "承認できない"
+    ]
+   },
+   "correct": 3,
+   "explanation": {
+    "es": "No se puede aprobar. La energía que sobra, en cambio, da un poco de evasión, velocidad y daño.",
+    "en": "It cannot be approved. Spare power, on the other hand, gives a little evasion, speed and damage.",
+    "jp": "承認できません。逆に余った電力は回避率・速度・ダメージを少し高めます。"
+   }
+  },
+  {
+   "id": "combat.wiki.sd_offspring_upkeep",
+   "tier": 4,
+   "topic": "combat",
+   "category": "engineering",
+   "dlc": [
+    "Overlord"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Ship designer",
+    "section": "Mechanical ships",
+    "file": "common/ship_sizes/21_overlord.txt",
+    "key": "offspring_corvette"
+   },
+   "text": {
+    "es": "Las naves «vástago» del origen «Colmena progenitora» tienen +50 % de casco, blindaje y escudos. ¿Qué pasa con su coste y su mantenimiento?",
+    "en": "Offspring ships of the Progenitor Hive origin get +50 % hull, armor and shields. What happens to their cost and upkeep?",
+    "jp": "起源「ハイヴの始祖」の子孫艦は船体・装甲・シールドが+50 %。コストと維持費は？"
+   },
+   "answers": {
+    "es": [
+     "No cambian",
+     "Suben un 25 %",
+     "Suben un 50 %",
+     "Se duplican"
+    ],
+    "en": [
+     "They do not change",
+     "They rise by 25 %",
+     "They rise by 50 %",
+     "They double"
+    ],
+    "jp": [
+     "変わらない",
+     "25 %増える",
+     "50 %増える",
+     "2倍になる"
+    ]
+   },
+   "correct": 3,
+   "explanation": {
+    "es": "Se duplican; a cambio también tienen un 25 % más de alcance y un espacio de componente central para la «Supervisión de retoños».",
+    "en": "They double; in exchange they also get 25 % more weapon range and an extra core slot for Offspring Oversight.",
+    "jp": "2倍になります。その代わり射程が25 %伸び、「血族の監視」用のコア部品スロットが1つ増えます。"
+   }
+  },
+  {
+   "id": "combat.wiki.sd_upgrade_refund",
+   "tier": 3,
+   "topic": "combat",
+   "category": "physics",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Ship designer",
+    "section": "Upgrading"
+   },
+   "text": {
+    "es": "Si mejoras una flota a un diseño más barato que el que tenía, ¿qué pasa con la diferencia de coste?",
+    "en": "If you upgrade a fleet to a design cheaper than the old one, what happens to the cost difference?",
+    "jp": "艦隊を以前より安い設計にアップグレードすると、コストの差額はどうなる？"
+   },
+   "answers": {
+    "es": [
+     "No se devuelve",
+     "Se devuelve entera",
+     "Se devuelve la mitad",
+     "Se convierte en energía"
+    ],
+    "en": [
+     "It is not refunded",
+     "It is refunded in full",
+     "Half of it is refunded",
+     "It turns into energy"
+    ],
+    "jp": [
+     "返還されない",
+     "全額返還される",
+     "半額返還される",
+     "エネルギーに変換される"
+    ]
+   },
+   "correct": 0,
+   "explanation": {
+    "es": "No se devuelve: mejorar cuesta la diferencia si el diseño nuevo es más caro, y nada se recupera si es más barato.",
+    "en": "It is not refunded: upgrading costs the difference if the new design is dearer, and nothing comes back if it is cheaper.",
+    "jp": "返還されません。新設計が高ければ差額を支払いますが、安くても何も戻りません。"
+   }
+  },
+  {
    "id": "combat.wiki.shield_gases_edict",
    "tier": 3,
    "topic": "combat",
@@ -45283,6 +46280,280 @@
    }
   },
   {
+   "id": "combat.wiki.util_boarding_capture",
+   "tier": 4,
+   "topic": "combat",
+   "category": "engineering",
+   "dlc": [
+    "Grand Archive"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Utility components",
+    "section": "Boarding cables",
+    "file": "common/component_templates/00_utilities_aux_grand_archive.txt",
+    "key": "BOARDING_CABLES_MODULES"
+   },
+   "text": {
+    "es": "¿Qué probabilidad da cada «Cables de abordaje» de capturar una nave enemiga derrotada?",
+    "en": "What chance does each Boarding Cables component give to capture a defeated enemy ship?",
+    "jp": "「搭乗ケーブル」1基あたり、撃破した敵艦を捕獲する確率は？"
+   },
+   "answers": {
+    "es": [
+     "1 %",
+     "2 %",
+     "5 %",
+     "10 %"
+    ],
+    "en": [
+     "1 %",
+     "2 %",
+     "5 %",
+     "10 %"
+    ],
+    "jp": [
+     "1 %",
+     "2 %",
+     "5 %",
+     "10 %"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "Un 5 % por componente, y un 0,5 % de capturar al comandante enemigo.",
+    "en": "5 % per component, and 0.5 % to capture the enemy Commander.",
+    "jp": "部品1基あたり5 %で、敵の司令官を捕らえる確率は0.5 %です。"
+   }
+  },
+  {
+   "id": "combat.wiki.util_boarding_origin",
+   "tier": 3,
+   "topic": "combat",
+   "category": "society",
+   "dlc": [
+    "Grand Archive"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Utility components",
+    "section": "Boarding cables"
+   },
+   "text": {
+    "es": "¿Qué origen puede conseguir los «Cables de abordaje», tras derrotar la segunda flota de la Aguja Negra?",
+    "en": "Which origin can get Boarding Cables, after defeating the second Black Needle fleet?",
+    "jp": "ブラック・ニードルの第2艦隊を倒した後に「搭乗ケーブル」を得られる起源は？"
+   },
+   "answers": {
+    "es": [
+     "Cazatesoros",
+     "Moradores del vacío",
+     "Anillo fracturado",
+     "Ciudadela de luz estelar"
+    ],
+    "en": [
+     "Treasure Hunters",
+     "Void Dwellers",
+     "Shattered Ring",
+     "Starlit Citadel"
+    ],
+    "jp": [
+     "トレジャーハンター",
+     "宇宙生まれ",
+     "砕けたリング",
+     "星明かりのシタデル"
+    ]
+   },
+   "correct": 0,
+   "explanation": {
+    "es": "«Cazatesoros». Si capturan a un comandante, pueden encarcelarlo, ejecutarlo o quedárselo según sus éticas.",
+    "en": "Treasure Hunters. If they capture a Commander they can imprison, execute or keep them, depending on their ethics.",
+    "jp": "「トレジャーハンター」です。司令官を捕らえると、倫理観に応じて投獄・処刑・登用できます。"
+   }
+  },
+  {
+   "id": "combat.wiki.util_cloaking_one",
+   "tier": 2,
+   "topic": "combat",
+   "category": "physics",
+   "dlc": [
+    "First Contact Story Pack"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Utility components",
+    "section": "Cloaking devices"
+   },
+   "text": {
+    "es": "¿Cuántos dispositivos de camuflaje puede llevar una nave?",
+    "en": "How many cloaking devices can a ship carry?",
+    "jp": "1隻の艦が搭載できる遮蔽装置の数は？"
+   },
+   "answers": {
+    "es": [
+     "1",
+     "2",
+     "3",
+     "Sin límite"
+    ],
+    "en": [
+     "1",
+     "2",
+     "3",
+     "No limit"
+    ],
+    "jp": [
+     "1",
+     "2",
+     "3",
+     "制限なし"
+    ]
+   },
+   "correct": 0,
+   "explanation": {
+    "es": "Solo uno; con él la nave puede activar el camuflaje.",
+    "en": "Only one; with it the ship can activate cloaking.",
+    "jp": "1つだけです。これで遮蔽を起動できます。"
+   }
+  },
+  {
+   "id": "combat.wiki.util_galvanic_armor",
+   "tier": 5,
+   "topic": "combat",
+   "category": "engineering",
+   "dlc": [
+    "Infernals Species Pack"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Utility components",
+    "section": "Armor"
+   },
+   "text": {
+    "es": "Con el cívico «Síntesis galvánica», el blindaje regenerativo cuesta el doble. ¿En qué recurso?",
+    "en": "With the Galvanic Synthesis civic, regenerative armor costs twice as much. In which resource?",
+    "jp": "国是「ガルヴァニック・シンセシス」の再生装甲は2倍のコストがかかる。どの資源で？"
+   },
+   "answers": {
+    "es": [
+     "Zro",
+     "Metal vivo",
+     "Materia oscura",
+     "Nanorrobots"
+    ],
+    "en": [
+     "Zro",
+     "Living Metal",
+     "Dark Matter",
+     "Nanites"
+    ],
+    "jp": [
+     "ズィロ",
+     "生体金属",
+     "ダークマター",
+     "ナノマシン"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "En metal vivo en vez de aleaciones; su mantenimiento sigue siendo en aleaciones.",
+    "en": "In Living Metal instead of Alloys; its upkeep is still paid in Alloys.",
+    "jp": "合金の代わりに生体金属です。維持費は合金のままです。"
+   }
+  },
+  {
+   "id": "combat.wiki.util_regen_out_of_combat",
+   "tier": 3,
+   "topic": "combat",
+   "category": "physics",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Utility components",
+    "section": "Regeneration"
+   },
+   "text": {
+    "es": "Los componentes de regeneración reparan casco y blindaje. ¿Cuánto más reparan fuera de combate?",
+    "en": "Regeneration components repair hull and armor. How much more do they repair out of combat?",
+    "jp": "再生部品は船体と装甲を修復する。戦闘外での修復量は？"
+   },
+   "answers": {
+    "es": [
+     "Igual",
+     "El doble",
+     "El triple",
+     "Cinco veces más"
+    ],
+    "en": [
+     "The same",
+     "Twice as much",
+     "Three times as much",
+     "Five times as much"
+    ],
+    "jp": [
+     "同じ",
+     "2倍",
+     "3倍",
+     "5倍"
+    ]
+   },
+   "correct": 3,
+   "explanation": {
+    "es": "Cinco veces más que en combate.",
+    "en": "Five times as much as in combat.",
+    "jp": "戦闘中の5倍です。"
+   }
+  },
+  {
+   "id": "combat.wiki.util_shields_weakness",
+   "tier": 1,
+   "topic": "combat",
+   "category": "physics",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Utility components",
+    "section": "Shields"
+   },
+   "text": {
+    "es": "Los escudos son la primera capa de puntos de vida de una nave. ¿Contra qué armas son débiles?",
+    "en": "Shields are a ship's first layer of hit points. Which weapons are they weak against?",
+    "jp": "シールドは艦の最初の耐久層。弱いのはどの兵器？"
+   },
+   "answers": {
+    "es": [
+     "Las de energía",
+     "Las cinéticas",
+     "Los láseres",
+     "Las lanzas"
+    ],
+    "en": [
+     "Energy weapons",
+     "Kinetic weapons",
+     "Lasers",
+     "Lances"
+    ],
+    "jp": [
+     "エネルギー兵器",
+     "実弾兵器",
+     "レーザー",
+     "ランス"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "Las cinéticas; las armas guiadas y las naves de ataque, además, las atraviesan.",
+    "en": "Kinetic weapons; guided weapons and strike craft go straight through them as well.",
+    "jp": "実弾兵器です。さらに誘導兵器と艦載機はシールドを貫通します。"
+   }
+  },
+  {
    "id": "combat.wiki.war_exhaustion_civic",
    "tier": 4,
    "topic": "combat",
@@ -45326,6 +46597,510 @@
     "es": "«Fervor nacionalista» da −20 %; «Cultura guerrera», −10 %.",
     "en": "Nationalistic Zeal gives −20 %; Warrior Culture −10 %.",
     "jp": "「熱狂的国家主義」は−20 %、「戦士の文化」は−10 %です。"
+   }
+  },
+  {
+   "id": "combat.wiki.wpn_arc_emitter",
+   "tier": 2,
+   "topic": "combat",
+   "category": "physics",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Weapon components",
+    "section": "Arc Emitter",
+    "file": "common/component_templates/00_weapons_extra_large.txt",
+    "key": "ARC_EMITTER_1"
+   },
+   "text": {
+    "es": "¿Qué capas de defensa atraviesa el «Emisor de arcos»?",
+    "en": "Which defense layers does the Arc Emitter go through?",
+    "jp": "「アーク放射器」が貫通する防御層は？"
+   },
+   "answers": {
+    "es": [
+     "Ninguna",
+     "Solo los escudos",
+     "Solo el blindaje",
+     "Escudos y blindaje"
+    ],
+    "en": [
+     "None",
+     "Only shields",
+     "Only armor",
+     "Shields and armor"
+    ],
+    "jp": [
+     "なし",
+     "シールドのみ",
+     "装甲のみ",
+     "シールドと装甲"
+    ]
+   },
+   "correct": 3,
+   "explanation": {
+    "es": "Escudos y blindaje: su daño va directo al casco, con un 100 % de precisión.",
+    "en": "Shields and armor: its damage goes straight to the hull, with 100 % accuracy.",
+    "jp": "シールドと装甲の両方です。命中率100 %でダメージは直接船体に入ります。"
+   }
+  },
+  {
+   "id": "combat.wiki.wpn_archaeo_engineers",
+   "tier": 4,
+   "topic": "combat",
+   "category": "engineering",
+   "dlc": [
+    "Ancient Relics Story Pack"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Weapon components",
+    "section": "Ancient Cavitation Collapser",
+    "file": "common/ascension_perks/00_ascension_perks.txt",
+    "key": "ap_archaeoengineers"
+   },
+   "text": {
+    "es": "¿Cuánto daño suma a las armas arqueotecnológicas la ventaja de ascensión «Arqueoingenieros»?",
+    "en": "How much damage does the Archaeo-Engineers ascension perk add to archaeotech weapons?",
+    "jp": "昇華特典「考古学技術者」が考古技術兵器に加えるダメージは？"
+   },
+   "answers": {
+    "es": [
+     "+10 %",
+     "+15 %",
+     "+25 %",
+     "+33 %"
+    ],
+    "en": [
+     "+10 %",
+     "+15 %",
+     "+25 %",
+     "+33 %"
+    ],
+    "jp": [
+     "+10 %",
+     "+15 %",
+     "+25 %",
+     "+33 %"
+    ]
+   },
+   "correct": 3,
+   "explanation": {
+    "es": "Un +33 %; la reliquia «El rubricador» suma otro +15 %.",
+    "en": "+33 %; The Rubricator relic adds another +15 %.",
+    "jp": "+33 %です。聖遺物「ルブリケーター」でさらに+15 %されます。"
+   }
+  },
+  {
+   "id": "combat.wiki.wpn_edict_energy",
+   "tier": 2,
+   "topic": "combat",
+   "category": "engineering",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Weapon components",
+    "section": "Overview"
+   },
+   "text": {
+    "es": "¿Qué recurso estratégico permite el edicto que refuerza las armas de energía?",
+    "en": "Which strategic resource enables the edict that boosts energy weapons?",
+    "jp": "エネルギー兵器を強化する布告に使う戦略資源は？"
+   },
+   "answers": {
+    "es": [
+     "Cristales raros",
+     "Motas volátiles",
+     "Gases exóticos",
+     "Zro"
+    ],
+    "en": [
+     "Rare Crystals",
+     "Volatile Motes",
+     "Exotic Gases",
+     "Zro"
+    ],
+    "jp": [
+     "レアクリスタル",
+     "揮発性粉末",
+     "エキゾチックガス",
+     "ズィロ"
+    ]
+   },
+   "correct": 0,
+   "explanation": {
+    "es": "Los cristales raros; las motas volátiles refuerzan las armas cinéticas, las explosivas y el blindaje, y los gases exóticos los escudos.",
+    "en": "Rare Crystals; Volatile Motes boost kinetic and explosive weapons and armor, and Exotic Gases shields.",
+    "jp": "レアクリスタルです。揮発性粉末は実弾兵器・爆発兵器・装甲を、エキゾチックガスはシールドを強化します。"
+   }
+  },
+  {
+   "id": "combat.wiki.wpn_large_tracking",
+   "tier": 1,
+   "topic": "combat",
+   "category": "physics",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Weapon components",
+    "section": "Overview"
+   },
+   "text": {
+    "es": "Por regla general, ¿cómo son las armas grandes frente a las pequeñas?",
+    "en": "As a rule of thumb, how do large weapons compare with small ones?",
+    "jp": "一般に、大型兵器は小型兵器と比べてどうなっている？"
+   },
+   "answers": {
+    "es": [
+     "Más seguimiento y menos alcance",
+     "Más alcance y daño, menos seguimiento",
+     "Iguales, pero más caras",
+     "Menos daño por disparo"
+    ],
+    "en": [
+     "More tracking, less range",
+     "More range and damage, less tracking",
+     "The same, but dearer",
+     "Less damage per shot"
+    ],
+    "jp": [
+     "追尾性能が高く射程が短い",
+     "射程とダメージが大きく追尾性能が低い",
+     "同じだが高価",
+     "1発のダメージが小さい"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "Más alcance y daño pero menos seguimiento: van mejor contra naves grandes y lentas, y las pequeñas contra naves pequeñas y evasivas.",
+    "en": "More range and damage but less tracking: they suit large, slow ships, and small ones suit small, evasive ships.",
+    "jp": "射程とダメージは大きいが追尾性能は低く、大型で遅い艦向けです。小型兵器は小さく回避の高い艦に有効です。"
+   }
+  },
+  {
+   "id": "combat.wiki.wpn_mechanical_only",
+   "tier": 2,
+   "topic": "combat",
+   "category": "physics",
+   "dlc": [
+    "BioGenesis"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Weapon components",
+    "section": "Mechanical vs. Biological Variants"
+   },
+   "text": {
+    "es": "¿Qué armas solo pueden investigar los imperios con naves mecánicas?",
+    "en": "Which weapons can only empires with mechanical ships research?",
+    "jp": "機械艦の国家だけが研究できる兵器は？"
+   },
+   "answers": {
+    "es": [
+     "Los láseres",
+     "Las naves de ataque",
+     "Los misiles y torpedos normales",
+     "Los cañones automáticos"
+    ],
+    "en": [
+     "Lasers",
+     "Strike craft",
+     "Regular missiles and torpedoes",
+     "Autocannons"
+    ],
+    "jp": [
+     "レーザー",
+     "艦載機",
+     "通常のミサイルと魚雷",
+     "オートキャノン"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "Los misiles y torpedos normales; las mandíbulas y las armas de tejedor son solo de las naves biológicas.",
+    "en": "Regular missiles and torpedoes; mandibles and weaver weapons are only for biological ships.",
+    "jp": "通常のミサイルと魚雷です。顎や織り手兵器は生体艦専用です。"
+   }
+  },
+  {
+   "id": "combat.wiki.wpn_perdition_shields",
+   "tier": 4,
+   "topic": "combat",
+   "category": "engineering",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Weapon components",
+    "section": "Perdition Beam",
+    "file": "common/component_templates/00_weapons_extra_large.txt",
+    "key": "PERDITION_BEAM_TITAN"
+   },
+   "text": {
+    "es": "¿Qué daño hace el «Rayo de disipación» de los titanes contra los escudos?",
+    "en": "How much damage does the titans' Perdition Beam deal against shields?",
+    "jp": "タイタンの「破壊光線砲」のシールドに対するダメージは？"
+   },
+   "answers": {
+    "es": [
+     "25 %",
+     "50 %",
+     "75 %",
+     "100 %"
+    ],
+    "en": [
+     "25 %",
+     "50 %",
+     "75 %",
+     "100 %"
+    ],
+    "jp": [
+     "25 %",
+     "50 %",
+     "75 %",
+     "100 %"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "Un 75 %; contra blindaje hace el 150 % y contra casco el 125 %.",
+    "en": "75 %; it deals 150 % against armor and 125 % against hull.",
+    "jp": "75 %です。装甲には150 %、船体には125 %を与えます。"
+   }
+  },
+  {
+   "id": "combat.wiki.wpn_plasma_shields",
+   "tier": 3,
+   "topic": "combat",
+   "category": "engineering",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Weapon components",
+    "section": "Plasma launchers",
+    "file": "common/component_templates/00_weapons_energy.txt",
+    "key": "SMALL_PLASMA_1"
+   },
+   "text": {
+    "es": "¿Qué daño hacen los lanzadores de plasma contra los escudos?",
+    "en": "How much damage do plasma launchers deal against shields?",
+    "jp": "プラズマ砲のシールドに対するダメージは？"
+   },
+   "answers": {
+    "es": [
+     "25 %",
+     "50 %",
+     "100 %",
+     "150 %"
+    ],
+    "en": [
+     "25 %",
+     "50 %",
+     "100 %",
+     "150 %"
+    ],
+    "jp": [
+     "25 %",
+     "50 %",
+     "100 %",
+     "150 %"
+    ]
+   },
+   "correct": 0,
+   "explanation": {
+    "es": "Solo un 25 %, a cambio del 200 % contra blindaje y el 150 % contra casco.",
+    "en": "Only 25 %, in exchange for 200 % against armor and 150 % against hull.",
+    "jp": "わずか25 %です。その代わり装甲に200 %、船体に150 %を与えます。"
+   }
+  },
+  {
+   "id": "combat.wiki.wpn_point_defense_torpedoes",
+   "tier": 3,
+   "topic": "combat",
+   "category": "physics",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Weapon components",
+    "section": "Point-defense weapons",
+    "file": "common/component_templates/00_weapons_pointdefence.txt",
+    "key": "POINT_DEFENCE_1"
+   },
+   "text": {
+    "es": "Los torpedos usan blindaje en vez de escudos y tienen poca evasión. ¿Qué arma de defensa de punto es la mejor contra ellos?",
+    "en": "Torpedoes are protected by armor, not shields, and they dodge little. Which point-defense weapon is best against them?",
+    "jp": "魚雷はシールドではなく装甲を持ち、回避率が低い。最も有効な近接防御兵器は？"
+   },
+   "answers": {
+    "es": [
+     "Batería antiaérea",
+     "Centinela de defensa de precisión",
+     "Misiles de enjambre",
+     "Impulsor de masa S"
+    ],
+    "en": [
+     "Flak Battery",
+     "Sentinel Point-Defense",
+     "Swarmer Missiles",
+     "Small Mass Driver"
+    ],
+    "jp": [
+     "対空砲",
+     "センチネル迎撃砲",
+     "スウォームミサイル",
+     "小型マスドライバー"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "La defensa de punto: mucho daño al blindaje y poco seguimiento. La antiaérea, al revés, es para naves de ataque con escudos y evasión.",
+    "en": "Point defense: high armor damage and low tracking. Flak is the opposite, for strike craft with shields and evasion.",
+    "jp": "迎撃砲です。装甲へのダメージが高く追尾性能は低め。対空砲は逆に、シールドと回避を持つ艦載機向けです。"
+   }
+  },
+  {
+   "id": "combat.wiki.wpn_rubricator",
+   "tier": 5,
+   "topic": "combat",
+   "category": "unity",
+   "dlc": [
+    "Ancient Relics Story Pack"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Weapon components",
+    "section": "Ancient Cavitation Collapser",
+    "file": "common/relics/relics.txt",
+    "key": "r_rubricator"
+   },
+   "text": {
+    "es": "¿Cuánto daño suma a las armas arqueotecnológicas la reliquia «El rubricador»?",
+    "en": "How much damage does The Rubricator relic add to archaeotech weapons?",
+    "jp": "聖遺物「ルブリケーター」が考古技術兵器に加えるダメージは？"
+   },
+   "answers": {
+    "es": [
+     "+5 %",
+     "+10 %",
+     "+15 %",
+     "+33 %"
+    ],
+    "en": [
+     "+5 %",
+     "+10 %",
+     "+15 %",
+     "+33 %"
+    ],
+    "jp": [
+     "+5 %",
+     "+10 %",
+     "+15 %",
+     "+33 %"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "Un +15 %; con «Arqueoingenieros» (+33 %) se acercan a las armas de nivel 5.",
+    "en": "+15 %; with Archaeo-Engineers (+33 %) they come close to tier 5 weapons.",
+    "jp": "+15 %です。「考古学技術者」（+33 %）と合わせると第5段階の兵器に迫ります。"
+   }
+  },
+  {
+   "id": "combat.wiki.wpn_strike_craft_regen",
+   "tier": 4,
+   "topic": "combat",
+   "category": "physics",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Weapon components",
+    "section": "Strike craft"
+   },
+   "text": {
+    "es": "Durante un combate, ¿a qué ritmo reponen los hangares sus naves de ataque?",
+    "en": "During combat, at what rate do hangars replace their strike craft?",
+    "jp": "戦闘中、格納庫が艦載機を補充する速度は？"
+   },
+   "answers": {
+    "es": [
+     "No las reponen",
+     "Al 20 % del ritmo indicado",
+     "A la mitad del ritmo indicado",
+     "Al ritmo indicado"
+    ],
+    "en": [
+     "They do not replace them",
+     "At 20 % of the shown rate",
+     "At half the shown rate",
+     "At the shown rate"
+    ],
+    "jp": [
+     "補充しない",
+     "表示速度の20 %",
+     "表示速度の半分",
+     "表示通りの速度"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "Al 20 %, pero sin parar y pudiendo superar la capacidad del hangar si no se derriban rápido.",
+    "en": "At 20 %, but non-stop, and they can exceed hangar capacity if not shot down quickly.",
+    "jp": "20 %ですが途切れず、すぐに撃墜されなければ格納庫の容量を超えることもあります。"
+   }
+  },
+  {
+   "id": "combat.wiki.wpn_swarmer_rate",
+   "tier": 3,
+   "topic": "combat",
+   "category": "physics",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Weapon components",
+    "section": "Explosive weapons",
+    "file": "common/component_templates/00_weapons_missiles.txt",
+    "key": "SWARMER_MISSILE_1"
+   },
+   "text": {
+    "es": "Comparados con los misiles normales, ¿con qué cadencia disparan los misiles de enjambre?",
+    "en": "Compared with regular missiles, how fast do swarmer missiles fire?",
+    "jp": "通常のミサイルと比べて、スウォームミサイルの発射間隔は？"
+   },
+   "answers": {
+    "es": [
+     "Igual",
+     "La mitad de rápido",
+     "El doble de rápido",
+     "Cuatro veces más rápido"
+    ],
+    "en": [
+     "The same",
+     "Half as fast",
+     "Twice as fast",
+     "Four times as fast"
+    ],
+    "jp": [
+     "同じ",
+     "半分の速さ",
+     "2倍の速さ",
+     "4倍の速さ"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "El doble: además aguantan mejor la defensa de punto y absorben disparos que darían a otros misiles.",
+    "en": "Twice as fast: they also stand up better to point defense and soak up shots meant for other missiles.",
+    "jp": "2倍です。さらに近接防御に強く、他のミサイルへの迎撃を引き受けます。"
    }
   },
   {
@@ -47700,6 +49475,50 @@
     "es": "Organismos más fuertes es una ventaja del camino Furia de gigante.",
     "en": "Stronger Organisms is a perk of the Behemoth Fury path.",
     "jp": "「より強い生物」は「ベヒモスの怒り」の道の特典です。"
+   }
+  },
+  {
+   "id": "crises.menace_path.menp_behemoth_bioships_3",
+   "tier": 4,
+   "topic": "crises",
+   "category": "unity",
+   "dlc": [
+    "BioGenesis"
+   ],
+   "source": {
+    "file": "common/menace_perks/00_menace_perks.txt",
+    "key": "menp_behemoth_bioships_3"
+   },
+   "text": {
+    "es": "¿Qué camino de ascensión da la ventaja Ciclos de crecimiento más rápidos?",
+    "en": "Which ascension path gives the perk Faster Growth Cycles?",
+    "jp": "特典「成長サイクルの加速」を得られるアセンションの道はどれ？"
+   },
+   "answers": {
+    "es": [
+     "Hipertermia galáctica",
+     "Némesis galáctica",
+     "Furia de gigante",
+     "Fuerza de voluntad"
+    ],
+    "en": [
+     "Galactic Hyperthermia",
+     "Galactic Nemesis",
+     "Behemoth Fury",
+     "Force of Will"
+    ],
+    "jp": [
+     "銀河の超高温化",
+     "銀河の大敵",
+     "ベヒモスの怒り",
+     "意志の力"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "Ciclos de crecimiento más rápidos es una ventaja del camino Furia de gigante.",
+    "en": "Faster Growth Cycles is a perk of the Behemoth Fury path.",
+    "jp": "「成長サイクルの加速」は「ベヒモスの怒り」の道の特典です。"
    }
   },
   {
@@ -54683,6 +56502,140 @@
    }
   },
   {
+   "id": "crises.wiki.cetana_work_visible",
+   "tier": 5,
+   "topic": "crises",
+   "category": "unity",
+   "dlc": [
+    "The Machine Age"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "The Synthetic Queen",
+    "section": "Cetana's Work"
+   },
+   "text": {
+    "es": "¿Desde qué progreso se ve la barra de «la Obra de Cetana», que acaba la partida al completarse?",
+    "en": "From what progress is the bar of Cetana's Work, which ends the game when complete, visible?",
+    "jp": "完了するとゲームが終わる「セタナの作業」のバーは、進行度いくつから見える？"
+   },
+   "answers": {
+    "es": [
+     "0 %",
+     "25 %",
+     "50 %",
+     "75 %"
+    ],
+    "en": [
+     "0 %",
+     "25 %",
+     "50 %",
+     "75 %"
+    ],
+    "jp": [
+     "0 %",
+     "25 %",
+     "50 %",
+     "75 %"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "Desde el 50 %; antes avanza sin que nadie lo vea, según la fuerza de la crisis.",
+    "en": "From 50 %; before that it advances unseen, at a pace set by the crisis strength.",
+    "jp": "50 %からです。それまでは危機の強さに応じて見えないまま進みます。"
+   }
+  },
+  {
+   "id": "crises.wiki.civilian_no_tempest",
+   "tier": 3,
+   "topic": "crises",
+   "category": "unity",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Galaxy settings",
+    "section": "Difficulty"
+   },
+   "text": {
+    "es": "¿Qué crisis no puede ocurrir en la dificultad «Civil»?",
+    "en": "Which crisis cannot happen on Civilian difficulty?",
+    "jp": "難易度「民間人」で起こりえない危機は？"
+   },
+   "answers": {
+    "es": [
+     "Azote prethoryn",
+     "La Tempestad gris",
+     "Contingencia",
+     "Inesperados"
+    ],
+    "en": [
+     "Prethoryn Scourge",
+     "The Gray Tempest",
+     "The Contingency",
+     "The Unbidden"
+    ],
+    "jp": [
+     "プレスリンの災厄",
+     "グレイ・テンペスト",
+     "コンティンジェンシー",
+     "招かれざるもの"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "«La Tempestad gris», el resultado de crisis de los Portales-L. Tampoco la IA puede tomar «Némesis galáctica».",
+    "en": "The Gray Tempest, the crisis outcome of the L-Cluster. Nor can the AI take Galactic Nemesis.",
+    "jp": "Lゲートの危機の結果「グレイ・テンペスト」です。AIも「銀河の大敵」を取れません。"
+   }
+  },
+  {
+   "id": "crises.wiki.contingency_hubs",
+   "tier": 3,
+   "topic": "crises",
+   "category": "unity",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Contingency",
+    "section": "Mechanics"
+   },
+   "text": {
+    "es": "Los centros de esterilización de la Contingencia no se pueden invadir. ¿Cómo se acaba con ellos?",
+    "en": "Contingency Sterilization Hubs cannot be invaded. How are they dealt with?",
+    "jp": "コンティンジェンシーの滅菌ハブは侵攻できない。どうすれば無力化できる？"
+   },
+   "answers": {
+    "es": [
+     "Bombardeándolos hasta un 50 % de devastación",
+     "Con un ejército psiónico",
+     "Rodeándolos con bases",
+     "Esperando 10 años"
+    ],
+    "en": [
+     "Bombarding them to 50 % devastation",
+     "With a psionic army",
+     "Surrounding them with starbases",
+     "Waiting 10 years"
+    ],
+    "jp": [
+     "荒廃度50 %まで爆撃する",
+     "超能力軍で",
+     "宇宙基地で包囲する",
+     "10年待つ"
+    ]
+   },
+   "correct": 0,
+   "explanation": {
+    "es": "Bombardeándolos hasta un 50 % de devastación: se vuelven planetas rotos con energía, minerales y metal vivo.",
+    "en": "Bombarding them to 50 % devastation: they turn into broken planets with energy, minerals and Living Metal.",
+    "jp": "荒廃度50 %まで爆撃すると、エネルギー・鉱物・生体金属のある破壊された惑星になります。"
+   }
+  },
+  {
    "id": "crises.wiki.cosmo_black_hole",
    "tier": 2,
    "topic": "crises",
@@ -55180,6 +57133,184 @@
    }
   },
   {
+   "id": "crises.wiki.edi_aberrant",
+   "tier": 5,
+   "topic": "crises",
+   "category": "unity",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Extradimensional Invaders",
+    "section": "The Aberrant and the Vehement"
+   },
+   "text": {
+    "es": "¿Cuándo se abre el segundo portal, el de los aberrantes?",
+    "en": "When does the second portal, that of the Aberrant, open?",
+    "jp": "第2のポータル（逸脱せるもの）が開くのはいつ？"
+   },
+   "answers": {
+    "es": [
+     "A los 10 años de la invasión",
+     "Cuando los Inesperados cubren el 15 % de la galaxia o 90 sistemas",
+     "Si se destruye el primer portal",
+     "Nunca, es una opción de la partida"
+    ],
+    "en": [
+     "10 years after the invasion",
+     "When the Unbidden cover 15 % of the galaxy or 90 systems",
+     "If the first portal is destroyed",
+     "Never, it is a game setting"
+    ],
+    "jp": [
+     "侵略の10年後",
+     "招かれざるものが銀河の15 %か90星系を支配したとき",
+     "最初のポータルが破壊されたとき",
+     "開かない（ゲーム設定）"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "Cuando los Inesperados cubren el 15 % de la galaxia o 90 sistemas; unos años después llegan los vehementes. Los tres se odian entre sí.",
+    "en": "Once the Unbidden hold 90 systems or 15 % of the galaxy; a few years later the Vehement arrive. All three are hostile to each other.",
+    "jp": "招かれざるものが銀河の15 %か90星系を覆ったときです。数年後に激烈なるものも現れ、3勢力は互いに敵対します。"
+   }
+  },
+  {
+   "id": "crises.wiki.edi_anchors",
+   "tier": 4,
+   "topic": "crises",
+   "category": "physics",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Extradimensional Invaders",
+    "section": "Mechanics"
+   },
+   "text": {
+    "es": "¿Qué hay que destruir antes de poder destruir el portal dimensional de los Inesperados?",
+    "en": "What must be destroyed before the Unbidden's Dimensional Portal can be destroyed?",
+    "jp": "招かれざるものの次元ポータルを破壊する前に、何を破壊する必要がある？"
+   },
+   "answers": {
+    "es": [
+     "Su flota principal",
+     "Todas sus anclas dimensionales",
+     "Su base estelar",
+     "Nada"
+    ],
+    "en": [
+     "Their main fleet",
+     "All their Dimensional Anchors",
+     "Their starbase",
+     "Nothing"
+    ],
+    "jp": [
+     "主力艦隊",
+     "全ての次元アンカー",
+     "宇宙基地",
+     "何もない"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "Todas las anclas dimensionales, que además dan un 50 % de endurecimiento de escudos a sus flotas en su sistema.",
+    "en": "All the Dimensional Anchors, which also give their fleets 50 % shield hardening in their system.",
+    "jp": "全ての次元アンカーです。アンカーは星系内の艦隊にシールド強化50 %も与えます。"
+   }
+  },
+  {
+   "id": "crises.wiki.edi_target",
+   "tier": 2,
+   "topic": "crises",
+   "category": "unity",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Extradimensional Invaders",
+    "section": "Mechanics",
+    "file": "common/traits/00_special_leader_traits.txt",
+    "key": "leader_trait_chosen"
+   },
+   "text": {
+    "es": "¿A qué imperio atacan primero los Invasores extradimensionales?",
+    "en": "Which empire do the Extradimensional Invaders target first?",
+    "jp": "異次元からの侵略者が最初に狙う国家は？"
+   },
+   "answers": {
+    "es": [
+     "Al más grande",
+     "Al que tenga más naves",
+     "Al de gobernante con el rasgo «Elegido»",
+     "Al más cercano al portal"
+    ],
+    "en": [
+     "The largest one",
+     "The one with the most ships",
+     "The one whose ruler has the Chosen One trait",
+     "The one nearest the portal"
+    ],
+    "jp": [
+     "最大の国家",
+     "艦船が最も多い国家",
+     "統治者が特性「選ばれし者」を持つ国家",
+     "ポータルに最も近い国家"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "Al de gobernante «Elegido»; si no hay, a los imperios de especie fundadora psiónica.",
+    "en": "The one whose ruler is the Chosen One; failing that, empires with a psionic founder species.",
+    "jp": "統治者が「選ばれし者」の国家です。いなければ創設種族が超能力を持つ国家です。"
+   }
+  },
+  {
+   "id": "crises.wiki.great_khan_dwelling",
+   "tier": 5,
+   "topic": "crises",
+   "category": "unity",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Marauders",
+    "section": "The Horde"
+   },
+   "text": {
+    "es": "Además de por sí solo, ¿qué puede hacer surgir al Gran kan?",
+    "en": "Besides happening on its own, what can bring the Great Khan about?",
+    "jp": "自然発生の他に、大ハーンの出現を引き起こすものは？"
+   },
+   "answers": {
+    "es": [
+     "Pagar tributo a los merodeadores",
+     "Destruir una morada en vacío (2 % cada vez)",
+     "Contratar sus flotas",
+     "Llegar al año final"
+    ],
+    "en": [
+     "Paying the Marauders tribute",
+     "Destroying a Void Dwelling (2 % each time)",
+     "Hiring their fleets",
+     "Reaching the end-game year"
+    ],
+    "jp": [
+     "略奪者に貢物を払う",
+     "宇宙居住地の破壊（毎回2 %）",
+     "彼らの艦隊を雇う",
+     "終盤年に達する"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "Destruir una morada en vacío, con un 2 % cada vez, incluso pasado el año final, cuando ya no surge solo.",
+    "en": "Destroying a Void Dwelling, 2 % each time, even after the end-game year, when it no longer happens on its own.",
+    "jp": "宇宙居住地の破壊で、毎回2 %です。自然発生しなくなる終盤年以降も起こりえます。"
+   }
+  },
+  {
    "id": "crises.wiki.hyper_conduit",
    "tier": 4,
    "topic": "crises",
@@ -55450,6 +57581,142 @@
    }
   },
   {
+   "id": "crises.wiki.lgate_curator_insight",
+   "tier": 4,
+   "topic": "crises",
+   "category": "unity",
+   "dlc": [
+    "Distant Stars Story Pack"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "L-Cluster",
+    "section": "L-Gates"
+   },
+   "text": {
+    "es": "¿Cada cuánto vende el enclave de los conservadores (Curator Order) un conocimiento de Portal-L, y por cuánta energía?",
+    "en": "How often does the Curator Order sell an L-Gate Insight, and for how much energy?",
+    "jp": "キュレーターの集団（エンクレーヴ）は「Lゲートの知見」をどのくらいの頻度で、いくらで売る？"
+   },
+   "answers": {
+    "es": [
+     "Cada año, 1000",
+     "Cada 5 años, 2500",
+     "Cada década, 5000",
+     "Una vez, 10 000"
+    ],
+    "en": [
+     "Every year, 1,000",
+     "Every 5 years, 2,500",
+     "Every decade, 5,000",
+     "Once, 10,000"
+    ],
+    "jp": [
+     "毎年、1,000",
+     "5年ごと、2,500",
+     "10年ごと、5,000",
+     "1回だけ、10,000"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "Cada década por 5000 de energía; con Ancient Relics también se pueden gastar 1000 artefactos menores.",
+    "en": "Every decade for 5,000 energy; with Ancient Relics 1,000 minor artifacts can also be spent.",
+    "jp": "10年ごとにエネルギー5,000です。Ancient Relicsがあれば小遺物1,000でも入手できます。"
+   }
+  },
+  {
+   "id": "crises.wiki.lgate_insights",
+   "tier": 3,
+   "topic": "crises",
+   "category": "physics",
+   "dlc": [
+    "Distant Stars Story Pack"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "L-Cluster",
+    "section": "L-Gates"
+   },
+   "text": {
+    "es": "¿Cuántos conocimientos de Portal-L hacen falta para poder investigar la «Activación de Portal-L»?",
+    "en": "How many L-Gate Insights are needed to research L-Gate Activation?",
+    "jp": "「Lゲート起動」を研究するには「Lゲートの知見」がいくつ必要？"
+   },
+   "answers": {
+    "es": [
+     "3",
+     "5",
+     "7",
+     "10"
+    ],
+    "en": [
+     "3",
+     "5",
+     "7",
+     "10"
+    ],
+    "jp": [
+     "3",
+     "5",
+     "7",
+     "10"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "7; al llegar a 5 se avisa a los demás imperios.",
+    "en": "7; on reaching 5 the other empires are warned.",
+    "jp": "7つです。5つに達すると他国に通知されます。"
+   }
+  },
+  {
+   "id": "crises.wiki.marauder_systems",
+   "tier": 2,
+   "topic": "crises",
+   "category": "unity",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Marauders",
+    "section": "Marauders"
+   },
+   "text": {
+    "es": "¿Cuántos sistemas tiene cada imperio merodeador?",
+    "en": "How many systems does each Marauder empire hold?",
+    "jp": "各略奪国家が保有する星系の数は？"
+   },
+   "answers": {
+    "es": [
+     "1",
+     "3",
+     "5",
+     "10"
+    ],
+    "en": [
+     "1",
+     "3",
+     "5",
+     "10"
+    ],
+    "jp": [
+     "1",
+     "3",
+     "5",
+     "10"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "3, con moradas en vacío, plataformas y flotas; puede haber hasta 3 imperios merodeadores.",
+    "en": "3, with Void Dwellings, defense platforms and fleets; there can be up to 3 Marauder empires.",
+    "jp": "3つで、宇宙居住地・防衛プラットフォーム・艦隊があります。略奪国家は最大3つです。"
+   }
+  },
+  {
    "id": "crises.wiki.nemesis_breach_law",
    "tier": 4,
    "topic": "crises",
@@ -55672,6 +57939,232 @@
     "es": "Con el nivel final se reciben además dos de ellas y la tecnología de energía de materia oscura.",
     "en": "The final level also grants two of them and the Dark Matter Power technology.",
     "jp": "最終段階ではこの艦を2隻受け取り、ダークマター動力の技術も得ます。"
+   }
+  },
+  {
+   "id": "crises.wiki.prethoryn_defense",
+   "tier": 3,
+   "topic": "crises",
+   "category": "unity",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Prethoryn Scourge",
+    "section": "Successfully repelling the Prethoryn Swarm"
+   },
+   "text": {
+    "es": "Las armas prethoryn ignoran los escudos o les hacen mucho daño. ¿Qué defensa conviene llevar contra ellos?",
+    "en": "Prethoryn weapons ignore shields or deal heavy damage to them. Which defense is worth carrying against them?",
+    "jp": "プレスリンの兵器はシールドを無視するか大きなダメージを与える。有効な防御は？"
+   },
+   "answers": {
+    "es": [
+     "Escudos",
+     "Blindaje y defensa de punto",
+     "Solo evasión",
+     "Camuflaje"
+    ],
+    "en": [
+     "Shields",
+     "Armor and point defense",
+     "Evasion only",
+     "Cloaking"
+    ],
+    "jp": [
+     "シールド",
+     "装甲と近接防御",
+     "回避率のみ",
+     "遮蔽"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "Blindaje, defensa de punto y naves de ataque; para atacar, armas de energía, buenas contra blindaje y casco.",
+    "en": "Armor, point defense and strike craft; to attack, energy weapons, good against armor and hull.",
+    "jp": "装甲・近接防御・艦載機です。攻撃には装甲と船体に強いエネルギー兵器が有効です。"
+   }
+  },
+  {
+   "id": "crises.wiki.prethoryn_queen_relic",
+   "tier": 5,
+   "topic": "crises",
+   "category": "unity",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Prethoryn Scourge",
+    "section": "Captured Queens",
+    "file": "common/relics/relics.txt",
+    "key": "r_prethoryn_queen"
+   },
+   "text": {
+    "es": "¿Qué probabilidad hay de conseguir la reliquia «Reina de la camada prethoryn» al ganar una batalla contra una flota de la camada?",
+    "en": "What chance is there of getting the Prethoryn Brood-Queen relic when winning a battle against a Star Brood fleet?",
+    "jp": "スターブルード艦隊との戦闘に勝ったとき、聖遺物「プレスリンの繁殖用クイーン」を得る確率は？"
+   },
+   "answers": {
+    "es": [
+     "1 %",
+     "5 %",
+     "10 %",
+     "25 %"
+    ],
+    "en": [
+     "1 %",
+     "5 %",
+     "10 %",
+     "25 %"
+    ],
+    "jp": [
+     "1 %",
+     "5 %",
+     "10 %",
+     "25 %"
+    ]
+   },
+   "correct": 0,
+   "explanation": {
+    "es": "Un 1 %, y solo la puede conseguir un imperio.",
+    "en": "1 %, and only one empire can get it.",
+    "jp": "1 %で、手に入れられるのは1か国だけです。"
+   }
+  },
+  {
+   "id": "crises.wiki.prethoryn_targets",
+   "tier": 2,
+   "topic": "crises",
+   "category": "unity",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Prethoryn Scourge",
+    "section": "Mechanics"
+   },
+   "text": {
+    "es": "¿Qué planetas ataca primero el Azote prethoryn?",
+    "en": "Which planets does the Prethoryn Scourge attack first?",
+    "jp": "プレスリンの災厄が最初に攻撃する惑星は？"
+   },
+   "answers": {
+    "es": [
+     "Los de poblaciones biológicas",
+     "Los de poblaciones robóticas",
+     "Las capitales",
+     "Los hábitats"
+    ],
+    "en": [
+     "Those with biological pops",
+     "Those with robotic pops",
+     "Capitals",
+     "Habitats"
+    ],
+    "jp": [
+     "生物の人口がいる惑星",
+     "ロボットの人口がいる惑星",
+     "首都",
+     "居住地"
+    ]
+   },
+   "correct": 0,
+   "explanation": {
+    "es": "Los de poblaciones biológicas; sus infestadores convierten los planetas libres en mundos infestados.",
+    "en": "Those with biological pops; their Infestors turn free planets into Infested Worlds.",
+    "jp": "生物の人口がいる惑星です。寄生船は空いた惑星を「汚染された惑星」に変えます。"
+   }
+  },
+  {
+   "id": "crises.wiki.synthetic_queen_spawn",
+   "tier": 3,
+   "topic": "crises",
+   "category": "unity",
+   "dlc": [
+    "The Machine Age"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "The Synthetic Queen",
+    "section": "Mechanics"
+   },
+   "text": {
+    "es": "¿Dónde aparece primero, si existe, la Reina Sintética?",
+    "en": "Where does the Synthetic Queen spawn first, if it exists?",
+    "jp": "シンセティック・クイーンが最優先で出現する場所は？"
+   },
+   "answers": {
+    "es": [
+     "En un mundo reliquia",
+     "En un mundo tumba",
+     "En el mundo natal del imperio caído xenófobo",
+     "En el centro de la galaxia"
+    ],
+    "en": [
+     "On a relic world",
+     "On a tomb world",
+     "On the xenophobe Fallen Empire's homeworld (the Militant Isolationists)",
+     "In the galactic core"
+    ],
+    "jp": [
+     "遺物惑星",
+     "墓所惑星",
+     "排他主義の堕ちた帝国の母星",
+     "銀河中心"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "En el mundo natal del imperio caído xenófobo, si no está roto ni protegido; luego la capital de otro imperio caído.",
+    "en": "On the Militant Isolationists' homeworld, unless cracked or shielded; then the capital of another Fallen Empire.",
+    "jp": "排他主義の堕ちた帝国の母星です（破壊・保護されていなければ）。次は他の堕ちた帝国の首都です。"
+   }
+  },
+  {
+   "id": "crises.wiki.synthetic_queen_starbases",
+   "tier": 4,
+   "topic": "crises",
+   "category": "unity",
+   "dlc": [
+    "The Machine Age"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "The Synthetic Queen",
+    "section": "Mechanics"
+   },
+   "text": {
+    "es": "¿Cuántas bases estelares protegen el sistema donde aparece la Reina Sintética?",
+    "en": "How many starbases protect the system where the Synthetic Queen spawns?",
+    "jp": "シンセティック・クイーンの出現星系を守る宇宙基地の数は？"
+   },
+   "answers": {
+    "es": [
+     "3",
+     "5",
+     "7",
+     "9"
+    ],
+    "en": [
+     "3",
+     "5",
+     "7",
+     "9"
+    ],
+    "jp": [
+     "3",
+     "5",
+     "7",
+     "9"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "7; un año después de aparecer, Cetana declara la guerra total a todos los imperios caídos.",
+    "en": "7; after she appears, Cetana declares Total War on every Fallen Empire.",
+    "jp": "7つです。出現後、セタナは全ての堕ちた帝国に全面戦争を宣言します。"
    }
   },
   {
@@ -56576,6 +59069,49 @@
     "jp": "「民間研究機関」は巨大企業が支社に建てる建造物です。"
    },
    "icon": "buildings/building_private_research_initiative.png"
+  },
+  {
+   "id": "economy.branch_office.building_private_security",
+   "tier": 1,
+   "topic": "economy",
+   "category": "engineering",
+   "dlc": [],
+   "source": {
+    "file": "common/buildings/14_branch_office_buildings.txt",
+    "key": "building_private_security"
+   },
+   "text": {
+    "es": "¿Cuál de estos es un edificio de sucursal?",
+    "en": "Which of these is a branch office building?",
+    "jp": "次のうち支社の建造物はどれ？"
+   },
+   "answers": {
+    "es": [
+     "Concentrador alfa",
+     "Compañía de seguridad privada",
+     "Reactor ampliado",
+     "Nodo de enlace simple"
+    ],
+    "en": [
+     "Alpha Hub",
+     "Private Security Company",
+     "Expanded Reactor",
+     "Simple Uplink Node"
+    ],
+    "jp": [
+     "アルファ・ハブ",
+     "民間警備会社",
+     "拡張された反応炉",
+     "単純アップリンクノード"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "Compañía de seguridad privada es un edificio que una megacorporación construye en sus sucursales.",
+    "en": "Private Security Company is a building a megacorporation builds in its branch offices.",
+    "jp": "「民間警備会社」は巨大企業が支社に建てる建造物です。"
+   },
+   "icon": "buildings/building_private_security.png"
   },
   {
    "id": "economy.branch_office.building_private_shipyards",
@@ -74881,50 +77417,6 @@
    }
   },
   {
-   "id": "economy.living_power_most.living_standard_crushing.ruler",
-   "tier": 4,
-   "topic": "economy",
-   "category": "society",
-   "dlc": [
-    "Willpower"
-   ],
-   "source": {
-    "file": "common/species_rights/living_standards/02_forceofwill_living_standards.txt",
-    "key": "living_standard_crushing"
-   },
-   "text": {
-    "es": "¿Cuál de estos niveles de vida da más poder político a los pops del estrato «De élite»?",
-    "en": "Which of these living standards gives pops of the Elite stratum the most political power?",
-    "jp": "次の生活水準のうち、階層「精鋭」のPOPの政治力が最も高いのはどれ？"
-   },
-   "answers": {
-    "es": [
-     "Cargas compartidas",
-     "Sometimiento extremo",
-     "Estilo de vida decadente",
-     "Abundancia utópica"
-    ],
-    "en": [
-     "Shared Burdens",
-     "Crushing",
-     "Decadent Lifestyle",
-     "Utopian Abundance"
-    ],
-    "jp": [
-     "負担共有",
-     "酷使",
-     "退廃的な生活様式",
-     "ユートピアの豊かさ"
-    ]
-   },
-   "correct": 1,
-   "explanation": {
-    "es": "El poder político de ese estrato con Sometimiento extremo es 8, el mayor de los cuatro.",
-    "en": "The political power of that stratum with Crushing is 8, the highest of the four.",
-    "jp": "「酷使」でのこの階層の政治力は8で、4つの中で最大です。"
-   }
-  },
-  {
    "id": "economy.living_power_most.living_standard_decadent.ruler",
    "tier": 4,
    "topic": "economy",
@@ -76536,6 +79028,52 @@
     "es": "El mantenimiento base de ese estrato con Abundancia utópica es 1, el mayor de los cuatro.",
     "en": "The base upkeep of that stratum with Utopian Abundance is 1, the highest of the four.",
     "jp": "「ユートピアの豊かさ」でのこの階層の基本維持費は1で、4つの中で最大です。"
+   }
+  },
+  {
+   "id": "economy.wiki.contract_cancel",
+   "tier": 4,
+   "topic": "economy",
+   "category": "engineering",
+   "dlc": [
+    "Nomads"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Contracts",
+    "section": "Contracts"
+   },
+   "text": {
+    "es": "Si un imperio nómada acepta tu contrato y no lo cumple, ¿cuándo puedes cancelarlo y recuperar el pago?",
+    "en": "If a nomadic empire takes your contract and does not fulfil it, when can you cancel it and recover the payment?",
+    "jp": "遊牧国家が契約を受けたまま完了しない場合、いつ取り消して支払いを取り戻せる？"
+   },
+   "answers": {
+    "es": [
+     "Al cabo de 1 año",
+     "Al cabo de 5 años",
+     "Si no lo cumple en 20 años",
+     "Nunca"
+    ],
+    "en": [
+     "After 1 year",
+     "After 5 years",
+     "If it is not done within 20 years",
+     "Never"
+    ],
+    "jp": [
+     "1年後",
+     "5年後",
+     "20年以内に完了しなければ",
+     "取り消せない"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "Si no lo cumple en 20 años; antes de que alguien lo acepte se puede retirar cuando quieras.",
+    "en": "If it is not done within 20 years; before anyone takes it, it can be withdrawn at any time.",
+    "jp": "20年以内に完了しなければ可能です。誰も受けていなければいつでも撤回できます。"
    }
   },
   {
@@ -82383,6 +84921,48 @@
     "es": "«Calculad la trayectoria y la posición actual de la flota destruida.» es una opción del evento «De transmisiones descodificadas».",
     "en": "“Calculate the wrecked fleet's trajectory and current position.” is a choice of the event Of Transmissions Decoded.",
     "jp": "「難破した艦隊の軌跡と現在の位置を計算しろ。」はイベント「解析された信号」の選択肢です。"
+   }
+  },
+  {
+   "id": "events.event_option.anomaly.3140",
+   "tier": 4,
+   "topic": "events",
+   "category": "unity",
+   "dlc": [],
+   "source": {
+    "file": "events/anomaly_events_4.txt",
+    "key": "anomaly.3140"
+   },
+   "text": {
+    "es": "¿Cuál de estas opciones ofrece el evento «Calor desde el subsuelo»?",
+    "en": "Which of these choices does the event Heat from Below offer?",
+    "jp": "イベント「地下からの熱」にある選択肢はどれ？"
+   },
+   "answers": {
+    "es": [
+     "Hay que seguir investigando.",
+     "Encontrad otro camino.",
+     "Pues vete en paz.",
+     "Extraordinario. Pero no debemos malgastar más recursos en esto."
+    ],
+    "en": [
+     "We should dig deeper.",
+     "Find a way around.",
+     "Then go in peace.",
+     "Remarkable. But we need not waste any more resources on this."
+    ],
+    "jp": [
+     "船についてさらに掘り下げるべきだ。",
+     "迂回路を見つけろ。",
+     "君の旅路の安らかならんことを。",
+     "驚きだが、 これ以上の調査は資源の無駄だ。"
+    ]
+   },
+   "correct": 3,
+   "explanation": {
+    "es": "«Extraordinario. Pero no debemos malgastar más recursos en esto.» es una opción del evento «Calor desde el subsuelo».",
+    "en": "“Remarkable. But we need not waste any more resources on this.” is a choice of the event Heat from Below.",
+    "jp": "「驚きだが、 これ以上の調査は資源の無駄だ。」はイベント「地下からの熱」の選択肢です。"
    }
   },
   {
@@ -88620,6 +91200,48 @@
    }
   },
   {
+   "id": "events.option_event.terra.60",
+   "tier": 4,
+   "topic": "events",
+   "category": "unity",
+   "dlc": [],
+   "source": {
+    "file": "events/terraforming_events.txt",
+    "key": "terra.60"
+   },
+   "text": {
+    "es": "¿En qué evento se puede elegir «Ahora esas alimañas se escabullen bajo tierra.»?",
+    "en": "In which event can you choose “So the pests scurry underground now.”?",
+    "jp": "「害獣どもは地下に隠れているのか。」を選べるイベントはどれ？"
+   },
+   "answers": {
+    "es": [
+     "¡Dadle al interruptor!",
+     "Señales de resistencia",
+     "Pre-UL desenterrados",
+     "Núcleo radiante"
+    ],
+    "en": [
+     "Throw the Switch!",
+     "Signs of Resistance",
+     "Unearthed Pre-FTLs",
+     "Radiant Core"
+    ],
+    "jp": [
+     "エンジン点火！",
+     "電気抵抗の兆し",
+     "掘り起こされた前FTL種族",
+     "輝くコア"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "«Ahora esas alimañas se escabullen bajo tierra.» es una opción del evento «Pre-UL desenterrados».",
+    "en": "“So the pests scurry underground now.” is a choice of the event Unearthed Pre-FTLs.",
+    "jp": "「害獣どもは地下に隠れているのか。」はイベント「掘り起こされた前FTL種族」の選択肢です。"
+   }
+  },
+  {
    "id": "events.option_event.unique.65",
    "tier": 4,
    "topic": "events",
@@ -88788,6 +91410,496 @@
    }
   },
   {
+   "id": "events.wiki.anomaly_base_chance",
+   "tier": 3,
+   "topic": "events",
+   "category": "physics",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Discovery",
+    "section": "Uncovering discoveries"
+   },
+   "text": {
+    "es": "¿Qué probabilidad base tiene un cuerpo celeste explorado de tener una anomalía?",
+    "en": "What base chance does a surveyed celestial body have of spawning an anomaly?",
+    "jp": "調査した天体にアノマリーが発生する基本確率は？"
+   },
+   "answers": {
+    "es": [
+     "1 %",
+     "5 %",
+     "10 %",
+     "25 %"
+    ],
+    "en": [
+     "1 %",
+     "5 %",
+     "10 %",
+     "25 %"
+    ],
+    "jp": [
+     "1 %",
+     "5 %",
+     "10 %",
+     "25 %"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "Un 5 %, que sube un 0,25 % por cada exploración seguida sin anomalía.",
+    "en": "5 %, rising by 0.25 % for each survey in a row without one.",
+    "jp": "5 %で、アノマリーのない調査が続くごとに0.25 %ずつ上がります。"
+   }
+  },
+  {
+   "id": "events.wiki.archaeology_die",
+   "tier": 4,
+   "topic": "events",
+   "category": "physics",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Discovery",
+    "section": "Investigation"
+   },
+   "text": {
+    "es": "En un yacimiento arqueológico, al final de cada fase de 90 días se tira un dado. ¿De cuánto a cuánto?",
+    "en": "At an archaeological site, a die is rolled at the end of each 90-day phase. From what to what?",
+    "jp": "考古学遺跡では90日ごとのフェーズ終了時にダイスを振る。出目の範囲は？"
+   },
+   "answers": {
+    "es": [
+     "1 a 6",
+     "1 a 10",
+     "1 a 20",
+     "1 a 100"
+    ],
+    "en": [
+     "1 to 6",
+     "1 to 10",
+     "1 to 20",
+     "1 to 100"
+    ],
+    "jp": [
+     "1～6",
+     "1～10",
+     "1～20",
+     "1～100"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "De 1 a 10; se suman las pistas y la habilidad de arqueología del científico y se resta la dificultad del capítulo.",
+    "en": "From 1 to 10; the clues and the scientist's archaeology skill are added and the chapter difficulty subtracted.",
+    "jp": "1～10です。手がかりと科学者の考古学スキルを加え、章の難易度を引きます。"
+   }
+  },
+  {
+   "id": "events.wiki.caravaneers_offer",
+   "tier": 2,
+   "topic": "events",
+   "category": "unity",
+   "dlc": [
+    "Megacorp"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Caravaneers",
+    "section": "Caravans"
+   },
+   "text": {
+    "es": "¿Qué hace una flota de los caravaneros cada vez que entra en tus fronteras?",
+    "en": "What does a Caravaneer fleet do every time it enters your borders?",
+    "jp": "キャラバン商隊の艦隊が国境内に入るたびに行うことは？"
+   },
+   "answers": {
+    "es": [
+     "Exige un tributo",
+     "Ataca tus estaciones",
+     "Pide asilo",
+     "Ofrece un trato comercial poco común"
+    ],
+    "en": [
+     "It demands tribute",
+     "It attacks your stations",
+     "It asks for asylum",
+     "It offers a rare trade deal"
+    ],
+    "jp": [
+     "貢物を要求する",
+     "ステーションを攻撃する",
+     "亡命を求める",
+     "珍しい取引を持ちかける"
+    ]
+   },
+   "correct": 3,
+   "explanation": {
+    "es": "Ofrece un trato comercial poco común, que se puede aceptar, dejar para cuando se vaya o rechazar. No tratan con los genocidas.",
+    "en": "It offers a rare trade deal, which can be accepted, delayed until it leaves, or rejected. They do not deal with genocidal empires.",
+    "jp": "珍しい取引を持ちかけます。受諾、退去時まで保留、拒否を選べます。ジェノサイド国家とは取引しません。"
+   }
+  },
+  {
+   "id": "events.wiki.curator_relic_price",
+   "tier": 5,
+   "topic": "events",
+   "category": "engineering",
+   "dlc": [
+    "Grand Archive"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Enclaves",
+    "section": "Assist with collection"
+   },
+   "text": {
+    "es": "Al ayudar con la colección del Gran Archivo, ¿cuánta energía cuesta comprar una reliquia al enclave de los conservadores (Curator Order)?",
+    "en": "When assisting with the Grand Archive collection, how much energy does a relic from the Curator Order cost?",
+    "jp": "グランドアーカイブの収集支援で、キュレーターの集団（エンクレーヴ）から聖遺物を買うのに必要なエネルギーは？"
+   },
+   "answers": {
+    "es": [
+     "1000",
+     "2500",
+     "5000",
+     "10 000"
+    ],
+    "en": [
+     "1,000",
+     "2,500",
+     "5,000",
+     "10,000"
+    ],
+    "jp": [
+     "1,000",
+     "2,500",
+     "5,000",
+     "10,000"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "5000; las bonificaciones y los edificios cuestan 1000.",
+    "en": "5,000; the bonuses and buildings cost 1,000.",
+    "jp": "5,000です。ボーナスと建造物は1,000です。"
+   }
+  },
+  {
+   "id": "events.wiki.cyberization_end",
+   "tier": 3,
+   "topic": "events",
+   "category": "unity",
+   "dlc": [
+    "The Machine Age"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Ascension situations",
+    "section": "Cyberization"
+   },
+   "text": {
+    "es": "La situación de cibernetización avanza +10 al mes de base. ¿En qué valor se completa?",
+    "en": "The Cyberization situation advances +10 a month at base. At what value does it complete?",
+    "jp": "サイバー化の状況は基本で毎月+10進む。完了する値は？"
+   },
+   "answers": {
+    "es": [
+     "100",
+     "500",
+     "1000",
+     "2000"
+    ],
+    "en": [
+     "100",
+     "500",
+     "1,000",
+     "2,000"
+    ],
+    "jp": [
+     "100",
+     "500",
+     "1,000",
+     "2,000"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "En 1000; empieza al adoptar la tradición «Cibernética».",
+    "en": "At 1,000; it starts on adopting the Cybernetics tradition.",
+    "jp": "1,000です。伝統「サイバネティクス」の採用で始まります。"
+   }
+  },
+  {
+   "id": "events.wiki.enclave_genocidal",
+   "tier": 1,
+   "topic": "events",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Enclaves",
+    "section": "Enclaves"
+   },
+   "text": {
+    "es": "¿Qué imperios no pueden tratar con los enclaves?",
+    "en": "Which empires cannot deal with enclaves?",
+    "jp": "エンクレーヴと取引できない国家は？"
+   },
+   "answers": {
+    "es": [
+     "Los genocidas",
+     "Los pacifistas",
+     "Las colmenas",
+     "Los nómadas"
+    ],
+    "en": [
+     "Genocidal ones",
+     "Pacifist ones",
+     "Hive Minds",
+     "Nomadic ones"
+    ],
+    "jp": [
+     "ジェノサイド国家",
+     "平和主義の国家",
+     "集合意識",
+     "遊牧国家"
+    ]
+   },
+   "correct": 0,
+   "explanation": {
+    "es": "Los genocidas. La opinión máxima con un enclave es 100.",
+    "en": "Genocidal ones. The highest opinion with an enclave is 100.",
+    "jp": "ジェノサイド国家です。エンクレーヴとの評価の上限は100です。"
+   }
+  },
+  {
+   "id": "events.wiki.enclave_no_debris",
+   "tier": 3,
+   "topic": "events",
+   "category": "unity",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Enclaves",
+    "section": "Attacking enclaves"
+   },
+   "text": {
+    "es": "Si atacas un enclave y destruyes sus estaciones, ¿qué no dejan?",
+    "en": "If you attack an enclave and destroy its stations, what do they not leave?",
+    "jp": "エンクレーヴを攻撃してステーションを破壊したとき、残らないものは？"
+   },
+   "answers": {
+    "es": [
+     "Restos para recuperar",
+     "Ninguna recompensa",
+     "Su sistema",
+     "Opinión de los demás"
+    ],
+    "en": [
+     "Debris to salvage",
+     "Any reward",
+     "Its system",
+     "Opinion of the others"
+    ],
+    "jp": [
+     "回収できる残骸",
+     "一切の報酬",
+     "その星系",
+     "他者の評価"
+    ]
+   },
+   "correct": 0,
+   "explanation": {
+    "es": "Restos: no se pueden ingeniar a la inversa. Tienen unos 16 000 de poder de flota y regeneran fuera de combate.",
+    "en": "Debris: they cannot be reverse-engineered. They have about 16,000 fleet power and regenerate out of combat.",
+    "jp": "残骸です。リバースエンジニアリングはできません。艦隊戦力は約16,000で、戦闘外では回復します。"
+   }
+  },
+  {
+   "id": "events.wiki.enclave_owned_system",
+   "tier": 3,
+   "topic": "events",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Enclaves",
+    "section": "Enclaves"
+   },
+   "text": {
+    "es": "¿Cuánta opinión gana cada año con un enclave el dueño de su sistema?",
+    "en": "How much opinion does the owner of an enclave's system gain with it each year?",
+    "jp": "エンクレーヴのある星系の所有者は、毎年エンクレーヴとの評価がどれだけ上がる？"
+   },
+   "answers": {
+    "es": [
+     "+1",
+     "+5",
+     "+10",
+     "+25"
+    ],
+    "en": [
+     "+1",
+     "+5",
+     "+10",
+     "+25"
+    ],
+    "jp": [
+     "+1",
+     "+5",
+     "+10",
+     "+25"
+    ]
+   },
+   "correct": 0,
+   "explanation": {
+    "es": "+1, sin acumularse aunque tenga varios sistemas con el mismo enclave.",
+    "en": "+1, not cumulative even with several systems holding the same enclave.",
+    "jp": "+1です。同じエンクレーヴの星系を複数持っても累積しません。"
+   }
+  },
+  {
+   "id": "events.wiki.explore_needs_leader",
+   "tier": 2,
+   "topic": "events",
+   "category": "physics",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Exploration",
+    "section": "Exploration mechanics"
+   },
+   "text": {
+    "es": "¿Qué necesita una flota o nave científica para entrar en un sistema inexplorado?",
+    "en": "What does a fleet or science ship need to enter an unexplored system?",
+    "jp": "未探索の星系に入るために艦隊や科学船に必要なものは？"
+   },
+   "answers": {
+    "es": [
+     "Un líder asignado",
+     "Una base estelar cerca",
+     "Camuflaje",
+     "Un salto FTL de emergencia"
+    ],
+    "en": [
+     "An assigned leader",
+     "A nearby starbase",
+     "Cloaking",
+     "An emergency FTL jump"
+    ],
+    "jp": [
+     "指導者の任命",
+     "近くの宇宙基地",
+     "遮蔽",
+     "緊急FTLジャンプ"
+    ]
+   },
+   "correct": 0,
+   "explanation": {
+    "es": "Un líder asignado, aunque se puede quitar una vez que el hiperimpulso empieza a cargar.",
+    "en": "An assigned leader, though it can be removed once the hyperdrive starts charging.",
+    "jp": "指導者の任命です。ハイパードライブの充電開始後なら外せます。"
+   }
+  },
+  {
+   "id": "events.wiki.first_contact_breakthrough",
+   "tier": 3,
+   "topic": "events",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Exploration",
+    "section": "First contact"
+   },
+   "text": {
+    "es": "En un primer contacto, ¿cada cuántos días tiene el enviado una oportunidad de avance?",
+    "en": "In a first contact, every how many days does the envoy get a chance of a breakthrough?",
+    "jp": "ファーストコンタクトで、外交官が突破の機会を得るのは何日ごと？"
+   },
+   "answers": {
+    "es": [
+     "30",
+     "60",
+     "80",
+     "120"
+    ],
+    "en": [
+     "30",
+     "60",
+     "80",
+     "120"
+    ],
+    "jp": [
+     "30",
+     "60",
+     "80",
+     "120"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "Cada 80 días; si no avanza, puede ganar 1 o 2 pistas que suben la probabilidad.",
+    "en": "Every 80 days; if it fails, it may gain 1 or 2 insights that raise the chance.",
+    "jp": "80日ごとです。失敗しても1～2の手がかりを得て確率が上がることがあります。"
+   }
+  },
+  {
+   "id": "events.wiki.ironman_achievements",
+   "tier": 1,
+   "topic": "events",
+   "category": "unity",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Ironman",
+    "section": "Ironman"
+   },
+   "text": {
+    "es": "¿En qué modo de juego se pueden conseguir los logros de Steam?",
+    "en": "In which game mode can Steam achievements be unlocked?",
+    "jp": "Steamの実績を解除できるゲームモードは？"
+   },
+   "answers": {
+    "es": [
+     "En cualquiera",
+     "Solo en multijugador",
+     "Solo en Ironman",
+     "Solo en dificultad alta"
+    ],
+    "en": [
+     "In any",
+     "Only multiplayer",
+     "Only in Ironman",
+     "Only on high difficulty"
+    ],
+    "jp": [
+     "どれでも",
+     "マルチプレイのみ",
+     "アイアンマンのみ",
+     "高難易度のみ"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "Solo en Ironman, que guarda una sola partida y no admite mods que cambien el juego.",
+    "en": "Only in Ironman, which keeps a single save and allows no mods that change gameplay.",
+    "jp": "アイアンマンのみです。セーブは1つだけで、ゲーム内容を変えるMODは使えません。"
+   }
+  },
+  {
    "id": "events.wiki.jargon_aar",
    "tier": 2,
    "topic": "events",
@@ -88828,6 +91940,52 @@
     "es": "Son las siglas de After Action Report; a menudo se escribe como ficción de fans.",
     "en": "It stands for After Action Report, often written as fan fiction.",
     "jp": "After Action Reportの略で、ファン小説の形も多いです。"
+   }
+  },
+  {
+   "id": "events.wiki.mercenary_enclave_cost",
+   "tier": 4,
+   "topic": "events",
+   "category": "engineering",
+   "dlc": [
+    "Overlord"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Enclaves",
+    "section": "Mercenary enclaves"
+   },
+   "text": {
+    "es": "Fundar un enclave de mercenarios cuesta 100 de influencia, 1500 de energía y cuántas aleaciones?",
+    "en": "Founding a mercenary enclave costs 100 influence, 1,500 energy and how many alloys?",
+    "jp": "傭兵エンクレーヴの設立には影響力100、エネルギー1,500と、合金がいくつ必要？"
+   },
+   "answers": {
+    "es": [
+     "500",
+     "1000",
+     "2000",
+     "5000"
+    ],
+    "en": [
+     "500",
+     "1,000",
+     "2,000",
+     "5,000"
+    ],
+    "jp": [
+     "500",
+     "1,000",
+     "2,000",
+     "5,000"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "2000, y una flota dirigida por un comandante en un sistema propio sin otro enclave.",
+    "en": "2,000. A Commander's fleet must also be in one of your systems, and that system cannot already have an enclave.",
+    "jp": "2,000で、さらに他のエンクレーヴがない自国星系に司令官率いる艦隊が必要です。"
    }
   },
   {
@@ -91435,6 +94593,232 @@
    }
   },
   {
+   "id": "events.wiki.planetary_revolt",
+   "tier": 4,
+   "topic": "events",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Situations",
+    "section": "Planetary Revolt"
+   },
+   "text": {
+    "es": "Una revuelta planetaria empieza en una colonia de al menos 1000 poblaciones que pasa un año por debajo de cuánta estabilidad?",
+    "en": "A planetary revolt starts on a colony of at least 1,000 pops that spends a year below how much stability?",
+    "jp": "惑星反乱は、人口1,000以上の植民地が1年間どの安定度を下回ると始まる？"
+   },
+   "answers": {
+    "es": [
+     "10",
+     "25",
+     "40",
+     "50"
+    ],
+    "en": [
+     "10",
+     "25",
+     "40",
+     "50"
+    ],
+    "jp": [
+     "10",
+     "25",
+     "40",
+     "50"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "Por debajo de 25; no pasa si la colonia cambió de dueño hace menos de tres años.",
+    "en": "Below 25; a colony conquered or transferred less than three years ago is exempt.",
+    "jp": "25未満です。植民地の所有者が3年以内に変わった場合は起きません。"
+   }
+  },
+  {
+   "id": "events.wiki.psionic_ascension_trigger",
+   "tier": 2,
+   "topic": "events",
+   "category": "unity",
+   "dlc": [
+    "Shadows of the Shroud"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Ascension situations",
+    "section": "Psionic Ascension",
+    "file": "common/tradition_categories/01_psionics.txt",
+    "key": "tradition_psionics"
+   },
+   "text": {
+    "es": "¿Qué empieza la situación de la ascensión psiónica?",
+    "en": "What starts the Psionic Ascension situation?",
+    "jp": "超能力昇華の状況を始めるのは？"
+   },
+   "answers": {
+    "es": [
+     "Adoptar la tradición «Psiónicas»",
+     "Encontrar el Velo",
+     "Un evento aleatorio",
+     "Una ventaja de ascensión"
+    ],
+    "en": [
+     "Adopting the Psionics tradition",
+     "Finding the Shroud",
+     "A random event",
+     "An ascension perk"
+    ],
+    "jp": [
+     "伝統「超能力」の採用",
+     "シュラウドの発見",
+     "ランダムイベント",
+     "昇華特典"
+    ]
+   },
+   "correct": 0,
+   "explanation": {
+    "es": "Adoptar la tradición «Psiónicas».",
+    "en": "Adopting the Psionics tradition.",
+    "jp": "伝統「超能力」の採用です。"
+   }
+  },
+  {
+   "id": "events.wiki.situation_progress",
+   "tier": 1,
+   "topic": "events",
+   "category": "unity",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Situations",
+    "section": "Situation mechanics"
+   },
+   "text": {
+    "es": "¿De dónde a dónde suele ir la barra de progreso de una situación?",
+    "en": "Where does a situation's progress bar usually run from and to?",
+    "jp": "状況（シチュエーション）の進行度バーは通常どこからどこまで？"
+   },
+   "answers": {
+    "es": [
+     "De 0 a 10",
+     "De −100 a 100",
+     "De 0 a 1000",
+     "De 0 a 100"
+    ],
+    "en": [
+     "From 0 to 10",
+     "From −100 to 100",
+     "From 0 to 1,000",
+     "From 0 to 100"
+    ],
+    "jp": [
+     "0～10",
+     "−100～100",
+     "0～1,000",
+     "0～100"
+    ]
+   },
+   "correct": 3,
+   "explanation": {
+    "es": "De 0 a 100, dividida en etapas; la situación acaba al llegar al máximo o al bajar de 0.",
+    "en": "From 0 to 100, split into stages; the situation ends at the maximum or below 0.",
+    "jp": "0～100で、段階に分かれています。最大に達するか0を下回ると終わります。"
+   }
+  },
+  {
+   "id": "events.wiki.situation_shortage",
+   "tier": 2,
+   "topic": "events",
+   "category": "engineering",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Situations",
+    "section": "Shortages"
+   },
+   "text": {
+    "es": "¿Cuándo empieza una situación de escasez de un recurso?",
+    "en": "When does a resource shortage situation start?",
+    "jp": "資源不足の状況が始まるのはいつ？"
+   },
+   "answers": {
+    "es": [
+     "Cuando la reserva llega a 0 con ingresos negativos",
+     "Cuando los ingresos bajan de 10",
+     "Cuando la reserva baja del 10 %",
+     "Al declarar una guerra"
+    ],
+    "en": [
+     "When the stockpile reaches 0 with negative income",
+     "When income drops below 10",
+     "When the stockpile drops below 10 %",
+     "When declaring a war"
+    ],
+    "jp": [
+     "備蓄が0になり収支がマイナスのとき",
+     "収入が10を下回ったとき",
+     "備蓄が10 %を下回ったとき",
+     "宣戦したとき"
+    ]
+   },
+   "correct": 0,
+   "explanation": {
+    "es": "Cuando la reserva llega a 0 con ingresos negativos; si se completa, el imperio entra en bancarrota.",
+    "en": "When the stockpile reaches 0 with negative income; if it completes, the empire defaults.",
+    "jp": "備蓄が0で収支がマイナスのときです。完了すると国家はデフォルトします。"
+   }
+  },
+  {
+   "id": "events.wiki.stormfall_end",
+   "tier": 5,
+   "topic": "events",
+   "category": "unity",
+   "dlc": [
+    "Cosmic Storms"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Origin situations",
+    "section": "Stormfall"
+   },
+   "text": {
+    "es": "Los «Buscadores de tormentas» empiezan con la situación «Tormenta». ¿En qué progreso se completa?",
+    "en": "Storm Chasers start with the Stormfall situation. At what progress does it complete?",
+    "jp": "「ストームチェイサー」は状況「ストームフォール」で始まる。完了する進行度は？"
+   },
+   "answers": {
+    "es": [
+     "250",
+     "500",
+     "750",
+     "1000"
+    ],
+    "en": [
+     "250",
+     "500",
+     "750",
+     "1,000"
+    ],
+    "jp": [
+     "250",
+     "500",
+     "750",
+     "1,000"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "750, en tres etapas de 250, con +10 al mes de base.",
+    "en": "750, in three stages of 250, with +10 a month at base.",
+    "jp": "750で、250ずつの3段階、基本は毎月+10です。"
+   }
+  },
+  {
    "id": "events.wiki.unique_daemons",
    "tier": 5,
    "topic": "events",
@@ -91520,6 +94904,52 @@
     "es": "Es una mente colmena con el origen Restos.",
     "en": "It is a hive mind with the Remnants origin.",
     "jp": "起源「残党」を持つ集合意識です。"
+   }
+  },
+  {
+   "id": "events.wiki.zoonotic_plague",
+   "tier": 4,
+   "topic": "events",
+   "category": "society",
+   "dlc": [
+    "First Contact Story Pack"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Pre-FTL situations",
+    "section": "Zoonotic Plague"
+   },
+   "text": {
+    "es": "En la «plaga zoonótica» de una civilización pre-FTL, ¿cuándo mueren todos y la civilización desaparece?",
+    "en": "In the Zoonotic Plague of a pre-FTL civilization, when do they all die and the civilization disappear?",
+    "jp": "FTL以前の文明の「人獣共通感染症」で、全滅して文明が消えるのはいつ？"
+   },
+   "answers": {
+    "es": [
+     "Si muere alguien cuando quedan 3 poblaciones o menos",
+     "Al llegar a 100 de progreso",
+     "Tras 10 años",
+     "Nunca"
+    ],
+    "en": [
+     "If one dies when 3 or fewer pops are left",
+     "At 100 progress",
+     "After 10 years",
+     "Never"
+    ],
+    "jp": [
+     "人口3以下のときに1人死ぬと",
+     "進行度100で",
+     "10年後",
+     "起きない"
+    ]
+   },
+   "correct": 0,
+   "explanation": {
+    "es": "Si muere una población cuando quedan 3 o menos; avanza +2 al mes y sus enfoques no se pueden cambiar.",
+    "en": "If a pop dies when 3 or fewer are left; it advances +2 a month and its approaches cannot be changed.",
+    "jp": "残り人口3以下で1人死ぬと全滅します。毎月+2進み、方針は変更できません。"
    }
   },
   {
@@ -91982,6 +95412,140 @@
     "es": "Hay imperios caídos de ética Conciencia gestalt.",
     "en": "There are fallen empires with the ethic Gestalt Consciousness.",
     "jp": "「ゲシュタルト意識」の堕落帝国が存在します。"
+   }
+  },
+  {
+   "id": "fallen_empires.wiki.fallen_empire_civics",
+   "tier": 3,
+   "topic": "fallen_empires",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Fallen empire",
+    "section": "General characteristics",
+    "file": "common/governments/civics/01_special_civics.txt",
+    "key": "civic_empire_in_decline"
+   },
+   "text": {
+    "es": "¿Qué dos cívicos impiden a los imperios caídos colonizar, conquistar y construir naves?",
+    "en": "Which two civics stop Fallen Empires from colonizing, conquering and building ships?",
+    "jp": "堕ちた帝国が入植・征服・建艦できないようにしている2つの国是は？"
+   },
+   "answers": {
+    "es": [
+     "«Liderazgo letárgico» e «Imperio en declive»",
+     "«Fervor revanchista» y «Alijos antiguos de tecnología»",
+     "«Soberano galáctico» y «Cuerpos diplomáticos»",
+     "«Cultura guerrera» y «Fervor nacionalista»"
+    ],
+    "en": [
+     "Lethargic Leadership and Empire in Decline",
+     "Revanchist Fervor and Ancient Caches of Technology",
+     "Galactic Sovereign and Diplomatic Corps",
+     "Warrior Culture and Nationalistic Zeal"
+    ],
+    "jp": [
+     "「無気力な指導者」と「衰退した文明」",
+     "「国土回復への熱狂」と「古代技術の保管庫」",
+     "「銀河の支配者」と「外交家集団」",
+     "「戦士の文化」と「熱狂的国家主義」"
+    ]
+   },
+   "correct": 0,
+   "explanation": {
+    "es": "«Liderazgo letárgico» e «Imperio en declive»; al despertar los cambian por «Fervor revanchista» y «Alijos antiguos de tecnología».",
+    "en": "Lethargic Leadership and Empire in Decline; on awakening they swap them for Revanchist Fervor and Ancient Caches of Technology.",
+    "jp": "「無気力な指導者」と「衰退した文明」です。覚醒すると「国土回復への熱狂」と「古代技術の保管庫」に替わります。"
+   }
+  },
+  {
+   "id": "fallen_empires.wiki.fallen_empire_claims",
+   "tier": 4,
+   "topic": "fallen_empires",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Fallen empire",
+    "section": "General characteristics"
+   },
+   "text": {
+    "es": "¿Qué se puede hacer con un imperio caído dormido?",
+    "en": "What can be done with a dormant Fallen Empire?",
+    "jp": "眠っている堕ちた帝国に対してできることは？"
+   },
+   "answers": {
+    "es": [
+     "Espiarlo",
+     "Mejorar relaciones con un enviado",
+     "Hacerlo súbdito",
+     "Reclamar sus sistemas"
+    ],
+    "en": [
+     "Spy on it",
+     "Improve relations with an envoy",
+     "Make it a subject",
+     "Claim its systems"
+    ],
+    "jp": [
+     "諜報する",
+     "外交官で関係を改善する",
+     "従属させる",
+     "その星系の領有権を主張する"
+    ]
+   },
+   "correct": 3,
+   "explanation": {
+    "es": "Reclamar sus sistemas, sea cual sea la política de guerra; no se le puede espiar, someter ni firmar acuerdos.",
+    "en": "Claim its systems, whatever the war philosophy policy; it cannot be spied on, subjugated or signed agreements with.",
+    "jp": "戦争方針に関係なく星系の領有権を主張できます。諜報・従属化・協定はできません。"
+   }
+  },
+  {
+   "id": "fallen_empires.wiki.fallen_empire_types",
+   "tier": 2,
+   "topic": "fallen_empires",
+   "category": "unity",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Fallen empire",
+    "section": "General characteristics"
+   },
+   "text": {
+    "es": "¿Cuántos tipos de imperio caído hay (solo puede haber uno de cada uno)?",
+    "en": "How many types of Fallen Empire are there (only one of each can exist)?",
+    "jp": "堕ちた帝国の種類はいくつ？（各種類1つずつしか存在できない）"
+   },
+   "answers": {
+    "es": [
+     "4",
+     "5",
+     "6",
+     "8"
+    ],
+    "en": [
+     "4",
+     "5",
+     "6",
+     "8"
+    ],
+    "jp": [
+     "4",
+     "5",
+     "6",
+     "8"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "6; los individualistas tienen una sola ética, fanática (absoluta con Willpower).",
+    "en": "6; the individualist ones have a single ethic, fanatic (absolute with Willpower).",
+    "jp": "6種類です。個人主義の堕ちた帝国は狂信的（Willpowerでは絶対的）な倫理観を1つだけ持ちます。"
    }
   },
   {
@@ -105351,6 +108915,358 @@
    }
   },
   {
+   "id": "government.wiki.ai_bravery",
+   "tier": 4,
+   "topic": "government",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "AI personalities",
+    "section": "Behavior modifiers"
+   },
+   "text": {
+    "es": "¿Qué mide la «valentía» de la personalidad de un imperio de la IA?",
+    "en": "What does the Bravery of an AI empire's personality measure?",
+    "jp": "AI国家の性格の「勇敢さ」が表すものは？"
+   },
+   "answers": {
+    "es": [
+     "Lo dispuesto que está a declarar rivalidades o guerras",
+     "Cuánta fricción fronteriza genera",
+     "Cuánto gasta en la flota",
+     "Lo rápido que coloniza"
+    ],
+    "en": [
+     "How willing it is to declare rivalries or wars",
+     "How much border friction it generates",
+     "How much it spends on the fleet",
+     "How fast it colonizes"
+    ],
+    "jp": [
+     "ライバル宣言や開戦への積極性",
+     "国境摩擦の大きさ",
+     "艦隊への支出",
+     "入植の速さ"
+    ]
+   },
+   "correct": 0,
+   "explanation": {
+    "es": "Lo dispuesto que está a declarar rivalidades o ir a la guerra; la agresividad es la probabilidad de declararla a quien le cae mal.",
+    "en": "How willing it is to declare rivalries or go to war; aggressiveness is the chance of declaring war on empires it dislikes.",
+    "jp": "ライバル宣言や開戦への積極性です。攻撃性は嫌っている国に宣戦する確率です。"
+   }
+  },
+  {
+   "id": "government.wiki.dip_envoys_start",
+   "tier": 1,
+   "topic": "government",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Diplomacy",
+    "section": "Envoys"
+   },
+   "text": {
+    "es": "¿Con cuántos enviados empieza un imperio normal?",
+    "en": "How many envoys does a regular empire start with?",
+    "jp": "通常の国家が最初に持つ外交官の数は？"
+   },
+   "answers": {
+    "es": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "en": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "jp": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "2; un enviado asignado a una tarea no se puede reasignar hasta pasado un año.",
+    "en": "2; an envoy assigned to a task cannot be reassigned for a year.",
+    "jp": "2人です。任務に就いた外交官は1年間は配置換えできません。"
+   }
+  },
+  {
+   "id": "government.wiki.dip_favor_weight",
+   "tier": 5,
+   "topic": "government",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Diplomacy",
+    "section": "Favors"
+   },
+   "text": {
+    "es": "Al votar una resolución, cada favor que cobras suma una parte del peso diplomático del otro imperio. ¿Cuánto?",
+    "en": "When voting on a resolution, each favor you call in adds part of the other empire's diplomatic weight. How much?",
+    "jp": "決議の投票で恩義を1つ使うと、相手国の外交的影響力のどれだけが加わる？"
+   },
+   "answers": {
+    "es": [
+     "5 %",
+     "10 %",
+     "20 %",
+     "25 %"
+    ],
+    "en": [
+     "5 %",
+     "10 %",
+     "20 %",
+     "25 %"
+    ],
+    "jp": [
+     "5 %",
+     "10 %",
+     "20 %",
+     "25 %"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "Un 10 % por favor, y el otro imperio no pierde su peso.",
+    "en": "10 % per favor, and the other empire does not lose its weight.",
+    "jp": "恩義1つにつき10 %で、相手国の影響力は減りません。"
+   }
+  },
+  {
+   "id": "government.wiki.dip_favors_cap",
+   "tier": 4,
+   "topic": "government",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Diplomacy",
+    "section": "Favors"
+   },
+   "text": {
+    "es": "¿Cuántos favores como máximo te puede deber otro imperio?",
+    "en": "At most, how many favors can another empire owe you?",
+    "jp": "他の国家に貸せる恩義の最大数は？"
+   },
+   "answers": {
+    "es": [
+     "3",
+     "5",
+     "10",
+     "20"
+    ],
+    "en": [
+     "3",
+     "5",
+     "10",
+     "20"
+    ],
+    "jp": [
+     "3",
+     "5",
+     "10",
+     "20"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "10; cada uno suma +5 de aceptación a ciertos acuerdos y leyes de federación.",
+    "en": "10; each adds +5 acceptance to some agreements and federation laws.",
+    "jp": "10です。1つにつき特定の協定や連邦法の受諾度が+5されます。"
+   }
+  },
+  {
+   "id": "government.wiki.dip_improve_relations_cap",
+   "tier": 3,
+   "topic": "government",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Diplomacy",
+    "section": "Envoys"
+   },
+   "text": {
+    "es": "Un enviado que mejora las relaciones suma +0,25 de opinión al mes en ambos sentidos. ¿Hasta cuánto?",
+    "en": "An envoy improving relations adds +0.25 opinion a month both ways. Up to how much?",
+    "jp": "関係改善の外交官は双方の評価を毎月+0.25上げる。上限は？"
+   },
+   "answers": {
+    "es": [
+     "+50",
+     "+100",
+     "+150",
+     "+200"
+    ],
+    "en": [
+     "+50",
+     "+100",
+     "+150",
+     "+200"
+    ],
+    "jp": [
+     "+50",
+     "+100",
+     "+150",
+     "+200"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "+150. Empeorarlas resta −0,5 al mes, hasta −150.",
+    "en": "+150. Harming relations takes −0.5 a month, down to −150.",
+    "jp": "+150です。関係悪化は毎月−0.5で、−150までです。"
+   }
+  },
+  {
+   "id": "government.wiki.dip_threat_colony",
+   "tier": 5,
+   "topic": "government",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Diplomacy",
+    "section": "Threat"
+   },
+   "text": {
+    "es": "¿Cuánta amenaza genera conquistar una colonia (antes de los multiplicadores del objetivo de guerra)?",
+    "en": "How much threat does conquering a colony generate (before war goal multipliers)?",
+    "jp": "植民地を1つ征服すると生じる脅威は？（戦争目標の倍率適用前）"
+   },
+   "answers": {
+    "es": [
+     "2",
+     "4",
+     "8",
+     "16"
+    ],
+    "en": [
+     "2",
+     "4",
+     "8",
+     "16"
+    ],
+    "jp": [
+     "2",
+     "4",
+     "8",
+     "16"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "8; un sistema da 2 y una base estelar mejorada 4. Con el objetivo «Reclamación» se multiplica por 0,75.",
+    "en": "8; a system gives 2 and an upgraded starbase 4. With the Claim war goal it is multiplied by 0.75.",
+    "jp": "8です。星系は2、強化済みの宇宙基地は4です。戦争目標が「領有権」なら0.75倍になります。"
+   }
+  },
+  {
+   "id": "government.wiki.dip_trust_intel",
+   "tier": 4,
+   "topic": "government",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Diplomacy",
+    "section": "Trust"
+   },
+   "text": {
+    "es": "Cada punto de confianza da +1 de opinión. ¿Cuánto tope de inteligencia da?",
+    "en": "Each point of trust gives +1 opinion. How much intel cap does it give?",
+    "jp": "信頼1ポイントは評価+1をもたらす。情報上限はいくつ増える？"
+   },
+   "answers": {
+    "es": [
+     "+0,5",
+     "+1",
+     "+2",
+     "Nada"
+    ],
+    "en": [
+     "+0.5",
+     "+1",
+     "+2",
+     "None"
+    ],
+    "jp": [
+     "+0.5",
+     "+1",
+     "+2",
+     "なし"
+    ]
+   },
+   "correct": 0,
+   "explanation": {
+    "es": "+0,5: el tope de inteligencia por confianza es la mitad de la confianza.",
+    "en": "+0.5: the intel cap from trust is half the trust.",
+    "jp": "+0.5です。信頼による情報上限は信頼値の半分です。"
+   }
+  },
+  {
+   "id": "government.wiki.dip_trust_war",
+   "tier": 3,
+   "topic": "government",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Diplomacy",
+    "section": "Trust"
+   },
+   "text": {
+    "es": "¿Cuánta confianza se pierde cada mes con un imperio con el que estás en guerra o que es tu rival?",
+    "en": "How much trust is lost each month with an empire you are at war with or rivalling?",
+    "jp": "戦争中またはライバル関係の国家との信頼は毎月どれだけ減る？"
+   },
+   "answers": {
+    "es": [
+     "−0,25",
+     "−0,5",
+     "−1",
+     "−2"
+    ],
+    "en": [
+     "−0.25",
+     "−0.5",
+     "−1",
+     "−2"
+    ],
+    "jp": [
+     "−0.25",
+     "−0.5",
+     "−1",
+     "−2"
+    ]
+   },
+   "correct": 3,
+   "explanation": {
+    "es": "−2 al mes. Sin nada que la haga crecer, la confianza baja −0,25 al mes.",
+    "en": "−2 a month. With nothing making it grow, trust drops −0.25 a month.",
+    "jp": "毎月−2です。増やす要因がなければ、信頼は毎月−0.25ずつ減ります。"
+   }
+  },
+  {
    "id": "government.wiki.elections_democratic",
    "tier": 3,
    "topic": "government",
@@ -105477,6 +109393,724 @@
     "es": "Si no se paga, se elige un líder al azar; el coste depende del tamaño del imperio.",
     "en": "Without payment a random leader wins; the price depends on empire size.",
     "jp": "支払わなければ無作為に選ばれます。費用は帝国の規模次第です。"
+   }
+  },
+  {
+   "id": "government.wiki.fed_create_tech",
+   "tier": 2,
+   "topic": "government",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Federation",
+    "section": "Federation",
+    "file": "common/technology/00_soc_tech.txt",
+    "key": "tech_federation_code"
+   },
+   "text": {
+    "es": "Además de la tradición «La federación», ¿qué tecnología permite crear una federación?",
+    "en": "Besides The Federation tradition, which technology allows creating a federation?",
+    "jp": "伝統「連邦」の他に、連邦を結成できるようにする技術は？"
+   },
+   "answers": {
+    "es": [
+     "Código de federación",
+     "Xenorrelaciones",
+     "Administración galáctica",
+     "Economía interestelar"
+    ],
+    "en": [
+     "Federation Code",
+     "Xeno Relations",
+     "Galactic Administration",
+     "Interstellar Economics"
+    ],
+    "jp": [
+     "連邦規約",
+     "異星人外交関係",
+     "銀河規模の行政機構",
+     "恒星間経済"
+    ]
+   },
+   "correct": 0,
+   "explanation": {
+    "es": "«Código de federación».",
+    "en": "Federation Code.",
+    "jp": "「連邦規約」です。"
+   }
+  },
+  {
+   "id": "government.wiki.fed_fleet_upkeep",
+   "tier": 2,
+   "topic": "government",
+   "category": "engineering",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Federation",
+    "section": "Federation fleet"
+   },
+   "text": {
+    "es": "¿Cuánto mantenimiento pagan los miembros por la flota de la federación?",
+    "en": "How much upkeep do the members pay for the federation fleet?",
+    "jp": "連邦艦隊の維持費を加盟国はどれだけ払う？"
+   },
+   "answers": {
+    "es": [
+     "Lo paga el presidente",
+     "Se reparte entre todos",
+     "El doble de lo normal",
+     "Nada"
+    ],
+    "en": [
+     "The president pays it",
+     "It is shared among all",
+     "Twice the usual",
+     "None"
+    ],
+    "jp": [
+     "議長国が払う",
+     "全員で分担する",
+     "通常の2倍",
+     "なし"
+    ]
+   },
+   "correct": 3,
+   "explanation": {
+    "es": "Nada: no tiene mantenimiento, pero no puede superar la capacidad de la federación (hasta 3000).",
+    "en": "None: it has no upkeep, but it cannot exceed the federation fleet capacity (up to 3,000).",
+    "jp": "なしです。維持費はかかりませんが、連邦艦隊の容量（最大3,000）を超えられません。"
+   }
+  },
+  {
+   "id": "government.wiki.fed_join_cohesion",
+   "tier": 3,
+   "topic": "government",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Federation",
+    "section": "Cohesion"
+   },
+   "text": {
+    "es": "¿Cuánta cohesión pierde una federación cuando entra o sale un miembro?",
+    "en": "How much cohesion does a federation lose when a member joins or leaves?",
+    "jp": "加盟国が加入・脱退したとき、連邦の結束はどれだけ下がる？"
+   },
+   "answers": {
+    "es": [
+     "−10",
+     "−25",
+     "−50",
+     "−100"
+    ],
+    "en": [
+     "−10",
+     "−25",
+     "−50",
+     "−100"
+    ],
+    "jp": [
+     "−10",
+     "−25",
+     "−50",
+     "−100"
+    ]
+   },
+   "correct": 3,
+   "explanation": {
+    "es": "−100; cambiar el tipo de federación cuesta −50.",
+    "en": "−100; changing the federation type costs −50.",
+    "jp": "−100です。連邦の種類を変えると−50です。"
+   }
+  },
+  {
+   "id": "government.wiki.gc_economic_weight",
+   "tier": 5,
+   "topic": "government",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Galactic Community",
+    "section": "Diplomatic weight"
+   },
+   "text": {
+    "es": "¿Qué parte del poder económico de un imperio cuenta como peso diplomático?",
+    "en": "What share of an empire's economic power counts as diplomatic weight?",
+    "jp": "国家の経済力のうち、外交的影響力として数えられる割合は？"
+   },
+   "answers": {
+    "es": [
+     "2,5 %",
+     "15 %",
+     "40 %",
+     "100 %"
+    ],
+    "en": [
+     "2.5 %",
+     "15 %",
+     "40 %",
+     "100 %"
+    ],
+    "jp": [
+     "2.5 %",
+     "15 %",
+     "40 %",
+     "100 %"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "Un 15 %; el poder de la flota cuenta un 2,5 % y el nivel tecnológico un 40 %.",
+    "en": "15 %; fleet power counts 2.5 % and technology level 40 %.",
+    "jp": "15 %です。艦隊戦力は2.5 %、技術レベルは40 %として数えます。"
+   }
+  },
+  {
+   "id": "government.wiki.gc_emergency_measure",
+   "tier": 4,
+   "topic": "government",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Galactic Community",
+    "section": "Senate"
+   },
+   "text": {
+    "es": "¿Cada cuánto puede un miembro del Consejo galáctico declarar una medida de emergencia?",
+    "en": "How often can a member of the Galactic Council declare an emergency measure?",
+    "jp": "銀河評議会のメンバーが緊急措置を宣言できる頻度は？"
+   },
+   "answers": {
+    "es": [
+     "Cada 5 años",
+     "Cada 10 años",
+     "Cada 20 años",
+     "Una vez por partida"
+    ],
+    "en": [
+     "Every 5 years",
+     "Every 10 years",
+     "Every 20 years",
+     "Once per game"
+    ],
+    "jp": [
+     "5年ごと",
+     "10年ごと",
+     "20年ごと",
+     "1ゲームに1回"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "Cada 20 años; acaba el receso al instante.",
+    "en": "Every 20 years; it ends the recess at once.",
+    "jp": "20年ごとです。休会を即座に終わらせます。"
+   }
+  },
+  {
+   "id": "government.wiki.gc_formation",
+   "tier": 2,
+   "topic": "government",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Galactic Community",
+    "section": "Formation"
+   },
+   "text": {
+    "es": "¿Con qué parte de los demás imperios tiene que tener comunicaciones un imperio para que se proponga la Comunidad Galáctica?",
+    "en": "With what share of the other empires must an empire have communications for the Galactic Community to be proposed?",
+    "jp": "銀河共同体の結成が提案されるには、他国の何割と通信を確立する必要がある？"
+   },
+   "answers": {
+    "es": [
+     "50 %",
+     "60 %",
+     "70 %",
+     "90 %"
+    ],
+    "en": [
+     "50 %",
+     "60 %",
+     "70 %",
+     "90 %"
+    ],
+    "jp": [
+     "50 %",
+     "60 %",
+     "70 %",
+     "90 %"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "Un 70 %, y hacen falta al menos 3 imperios que acepten. Unirse después cuesta 100 de influencia.",
+    "en": "70 %, and at least 3 empires must agree. Joining later costs 100 influence.",
+    "jp": "70 %で、少なくとも3か国の賛成が必要です。後から加盟するには影響力100がかかります。"
+   }
+  },
+  {
+   "id": "government.wiki.gc_gdf_capacity",
+   "tier": 4,
+   "topic": "government",
+   "category": "engineering",
+   "dlc": [
+    "Nemesis"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Galactic Community",
+    "section": "Galactic Defense Force"
+   },
+   "text": {
+    "es": "¿Qué capacidad naval tiene la Fuerza de Defensa Galáctica antes de ampliarla?",
+    "en": "What naval capacity does the Galactic Defense Force have before it is expanded?",
+    "jp": "拡張前の銀河防衛軍の艦隊容量は？"
+   },
+   "answers": {
+    "es": [
+     "500",
+     "1000",
+     "2000",
+     "3000"
+    ],
+    "en": [
+     "500",
+     "1,000",
+     "2,000",
+     "3,000"
+    ],
+    "jp": [
+     "500",
+     "1,000",
+     "2,000",
+     "3,000"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "1000, y no paga mantenimiento; la resolución de ampliación suma 2000 más.",
+    "en": "1,000, and it pays no upkeep; the expansion resolution adds 2,000 more.",
+    "jp": "1,000で、維持費はかかりません。拡張決議でさらに2,000増えます。"
+   }
+  },
+  {
+   "id": "government.wiki.gc_imperium_civic",
+   "tier": 3,
+   "topic": "government",
+   "category": "society",
+   "dlc": [
+    "Nemesis"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Galactic Community",
+    "section": "Galactic Imperium",
+    "file": "common/governments/civics/01_special_civics.txt",
+    "key": "civic_galactic_sovereign"
+   },
+   "text": {
+    "es": "Al proclamarse el Imperio galáctico, ¿qué cívico gana el custodio, que pasa a ser emperador?",
+    "en": "When the Galactic Imperium is proclaimed, which civic does the Custodian, now Emperor, gain?",
+    "jp": "銀河帝国が宣言されると、皇帝となった管理者が得る国是は？"
+   },
+   "answers": {
+    "es": [
+     "Soberano galáctico",
+     "Fervor revanchista",
+     "Imperio en declive",
+     "Cuerpos diplomáticos"
+    ],
+    "en": [
+     "Galactic Sovereign",
+     "Revanchist Fervor",
+     "Empire in Decline",
+     "Diplomatic Corps"
+    ],
+    "jp": [
+     "銀河の支配者",
+     "国土回復への熱狂",
+     "衰退した文明",
+     "外交家集団"
+    ]
+   },
+   "correct": 0,
+   "explanation": {
+    "es": "«Soberano galáctico»; además su gobierno pasa a imperial y sus éticas tienden a autoritario fanático.",
+    "en": "Galactic Sovereign; its government also turns Imperial and its ethics shift to Fanatic Authoritarian.",
+    "jp": "「銀河の支配者」です。さらに政体は帝政になり、倫理観は狂信的権威主義に傾きます。"
+   }
+  },
+  {
+   "id": "government.wiki.gc_recess",
+   "tier": 3,
+   "topic": "government",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Galactic Community",
+    "section": "Senate"
+   },
+   "text": {
+    "es": "¿Cuánto dura el receso del Senado galáctico entre dos votaciones?",
+    "en": "How long does the Galactic Senate recess between two votes last?",
+    "jp": "銀河元老院の休会期間はどれだけ？"
+   },
+   "answers": {
+    "es": [
+     "360 días",
+     "720 días",
+     "1080 días",
+     "1440 días"
+    ],
+    "en": [
+     "360 days",
+     "720 days",
+     "1,080 days",
+     "1,440 days"
+    ],
+    "jp": [
+     "360日",
+     "720日",
+     "1,080日",
+     "1,440日"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "720 días; cada sesión de votación dura 1440.",
+    "en": "720 days; each voting session lasts 1,440.",
+    "jp": "720日です。投票会期は1,440日続きます。"
+   }
+  },
+  {
+   "id": "government.wiki.ideology_authority_lock",
+   "tier": 5,
+   "topic": "government",
+   "category": "society",
+   "dlc": [
+    "Willpower"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Ideology",
+    "section": "Ideological authority"
+   },
+   "text": {
+    "es": "Cuando otro imperio se convierte en la autoridad ideológica, ¿cuánto tiempo no se le puede quitar el puesto?",
+    "en": "When an empire becomes the Ideological Authority, for how long can it not be replaced?",
+    "jp": "ある国家がイデオロギーの権威になった後、交代できない期間は？"
+   },
+   "answers": {
+    "es": [
+     "1 año",
+     "5 años",
+     "10 años",
+     "25 años"
+    ],
+    "en": [
+     "1 year",
+     "5 years",
+     "10 years",
+     "25 years"
+    ],
+    "jp": [
+     "1年",
+     "5年",
+     "10年",
+     "25年"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "10 años. Para quitárselo hace falta más fuerza ideológica y más peso diplomático que la autoridad actual.",
+    "en": "10 years. To take its place an empire needs more ideological strength and more diplomatic weight than it.",
+    "jp": "10年です。交代するには現在の権威より高いイデオロギーの強さと外交的影響力が必要です。"
+   }
+  },
+  {
+   "id": "government.wiki.ideology_cost",
+   "tier": 3,
+   "topic": "government",
+   "category": "society",
+   "dlc": [
+    "Willpower"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Ideology",
+    "section": "Ideology"
+   },
+   "text": {
+    "es": "¿Cuánto cuesta crear, adoptar o abandonar una ideología?",
+    "en": "How much does creating, adopting or abandoning an ideology cost?",
+    "jp": "イデオロギーの創設・採用・放棄にかかるコストは？"
+   },
+   "answers": {
+    "es": [
+     "100 de influencia y 1000 de unidad",
+     "50 de influencia",
+     "500 de unidad",
+     "200 de influencia y 5000 de unidad"
+    ],
+    "en": [
+     "100 influence and 1,000 unity",
+     "50 influence",
+     "500 unity",
+     "200 influence and 5,000 unity"
+    ],
+    "jp": [
+     "影響力100と統合力1,000",
+     "影響力50",
+     "統合力500",
+     "影響力200と統合力5,000"
+    ]
+   },
+   "correct": 0,
+   "explanation": {
+    "es": "100 de influencia y 1000 de unidad; tenerla cuesta además 0,75 de influencia al mes.",
+    "en": "100 influence and 1,000 unity; keeping it also costs 0.75 influence a month.",
+    "jp": "影響力100と統合力1,000です。維持には毎月影響力0.75もかかります。"
+   }
+  },
+  {
+   "id": "government.wiki.ideology_reach",
+   "tier": 4,
+   "topic": "government",
+   "category": "society",
+   "dlc": [
+    "Willpower"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Ideology",
+    "section": "Ideological reach"
+   },
+   "text": {
+    "es": "¿Qué les pasa a las poblaciones dentro del alcance de una ideología?",
+    "en": "What happens to pops inside an ideology's reach?",
+    "jp": "イデオロギーの影響圏内の人口に起きることは？"
+   },
+   "answers": {
+    "es": [
+     "Producen más unidad",
+     "No pueden cambiar de ética",
+     "Cambian de ética el doble de rápido",
+     "Emigran a la capital"
+    ],
+    "en": [
+     "They produce more unity",
+     "They cannot change ethics",
+     "They shift ethics twice as fast",
+     "They migrate to the capital"
+    ],
+    "jp": [
+     "統合力の生産が増える",
+     "倫理観を変えられない",
+     "倫理観の変化が2倍速くなる",
+     "首都へ移住する"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "Cambian de ética el doble de rápido. Las conciencias gestalt ganan desviación en los sistemas con ideologías ajenas.",
+    "en": "They shift ethics twice as fast. Gestalt Consciousness empires gain deviancy in systems with foreign ideologies.",
+    "jp": "倫理観の変化が2倍速くなります。ゲシュタルト意識の国家は他のイデオロギーの星系で逸脱度が増えます。"
+   }
+  },
+  {
+   "id": "government.wiki.intel_level_step",
+   "tier": 2,
+   "topic": "government",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Intelligence",
+    "section": "Intel level"
+   },
+   "text": {
+    "es": "¿Cada cuántos puntos de inteligencia sube un nivel de información en alguna categoría?",
+    "en": "Every how many intel points does an intel level rise in some category?",
+    "jp": "情報値が何ポイント増えるごとに、いずれかの分野の情報レベルが上がる？"
+   },
+   "answers": {
+    "es": [
+     "5",
+     "10",
+     "20",
+     "25"
+    ],
+    "en": [
+     "5",
+     "10",
+     "20",
+     "25"
+    ],
+    "jp": [
+     "5",
+     "10",
+     "20",
+     "25"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "Cada 10 puntos; la inteligencia va de 0 a 100.",
+    "en": "Every 10 points; intel goes from 0 to 100.",
+    "jp": "10ポイントごとです。情報値は0～100です。"
+   }
+  },
+  {
+   "id": "government.wiki.intel_rise",
+   "tier": 3,
+   "topic": "government",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Intelligence",
+    "section": "Intel cap"
+   },
+   "text": {
+    "es": "Si tu inteligencia sobre un imperio está por debajo del tope, ¿a qué ritmo sube?",
+    "en": "If your intel on an empire is below the cap, how fast does it rise?",
+    "jp": "ある国家への情報値が上限より低いとき、上昇速度は？"
+   },
+   "answers": {
+    "es": [
+     "+1 al día",
+     "+1 al mes",
+     "+1 al año",
+     "+10 al año"
+    ],
+    "en": [
+     "+1 a day",
+     "+1 a month",
+     "+1 a year",
+     "+10 a year"
+    ],
+    "jp": [
+     "1日+1",
+     "1か月+1",
+     "1年+1",
+     "1年+10"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "+1 al mes; si está por encima, baja −1 al año.",
+    "en": "+1 a month; if it is above, it falls −1 a year.",
+    "jp": "1か月に+1です。上限を超えている場合は1年に−1ずつ下がります。"
+   }
+  },
+  {
+   "id": "government.wiki.rel_opinion_range",
+   "tier": 2,
+   "topic": "government",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Relations",
+    "section": "Opinion"
+   },
+   "text": {
+    "es": "¿Entre qué valores puede estar la opinión de un imperio sobre otro?",
+    "en": "Between which values can one empire's opinion of another be?",
+    "jp": "ある国家の他国への評価が取りうる範囲は？"
+   },
+   "answers": {
+    "es": [
+     "−100 y +100",
+     "−200 y +200",
+     "−1000 y +1000",
+     "−1500 y +1500"
+    ],
+    "en": [
+     "−100 and +100",
+     "−200 and +200",
+     "−1,000 and +1,000",
+     "−1,500 and +1,500"
+    ],
+    "jp": [
+     "−100～+100",
+     "−200～+200",
+     "−1,000～+1,000",
+     "−1,500～+1,500"
+    ]
+   },
+   "correct": 3,
+   "explanation": {
+    "es": "Entre −1500 y +1500; el nivel de relación sale de la suma de las dos opiniones.",
+    "en": "Between −1,500 and +1,500; the relation level comes from the sum of both opinions.",
+    "jp": "−1,500～+1,500です。関係レベルは双方の評価の合計で決まります。"
+   }
+  },
+  {
+   "id": "government.wiki.spy_network_envoy",
+   "tier": 1,
+   "topic": "government",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Intelligence",
+    "section": "Spy networks"
+   },
+   "text": {
+    "es": "¿Qué hace falta asignar para crear una red de espionaje en otro imperio?",
+    "en": "What must be assigned to build a spy network in another empire?",
+    "jp": "他国に諜報網を築くには何を任命する必要がある？"
+   },
+   "answers": {
+    "es": [
+     "Un gobernador",
+     "Un científico",
+     "Un comandante",
+     "Un enviado"
+    ],
+    "en": [
+     "A governor",
+     "A scientist",
+     "A commander",
+     "An envoy"
+    ],
+    "jp": [
+     "総督",
+     "科学者",
+     "司令官",
+     "外交官"
+    ]
+   },
+   "correct": 3,
+   "explanation": {
+    "es": "Un enviado; si se retira, la infiltración baja −1 al mes.",
+    "en": "An envoy; if removed, infiltration falls −1 a month.",
+    "jp": "外交官です。外すと浸透度が毎月−1ずつ下がります。"
    }
   },
   {
@@ -116379,6 +121013,52 @@
    }
   },
   {
+   "id": "leaders.wiki.expertise_military_theory",
+   "tier": 4,
+   "topic": "leaders",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Scientist traits",
+    "section": "Expertise traits",
+    "file": "common/traits/00_scientist_traits.txt",
+    "key": "leader_trait_expertise_military_theory"
+   },
+   "text": {
+    "es": "¿Cuánto sube «Experto en belicología» la velocidad de investigación de las tecnologías de belicología?",
+    "en": "How much does Expertise: Military Theory raise the research speed of military theory technologies?",
+    "jp": "「専門知識：軍事学」は軍事学技術の研究速度をどれだけ上げる？"
+   },
+   "answers": {
+    "es": [
+     "+5 %",
+     "+10 %",
+     "+15 %",
+     "+25 %"
+    ],
+    "en": [
+     "+5 %",
+     "+10 %",
+     "+15 %",
+     "+25 %"
+    ],
+    "jp": [
+     "+5 %",
+     "+10 %",
+     "+15 %",
+     "+25 %"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "Un +15 %, y +25 % de probabilidad de que salgan en la investigación.",
+    "en": "+15 %, and +25 % chance of them being drawn as research options.",
+    "jp": "+15 %で、研究候補に出る確率も+25 %です。"
+   }
+  },
+  {
    "id": "leaders.wiki.external_pool",
    "tier": 3,
    "topic": "leaders",
@@ -116466,6 +121146,52 @@
     "es": "Hace falta Administración galáctica.",
     "en": "It needs Galactic Administration.",
     "jp": "銀河規模の行政機構が必要です。"
+   }
+  },
+  {
+   "id": "leaders.wiki.gale_speed",
+   "tier": 3,
+   "topic": "leaders",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Commander traits",
+    "section": "Admiral traits",
+    "file": "common/traits/00_admiral_traits.txt",
+    "key": "leader_trait_gale_speed"
+   },
+   "text": {
+    "es": "¿Qué da el rasgo de comandante «Huracán»?",
+    "en": "What does the commander trait Gale-Speed give?",
+    "jp": "司令官の特性「疾風」の効果は？"
+   },
+   "answers": {
+    "es": [
+     "+10 % de velocidad subluz",
+     "+10 % de cadencia",
+     "+10 % de evasión",
+     "−10 % de mantenimiento"
+    ],
+    "en": [
+     "+10 % sublight speed",
+     "+10 % fire rate",
+     "+10 % evasion",
+     "−10 % upkeep"
+    ],
+    "jp": [
+     "亜光速+10 %",
+     "連射速度+10 %",
+     "回避率+10 %",
+     "維持費−10 %"
+    ]
+   },
+   "correct": 0,
+   "explanation": {
+    "es": "+10 % de velocidad subluz, también como consejero.",
+    "en": "+10 % sublight speed, also as a councilor.",
+    "jp": "亜光速+10 %で、評議員としても有効です。"
    }
   },
   {
@@ -116858,6 +121584,52 @@
    }
   },
   {
+   "id": "leaders.wiki.meticulous_anomaly",
+   "tier": 3,
+   "topic": "leaders",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Scientist traits",
+    "section": "Common traits",
+    "file": "common/traits/00_scientist_traits.txt",
+    "key": "leader_trait_meticulous"
+   },
+   "text": {
+    "es": "¿Cuánto sube el rasgo de científico «Meticuloso» la probabilidad de descubrir anomalías?",
+    "en": "How much does the scientist trait Meticulous raise the anomaly discovery chance?",
+    "jp": "科学者の特性「入念」はアノマリー発見率をどれだけ上げる？"
+   },
+   "answers": {
+    "es": [
+     "+5 %",
+     "+10 %",
+     "+25 %",
+     "+50 %"
+    ],
+    "en": [
+     "+5 %",
+     "+10 %",
+     "+25 %",
+     "+50 %"
+    ],
+    "jp": [
+     "+5 %",
+     "+10 %",
+     "+25 %",
+     "+50 %"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "Un +10 %; «Meticuloso II» da +15 %.",
+    "en": "+10 %; Meticulous II gives +15 %.",
+    "jp": "+10 %です。「入念 II」は+15 %です。"
+   }
+  },
+  {
    "id": "leaders.wiki.no_state_minister",
    "tier": 4,
    "topic": "leaders",
@@ -117070,6 +121842,138 @@
     "es": "Es el Nodo regulador.",
     "en": "It is the Regulatory Node.",
     "jp": "「規制ノード」です。"
+   }
+  },
+  {
+   "id": "leaders.wiki.paragon_ai",
+   "tier": 2,
+   "topic": "leaders",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Paragons",
+    "section": "Paragons"
+   },
+   "text": {
+    "es": "¿Pueden los imperios de la IA reclutar paragones renombrados o legendarios?",
+    "en": "Can AI empires recruit renowned or legendary paragons?",
+    "jp": "AI国家は著名・伝説的パラゴンを雇える？"
+   },
+   "answers": {
+    "es": [
+     "Sí, todos",
+     "Solo los renombrados",
+     "Solo en dificultad alta",
+     "No"
+    ],
+    "en": [
+     "Yes, all of them",
+     "Only renowned ones",
+     "Only on high difficulty",
+     "No"
+    ],
+    "jp": [
+     "全て雇える",
+     "著名パラゴンのみ",
+     "高難易度のみ",
+     "雇えない"
+    ]
+   },
+   "correct": 3,
+   "explanation": {
+    "es": "No: son solo para los jugadores.",
+    "en": "No: they are only for players.",
+    "jp": "雇えません。プレイヤー専用です。"
+   }
+  },
+  {
+   "id": "leaders.wiki.paragon_enclave_level",
+   "tier": 4,
+   "topic": "leaders",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Paragons",
+    "section": "Enclave paragons"
+   },
+   "text": {
+    "es": "¿En qué nivel empiezan los paragones contratados a los enclaves?",
+    "en": "At what level do paragons hired from enclaves start?",
+    "jp": "エンクレーヴから雇うパラゴンの開始レベルは？"
+   },
+   "answers": {
+    "es": [
+     "1",
+     "3",
+     "5",
+     "10"
+    ],
+    "en": [
+     "1",
+     "3",
+     "5",
+     "10"
+    ],
+    "jp": [
+     "1",
+     "3",
+     "5",
+     "10"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "En el nivel 5; si el enclave se vuelve hostil, se marchan.",
+    "en": "At level 5; if the enclave turns hostile, they leave.",
+    "jp": "レベル5です。エンクレーヴが敵対すると去ってしまいます。"
+   }
+  },
+  {
+   "id": "leaders.wiki.paragon_legendary",
+   "tier": 3,
+   "topic": "leaders",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Paragons",
+    "section": "Legendary paragons"
+   },
+   "text": {
+    "es": "¿Qué ventaja tienen los paragones legendarios (borde dorado) sobre los demás líderes?",
+    "en": "What advantage do legendary paragons (gold border) have over other leaders?",
+    "jp": "伝説的パラゴン（金枠）が他の指導者より優れている点は？"
+   },
+   "answers": {
+    "es": [
+     "Nunca envejecen",
+     "No cuentan para el tope de líderes",
+     "Empiezan en nivel 10",
+     "No cuestan mantenimiento"
+    ],
+    "en": [
+     "They never age",
+     "They do not count against the leader cap",
+     "They start at level 10",
+     "They cost no upkeep"
+    ],
+    "jp": [
+     "年を取らない",
+     "指導者上限に数えられない",
+     "レベル10から始まる",
+     "維持費がかからない"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "No cuentan para el tope de líderes, no pueden ganar rasgos negativos y no mueren por eventos de crimen.",
+    "en": "They do not count against the leader cap, never get negative traits, and crime events cannot kill them.",
+    "jp": "指導者上限に数えられず、負の特性を得ず、犯罪イベントで死にません。"
    }
   },
   {
@@ -121257,6 +126161,608 @@
     "jp": "「サイエンスネクサス建設拠点」の維持費は5 エネルギー通貨です。"
    },
    "icon": "megastructures/megastructure.png"
+  },
+  {
+   "id": "megastructures.wiki.arkship_habitability",
+   "tier": 3,
+   "topic": "megastructures",
+   "category": "engineering",
+   "dlc": [
+    "Nomads"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Arkship",
+    "section": "Arkship"
+   },
+   "text": {
+    "es": "¿Qué habitabilidad tiene la colonia de un arca de los imperios nómadas?",
+    "en": "What habitability does the colony of a nomadic empire's arkship have?",
+    "jp": "遊牧国家のアークシップにある植民地の居住適性は？"
+   },
+   "answers": {
+    "es": [
+     "20 %",
+     "40 %",
+     "60 %",
+     "100 %"
+    ],
+    "en": [
+     "20 %",
+     "40 %",
+     "60 %",
+     "100 %"
+    ],
+    "jp": [
+     "20 %",
+     "40 %",
+     "60 %",
+     "100 %"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "Un 40 %; además todas las arcas tienen 100 de velocidad subluz y empiezan con 1000 poblaciones.",
+    "en": "40 %; all arkships also have 100 sublight speed and start with 1,000 pops.",
+    "jp": "40 %です。どのアークシップも亜光速100で、人口1,000から始まります。"
+   }
+  },
+  {
+   "id": "megastructures.wiki.arkship_military",
+   "tier": 2,
+   "topic": "megastructures",
+   "category": "unity",
+   "dlc": [
+    "Nomads"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Arkship",
+    "section": "Tiers and types"
+   },
+   "text": {
+    "es": "¿Qué tipo de arca gana +5 % de cadencia y de alcance de armas por nivel?",
+    "en": "Which arkship type gets +5 % weapons range and +5 % fire rate for each tier?",
+    "jp": "段階ごとに連射速度と射程+5 %を得るアークシップの種類は？"
+   },
+   "answers": {
+    "es": [
+     "Civil",
+     "Científica",
+     "Militar",
+     "Comercial"
+    ],
+    "en": [
+     "Civilian",
+     "Scientific",
+     "Military",
+     "Commercial"
+    ],
+    "jp": [
+     "民間",
+     "科学",
+     "軍事",
+     "商業"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "La militar; la civil da capacidad de reservas operativas y la científica alcance de sensores.",
+    "en": "The military one; the civilian one gives operational reserves capacity and the scientific one sensor range.",
+    "jp": "軍事型です。民間型は作戦予備容量、科学型はセンサー範囲を得ます。"
+   }
+  },
+  {
+   "id": "megastructures.wiki.ftl_megastructure_subjects",
+   "tier": 3,
+   "topic": "megastructures",
+   "category": "physics",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Megastructures",
+    "section": "FTL megastructures"
+   },
+   "text": {
+    "es": "¿Qué tienen de especial las megaestructuras de FTL (portales, hiperrelés…) frente a las demás?",
+    "en": "What is special about FTL megastructures (gateways, hyper relays…) compared with the others?",
+    "jp": "FTLメガストラクチャー（ゲートウェイ、ハイパーリレイなど）が他と違う点は？"
+   },
+   "answers": {
+    "es": [
+     "No cuestan aleaciones",
+     "Se pueden construir en sistemas de los súbditos",
+     "Solo las usa su dueño",
+     "Se construyen junto a un planeta"
+    ],
+    "en": [
+     "They cost no alloys",
+     "They can be built in subjects' systems",
+     "Only their owner uses them",
+     "They are built next to a planet"
+    ],
+    "jp": [
+     "合金がかからない",
+     "従属国の星系にも建設できる",
+     "所有者しか使えない",
+     "惑星の近くに建設する"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "Se pueden construir en los sistemas de los súbditos; van en el borde del sistema y las usan también otros imperios si no hay guerra ni fronteras cerradas.",
+    "en": "They can be built in subjects' systems; they sit at the system edge and other empires use them too unless at war or with closed borders.",
+    "jp": "従属国の星系にも建設できます。星系の端に置かれ、戦争中や国境封鎖でなければ他国も使えます。"
+   }
+  },
+  {
+   "id": "megastructures.wiki.galactic_hall_cost",
+   "tier": 4,
+   "topic": "megastructures",
+   "category": "engineering",
+   "dlc": [
+    "Willpower"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Megastructures",
+    "section": "Galactic Hall",
+    "file": "common/megastructures/23_galactic_halls.txt",
+    "key": "galactic_halls_0_empty"
+   },
+   "text": {
+    "es": "Además de 500 de influencia y 2500 aleaciones, ¿cuánta unidad cuesta un Salón galáctico?",
+    "en": "Besides 500 influence and 2,500 alloys, how much unity does a Galactic Hall cost?",
+    "jp": "影響力500と合金2,500に加えて、銀河殿堂にかかる統合力は？"
+   },
+   "answers": {
+    "es": [
+     "1000",
+     "2500",
+     "5000",
+     "10 000"
+    ],
+    "en": [
+     "1,000",
+     "2,500",
+     "5,000",
+     "10,000"
+    ],
+    "jp": [
+     "1,000",
+     "2,500",
+     "5,000",
+     "10,000"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "5000; además el imperio tiene que haber adoptado una ideología, cuyo nombre toma el salón.",
+    "en": "5,000; the empire must also have adopted an ideology, whose name the hall takes.",
+    "jp": "5,000です。さらにイデオロギーを採用している必要があり、殿堂はその名を冠します。"
+   }
+  },
+  {
+   "id": "megastructures.wiki.grand_archive_upkeep",
+   "tier": 3,
+   "topic": "megastructures",
+   "category": "engineering",
+   "dlc": [
+    "Grand Archive"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Megastructures",
+    "section": "Grand Archive",
+    "file": "common/megastructures/20_grand_archive.txt",
+    "key": "grand_archive_0"
+   },
+   "text": {
+    "es": "¿Cuánta energía cuesta de mantenimiento base el Gran Archivo?",
+    "en": "How much base energy upkeep does the Grand Archive cost?",
+    "jp": "グランドアーカイブの基本エネルギー維持費は？"
+   },
+   "answers": {
+    "es": [
+     "2",
+     "5",
+     "10",
+     "20"
+    ],
+    "en": [
+     "2",
+     "5",
+     "10",
+     "20"
+    ],
+    "jp": [
+     "2",
+     "5",
+     "10",
+     "20"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "10 de energía; da +250 de capacidad del vivero y permite exponer especímenes.",
+    "en": "10 energy; it gives +250 Vivarium capacity and lets specimens be exhibited.",
+    "jp": "エネルギー10です。ビバリウム容量+250をもたらし、標本を展示できるようになります。"
+   }
+  },
+  {
+   "id": "megastructures.wiki.habitat_bio_cost",
+   "tier": 5,
+   "topic": "megastructures",
+   "category": "engineering",
+   "dlc": [
+    "BioGenesis"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Megastructures",
+    "section": "Habitats",
+    "file": "common/megastructures/habitats.txt",
+    "key": "habitat_central_complex"
+   },
+   "text": {
+    "es": "Con naves biológicas, un hábitat cuesta la mitad de aleaciones (750). ¿Cuánta comida se paga además?",
+    "en": "With biological ships a habitat costs half the alloys (750). How much food is paid on top?",
+    "jp": "生体艦の国家では居住地の合金コストは半分（750）。さらに支払う食料は？"
+   },
+   "answers": {
+    "es": [
+     "750",
+     "1500",
+     "2625",
+     "3000"
+    ],
+    "en": [
+     "750",
+     "1,500",
+     "2,625",
+     "3,000"
+    ],
+    "jp": [
+     "750",
+     "1,500",
+     "2,625",
+     "3,000"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "2625: 1,75 veces el coste en aleaciones de las naves mecánicas, como en las demás megaestructuras.",
+    "en": "2,625: 1.75 times the mechanical alloy cost, as for the other megastructures.",
+    "jp": "2,625です。他のメガストラクチャーと同じく、機械艦の合金コストの1.75倍です。"
+   }
+  },
+  {
+   "id": "megastructures.wiki.habitat_cost",
+   "tier": 2,
+   "topic": "megastructures",
+   "category": "engineering",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Megastructures",
+    "section": "Habitats",
+    "file": "common/megastructures/habitats.txt",
+    "key": "habitat_central_complex"
+   },
+   "text": {
+    "es": "¿Cuánto cuesta construir un hábitat con naves mecánicas?",
+    "en": "How much does building a habitat cost with mechanical ships?",
+    "jp": "機械艦の国家が居住地を建設するコストは？"
+   },
+   "answers": {
+    "es": [
+     "500 aleaciones",
+     "1500 aleaciones y 200 de influencia",
+     "5000 aleaciones y 1000 de unidad",
+     "100 de influencia"
+    ],
+    "en": [
+     "500 alloys",
+     "1,500 alloys and 200 influence",
+     "5,000 alloys and 1,000 unity",
+     "100 influence"
+    ],
+    "jp": [
+     "合金500",
+     "合金1,500と影響力200",
+     "合金5,000と統合力1,000",
+     "影響力100"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "1500 aleaciones y 200 de influencia, y tarda 5 años; hace falta «Hábitats orbitales».",
+    "en": "1,500 alloys and 200 influence, and it takes 5 years; it needs Orbital Habitats.",
+    "jp": "合金1,500と影響力200で、5年かかります。「軌道上居住地」が必要です。"
+   }
+  },
+  {
+   "id": "megastructures.wiki.habitat_per_system",
+   "tier": 1,
+   "topic": "megastructures",
+   "category": "engineering",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Megastructures",
+    "section": "Habitats"
+   },
+   "text": {
+    "es": "¿Cuántos hábitats se pueden construir en un mismo sistema?",
+    "en": "How many habitats can be built in the same system?",
+    "jp": "1つの星系に建設できる居住地の数は？"
+   },
+   "answers": {
+    "es": [
+     "1",
+     "2",
+     "Uno por planeta",
+     "Sin límite"
+    ],
+    "en": [
+     "1",
+     "2",
+     "One per planet",
+     "No limit"
+    ],
+    "jp": [
+     "1",
+     "2",
+     "惑星ごとに1つ",
+     "制限なし"
+    ]
+   },
+   "correct": 0,
+   "explanation": {
+    "es": "Solo uno, y su colonia se desarrolla el doble de rápido que en un planeta.",
+    "en": "Only one, and its colony develops twice as fast as on a planet.",
+    "jp": "1つだけです。その植民地は惑星の2倍の速さで発展します。"
+   }
+  },
+  {
+   "id": "megastructures.wiki.megastructure_first_stage",
+   "tier": 1,
+   "topic": "megastructures",
+   "category": "engineering",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Megastructures",
+    "section": "Construction"
+   },
+   "text": {
+    "es": "¿Qué hace falta para empezar la primera etapa de una megaestructura?",
+    "en": "What is needed to start the first stage of a megastructure?",
+    "jp": "メガストラクチャーの最初の段階を始めるのに必要なものは？"
+   },
+   "answers": {
+    "es": [
+     "Una nave de construcción",
+     "Un gobernador",
+     "Una base estelar de nivel máximo",
+     "Una colonia en el sistema"
+    ],
+    "en": [
+     "A construction ship",
+     "A governor",
+     "A top-level starbase",
+     "A colony in the system"
+    ],
+    "jp": [
+     "建設船",
+     "総督",
+     "最高レベルの宇宙基地",
+     "星系内の植民地"
+    ]
+   },
+   "correct": 0,
+   "explanation": {
+    "es": "Una nave de construcción; las etapas siguientes no la necesitan.",
+    "en": "A construction ship; the later stages do not need one.",
+    "jp": "建設船です。以降の段階では不要です。"
+   }
+  },
+  {
+   "id": "megastructures.wiki.orbital_ring_cost",
+   "tier": 4,
+   "topic": "megastructures",
+   "category": "engineering",
+   "dlc": [
+    "Overlord"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Orbital ring",
+    "section": "Level",
+    "file": "common/ship_sizes/00_orbital_rings.txt",
+    "key": "orbital_ring_tier_1"
+   },
+   "text": {
+    "es": "¿Cuánto cuesta el primer nivel de un anillo orbital con naves mecánicas?",
+    "en": "How much does the first level of an Orbital Ring cost with mechanical ships?",
+    "jp": "機械艦の国家で軌道環状施設の第1段階にかかるコストは？"
+   },
+   "answers": {
+    "es": [
+     "250 aleaciones",
+     "500 aleaciones y 25 de influencia",
+     "1000 aleaciones y 50 de influencia",
+     "2500 aleaciones y 100 de influencia"
+    ],
+    "en": [
+     "250 alloys",
+     "500 alloys and 25 influence",
+     "1,000 alloys and 50 influence",
+     "2,500 alloys and 100 influence"
+    ],
+    "jp": [
+     "合金250",
+     "合金500と影響力25",
+     "合金1,000と影響力50",
+     "合金2,500と影響力100"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "1000 aleaciones y 50 de influencia, y tarda 720 días; se mejora como una base estelar.",
+    "en": "1,000 alloys and 50 influence, and it takes 720 days; it is upgraded like a starbase.",
+    "jp": "合金1,000と影響力50で、720日かかります。宇宙基地のように強化できます。"
+   }
+  },
+  {
+   "id": "megastructures.wiki.orbital_ring_fire_rate",
+   "tier": 3,
+   "topic": "megastructures",
+   "category": "engineering",
+   "dlc": [
+    "Overlord"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Orbital ring",
+    "section": "Orbital ring"
+   },
+   "text": {
+    "es": "¿Qué bonificación de combate tienen los anillos orbitales?",
+    "en": "What combat bonus do Orbital Rings have?",
+    "jp": "軌道環状施設が持つ戦闘ボーナスは？"
+   },
+   "answers": {
+    "es": [
+     "+100 % de cadencia",
+     "+25 % de alcance",
+     "+50 % de casco",
+     "+10 % de evasión"
+    ],
+    "en": [
+     "+100 % fire rate",
+     "+25 % weapons range",
+     "+50 % hull",
+     "+10 % evasion"
+    ],
+    "jp": [
+     "連射速度+100 %",
+     "射程+25 %",
+     "船体+50 %",
+     "回避率+10 %"
+    ]
+   },
+   "correct": 0,
+   "explanation": {
+    "es": "+100 % de cadencia de disparo; si una crisis los derrota, quedan en ruinas.",
+    "en": "+100 % fire rate; if a crisis defeats them, they are left ruined.",
+    "jp": "連射速度+100 %です。危機勢力に敗れると廃墟になります。"
+   }
+  },
+  {
+   "id": "megastructures.wiki.shroud_seal_psionic",
+   "tier": 4,
+   "topic": "megastructures",
+   "category": "physics",
+   "dlc": [
+    "Shadows of the Shroud"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Megastructures",
+    "section": "Shroud Seal",
+    "file": "common/megastructures/22_shroud_seal.txt",
+    "key": "shroud_seal"
+   },
+   "text": {
+    "es": "¿Qué hace cada Sello del Velo a las armas de la rama psiónica en su sistema?",
+    "en": "What does each Shroud Seal do to weapons of the Psionics tree in its system?",
+    "jp": "シュラウド・シールは星系内の超能力系兵器に何をする？"
+   },
+   "answers": {
+    "es": [
+     "Nada",
+     "Les quita el 25 % de alcance",
+     "Les reduce la cadencia a la mitad",
+     "Las desactiva"
+    ],
+    "en": [
+     "Nothing",
+     "Takes 25 % of their range",
+     "Halves their fire rate",
+     "Disables them"
+    ],
+    "jp": [
+     "何もしない",
+     "射程を25 %減らす",
+     "連射速度を半分にする",
+     "無効化する"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "Les reduce la cadencia a la mitad y rebaja las auras psiónicas. Cuesta 500 aleaciones y 100 de Zro.",
+    "en": "It halves their fire rate and weakens psionic auras. It costs 500 alloys and 100 Zro.",
+    "jp": "連射速度を半分にし、超能力オーラを弱めます。コストは合金500とズィロ100です。"
+   }
+  },
+  {
+   "id": "megastructures.wiki.waystation_nomads",
+   "tier": 1,
+   "topic": "megastructures",
+   "category": "society",
+   "dlc": [
+    "Nomads"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Waystation",
+    "section": "Waystation"
+   },
+   "text": {
+    "es": "¿Qué usan los imperios nómadas, en lugar de las bases estelares, para ejercer influencia sobre un sistema?",
+    "en": "What do nomadic empires use, instead of starbases, to hold influence over a system?",
+    "jp": "遊牧国家が宇宙基地の代わりに星系への影響力を得るために使うものは？"
+   },
+   "answers": {
+    "es": [
+     "Hábitats",
+     "Puestos de observación",
+     "Estaciones de paso",
+     "Anillos orbitales"
+    ],
+    "en": [
+     "Habitats",
+     "Observation posts",
+     "Waystations",
+     "Orbital Rings"
+    ],
+    "jp": [
+     "居住地",
+     "観測所",
+     "ウェイステーション",
+     "軌道環状施設"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "Estaciones de paso, una por sistema; construir una en un sistema ajeno pide inteligencia alta sobre él.",
+    "en": "Waystations, one per system; building one in another empire's system needs high intel on it.",
+    "jp": "ウェイステーションで、1星系に1つです。他国の星系に建てるには高い情報レベルが必要です。"
+   }
   },
   {
    "id": "modifiers.modifier_amount.arkship_purge_enacted.stability",
@@ -144212,6 +149718,52 @@
    }
   },
   {
+   "id": "planets.wiki.cosmic_storm_types",
+   "tier": 2,
+   "topic": "planets",
+   "category": "physics",
+   "dlc": [
+    "Cosmic Storms"
+   ],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Environmental effects",
+    "section": "Cosmic storms"
+   },
+   "text": {
+    "es": "¿Cuántos tipos de tormentas cósmicas hay?",
+    "en": "How many types of cosmic storms are there?",
+    "jp": "宇宙嵐は何種類ある？"
+   },
+   "answers": {
+    "es": [
+     "4",
+     "6",
+     "8",
+     "12"
+    ],
+    "en": [
+     "4",
+     "6",
+     "8",
+     "12"
+    ],
+    "jp": [
+     "4",
+     "6",
+     "8",
+     "12"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "8; con «Control del clima galáctico» las naves científicas pueden crearlas.",
+    "en": "8; with Galactic Weather Control science ships can create them.",
+    "jp": "8種類です。「銀河の天候制御」があれば科学船が嵐を起こせます。"
+   }
+  },
+  {
    "id": "planets.wiki.cracked_deposit",
    "tier": 5,
    "topic": "planets",
@@ -145848,6 +151400,50 @@
     "es": "Los mundos de nanorrobots piden nanotecnología.",
     "en": "Nanite worlds require nanotech.",
     "jp": "ナノマシン惑星はナノテクノロジーが必要です。"
+   }
+  },
+  {
+   "id": "planets.wiki.nebula_resources",
+   "tier": 3,
+   "topic": "planets",
+   "category": "physics",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Environmental effects",
+    "section": "Nebulae"
+   },
+   "text": {
+    "es": "¿Qué tienen de especial los sistemas dentro de una nebulosa?",
+    "en": "What is special about systems inside a nebula?",
+    "jp": "星雲内の星系の特徴は？"
+   },
+   "answers": {
+    "es": [
+     "Más planetas habitables",
+     "Más recursos estratégicos y bloquean los sensores",
+     "Las naves van más rápido",
+     "No se pueden reclamar"
+    ],
+    "en": [
+     "More habitable planets",
+     "More strategic resources, and they block sensors",
+     "Ships move faster",
+     "They cannot be claimed"
+    ],
+    "jp": [
+     "居住可能惑星が多い",
+     "戦略資源が多く、センサーを遮る",
+     "艦船が速く動ける",
+     "領有できない"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "Un 50 % más de probabilidad de recursos estratégicos, la refinería de nebulosa y bloqueo de sensores, pero menos planetas habitables.",
+    "en": "A 50 % higher chance of strategic resources, the Nebula Refinery and blocked sensors, but fewer habitable planets.",
+    "jp": "戦略資源の確率が50 %高く、星雲精製所が建てられ、センサーを遮りますが、居住可能惑星は少なめです。"
    }
   },
   {
@@ -179414,6 +185010,96 @@
    }
   },
   {
+   "id": "shroud.wiki.cycles_astrologist",
+   "tier": 5,
+   "topic": "shroud",
+   "category": "unity",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Cycles",
+    "section": "Cycle Scaling",
+    "file": "common/governments/councilors/06_shroud_councilors.txt",
+    "key": "councilor_executive_astrologist"
+   },
+   "text": {
+    "es": "¿Qué consejero aumenta un 13 % los efectos positivos de los ciclos de «Creencias supersticiosas»?",
+    "en": "Which councilor raises the positive effects of the Superstitious Beliefs cycles by 13 %?",
+    "jp": "「迷信的信仰」のサイクルの好影響を13 %高める評議員は？"
+   },
+   "answers": {
+    "es": [
+     "Médium jefe",
+     "Astrólogo ejecutivo",
+     "Experto en belicología",
+     "Paranoico"
+    ],
+    "en": [
+     "Chief Medium",
+     "Executive Astrologist",
+     "Expertise: Military Theory",
+     "Paranoid"
+    ],
+    "jp": [
+     "チーフ・ミディアム",
+     "特級占星術師",
+     "専門知識：軍事学",
+     "偏執狂的"
+    ]
+   },
+   "correct": 1,
+   "explanation": {
+    "es": "El «Astrólogo ejecutivo»; el «Médium jefe» reduce un 13 % los efectos negativos.",
+    "en": "The Executive Astrologist; the Chief Medium cuts the negative effects by 13 %.",
+    "jp": "「特級占星術師」です。「チーフ・ミディアム」は悪影響を13 %減らします。"
+   }
+  },
+  {
+   "id": "shroud.wiki.cycles_synergy",
+   "tier": 4,
+   "topic": "shroud",
+   "category": "unity",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Cycles",
+    "section": "Cycle Synergy (Resonance)"
+   },
+   "text": {
+    "es": "Si tienes un pacto con un patrón mayor del Velo y sale su ciclo, ¿qué pasa con sus efectos?",
+    "en": "If you have a covenant with a major Shroud patron and its cycle comes up, what happens to its effects?",
+    "jp": "シュラウドの大パトロンと契約していて、その対応サイクルが来たら効果はどうなる？"
+   },
+   "answers": {
+    "es": [
+     "Nada",
+     "Solo los positivos ×2",
+     "Positivos y negativos ×1,5",
+     "Se anulan los negativos"
+    ],
+    "en": [
+     "Nothing",
+     "Only the positive ones ×2",
+     "Positive and negative ×1.5",
+     "The negative ones vanish"
+    ],
+    "jp": [
+     "変わらない",
+     "好影響のみ2倍",
+     "好影響と悪影響が1.5倍",
+     "悪影響が消える"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "Se multiplican por 1,5 los positivos y los negativos: la «sinergia de ciclo».",
+    "en": "Both the positive and the negative ones are multiplied by 1.5: Cycle Synergy.",
+    "jp": "好影響も悪影響も1.5倍になります（サイクル・シナジー）。"
+   }
+  },
+  {
    "id": "shroud.wiki.divine_sovereign_ethics",
    "tier": 4,
    "topic": "shroud",
@@ -190531,6 +196217,94 @@
    }
   },
   {
+   "id": "species.wiki.prefti_culture_shock",
+   "tier": 3,
+   "topic": "species",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Pre-FTL species",
+    "section": "Pre-FTL civilizations"
+   },
+   "text": {
+    "es": "¿Qué modificador recibe durante 10 años un mundo pre-FTL conquistado?",
+    "en": "Which modifier does a conquered pre-FTL world get for 10 years?",
+    "jp": "征服したFTL以前の惑星が10年間受ける修正は？"
+   },
+   "answers": {
+    "es": [
+     "Choque cultural estelar",
+     "Desarrollo detenido",
+     "Devastación",
+     "Ninguno"
+    ],
+    "en": [
+     "Stellar Culture Shock",
+     "Arrested Development",
+     "Devastation",
+     "None"
+    ],
+    "jp": [
+     "星間カルチャーショック",
+     "頭打ち",
+     "荒廃",
+     "なし"
+    ]
+   },
+   "correct": 0,
+   "explanation": {
+    "es": "«Choque cultural estelar», que bloquea a la antigua población pre-FTL.",
+    "en": "Stellar Culture Shock, which locks out the former pre-FTL population.",
+    "jp": "「星間カルチャーショック」で、元のFTL以前の人口の活動を制限します。"
+   }
+  },
+  {
+   "id": "species.wiki.presapients_purge",
+   "tier": 2,
+   "topic": "species",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Pre-FTL species",
+    "section": "Pre-sapient species"
+   },
+   "text": {
+    "es": "¿Qué no necesitan las poblaciones presapientes de un planeta colonizado?",
+    "en": "What do the pre-sapient pops of a colonized planet not need?",
+    "jp": "植民した惑星の前知性種族の人口が必要としないものは？"
+   },
+   "answers": {
+    "es": [
+     "Comida",
+     "Un planeta",
+     "Vivienda ni servicios",
+     "Estabilidad"
+    ],
+    "en": [
+     "Food",
+     "A planet",
+     "Housing or amenities",
+     "Stability"
+    ],
+    "jp": [
+     "食料",
+     "惑星",
+     "住居とアメニティ",
+     "安定度"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "Ni vivienda ni servicios; y se pueden purgar sin consecuencias diplomáticas.",
+    "en": "Neither housing nor amenities; and they can be purged without diplomatic repercussions.",
+    "jp": "住居もアメニティも不要です。外交上の影響なく粛清もできます。"
+   }
+  },
+  {
    "id": "species.wiki.robot_hive",
    "tier": 2,
    "topic": "species",
@@ -190571,6 +196345,50 @@
     "es": "Tampoco pueden construir robots.",
     "en": "They cannot build robots either.",
     "jp": "ロボットの建造もできません。"
+   }
+  },
+  {
+   "id": "species.wiki.sol_spawn",
+   "tier": 3,
+   "topic": "species",
+   "category": "society",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "Unique systems",
+    "section": "Sol"
+   },
+   "text": {
+    "es": "Si ningún imperio inicial tiene Sol como sistema natal, ¿qué probabilidad hay de que aparezca con humanos pre-FTL?",
+    "en": "If no starting empire has Sol as its home system, what chance is there that it spawns with pre-FTL Humans?",
+    "jp": "初期国家のどれもが太陽系を母星系にしていない場合、FTL以前の人類と共に出現する確率は？"
+   },
+   "answers": {
+    "es": [
+     "10 %",
+     "25 %",
+     "50 %",
+     "100 %"
+    ],
+    "en": [
+     "10 %",
+     "25 %",
+     "50 %",
+     "100 %"
+    ],
+    "jp": [
+     "10 %",
+     "25 %",
+     "50 %",
+     "100 %"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "Un 50 %; los humanos usan banderas normales y tienen más ejércitos que otros pre-FTL.",
+    "en": "50 %; the humans use regular flags and have more armies than other pre-FTL civilizations.",
+    "jp": "50 %です。人類は通常の旗を使い、他のFTL以前文明より多くの軍を持ちます。"
    }
   },
   {
@@ -191152,6 +196970,50 @@
     "es": "«Hacia lo desconocido» es parte del contenido de Overlord.",
     "en": "Into the Unknown is part of the content of Overlord.",
     "jp": "「未知なる世界へ」は「Overlord」の内容です。"
+   }
+  },
+  {
+   "id": "subjects.content_modifier.mercenary_fleet_size_upgrade_5",
+   "tier": 4,
+   "topic": "subjects",
+   "category": "unity",
+   "dlc": [
+    "Overlord"
+   ],
+   "source": {
+    "file": "common/static_modifiers/16_static_modifiers_overlord.txt",
+    "key": "mercenary_fleet_size_upgrade_5"
+   },
+   "text": {
+    "es": "¿Cuál de estos modificadores pertenece al contenido de Overlord?",
+    "en": "Which of these modifiers belongs to the content of Overlord?",
+    "jp": "次の補正のうち「Overlord」の内容に含まれるのはどれ？"
+   },
+   "answers": {
+    "es": [
+     "Contraespionaje observador",
+     "Clave de cifrado encontrada",
+     "Aumento del tamaño de la flota de mercenarios V",
+     "Nadador del vacío"
+    ],
+    "en": [
+     "Watchful Counterespionage",
+     "Found Encryption Key",
+     "Mercenary Fleet Size Upgrade V",
+     "Void Swimmer"
+    ],
+    "jp": [
+     "用心深い防諜",
+     "暗号化キーを発見",
+     "傭兵艦隊規模のアップグレード V",
+     "ボイドスイマー"
+    ]
+   },
+   "correct": 2,
+   "explanation": {
+    "es": "«Aumento del tamaño de la flota de mercenarios V» es parte del contenido de Overlord.",
+    "en": "Mercenary Fleet Size Upgrade V is part of the content of Overlord.",
+    "jp": "「傭兵艦隊規模のアップグレード V」は「Overlord」の内容です。"
    }
   },
   {
@@ -196552,50 +202414,6 @@
     "es": "El acuerdo predefinido «Satrapía» tiene «Expansión: Expansión permitida».",
     "en": "The Satrapy preset has “Expansion: Expansion Permitted”.",
     "jp": "「サトラップ領」の基本協定は「拡張：拡張許可」です。"
-   }
-  },
-  {
-   "id": "subjects.preset_term.preset_scholarium.joins_subject_wars",
-   "tier": 4,
-   "topic": "subjects",
-   "category": "society",
-   "dlc": [
-    "Overlord"
-   ],
-   "source": {
-    "file": "common/agreement_presets/00_agreement_presets.txt",
-    "key": "preset_scholarium"
-   },
-   "text": {
-    "es": "¿Cuál de estos acuerdos de subordinación empieza con «Conflictos de súbdito: Defensivas»?",
-    "en": "Which of these subject agreements starts with “Subject Conflicts: Defensive”?",
-    "jp": "初期状態が「従属国の紛争：防衛」の属国協定はどれ？"
-   },
-   "answers": {
-    "es": [
-     "Dominio",
-     "Luminarium",
-     "Scholarium",
-     "Satrapía"
-    ],
-    "en": [
-     "Dominion",
-     "Luminarium",
-     "Scholarium",
-     "Satrapy"
-    ],
-    "jp": [
-     "自治領",
-     "ルミナリウム",
-     "スカラリアム",
-     "サトラップ領"
-    ]
-   },
-   "correct": 2,
-   "explanation": {
-    "es": "El acuerdo predefinido «Scholarium» tiene «Conflictos de súbdito: Defensivas».",
-    "en": "The Scholarium preset has “Subject Conflicts: Defensive”.",
-    "jp": "「スカラリアム」の基本協定は「従属国の紛争：防衛」です。"
    }
   },
   {
@@ -221113,49 +226931,6 @@
    "icon": "technologies/tech_nanite_autocannon.png"
   },
   {
-   "id": "technology.tech_same_area.tech_neural_implants",
-   "tier": 2,
-   "topic": "technology",
-   "category": "physics",
-   "dlc": [],
-   "source": {
-    "file": "common/technology/00_soc_tech.txt",
-    "key": "tech_neural_implants"
-   },
-   "text": {
-    "es": "¿Cuál de estas tecnologías es de la misma área de investigación que Implantes neurales?",
-    "en": "Which of these technologies belongs to the same research area as Neural Implants?",
-    "jp": "技術「神経学習」と同じ研究分野の技術はどれ？"
-   },
-   "answers": {
-    "es": [
-     "Montaje con nanocircuitos",
-     "Algoritmos de detección avanzada",
-     "Esporas sombrías",
-     "Postquemadores"
-    ],
-    "en": [
-     "Nano-Circuit Assembly",
-     "Advanced Detection Algorithms",
-     "Gloom Spores",
-     "Afterburners"
-    ],
-    "jp": [
-     "ナノ回路組み立て",
-     "発展型探知アルゴリズム",
-     "グルーム・スポア",
-     "アフターバーナー"
-    ]
-   },
-   "correct": 2,
-   "explanation": {
-    "es": "Implantes neurales y Esporas sombrías son de la misma área; las otras tres, de otras.",
-    "en": "Neural Implants and Gloom Spores share a research area; the other three do not.",
-    "jp": "「神経学習」と「グルーム・スポア」は同じ分野で、他の3つは別の分野です。"
-   },
-   "icon": "technologies/tech_neural_implants.png"
-  },
-  {
    "id": "technology.tech_same_area.tech_new_numbers",
    "tier": 5,
    "topic": "technology",
@@ -221287,49 +227062,6 @@
     "jp": "「量子重力波」と「高度な宇宙嵐の操作」は同じ分野で、他の3つは別の分野です。"
    },
    "icon": "technologies/tech_physics_3.png"
-  },
-  {
-   "id": "technology.tech_same_area.tech_planetary_unification",
-   "tier": 2,
-   "topic": "technology",
-   "category": "physics",
-   "dlc": [],
-   "source": {
-    "file": "common/technology/00_soc_tech.txt",
-    "key": "tech_planetary_unification"
-   },
-   "text": {
-    "es": "¿Cuál de estas tecnologías es de la misma área de investigación que Unificación social?",
-    "en": "Which of these technologies belongs to the same research area as Societal Unification?",
-    "jp": "技術「社会的統合」と同じ研究分野の技術はどれ？"
-   },
-   "answers": {
-    "es": [
-     "Montaje con nanocircuitos",
-     "Ordenadores especializados en combate",
-     "Anulación de tormentas planetarias",
-     "Doctrina: apoyo a flotas"
-    ],
-    "en": [
-     "Nano-Circuit Assembly",
-     "Specialized Combat Computers",
-     "Planetary Storm Nullification",
-     "Doctrine: Fleet Support"
-    ],
-    "jp": [
-     "ナノ回路組み立て",
-     "戦闘特化コンピュータ",
-     "惑星規模の嵐無力化",
-     "艦隊支援ドクトリン"
-    ]
-   },
-   "correct": 3,
-   "explanation": {
-    "es": "Unificación social y Doctrina: apoyo a flotas son de la misma área; las otras tres, de otras.",
-    "en": "Societal Unification and Doctrine: Fleet Support share a research area; the other three do not.",
-    "jp": "「社会的統合」と「艦隊支援ドクトリン」は同じ分野で、他の3つは別の分野です。"
-   },
-   "icon": "technologies/tech_planetary_unification.png"
   },
   {
    "id": "technology.tech_same_area.tech_positronic_implants",
@@ -222073,49 +227805,6 @@
     "jp": "「リロードジャマー」と「異星言語学」は同じ分野で、他の3つは別の分野です。"
    },
    "icon": "technologies/tech_weaver_bio_anti_fire_rate_1.png"
-  },
-  {
-   "id": "technology.tech_same_area.tech_weaver_bio_anti_fire_rate_2",
-   "tier": 2,
-   "topic": "technology",
-   "category": "physics",
-   "dlc": [],
-   "source": {
-    "file": "common/technology/00_biogenesis_tech.txt",
-    "key": "tech_weaver_bio_anti_fire_rate_2"
-   },
-   "text": {
-    "es": "¿Cuál de estas tecnologías es de la misma área de investigación que Disruptor de fuego?",
-    "en": "Which of these technologies belongs to the same research area as Fire Disrupter?",
-    "jp": "技術「射撃ディスラプター」と同じ研究分野の技術はどれ？"
-   },
-   "answers": {
-    "es": [
-     "Lab. de exploración de los Cuidadores",
-     "Cascos de destructores mejorados",
-     "Microrreplicadores",
-     "Agentes autónomos"
-    ],
-    "en": [
-     "Curator Exploration Lab",
-     "Improved Destroyer Hulls",
-     "Micro-Replicators",
-     "Autonomous Agents"
-    ],
-    "jp": [
-     "キュレーターの探査ラボ",
-     "改良型駆逐艦船体",
-     "マイクロレプリケーター",
-     "自律エージェント"
-    ]
-   },
-   "correct": 3,
-   "explanation": {
-    "es": "Disruptor de fuego y Agentes autónomos son de la misma área; las otras tres, de otras.",
-    "en": "Fire Disrupter and Autonomous Agents share a research area; the other three do not.",
-    "jp": "「射撃ディスラプター」と「自律エージェント」は同じ分野で、他の3つは別の分野です。"
-   },
-   "icon": "technologies/tech_weaver_bio_anti_fire_rate_2.png"
   },
   {
    "id": "technology.tech_same_area.tech_weaver_bio_anti_fire_rate_5",
@@ -237476,6 +243165,50 @@
    }
   },
   {
+   "id": "technology.wiki.bypass_types",
+   "tier": 1,
+   "topic": "technology",
+   "category": "physics",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "FTL travel",
+    "section": "Bypasses"
+   },
+   "text": {
+    "es": "¿Cuáles son los dos tipos básicos de atajos para viajar sin hiperrutas?",
+    "en": "What are the two basic kinds of bypass for travel without hyperlanes?",
+    "jp": "ハイパーレーンを使わない移動手段（バイパス）の基本2種は？"
+   },
+   "answers": {
+    "es": [
+     "Agujeros de gusano y portales",
+     "Nebulosas y púlsares",
+     "Hiperrelés y anillos",
+     "Saltos psi y tácticos"
+    ],
+    "en": [
+     "Wormholes and gateways",
+     "Nebulae and pulsars",
+     "Hyper relays and rings",
+     "Psi and tactical jumps"
+    ],
+    "jp": [
+     "ワームホールとゲートウェイ",
+     "星雲とパルサー",
+     "ハイパーリレイと環状施設",
+     "PSIジャンプと戦術ジャンプ"
+    ]
+   },
+   "correct": 0,
+   "explanation": {
+    "es": "Agujeros de gusano y portales: viaje instantáneo que hay que investigar para poder usar.",
+    "en": "Wormholes and gateways: instant travel that must be researched to be used.",
+    "jp": "ワームホールとゲートウェイです。瞬間移動ですが、使うには研究が必要です。"
+   }
+  },
+  {
    "id": "technology.wiki.field_armor",
    "tier": 1,
    "topic": "technology",
@@ -237903,6 +243636,50 @@
     "es": "Es la categoría Nuevos mundos.",
     "en": "It is the New Worlds field.",
     "jp": "「新天地」です。"
+   }
+  },
+  {
+   "id": "technology.wiki.hyperlane_density",
+   "tier": 4,
+   "topic": "technology",
+   "category": "physics",
+   "dlc": [],
+   "source": {
+    "kind": "wiki",
+    "version": "4.6",
+    "article": "FTL travel",
+    "section": "Hyperlanes"
+   },
+   "text": {
+    "es": "¿Entre qué valores se puede ajustar la densidad de hiperrutas al crear la galaxia (además de «completa»)?",
+    "en": "Between which values can hyperlane density be set when creating the galaxy (besides Full)?",
+    "jp": "銀河作成時にハイパーレーン密度を設定できる範囲は？（「全て」以外）"
+   },
+   "answers": {
+    "es": [
+     "0,5× a 2,75×",
+     "1× a 2×",
+     "0,25× a 5×",
+     "0,5× a 1,5×"
+    ],
+    "en": [
+     "0.5× to 2.75×",
+     "1× to 2×",
+     "0.25× to 5×",
+     "0.5× to 1.5×"
+    ],
+    "jp": [
+     "0.5×～2.75×",
+     "1×～2×",
+     "0.25×～5×",
+     "0.5×～1.5×"
+    ]
+   },
+   "correct": 0,
+   "explanation": {
+    "es": "De 0,5× a 2,75×; más densidad significa menos sistemas de cuello de botella.",
+    "en": "From 0.5× to 2.75×; higher density means fewer chokepoint systems.",
+    "jp": "0.5×～2.75×です。密度が高いほどチョークポイントは減ります。"
    }
   },
   {
@@ -244748,48 +250525,6 @@
    }
   },
   {
-   "id": "traditions.tree_of.tr_domination_grand_council",
-   "tier": 2,
-   "topic": "traditions",
-   "category": "unity",
-   "dlc": [],
-   "source": {
-    "file": "common/traditions/00_domination.txt",
-    "key": "tr_domination_grand_council"
-   },
-   "text": {
-    "es": "¿A qué árbol de tradiciones pertenece Consejo privado?",
-    "en": "Which tradition tree does Privy Council belong to?",
-    "jp": "伝統「枢密院」が属する伝統ツリーはどれ？"
-   },
-   "answers": {
-    "es": [
-     "Versatilidad",
-     "Logística",
-     "Expansión",
-     "Dominación"
-    ],
-    "en": [
-     "Versatility",
-     "Logistics",
-     "Expansion",
-     "Domination"
-    ],
-    "jp": [
-     "多様性",
-     "物流",
-     "拡張",
-     "支配"
-    ]
-   },
-   "correct": 3,
-   "explanation": {
-    "es": "Consejo privado es una tradición del árbol Dominación.",
-    "en": "Privy Council is a tradition of the Domination tree.",
-    "jp": "「枢密院」は伝統ツリー「支配」の伝統です。"
-   }
-  },
-  {
    "id": "traditions.tree_of.tr_domination_workplace_motivators",
    "tier": 2,
    "topic": "traditions",
@@ -244997,48 +250732,6 @@
     "es": "Ambición galáctica es una tradición del árbol Expansión.",
     "en": "Galactic Ambition is a tradition of the Expansion tree.",
     "jp": "「銀河への野望」は伝統ツリー「拡張」の伝統です。"
-   }
-  },
-  {
-   "id": "traditions.tree_of.tr_expansion_reach_for_the_stars",
-   "tier": 2,
-   "topic": "traditions",
-   "category": "unity",
-   "dlc": [],
-   "source": {
-    "file": "common/traditions/00_expansion.txt",
-    "key": "tr_expansion_reach_for_the_stars"
-   },
-   "text": {
-    "es": "¿A qué árbol de tradiciones pertenece A las estrellas?",
-    "en": "Which tradition tree does Reach for the Stars belong to?",
-    "jp": "伝統「星々へ届け」が属する伝統ツリーはどれ？"
-   },
-   "answers": {
-    "es": [
-     "Dominación",
-     "Expansión",
-     "Comercio",
-     "Descubrimiento"
-    ],
-    "en": [
-     "Domination",
-     "Expansion",
-     "Commerce",
-     "Discovery"
-    ],
-    "jp": [
-     "支配",
-     "拡張",
-     "商業",
-     "発見"
-    ]
-   },
-   "correct": 1,
-   "explanation": {
-    "es": "A las estrellas es una tradición del árbol Expansión.",
-    "en": "Reach for the Stars is a tradition of the Expansion tree.",
-    "jp": "「星々へ届け」は伝統ツリー「拡張」の伝統です。"
    }
   },
   {
