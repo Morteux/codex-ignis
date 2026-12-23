@@ -5,6 +5,7 @@ Needs: pip install playwright && playwright install chromium
 Uses the English UI (browser locale en-US) and file:// URLs.
 PLAYWRIGHT_CHROME=/path/to/chrome uses an installed Chrome instead of Playwright's Chromium.
 BLOCK_REMOTE=1 (or --block-remote) skips the remote asset images (much faster without network).
+--quiet prints only the failed checks and the final result.
 Area names as arguments (python tests/policies-smoke.py --block-remote tech_tree bingo) run only
 those areas (the simulator areas expect the ones before them).
 

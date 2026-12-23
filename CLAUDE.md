@@ -18,8 +18,9 @@ differs or is specific to Codex Ignis.
 
 ## 2. Verification
 
-- If code or data changed: `node --check <file>` on every JS file you touched, then
-  `BLOCK_REMOTE=1 python tests/policies-smoke.py` (or `python3`) from the root, until nothing fails.
+- **Related tests:** `python tests/policies-smoke.py --block-remote --quiet <area>...` from the root. The areas are the
+  modules of `tests/smoke/`; a `sim_*` area also needs the ones before it in `AREAS` (`tests/policies-smoke.py`).
+- **Full suite:** `python tests/policies-smoke.py --block-remote --quiet`.
 - New features add their checks to `tests/smoke/<area>.py`.
 
 ## 3. Commit scopes

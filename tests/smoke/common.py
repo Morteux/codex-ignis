@@ -1,5 +1,5 @@
 """Shared helpers of the browser smoke tests (tests/policies-smoke.py runs every area)."""
-import os
+import os, sys
 from http.server import ThreadingHTTPServer
 from types import SimpleNamespace
 
@@ -10,7 +10,7 @@ failures = []
 
 
 def check(name, cond, extra=""):
-    print(("PASS " if cond else "FAIL ") + name + (" " + str(extra) if extra and not cond else ""))
+    if not cond or "--quiet" not in sys.argv: print(("PASS " if cond else "FAIL ") + name + (" " + str(extra) if extra and not cond else ""))
     if not cond:
         failures.append(name)
 

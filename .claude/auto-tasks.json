@@ -6,9 +6,12 @@
   ],
   "defaultModel": "opus",
   "push": true,
-  "verify": "If the task changed code or data, run the verification of `CLAUDE.md` §2 and fix failures until there are none. Documentation-only tasks need no tests.",
+  "branch": "dev",
+  "testCommand": "python tests/policies-smoke.py --block-remote --quiet",
+  "verify": "If the task changed code or data, run `node --check` on every JS file you touched and only the related tests (`CLAUDE.md` §2), and fix failures until there are none. Never run the full suite per task. Documentation-only tasks need no tests.",
   "allowedTools": [
     "Bash(node --check*)",
+    "Bash(python tests/policies-smoke.py --block-remote --quiet*)",
     "Bash(BLOCK_REMOTE=1 python*)",
     "Bash(python tests/*)",
     "Bash(python3 tests/*)",
