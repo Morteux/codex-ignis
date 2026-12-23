@@ -1269,7 +1269,7 @@ async def link_checks(t):
     await pg.wait_for_timeout(600)
     await pg.click(".lang-btn[data-lang=en]")
     sim_js = r"""()=>{const a=[...document.querySelectorAll('.planet-catalog-entry .planet-catalog-tech-link')];
-      return {n:a.length,entries:document.querySelectorAll('.planet-catalog-entry').length,items:document.querySelectorAll('.planet-catalog-item').length,
+      return {n:a.length,entries:document.querySelectorAll('.planet-catalog-entry').length,items:document.querySelectorAll('.planet-catalog-item:not(.is-empire-locked)').length,
         bad:a.filter(x=>!/^tech-tree\.html#tech_\w+$/.test(x.getAttribute('href'))||x.target!=='_blank').length,
         label:a[0]?.parentElement.firstChild.textContent||'',title:a[0]?.title||'',ids:a.map(x=>x.dataset.techId)}}"""
     s_en = await pg.evaluate(sim_js)
