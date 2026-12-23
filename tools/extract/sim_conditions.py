@@ -50,7 +50,7 @@ ARCHETYPES = {"MACHINE": ["machine"], "LITHOID": ["lithoid"], "INFERNAL": ["infe
 TRAITS = {"trait_machine_unit": ["machine"], "trait_mechanical": [], "trait_lithoid": ["lithoid"], "trait_infernal": ["infernal"]}
 # key → value the simulator always has.
 ALWAYS = {
-    "exists": True, "is_country_type": None, "is_ai": False, "is_nomadic": False, "is_sapient": True, "host_has_dlc": True, "has_technology": True,
+    "exists": True, "is_country_type": None, "is_ai": False, "is_sapient": True, "host_has_dlc": True, "has_technology": True,
     "is_primitive": False, "days_passed": False, "is_same_value": True, "carrier_is_type": None, "is_being_purged": False,
     "is_being_assimilated": False, "has_owner": True, "is_terraforming": False, "num_uncleared_blockers": True, "is_hostile": False,
     "has_branch_office": True,
@@ -228,6 +228,9 @@ class Translator:
             return v == "default"
         if name == "carrier_is_type":
             return v == "planet"
+        if name == "is_nomadic":  # T5612: the "Imperio nómada" box of the Empire tab
+            node = {"type": "nomadic"}
+            return node if value is not False else neg(node)
         if name in ALWAYS:
             met = ALWAYS[name]
             return met if value is not False else not met
@@ -348,7 +351,7 @@ def requirement(node, positive=True):
 
 
 OPPOSITE = {"gestalt": "notGestalt", "notGestalt": "gestalt", "civic": "notCivic", "authority": "notAuthority", "celestial": "notCelestial",
-            "designation": "notDesignation", "species": "notSpecies"}
+            "designation": "notDesignation", "species": "notSpecies", "nomadic": "notNomadic", "notNomadic": "nomadic"}
 
 
 def to_rule(node):

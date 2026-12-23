@@ -93,6 +93,13 @@ las de las tareas que se cierren desde ahora.
   Velo y la «Región tocada por el Velo» marcada, el planeta da +2 de Zro y la «Torre de observación del Velo» se puede
   construir; sin la región, no.
   - RESPUESTA:
+- **T5612** *imperio nómada en el planeta*: abre Architect, pestaña Imperio, y marca «Imperio nómada». En el catálogo
+  de edificios, al pasar el ratón por un edificio con precio nómada (p. ej. «Silos de recursos») el coste dice motas
+  volátiles y entre paréntesis el precio «asentados»; sin la casilla, al revés. «Generador de escudos planetarios» sale
+  apagado («Requiere un imperio no nómada»). En la pestaña Planeta, una especialización «Industria Pesada» da el doble de
+  metalúrgicos con la casilla marcada (el juego suma otra fila de empleos a los nómadas). Con el principio Pescadores,
+  «Acuicultura» se puede elegir también en un mundo árido si el imperio es nómada.
+  - RESPUESTA:
 
 ## Lo comprueba Claude (no lo pruebas tú)
 
@@ -108,6 +115,7 @@ las de las tareas que se cierren desde ahora.
 | 2026-12-24 | T5609: 64 orígenes (los 7 sin clave propia con su nombre oficial); un origen nómada pide imperio nómada y uno asentado lo prohíbe, y desmarcarlo quita el origen nómada; Subterráneo +2 de vivienda por distrito minero; Moradores del vacío: hábitat de 8 distritos y ×1,5 los trabajos de sus distritos; Purgadores planetarios −90 % al mantenimiento de trabajos, edificios y población (`tests/smoke/sim_wilderness.py`, `sim_coverage.py`, `localisation.py`) | OK |
 | 2026-12-24 | T5610: las reglas de edificios, trabajos, designaciones y zonas solo nombran tipos de cuerpo de Architect (`ringworld`, `shatteredRingworld`, `savannah`), así que las de mundo anillo ya se cumplen (`tests/smoke/sim_bodies.py`) | OK |
 | 2026-12-24 | T5611: yacimientos del origen: el Árbol de la vida no hace nada sin su origen y con él da vivienda, −4 de comida y +4 distritos agrícolas máximos; Cráter enorme +6 mineros y −6 agrícolas; Región tocada por el Velo +2 de Zro y es la condición real de los observatorios del Velo (`has_deposit`); apartado propio en la pestaña con nombre oficial y requisito (`tests/smoke/sim_wilderness.py`, `sim_coverage.py`, `localisation.py`) | OK |
+| 2026-12-24 | T5612: con «Imperio nómada» las reglas `is_nomadic` cuentan (el centro de expediciones solo nómada, el generador de escudo solo asentado), el coste muestra el precio nómada y el asentado entre paréntesis, y una zona de Industria pesada suma su fila nómada de metalúrgicos (`tests/smoke/sim_wilderness.py`) | OK |
 
 ## Pendiente de entrega
 

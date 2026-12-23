@@ -216,7 +216,8 @@ class Buildings:
             if "is_nomadic = yes" in trigger:
                 when = "nomadic"
             else:
-                rule = self.rule(e.get("trigger"))
+                # T5612: `is_nomadic = no` is kept as `when: settled`, not as a rule of the price.
+                rule = self.rule(re.sub(r"\bis_nomadic\s*=\s*no\b", "", e.get("trigger") or ""))
                 if rule is False or (rule is not True and rule["type"] not in ("notCelestial", "not", "notGestalt", "notOrigin", "notCivic")):
                     continue
                 when = "settled" if "is_nomadic = no" in trigger else None
@@ -282,6 +283,25 @@ class Buildings:
                         if JOB_ADD.match(k) and isinstance(v, (int, float)) and factor and "dystopian" not in k}  # a swap of its own
                 if jobs:
                     out.setdefault(d["id"], []).append({"when": rule, "jobs": jobs})
+        return out
+
+    def nomadic_zone_jobs(self):
+        """T5612: jobs a zone adds only for a nomadic empire, once per copy (not ×3 / ×5 on the special bodies: each body has
+        its own zone variant): {simulator specialization: {variant: [{when, jobs}]}}."""
+        out = {}
+        for option, zone in sim_ids.ZONES.items():
+            for suffix in sim_ids.ZONE_VARIANTS:
+                z = self.ids.zones.get(zone + suffix)
+                for t in (z or {}).get("triggered_district_planet_modifier") or []:
+                    if "is_nomadic = yes" not in " ".join((t.get("potential") or "").split()):
+                        continue
+                    rule = self.rule(t.get("potential"))
+                    modifier = t.get("modifier") or {}
+                    factor = scale(modifier["_text"]) if "_text" in modifier else modifier.get("mult", 1)
+                    jobs = {self.ids.job(JOB_ADD.match(k).group(1)): clean_number(v * factor) for k, v in modifier.items()
+                            if JOB_ADD.match(k) and isinstance(v, (int, float)) and factor}
+                    if rule is not False and jobs:
+                        out.setdefault(option, {}).setdefault(ZONE_VARIANT_KEYS[suffix], []).append({"when": rule, "jobs": jobs})
         return out
 
     def zone_sets(self):
@@ -350,6 +370,12 @@ export const DISTRICT_CIVIC_JOBS = {{
 /** Upkeep of one automated job (100 pops of workforce), by stratum. */
 export const AUTOMATION_UPKEEP = {upkeep};
 """
+ZONE_VARIANT_KEYS = {"": "base", "_arcology": "arcology", "_ring_world": "ringWorld", "_nexus": "nexus", "_hive": "hive"}
+NOMADIC_ZONES_HEADER = """
+/** T5612: jobs one copy of a district specialization adds only for a nomadic empire, by zone variant of the body
+ * (base, arcology = Ecumenopolis, ringWorld, nexus = Machine World, hive = Hive World): [{ when, jobs }]. */
+export const NOMADIC_ZONE_JOBS = {
+"""
 ZONES_HEADER = """
 /** Building sets the slots of each district specialization permit (none: all but the excluded ones); "base" = the base slots. */
 export const ZONE_SETS = {
@@ -378,6 +404,7 @@ def main():
     dump = lambda v: json.dumps(v, ensure_ascii=False, separators=(",", ":"))
     text = HEADER.format(ruleset=builder.ruleset) + "\n".join(f"  {json.dumps(k)}: {dump(v)}," for k, v in items.items()) + "\n};\n"
     text += ZONES_HEADER + "\n".join(f"  {json.dumps(k)}: {dump(v)}," for k, v in builder.zone_sets().items()) + "\n};\n"
+    text += NOMADIC_ZONES_HEADER + "\n".join(f"  {json.dumps(k)}: {dump(v)}," for k, v in builder.nomadic_zone_jobs().items()) + "\n};\n"
     upkeep = sim_ids.load(data_dir, "living_standards")["automation_upkeep"]
     text += JOBS_HEADER.format(jobs="\n".join(f"  {json.dumps(k)}: {dump(v)}," for k, v in builder.district_jobs().items()),
                                upkeep=dump({s: upkeep[s] for s in ("ruler", "specialist", "worker")}))

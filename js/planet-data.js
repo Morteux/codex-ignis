@@ -452,10 +452,11 @@ export const DISTRICTS = {
       },
       {
         // P10.10: replaces Agricultural Focus with Anglers on a wet-climate world.
+        // T5612: a nomadic Anglers empire can take it on any body too (zone_anglers: is_wet = yes or owner is_nomadic = yes).
         id: "aquaculture",
         i18nKey: "specializationAquaculture",
         img: "districts_specialization/District_specialization_angler.png",
-        requires: ANGLERS_WET_CLIMATE,
+        requires: [ANGLERS_WET_CLIMATE[0], { type: "anyOf", rules: [ANGLERS_WET_CLIMATE[1], { type: "nomadic" }] }],
         jobs: { angler: 50, pearl_diver: 50 }
       },
       {

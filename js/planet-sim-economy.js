@@ -16,7 +16,7 @@ import { getLivingStandard, resolveLivingStandard, SPECIES_POP_UPKEEP } from "./
 import { ethicsSatisfy, GESTALT_CONSCIOUSNESS, ETHIC_EFFECTS, AUTHORITY_EFFECTS, authorityVariant, ORIGINS } from "./empire-data.js";
 import { buildingGives } from "./building-effects.js";
 import { ruleHolds } from "./building-requirements.js";
-import { DISTRICT_CIVIC_JOBS, AUTOMATION_UPKEEP } from "./game-building-data.js";
+import { DISTRICT_CIVIC_JOBS, AUTOMATION_UPKEEP, NOMADIC_ZONE_JOBS } from "./game-building-data.js";
 import { districtGameId } from "./planet-sim-build-time.js";
 import { BRANCH_OFFICE_VALUE, ILLEGAL_BRANCH_RULES, branchBuildingVariant, branchBuildingJobs, branchJobTrade, isIllegalVariant } from "./branch-office-data.js";
 import { getDesignation } from "./designation-data.js";
@@ -181,6 +181,14 @@ function computeWithCrime(knownCrime) {
   // T5609: the origin's habitat district jobs (Void Dwellers ×1.5) multiply every job of the districts of a habitat.
   const habitatJobs = habitatDistrictJobMultiplier();
   const jobMultiplier = specializationJobMultiplier() * habitatJobs;
+  // T5612: a nomadic empire gets more jobs from each zone copy (game zone rows with is_nomadic = yes), from the zone variant
+  // of the body and not multiplied by it.
+  const nomadicZoneVariant = { city: "arcology", ringworld: "ringWorld", machine: "nexus", nanite: "nexus", hive: "hive" }[getPlanetState().celestialTypeId] || "base";
+  const addNomadicZoneJobs = (option, copies) => {
+    if (!getPlanetState().nomadic) return;
+    (NOMADIC_ZONE_JOBS[option.id]?.[nomadicZoneVariant] || []).filter((row) => ruleHolds(row.when, swapCtx))
+      .forEach((row) => Object.entries(row.jobs).forEach(([jobId, raw]) => addJobCapacity(jobId, raw * copies)));
+  };
   // T5117: jobs a district gives only with a civic (Tankbound: Production Overseers in the urban districts).
   ["urban", ...RESOURCE_DISTRICT_ORDER].forEach((group) => (districtState[group].count > 0 ? DISTRICT_CIVIC_JOBS[districtGameId(group)] || [] : [])
     .filter((entry) => ruleHolds(entry.when, swapCtx)).forEach((entry) => Object.entries(entry.jobs).forEach(([jobId, raw]) => addJobCapacity(jobId, raw * habitatJobs * districtState[group].count))));
@@ -255,6 +263,7 @@ function computeWithCrime(knownCrime) {
       const option = secondaryOption(cat, state.optionId);
       if (option) {
         Object.entries(specializationJobs(option)).forEach(([jobId, raw]) => addJobCapacity(jobId, raw * jobMultiplier * state.count));
+        addNomadicZoneJobs(option, state.count);
       }
     }
   });
@@ -269,6 +278,7 @@ function computeWithCrime(knownCrime) {
       const option = primaryOption(optionId);
       if (!option) return;
       Object.entries(specializationJobs(option)).forEach(([jobId, raw]) => addJobCapacity(jobId, raw * jobMultiplier * districtState.urban.count));
+      addNomadicZoneJobs(option, districtState.urban.count);
     });
   }
 

@@ -1086,6 +1086,7 @@ export const strings = {
     planetSimCostDays: (n) => `${n} jours`,
     planetSimBuildTimeWord: "Temps de construction",
     planetSimCostNomadic: "nomade",
+    planetSimCostSettled: "sédentaire",
     planetSimSpecializationResetNotice: (n) => `La spécialisation « ${n} » ne remplit plus ses conditions et a été retirée. Ses bâtiments sont désormais inactifs.`,
     techTreePageTitle: "Tech Tree · Codex Ignis",
     techTreeMetaDescription: "Arbre technologique de Stellaris.",

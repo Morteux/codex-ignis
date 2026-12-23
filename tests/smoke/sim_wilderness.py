@@ -174,5 +174,21 @@ async def run(t):
     await tab("body")
     ui = await pg.evaluate("""()=>{const el=document.querySelector('#celestial-blockers');const h=[...el.querySelectorAll('h4')].map(e=>e.innerText);
         const tree=el.querySelector('[data-blocker=treeOfLife]');return [h,tree?tree.innerText:'']}""")
+    # T5612: the nomadic empire box changes is_nomadic rules, nomadic building prices and the extra zone jobs.
+    nom = await pg.evaluate("""async()=>{const {updatePlanetState}=await import('./js/planet-state.js');const {computeTotals}=await import('./js/planet-sim-economy.js');
+        const {districtState}=await import('./js/planet-sim-state.js');const req=await import('./js/building-requirements.js');const d=await import('./js/planet-data.js');
+        const {formatBuildingCost}=await import('./js/planet-sim-text.js');const b=(id)=>d.BUILDINGS.find(x=>x.id===id);
+        const ctx={ethicIds:['militarist'],authorityId:'imperial',civicIds:['civicGalvanicSymbiosis'],originId:null};
+        const rules=[req.buildingRequirementsMet(b('building_offworld_expedition_hub'),{...ctx,nomadic:true}),req.buildingRequirementsMet(b('building_offworld_expedition_hub'),{...ctx,nomadic:false}),
+          req.buildingRequirementsMet(b('building_planetary_shield_generator'),{...ctx,nomadic:true,capitalTierNumber:2}),req.buildingRequirementsMet(b('building_planetary_shield_generator'),{...ctx,nomadic:false,capitalTierNumber:2})];
+        const set=(nomadic)=>updatePlanetState({ethicIds:['militarist','xenophile'],authorityId:'imperial',civicIds:[],speciesType:'organic',celestialTypeId:'continental',originId:null,nomadic});
+        set(false);const settledCost=formatBuildingCost(b('building_resource_silo'));
+        districtState.urban.count=1;districtState.urban.slots=['heavyIndustry',null];const m0=computeTotals().jobCapacities.metallurgist||0;
+        set(true);const nomadicCost=formatBuildingCost(b('building_resource_silo'));const m1=computeTotals().jobCapacities.metallurgist||0;
+        districtState.urban.count=0;districtState.urban.slots=[null,null];set(false);
+        return [rules,settledCost,nomadicCost,m0,m1]}""")
+    check("is_nomadic rules: Offworld Expedition Hub only nomadic, Planetary Shield Generator only settled", nom[0] == [True, False, False, True], nom[0])
+    check("nomadic prices: a nomadic empire pays the nomadic amount, the settled one goes in brackets", "Volatile Motes" in nom[2].split("(")[0] and "settled" in nom[2] and "nomadic" in nom[1], nom[1:3])
+    check("nomadic zone jobs: Heavy Industry +100 Metallurgists per copy for a nomadic empire", nom[3] > 0 and round(nom[4] - nom[3], 6) == round(nom[3], 6), nom[3:])
     check("Cuerpo celeste: origin deposits under their own heading, with the official name and the origin requirement", [h.lower() for h in ui[0]] == ["origin deposits"] and ui[1].startswith("Tree of Life (") and "Requires origin: Tree of Life" in ui[1], ui)
     await pg.evaluate("()=>localStorage.clear()"); await pg.reload(); await pg.wait_for_timeout(500)

@@ -1086,6 +1086,7 @@ export const strings = {
     planetSimCostDays: (n) => `${n} 天`,
     planetSimBuildTimeWord: "建造时间",
     planetSimCostNomadic: "游牧",
+    planetSimCostSettled: "定居",
     planetSimSpecializationResetNotice: (n) => `特化“${n}”不再满足需求，已移除。其建筑现已停用。`,
     techTreePageTitle: "Tech Tree · Codex Ignis",
     techTreeMetaDescription: "群星科技树。",

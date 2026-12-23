@@ -16,6 +16,7 @@ import { PLANET_TYPES } from "./celestial-data.js";
 import { getDesignation } from "./designation-data.js";
 import { primaryOption, secondaryOption, branchBuildingName, districtDisplayName } from "./planet-sim-rules.js";
 import { anyBuilding } from "./planet-sim-state.js";
+import { getPlanetState } from "./planet-state.js";
 
 /** Reconstruye las opciones del desplegable de designación (agrupadas por categoría y filtradas por el tipo de cuerpo celeste elegido), conservando la selección si sigue siendo válida. */
 /** Texto corto de una regla de requisito incumplida ("Requiere ética: Espiritualista"...), para el desplegable de designaciones. */
@@ -33,7 +34,7 @@ export function requirementOptionLabel(name, item, ctx) {
 
 /** T5602: rule types read from the Empire tab (ethics, authority, civics, origin, species type, gestalt). */
 const EMPIRE_RULE_TYPES = new Set(["ethic", "notEthic", "ethicExact", "authority", "notAuthority", "civic", "notCivic", "origin", "notOrigin",
-  "gestalt", "notGestalt", "usesConsumerGoods", "usesPriestJobs", "species", "notSpecies"]);
+  "gestalt", "notGestalt", "usesConsumerGoods", "usesPriestJobs", "species", "notSpecies", "nomadic", "notNomadic"]);
 
 /** T5602: does this rule depend only on the empire (also a combination of empire rules)? */
 export function isEmpireRule(rule) {
@@ -112,6 +113,8 @@ export function describeUnmetRule(rule) {
     case "notCelestial": return t(getLang(), "requirementNotCelestial") + names(rule.ids.map((id) => t(getLang(), PLANET_TYPES.find((type) => type.id === id)?.i18nKey || id)));
     case "notSpecies": return t(getLang(), "requirementBiologicalSpecies");
     case "gestalt": return t(getLang(), "ethicGestaltConsciousness");
+    case "nomadic": return t(getLang(), "empireOriginRequiresNomadic"); // T5612
+    case "notNomadic": return t(getLang(), "empireOriginRequiresSettled");
     case "capitalTier": return `${t(getLang(), "planetSimCapitalTierWord")} ${rule.min}`;
     case "empireCapital": return t(getLang(), "planetSimEmpireCapital");
     case "origin": case "notOrigin": return rule.i18nKey ? t(getLang(), rule.i18nKey)
@@ -189,10 +192,13 @@ export function formatBuildingCost(building) {
   const cost = building.cost;
   if (!cost) return "";
   const text = (items) => items.map((item) => `${formatAmount(item.amount)} ${resourceName(item.resource)}`).join(", ");
-  const now = cost.items.filter((item) => !item.when || item.when === "settled");
-  const nomadic = cost.items.filter((item) => item.when === "nomadic");
+  // T5612: a nomadic empire (Empire tab) pays the nomadic amounts; the other empire's amounts go in brackets.
+  const own = getPlanetState().nomadic ? "nomadic" : "settled";
+  const other = own === "nomadic" ? "settled" : "nomadic";
+  const now = cost.items.filter((item) => !item.when || item.when === own);
+  const alt = cost.items.filter((item) => item.when === other);
   let line = `${t(getLang(), "planetSimCostLabel")}: ${text(now)} · ${t(getLang(), "planetSimCostDays")(cost.time)}`;
-  if (nomadic.length) line += ` (${t(getLang(), "planetSimCostNomadic")}: ${text(nomadic)})`;
+  if (alt.length) line += ` (${t(getLang(), other === "nomadic" ? "planetSimCostNomadic" : "planetSimCostSettled")}: ${text(alt)})`;
   return line;
 }
 

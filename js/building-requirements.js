@@ -67,6 +67,8 @@ function ruleMet(rule, ctx) {
   switch (rule.type) {
     case "notGestalt": return !isGestalt(ctx);
     case "gestalt": return isGestalt(ctx); // P20: only with Gestalt Consciousness (Drone living standard)
+    case "nomadic": return !!ctx.nomadic; // T5612: the "Imperio nómada" box (`is_nomadic`)
+    case "notNomadic": return !ctx.nomadic;
     case "usesPriestJobs": return usesPriestJobs(ctx) === (rule.value !== false);
     case "usesConsumerGoods": return !isGestalt(ctx);
     case "ethic": return rule.ids.some((id) => ethicsSatisfy(ctx.ethicIds || [], id));
