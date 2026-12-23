@@ -241,6 +241,8 @@ Pasadas de `DECISIONS_TO_REVIEW.md` al migrar al flujo global. Cuando el dueño 
   - Nota: sustituye a T5801 y T5802 (traducir los GDD) y al cambio de nombre de `PLANET_SIM_GDD.md` de T5804 (dueño, 2026-12-10).
   - Pregunta: faltaban las pestañas «Claude» y «ChatGPT» y sus ids.
   - Respuesta: el dueño cambió el DDW por un Google Doc nuevo con las pestañas de diseño, «CLAUDE» y «CHATGPT»; sus ids están en `CLAUDE.md` §1 (dueño, 2026-12-10).
+  - ❓ Bloqueada: la tarea consiste en escribir el documento de diseño y el dueño tiene que aprobar antes el índice de cada pestaña, así que no puede hacerse en el bucle `auto-tasks` (`~/.claude/CLAUDE.md` §6). ¿Abres una sesión interactiva para proponerte el índice de las pestañas «DDW» y «CLAUDE» y qué parte de cada GDD va en cada sección?
+  - Respuesta: _pendiente_
 - [ ] **T6002** Traducir `README.md` al inglés y quitar lo que repite el DDW: se queda como guía técnica (estructura de archivos, cómo abrir y probar el sitio, pruebas, variables de entorno, claves de `localStorage`)
   - Modelo: sonnet
 - [ ] **T6003** Crear `CREDITS.md` con autor, título, fuente y licencia de cada recurso de terceros: la fuente Orbitron de `fonts/`, los iconos del juego de StellarisAssets, el contenido y las marcas de Stellaris y los proyectos de inspiración del árbol de tecnologías (hoy en la sección «Créditos» de `README.md`); lo que no se sepa, como tarea con `❓ Bloqueada`
