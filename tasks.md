@@ -1,6 +1,6 @@
 # Codex Ignis — tareas pendientes
 
-> Progreso: **223 / 270 tareas (83%)**
+> Progreso: **224 / 271 tareas (83%)**
 
 Leyenda: `[ ]` pendiente · `[x]` hecha · ❓ espera tu decisión. Reglas: `~/.claude/CLAUDE.md` §7. Diseño de cada herramienta: su GDD (`PLANET_SIM_GDD.md`, `TECH_TREE_GDD.md`, `TESTELLARIS_GDD.md`). Secciones terminadas: `tasks-archive.md`. Pruebas manuales: `manual-tests.md`. El orden de las secciones es una propuesta.
 
@@ -132,9 +132,13 @@ Feedback de dos revisores sobre los artículos de la wiki de `js/content.js` (pr
   - Nota: a medias (2026-12-23): hecha la lista de 4.6.0 (GDD §10.1: unos 40 orígenes, Nómadas incluidos) y el plan para modelarlos. Falta modelarlos uno a uno: elegirlos en el panel Origen con sus requisitos, que el extractor convierta sus condiciones en reglas reales y aplicar su modificador del planeta; demasiado para una sola conversación.
 - [x] **T5605** Estudio (GDD §10) de lo que haría falta para modelar dos cosas que Architect deja fuera y que cambian la producción del planeta (dueño, 2026-12-05: solo estas dos): las tecnologías con modificadores de eficiencia de empleo y de producción (hoy solo cuentan las de vivienda) y las tradiciones. Para cada una: los archivos del juego implicados, el tamaño del trabajo y cómo elegirlas en la pestaña Imperio. Resultado: una propuesta por punto para el dueño
   - Nota: hecho (2026-12-23): estudio en el GDD §10.2 con una propuesta por punto; las decisiones van en T5607. Falta pasarlo al DDW.
-- [ ] **T5606** Estudio: leer una partida guardada de Stellaris (`.sav`, un zip con `gamestate`) para rellenar el imperio y un planeta en Architect: qué se puede leer, cada cuánto cambia el formato entre versiones, cuánto cuesta mantenerlo y el tamaño de los archivos en el navegador. Resultado: un informe con una propuesta de sí o no para el dueño, sin código
+- [x] **T5606** Estudio: leer una partida guardada de Stellaris (`.sav`, un zip con `gamestate`) para rellenar el imperio y un planeta en Architect: qué se puede leer, cada cuánto cambia el formato entre versiones, cuánto cuesta mantenerlo y el tamaño de los archivos en el navegador. Resultado: un informe con una propuesta de sí o no para el dueño, sin código
+  - Nota: hecho (2026-12-23): informe en el GDD §10.3 (leído sin tocar las partidas del dueño, todas de 4.4.6); propuesta: sí, en dos fases (primero el imperio, luego un planeta). La decisión va en T5608. Falta pasarlo al DDW.
 - [ ] **T5607** Decidir las propuestas del estudio T5605 (GDD §10.2) antes de modelar tecnologías y tradiciones
   - ❓ Bloqueada: tecnologías: ¿A (todas investigadas, solo el nivel de las 3 repetibles; recomendada) o B (una casilla por tecnología)? Tradiciones: ¿árboles enteros (máx. 7; recomendada) o una casilla por tradición? Y al poder elegirlas, ¿los edictos y políticas que piden una tradición dejan de contar como cumplidos?
+  - Respuesta: _pendiente_
+- [ ] **T5608** Decidir el informe T5606 (GDD §10.3): importar el imperio y un planeta desde una partida guardada
+  - ❓ Bloqueada: ¿sí, en dos fases (primero el imperio, luego un planeta; recomendado) o no? Si es sí: ¿solo partidas de la versión de datos actual (4.6.0) o también importar lo que coincida de versiones anteriores?
   - Respuesta: _pendiente_
 
 ## 57 · Árbol de tecnologías: por qué las tecnologías peligrosas son peligrosas (dueño, 2026-12-06)
