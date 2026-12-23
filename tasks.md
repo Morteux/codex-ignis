@@ -1,6 +1,6 @@
 # Codex Ignis — tareas pendientes
 
-> Progreso: **222 / 269 tareas (83%)**
+> Progreso: **223 / 270 tareas (83%)**
 
 Leyenda: `[ ]` pendiente · `[x]` hecha · ❓ espera tu decisión. Reglas: `~/.claude/CLAUDE.md` §7. Diseño de cada herramienta: su GDD (`PLANET_SIM_GDD.md`, `TECH_TREE_GDD.md`, `TESTELLARIS_GDD.md`). Secciones terminadas: `tasks-archive.md`. Pruebas manuales: `manual-tests.md`. El orden de las secciones es una propuesta.
 
@@ -130,8 +130,12 @@ Feedback de dos revisores sobre los artículos de la wiki de `js/content.js` (pr
   - Respuesta: _pendiente_
 - [ ] **T5604** Orígenes que faltan en Architect (solo está modelado Naturaleza salvaje, GDD §10): listar los orígenes con efectos en el planeta de los archivos de 4.6.0 (orígenes de `common/governments/civics`, los edificios, distritos y modificadores que añaden) y modelarlos uno a uno; Nómadas también en la lista
   - Nota: a medias (2026-12-23): hecha la lista de 4.6.0 (GDD §10.1: unos 40 orígenes, Nómadas incluidos) y el plan para modelarlos. Falta modelarlos uno a uno: elegirlos en el panel Origen con sus requisitos, que el extractor convierta sus condiciones en reglas reales y aplicar su modificador del planeta; demasiado para una sola conversación.
-- [ ] **T5605** Estudio (GDD §10) de lo que haría falta para modelar dos cosas que Architect deja fuera y que cambian la producción del planeta (dueño, 2026-12-05: solo estas dos): las tecnologías con modificadores de eficiencia de empleo y de producción (hoy solo cuentan las de vivienda) y las tradiciones. Para cada una: los archivos del juego implicados, el tamaño del trabajo y cómo elegirlas en la pestaña Imperio. Resultado: una propuesta por punto para el dueño
+- [x] **T5605** Estudio (GDD §10) de lo que haría falta para modelar dos cosas que Architect deja fuera y que cambian la producción del planeta (dueño, 2026-12-05: solo estas dos): las tecnologías con modificadores de eficiencia de empleo y de producción (hoy solo cuentan las de vivienda) y las tradiciones. Para cada una: los archivos del juego implicados, el tamaño del trabajo y cómo elegirlas en la pestaña Imperio. Resultado: una propuesta por punto para el dueño
+  - Nota: hecho (2026-12-23): estudio en el GDD §10.2 con una propuesta por punto; las decisiones van en T5607. Falta pasarlo al DDW.
 - [ ] **T5606** Estudio: leer una partida guardada de Stellaris (`.sav`, un zip con `gamestate`) para rellenar el imperio y un planeta en Architect: qué se puede leer, cada cuánto cambia el formato entre versiones, cuánto cuesta mantenerlo y el tamaño de los archivos en el navegador. Resultado: un informe con una propuesta de sí o no para el dueño, sin código
+- [ ] **T5607** Decidir las propuestas del estudio T5605 (GDD §10.2) antes de modelar tecnologías y tradiciones
+  - ❓ Bloqueada: tecnologías: ¿A (todas investigadas, solo el nivel de las 3 repetibles; recomendada) o B (una casilla por tecnología)? Tradiciones: ¿árboles enteros (máx. 7; recomendada) o una casilla por tradición? Y al poder elegirlas, ¿los edictos y políticas que piden una tradición dejan de contar como cumplidos?
+  - Respuesta: _pendiente_
 
 ## 57 · Árbol de tecnologías: por qué las tecnologías peligrosas son peligrosas (dueño, 2026-12-06)
 - [ ] **T5701** En la ficha de cada tecnología peligrosa de `tech-tree.html` (T3201), un botón de spoiler (cerrado por defecto, usable con teclado y en móvil) que muestra por qué es peligrosa: qué puede desencadenar (p. ej. una crisis o una cadena de eventos) y en qué condiciones, sacado de los archivos del juego (eventos, desencadenantes de crisis, comprobaciones de `is_dangerous`) de cada versión de datos; textos en es/en/jp (`js/i18n-tech-tree.js`) y nombres oficiales del juego. Con prueba
