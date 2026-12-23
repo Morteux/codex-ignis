@@ -55,7 +55,7 @@ import { renderBranchTab } from "./planet-sim-branch-tab.js";
 import { renderBuildTime } from "./planet-sim-build-time.js";
 import { renderConditions, renderModifiers } from "./planet-sim-conditions-ui.js";
 import { computeTotals } from "./planet-sim-economy.js";
-import { syncPlanetSize, renderSlots, renderDesignationSelect } from "./planet-sim-planet-ui.js";
+import { syncPlanetSize, renderSlots, renderDesignationSelect, renderEmpireFirstNotice } from "./planet-sim-planet-ui.js";
 import { renderStats, renderSummary, renderProduction } from "./planet-sim-production-ui.js";
 import { syncCapitalToAuthority, pruneInvalidSpecializations, resolveSelectedSlot } from "./planet-sim-rules.js";
 import { sim } from "./planet-sim-state.js";
@@ -86,6 +86,7 @@ export function refresh() {
   renderPlanetModifiers();
   renderBranchTab(totals);
   renderBuildTime();
+  renderEmpireFirstNotice();
   updatePlanetState({ planetSize: sim.planetSize });
 }
 

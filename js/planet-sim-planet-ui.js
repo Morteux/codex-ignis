@@ -17,8 +17,8 @@ import { renderCountControl } from "./planet-sim-catalog-ui.js";
 import { showNotice } from "./planet-sim-dom.js";
 import { requirementContext, effectContext, isEmpireCapital, currentCapital, currentCapitalSet, inactiveReason, isLimited, removeBuildingAt, unlockedKeys, isLatheLayout, secondaryDistrictDef, primaryDistrictDef, primaryMinCount, canAddDistrict, primaryOption, secondaryOption, districtDisplayName, canAddResourceDistrict, fixedPlanetSize } from "./planet-sim-rules.js";
 import { builtMap, buildingsById, districtState, sim } from "./planet-sim-state.js";
-import { openDistrictsTab } from "./planet-sim-tabs.js";
-import { requirementOptionLabel, buildingDisplayName, zoneIcon, formatBuildingCost, notComputedText } from "./planet-sim-text.js";
+import { openDistrictsTab, setMainTab } from "./planet-sim-tabs.js";
+import { empireIncomplete, requirementOptionLabel, buildingDisplayName, zoneIcon, formatBuildingCost, notComputedText } from "./planet-sim-text.js";
 import { renderStatPills } from "./planet-sim-stat-pills.js";
 import { buildingBuildDays } from "./planet-sim-build-time.js";
 
@@ -39,6 +39,14 @@ const planetSizeInput = document.querySelector("#planet-size-input");
  * cuerpo celeste o por el imperio) se restablece a "sin designación" y se avisa; los
  * edificios se conservan (como en P5.4), solo se reinicia la designación.
  */
+/** T5602: "set up the empire first" notice of the Planet tab, while the empire has no complete ethics or no authority. */
+const empireFirstEl = document.querySelector("#planet-empire-first");
+document.querySelector("#planet-empire-first-btn")?.addEventListener("click", () => setMainTab("empire"));
+
+export function renderEmpireFirstNotice() {
+  if (empireFirstEl) empireFirstEl.hidden = !empireIncomplete(requirementContext());
+}
+
 export function renderDesignationSelect() {
   if (!designationSelect) return;
   const state = getPlanetState();

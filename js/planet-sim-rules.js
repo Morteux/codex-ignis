@@ -587,9 +587,13 @@ export function requirementContext() {
 
 /** ¿Cumple este edificio sus requisitos (ética, autoridad, principios, designación...) ahora mismo? */
 export function isBuildingAvailable(building, ctx = requirementContext()) {
-  // P10.5: the Synaptic Lathe uses its own building set, which cannot be built anywhere else.
-  if (building.sets.includes(LATHE_SET) !== isLatheLayout()) return false;
+  if (!buildingFitsLayout(building)) return false;
   return buildingRequirementsMet(building, ctx);
+}
+
+/** P10.5: the Synaptic Lathe uses its own building set, which cannot be built anywhere else. */
+export function buildingFitsLayout(building) {
+  return building.sets.includes(LATHE_SET) === isLatheLayout();
 }
 
 /** Buildings that act on the planet: [slot key, building]. */

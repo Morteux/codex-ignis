@@ -1764,6 +1764,36 @@ h1 {
     cursor: not-allowed;
 }
 
+/* T5602: buildings that need another empire: disabled, the reason on hover and on tap */
+.planet-catalog-locked {
+    margin: .3rem 0 .5rem;
+}
+
+.planet-catalog-locked > summary {
+    cursor: pointer;
+    font-size: .85rem;
+    color: var(--muted, inherit);
+}
+
+.planet-catalog-item.is-empire-locked {
+    opacity: .55;
+    cursor: help;
+    flex-wrap: wrap;
+}
+
+.planet-catalog-locked-reason {
+    flex-basis: 100%;
+    font-size: .75rem;
+}
+
+.planet-empire-first {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    align-items: center;
+    margin: 0 0 .8rem;
+}
+
 .planet-catalog-icon {
     width: 1.7rem;
     height: 1.7rem;

@@ -78,3 +78,22 @@ async def run(t):
     notes = await pg.evaluate("()=>[...document.querySelectorAll('.planet-catalog-item')].find(x=>x.textContent.includes('Great Pyramid')).title")
     check("catalogue (T5101): buildings no player simply builds are in closed categories, with how they are obtained", {"Fallen empires", "Pre-FTL civilizations", "From events"} <= set(closed) and "Overlord holdings" not in closed and "obtained from an event" in notes, (closed, notes))
     await pg.evaluate("()=>localStorage.clear()"); await pg.reload(); await pg.wait_for_timeout(500)
+
+    # T5602: what needs the empire is disabled with the reason (hover and tap); the Planet tab says to set up the empire first
+    r = await pg.evaluate("""async()=>{const D=await import('./js/planet-state.js'),P=await import('./js/planet-sim.js');
+      const notice=()=>!document.querySelector('#planet-empire-first').hidden;
+      const out={first:notice()};
+      const locked=()=>[...document.querySelectorAll('.planet-catalog-locked .planet-catalog-item')];
+      const gestaltOnly=locked().find(b=>/gestalt/i.test(b.title));
+      out.locked=[locked().length,!!gestaltOnly,gestaltOnly?.getAttribute('aria-disabled'),gestaltOnly?.title||''];
+      gestaltOnly?.click(); out.tap=(document.querySelector('#planet-sim-notice')?.textContent||'')===gestaltOnly?.title;
+      const opt=[...document.querySelectorAll('#planet-designation-select option')].find(o=>o.disabled&&/Empire tab/.test(o.textContent));
+      out.designation=opt?opt.textContent:'';
+      D.updatePlanetState({ethicIds:['gestaltConsciousness'],authorityId:'hiveMind',civicIds:[],originId:null}); P.refresh();
+      out.after=notice(); out.unlocked=!locked().some(b=>b.dataset.buildingId===gestaltOnly?.dataset.buildingId);
+      D.updatePlanetState({ethicIds:[],authorityId:null}); P.refresh(); return out}""")
+    check("empire first (T5602): with no empire the Planet tab says to set it up first, and not after", r["first"] is True and r["after"] is False, r)
+    check("empire first (T5602): a building that needs the empire is listed disabled with the reason and 'Empire tab' (hover and tap), and unlocked by the empire",
+          r["locked"][0] > 0 and r["locked"][1] and r["locked"][2] == "true" and "Empire tab" in r["locked"][3] and r["tap"] and r["unlocked"], r)
+    check("empire first (T5602): designations that need the empire say to set it in the Empire tab", "Empire tab" in r["designation"], r["designation"])
+    await pg.evaluate("()=>localStorage.clear()"); await pg.reload(); await pg.wait_for_timeout(500)

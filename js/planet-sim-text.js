@@ -10,7 +10,7 @@ import { jobName as jobNameIn, resourceName as resourceNameIn } from "./sim-text
 import { PLANET_MODIFIERS } from "./planet-modifier-data.js";
 import { BLOCKERS } from "./planetary-features-data.js";
 import { STELLARIS_ASSETS_BASE as IMAGE_BASE } from "./asset-config.js";
-import { ETHIC_OPTIONS, AUTHORITIES } from "./empire-data.js";
+import { ETHIC_OPTIONS, AUTHORITIES, ethicsComplete } from "./empire-data.js";
 import { unmetRequirements, unmodelledRequirements } from "./building-requirements.js";
 import { PLANET_TYPES } from "./celestial-data.js";
 import { getDesignation } from "./designation-data.js";
@@ -24,10 +24,37 @@ import { anyBuilding } from "./planet-sim-state.js";
  * requirements the simulator does not model never block, but are listed ("Requirement not modelled: ...").
  */
 export function requirementOptionLabel(name, item, ctx) {
-  const unmet = unmetRequirements(item, ctx).map(describeUnmetRule).filter(Boolean);
+  const { reasons, empireOnly } = empireRequirementState(item, ctx);
+  const unmet = reasons.length && empireOnly ? [`${reasons.join("; ")} → ${t(getLang(), "requirementEmpireTabHint")}`] : reasons;
   const unmodelled = unmodelledRequirements(item).map((rule) => t(getLang(), rule.i18nKey));
   const notes = [...unmet, ...(unmodelled.length ? [t(getLang(), "requirementUnmodelled") + unmodelled.join("; ")] : [])];
   return { text: notes.length ? `${name} — ${notes.join("; ")}` : name, title: notes.join("\n"), disabled: unmet.length > 0 };
+}
+
+/** T5602: rule types read from the Empire tab (ethics, authority, civics, origin, species type, gestalt). */
+const EMPIRE_RULE_TYPES = new Set(["ethic", "notEthic", "ethicExact", "authority", "notAuthority", "civic", "notCivic", "origin", "notOrigin",
+  "gestalt", "notGestalt", "usesConsumerGoods", "usesPriestJobs", "species", "notSpecies"]);
+
+/** T5602: does this rule depend only on the empire (also a combination of empire rules)? */
+export function isEmpireRule(rule) {
+  if (["anyOf", "all", "notAll"].includes(rule.type)) return rule.rules.every(isEmpireRule);
+  if (rule.type === "not") return isEmpireRule(rule.rule);
+  return EMPIRE_RULE_TYPES.has(rule.type);
+}
+
+/** T5602: the empire is not set up yet (its ethics do not use the 3 points, or no authority). */
+export function empireIncomplete(ctx) {
+  return !ethicsComplete(ctx.ethicIds || []) || !ctx.authorityId;
+}
+
+/**
+ * T5602: why an option cannot be chosen now: { reasons, empireOnly }. Unmet requirements as text; empireOnly: there are
+ * some and every one is set in the Empire tab. A rule that forbids something ("not gestalt", "not this civic") is met
+ * while the empire does not have it, also before the empire is set up (the Planet tab says to set it up first).
+ */
+export function empireRequirementState(item, ctx) {
+  const unmet = unmetRequirements(item, ctx);
+  return { reasons: unmet.map(describeUnmetRule).filter(Boolean), empireOnly: unmet.length > 0 && unmet.every(isEmpireRule) };
 }
 
 /** Names a positive rule refers to (civics, celestial bodies, ethics, authorities), for combined rules (P10.10 "notAll"). */

@@ -14,9 +14,10 @@ import { catalogEl, districtsCatalogEl } from "./planet-sim-dom.js";
 import { renderJobsMini } from "./planet-sim-jobs-ui.js";
 import { TECH_UNLOCK_LINKS } from "./tech-unlock-links.js";
 import { renderDesignationSelect } from "./planet-sim-planet-ui.js";
-import { HOLDING_CATEGORY, chainBuildingCount, slotAcceptsBuilding, resolveSelectedSlot, requirementContext, isBuildingAvailable, effectContext, buildingCount, isLimited, slotSpecInfo, secondaryDistrictDef, primaryDistrictDef, districtBaseJobs, primaryMinCount, canAddDistrict, primaryOption, firstSpecializationLocked, scaleJobs, specializationJobs, specializationJobMultiplier, secondaryOption, districtDisplayName, canAddResourceDistrict, districtHasNoFeature, districtCap } from "./planet-sim-rules.js";
+import { HOLDING_CATEGORY, buildingFitsLayout, chainBuildingCount, slotAcceptsBuilding, resolveSelectedSlot, requirementContext, isBuildingAvailable, effectContext, buildingCount, isLimited, slotSpecInfo, secondaryDistrictDef, primaryDistrictDef, districtBaseJobs, primaryMinCount, canAddDistrict, primaryOption, firstSpecializationLocked, scaleJobs, specializationJobs, specializationJobMultiplier, secondaryOption, districtDisplayName, canAddResourceDistrict, districtHasNoFeature, districtCap } from "./planet-sim-rules.js";
 import { districtState, builtMap, sim } from "./planet-sim-state.js";
-import { buildingDisplayName, formatBuildingCost, formatPlainCost, formatAmount, requirementOptionLabel, notComputedText } from "./planet-sim-text.js";
+import { buildingDisplayName, formatBuildingCost, formatPlainCost, formatAmount, requirementOptionLabel, notComputedText, empireRequirementState } from "./planet-sim-text.js";
+import { showNotice } from "./planet-sim-dom.js";
 import { renderStatPills } from "./planet-sim-stat-pills.js";
 import { buildingBuildDays, districtBuildDays } from "./planet-sim-build-time.js";
 
@@ -59,7 +60,13 @@ export function renderCatalog() {
   const requirements = requirementContext();
   const signature = `${slotSignature}#${requirementContextKey(requirements)}`;
   // T5601: the overlord holdings are chosen in their own slots (Overlord and branch offices tab), not in the catalogue.
-  const available = BUILDINGS.filter((building) => building.category !== HOLDING_CATEGORY && isBuildingAvailable(building, requirements));
+  // T5602: a building that only needs something of the Empire tab is listed disabled, with the reason (closed group of
+  // its category); while the empire is not set up, every building with an empire requirement is. Other unmet
+  // requirements (designation, body...) still hide it.
+  const pickable = BUILDINGS.filter((building) => building.category !== HOLDING_CATEGORY && buildingFitsLayout(building));
+  const empireStates = new Map(pickable.map((building) => [building.id, empireRequirementState(building, requirements)]));
+  const available = pickable.filter((building) => isBuildingAvailable(building, requirements) && !empireStates.get(building.id).reasons.length);
+  const lockedByEmpire = pickable.filter((building) => !available.includes(building) && empireStates.get(building.id).empireOnly);
   const effects = effectContext();
 
   if (signature !== sim.catalogSlotSignature) {
@@ -74,7 +81,8 @@ export function renderCatalog() {
   CATEGORY_ORDER.forEach((category) => {
     // Los edificios cuyos requisitos no se cumplen no se muestran.
     const items = available.filter((b) => b.category === category);
-    if (!items.length) return;
+    const locked = lockedByEmpire.filter((b) => b.category === category);
+    if (!items.length && !locked.length) return;
 
     const details = document.createElement("details");
     details.className = "planet-catalog-category";
@@ -96,8 +104,48 @@ export function renderCatalog() {
     });
 
     details.append(list);
+    if (locked.length) details.append(renderLockedGroup(category, locked, empireStates));
     catalogEl.append(details);
   });
+}
+
+const lockedGroupOpenState = {};
+
+/** T5602: buildings of a category that need another empire: disabled, the reason on hover and on tap. */
+function renderLockedGroup(category, buildings, empireStates) {
+  const group = document.createElement("details");
+  group.className = "planet-catalog-locked";
+  group.open = Boolean(lockedGroupOpenState[category]);
+  group.addEventListener("toggle", () => { lockedGroupOpenState[category] = group.open; });
+  const summary = document.createElement("summary");
+  summary.textContent = t(getLang(), "planetSimCatalogNeedsEmpire")(buildings.length);
+  const list = document.createElement("div");
+  list.className = "planet-catalog-list";
+  buildings.forEach((building) => {
+    const reason = `${empireStates.get(building.id).reasons.join("; ")} → ${t(getLang(), "requirementEmpireTabHint")}`;
+    const item = document.createElement("button");
+    item.type = "button";
+    item.className = "planet-catalog-item is-empire-locked";
+    item.setAttribute("aria-disabled", "true");
+    item.title = `${buildingDisplayName(building)} — ${reason}`;
+    item.dataset.buildingId = building.id;
+    const img = document.createElement("img");
+    img.className = "planet-catalog-icon";
+    img.src = `${IMAGE_BASE}${building.img}`;
+    img.alt = "";
+    img.loading = "lazy";
+    const name = document.createElement("span");
+    name.className = "planet-catalog-name";
+    name.textContent = buildingDisplayName(building);
+    const why = document.createElement("small");
+    why.className = "planet-catalog-locked-reason";
+    why.textContent = reason;
+    item.append(img, name, why);
+    item.addEventListener("click", () => showNotice(item.title));
+    list.append(item);
+  });
+  group.append(summary, list);
+  return group;
 }
 
 /** What the simulator does not compute (`info`, `scaled`) and the unmodelled requirements of a building, as extra tooltip lines. */

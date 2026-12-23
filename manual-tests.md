@@ -58,6 +58,13 @@ las de las tareas que se cierren desde ahora.
   como antes. En el catálogo de edificios ya no está la categoría de parcelas del dominador. Mira también el móvil.
   - RESPUESTA:
 
+- **T5602** *primero el imperio*: abre Architect en una ventana privada. En la pestaña Planeta debe salir el aviso
+  «Primero configura el imperio…» con un botón que lleva a la pestaña Imperio. En el catálogo, cada categoría tiene
+  un grupo cerrado «Necesitan otro imperio (n)»: sus edificios salen apagados y, al pasar el ratón o al tocarlos (en
+  el móvil), dicen qué necesitan y «ponlo en la pestaña Imperio». Las designaciones que necesitan el imperio salen
+  desactivadas con el mismo motivo. Al poner éticas y autoridad, el aviso desaparece y se desbloquea lo que cumple.
+  - RESPUESTA:
+
 ## Lo comprueba Claude (no lo pruebas tú)
 
 | Fecha | Qué | Resultado |
@@ -67,6 +74,7 @@ las de las tareas que se cierren desde ahora.
 | 2026-12-18 | T5401: las casillas de cada bingo se guardan en `localStorage` (una clave por bingo), sobreviven a una recarga, «Borrar» vacía solo el bingo visible y un valor guardado roto carga el bingo vacío (`tests/smoke/bingo.py`) | OK |
 | 2026-12-23 | T5501: filtro de DLC del árbol con casillas: «Ninguno» deja solo el juego base, dos DLC marcados añaden sus tecnologías (no las que además necesitan uno desmarcado), la elección se guarda en `localStorage` y vuelve en la siguiente visita, «Quitar filtros» no la toca, «Todos» la borra, Escape y un clic fuera lo cierran (`tests/smoke/tech_tree.py`) | OK |
 | 2026-12-23 | T5601: parcelas del dominador en su propia parte de la pestaña: el término «Límite de parcelas» abre hasta 4 ranuras y actúan 4 parcelas distintas; las reglas del dominador (principio, autoridad) bloquean; bajar el límite las deja inactivas; se guardan con el planeta; un planeta guardado antes mueve sus parcelas de las ranuras de edificio; el dominador puede ser un imperio guardado (`tests/smoke/sim_branches_swaps.py`, `sim_coverage.py`) | OK |
+| 2026-12-23 | T5602: sin imperio sale el aviso y con imperio no; un edificio que necesita el imperio sale apagado con el motivo y «pestaña Imperio» al pasar el ratón y al tocarlo, y se desbloquea al cumplirlo; las designaciones dicen lo mismo (`tests/smoke/sim_coverage.py`) | OK |
 
 ## Pendiente de entrega
 
