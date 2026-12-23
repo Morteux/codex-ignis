@@ -1,6 +1,6 @@
 # Codex Ignis — tareas pendientes
 
-> Progreso: **216 / 267 tareas (81%)**
+> Progreso: **217 / 268 tareas (81%)**
 
 Leyenda: `[ ]` pendiente · `[x]` hecha · ❓ espera tu decisión. Reglas: `~/.claude/CLAUDE.md` §7. Diseño de cada herramienta: su GDD (`PLANET_SIM_GDD.md`, `TECH_TREE_GDD.md`, `TESTELLARIS_GDD.md`). Secciones terminadas: `tasks-archive.md`. Pruebas manuales: `manual-tests.md`. El orden de las secciones es una propuesta.
 
@@ -218,3 +218,6 @@ Pasadas de `DECISIONS_TO_REVIEW.md` al migrar al flujo global. Cuando el dueño 
   - Modelo: sonnet
 - [ ] **T6003** Crear `CREDITS.md` con autor, título, fuente y licencia de cada recurso de terceros: la fuente Orbitron de `fonts/`, los iconos del juego de StellarisAssets, el contenido y las marcas de Stellaris y los proyectos de inspiración del árbol de tecnologías (hoy en la sección «Créditos» de `README.md`); lo que no se sepa, como tarea con `❓ Bloqueada`
   - Modelo: sonnet
+
+## 61 · Encargos (dueño, 2026-12-23)
+- [x] **T6101** Prueba de textos sin traducir (T1507): aceptar «Shipyard» (`navShipDesigner`), que se llama igual en todos los idiomas
