@@ -274,9 +274,50 @@ Checked against the extractor output of 4.5.4 (`data/generated/stellaris-pc-4.5.
 Every building and job is in the simulator (§4.3, §6.1); this list is what else is not.
 - P10.10 gaps: habitat Exotic Gas Capture (Exotic Gases deposit in the system), Gestation World designation (Alloy Nano-Plants are not allowed there), robotic founder species.
 - Wilderness origin (P10.6 + T1011, §5): the Heart World capital designation, Hunter World effects, technology prerequisites, pop growth and the Wilderness deposits (they only remove districts).
-- Mechanics: resource storage, pop growth and assembly, specimens, caravan deals, origins (but Wilderness), traditions, ascension perks, tenets, leaders, commercial pacts. A building or job that depends on one says so on its card.
+- Mechanics: resource storage, pop growth and assembly, specimens, caravan deals, origins (but Wilderness; list in §10.1), traditions, ascension perks, tenets, leaders, commercial pacts. A building or job that depends on one says so on its card.
 - Policies with no planet effect: military, research (Refactored Restrictions needs Galactic Community), societal (slavery, purge, cyberization, synthetic identities, virtual/computation/psionic focus, robotic workers, genome tailoring), Industrialism (Toxoids), other diplomatic policies.
 - Ideas: resource valuations / payback, construction queue, crime-event models, shareable links, Library search/sort/filter, favourites, undo delete, card notes, net mini-summary on cards, bulk export, "apply this empire" on empire cards.
+
+### 10.1 Origins with effects on a planet (T5604, game files 4.6.0)
+Origins of `common/governments/civics` with `has_origin` in the planet folders (`common/buildings`, `districts`, `pop_jobs`, `zones`, `colony_types`, `deposits`, `species_rights` = living standards) or a planet key in their `modifier` (job output and upkeep, districts, housing, stability, building speed...). The count is the number of `has_origin` conditions; "in the data" = conditions the generated simulator data already has as an unmodelled requirement (`gn:origins/...`). Only Wilderness is modelled (§5).
+
+| Origin (game id) | Where it acts on the planet | In the data |
+|---|---|---|
+| Forever Cruise (`origin_forever_cruise`, nomadic) | buildings 32, living standards 12, jobs 9, zones 8, districts 6 | 10 |
+| Cybernetic Creed (`origin_cybernetic_creed`) | buildings 40, jobs 1 | 8 |
+| Planetary Purgers (`origin_nomadic_purger`, nomadic, not playable) | living standards 15, jobs 1; pop, building and job upkeep | — |
+| Shroud-Forged (`origin_shroud_forged`) | buildings 9, living standards 7, deposits 1 | 4 |
+| Necrophage (`origin_necrophage`) | living standards 6, buildings 5, jobs 4 | 2 |
+| Primal Calling (`origin_primal_calling`) | buildings 12, jobs 1 | 18 |
+| Synthetic Fertility (`origin_synthetic_fertility`) | buildings 10, living standards 2 | 1 |
+| Broken Shackles (`origin_broken_shackles`) | buildings 11, living standards 2 | — |
+| Knights of the Toxic God (`origin_toxic_knights`) | buildings 8, zones 4, designations 1 | — |
+| Calamitous Birth (`origin_lithoid`) | deposits 11, buildings 1 | — |
+| Evolutionary Predators (`origin_evolutionary_predators`) | jobs 9 | — |
+| Storm Chasers (`origin_storm_chasers`) | buildings 8; storm devastation | — |
+| Progenitor Hive (`origin_progenitor_hive`) | buildings 6, jobs 1 | 2 |
+| Subterranean / Subterranean Machines (`origin_subterranean`, `_machines`) | mining district housing, max districts, structure cost and upkeep, building speed, bombardment, storm devastation | — |
+| Golden Generation (`origin_golden_generation`) | buildings 6 | 2 |
+| Fear of the Dark (`origin_fear_of_the_dark`) | buildings 4, jobs 1 | — |
+| Mechanist (`origin_mechanists`) | buildings 4; pop assembly | — |
+| Endbringers (`origin_endbringers`) | buildings 4 | 1 |
+| Void Dwellers / Voidforged (`origin_void_dwellers`, `origin_void_machines`) | habitat max districts, district cost, minor districts, district jobs | — |
+| Tree of Life (`origin_tree_of_life`) | buildings 2, deposits 2 | — |
+| Mindwardens (`origin_mindwardens`) | buildings 3 | 1 |
+| The Sacred Path (`origin_sacred_path`, nomadic) | zones 1, deposits 1 | — |
+| Starlit Citadel (`origin_starlit_citadel`) | buildings 2 | 1 |
+| Clone Army (`origin_clone_army`) | buildings 2 | 1 |
+| Treasure Hunters (`origin_treasure_hunters`) | deposits 2 | — |
+| Hard Reset (`origin_unplugged`) | buildings 1, deposits 1 | — |
+| Syncretic Evolution (`origin_syncretic_evolution`) | living standards 2 | — |
+| Fruitful Partnership (`origin_fruitful`) | deposits 2 | — |
+| Heirs of the Khan (`origin_heirs_of_the_khan`, nomadic) / Cosmic Dawn (`origin_cosmic_dawn`) / Remnants (`origin_remnants`) | deposits 1 | — |
+| Separatists / Liberated (`origin_separatists`, `origin_liberated`, not playable) | planet stability | — |
+| Red Giant (`origin_red_giant`) | Volcanic habitability | — |
+| Wilderness (`origin_wilderness`) | modelled (§5) | — |
+| **Nomads:** Voidfarers (`origin_default_nomads`) and every nomadic origin above | the nomadic empire changes planets through `is_nomadic` conditions, not `has_origin` (costs `when: nomadic` of §4.3, living standards, jobs); its own modifier has no planet key | — |
+
+Origins with no planet key and no condition in the planet folders (Great Mosaic, Lost Makers, Enlightened, Daemonic Incursion: ethic attraction, research or ship modifiers) are left out. **How to model one** (plan, T5604): an origin becomes a choice of the Origin panel with its `possible` rules (authority, ethics, civics); the extractor (`tools/extract/sim_conditions.py`) writes `has_origin` as a real `origin` rule instead of an unmodelled one, so buildings, jobs, designations and zones that depend on it act on their own (as for Wilderness); its planet modifier joins the civic effects (§5); its own mechanics (special districts, deposits, living standards) are modelled one by one.
 
 ## 11. Out of scope
 Individual pops, species design, strata assignment, unemployment simulation, growth/migration, factions, galaxy, fleets, war, diplomacy, AI.
