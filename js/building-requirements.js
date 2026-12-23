@@ -103,6 +103,8 @@ function ruleMet(rule, ctx) {
     case "swap": return !!ctx.swapMet?.(rule.id); // conditions of a job swap (js/job-swaps.js)
     case "all": return rule.rules.every((inner) => ruleMet(inner, ctx));
     case "not": return !ruleMet(rule.rule, ctx);
+    case "specialistSubject": return ctx.specialistSubjectType === rule.value; // T5601: subject type chosen for the overlord holdings
+    case "branchPresent": return !!ctx.branchOfficePresent; // T5601: a branch office acts on this planet
     default: return true;
   }
 }

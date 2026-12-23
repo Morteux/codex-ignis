@@ -14,7 +14,7 @@ import { catalogEl, districtsCatalogEl } from "./planet-sim-dom.js";
 import { renderJobsMini } from "./planet-sim-jobs-ui.js";
 import { TECH_UNLOCK_LINKS } from "./tech-unlock-links.js";
 import { renderDesignationSelect } from "./planet-sim-planet-ui.js";
-import { chainBuildingCount, slotAcceptsBuilding, resolveSelectedSlot, requirementContext, isBuildingAvailable, effectContext, buildingCount, isLimited, slotSpecInfo, secondaryDistrictDef, primaryDistrictDef, districtBaseJobs, primaryMinCount, canAddDistrict, primaryOption, firstSpecializationLocked, scaleJobs, specializationJobs, specializationJobMultiplier, secondaryOption, districtDisplayName, canAddResourceDistrict, districtHasNoFeature, districtCap } from "./planet-sim-rules.js";
+import { HOLDING_CATEGORY, chainBuildingCount, slotAcceptsBuilding, resolveSelectedSlot, requirementContext, isBuildingAvailable, effectContext, buildingCount, isLimited, slotSpecInfo, secondaryDistrictDef, primaryDistrictDef, districtBaseJobs, primaryMinCount, canAddDistrict, primaryOption, firstSpecializationLocked, scaleJobs, specializationJobs, specializationJobMultiplier, secondaryOption, districtDisplayName, canAddResourceDistrict, districtHasNoFeature, districtCap } from "./planet-sim-rules.js";
 import { districtState, builtMap, sim } from "./planet-sim-state.js";
 import { buildingDisplayName, formatBuildingCost, formatPlainCost, formatAmount, requirementOptionLabel, notComputedText } from "./planet-sim-text.js";
 import { renderStatPills } from "./planet-sim-stat-pills.js";
@@ -44,7 +44,7 @@ function getSlotTypeSignature(key) {
 }
 
 const catalogCategoryOpenState = {};
-const CLOSED_CATEGORIES = ["event", "holding", "fallen", "preFtl"];
+const CLOSED_CATEGORIES = ["event", "fallen", "preFtl"];
 
 export function renderCatalog() {
   if (!catalogEl) return;
@@ -58,7 +58,8 @@ export function renderCatalog() {
   const slotSignature = slotsFull ? null : getSlotTypeSignature(targetKey);
   const requirements = requirementContext();
   const signature = `${slotSignature}#${requirementContextKey(requirements)}`;
-  const available = BUILDINGS.filter((building) => isBuildingAvailable(building, requirements));
+  // T5601: the overlord holdings are chosen in their own slots (Overlord and branch offices tab), not in the catalogue.
+  const available = BUILDINGS.filter((building) => building.category !== HOLDING_CATEGORY && isBuildingAvailable(building, requirements));
   const effects = effectContext();
 
   if (signature !== sim.catalogSlotSignature) {

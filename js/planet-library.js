@@ -12,6 +12,9 @@
  *  - branchOffice (P19.4, optional; null = none): { present, illegal, ownerCivicIds: [≤3], ownerEmpireId?, ownerEmpireName?, slots: [id|null ×4] }
  *    of another empire's branch office; ids are validated when applied. ownerEmpireId/Name (P19.6): saved
  *    megacorporation profile that owns it; ownerCivicIds keeps the copy used if that profile is deleted.
+ *  - overlordHoldings (T5601, optional; null = none): { present, limitTerm: 0-4, specialistSubjectType, ownerEmpireId?,
+ *    ownerEmpireName?, ownerAuthorityId, ownerEthicIds, ownerCivicIds: [max 3], ownerOriginId, slots: [holding id|null x4] }:
+ *    holdings of the overlord; planets saved before T5601 had them in `built` and they move there on load.
  *  - districts: { urban: { count, slots: [id|null, id|null] }, generator|mining|
  *    agriculture: { count, optionId, cap? } } (mismo formato que districtState; cap: límite
  *    manual de los distritos de recursos de un hábitat, P10.4, opcional).
@@ -171,6 +174,8 @@ export function sanitizePlanetData(raw) {
     planetModifierIds: Array.isArray(raw.planetModifierIds) ? [...new Set(raw.planetModifierIds.filter((id) => typeof id === "string"))].slice(0, 60) : [],
     // P19.4: branch office of another empire (optional; text ids only, validated when applied).
     branchOffice: sanitizeBranchOffice(raw.branchOffice),
+    // T5601: the overlord's holdings (optional; text ids only, validated when applied).
+    overlordHoldings: sanitizeOverlordHoldings(raw.overlordHoldings),
     empireId: textOrNull(raw.empireId),
     empireSnapshot
   };
@@ -188,6 +193,26 @@ function sanitizeBranchOffice(raw) {
     ...(typeof raw.ownerEmpireId === "string" && raw.ownerEmpireId
       ? { ownerEmpireId: raw.ownerEmpireId, ownerEmpireName: typeof raw.ownerEmpireName === "string" ? raw.ownerEmpireName.slice(0, 60) : "" }
       : {}),
+    slots
+  };
+}
+
+function sanitizeOverlordHoldings(raw) {
+  if (!raw || typeof raw !== "object") return null;
+  const texts = (list, max) => (Array.isArray(list) ? [...new Set(list.filter((id) => typeof id === "string"))].slice(0, max) : []);
+  const slots = Array.isArray(raw.slots) ? raw.slots.slice(0, 4).map((id) => (typeof id === "string" && id ? id : null)) : [];
+  while (slots.length < 4) slots.push(null);
+  return {
+    present: raw.present === true,
+    limitTerm: clampInt(raw.limitTerm, 0, 4, 0),
+    specialistSubjectType: textOrNull(raw.specialistSubjectType),
+    ...(typeof raw.ownerEmpireId === "string" && raw.ownerEmpireId
+      ? { ownerEmpireId: raw.ownerEmpireId, ownerEmpireName: typeof raw.ownerEmpireName === "string" ? raw.ownerEmpireName.slice(0, 60) : "" }
+      : {}),
+    ownerAuthorityId: textOrNull(raw.ownerAuthorityId),
+    ownerEthicIds: texts(raw.ownerEthicIds, 3),
+    ownerCivicIds: texts(raw.ownerCivicIds, 3),
+    ownerOriginId: textOrNull(raw.ownerOriginId),
     slots
   };
 }

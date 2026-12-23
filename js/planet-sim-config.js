@@ -11,10 +11,12 @@ import { getBranchBuilding, sanitizeOwnerCivics } from "./branch-office-data.js"
 import { getDesignation } from "./designation-data.js";
 import { refresh } from "./planet-sim.js";
 import { computeTotals } from "./planet-sim-economy.js";
-import { syncBranchOwner } from "./planet-sim-branch-tab.js";
+import { syncBranchOwner, syncHoldingOwner } from "./planet-sim-branch-tab.js";
+import { HOLDING_LIMIT_TERMS, SPECIALIST_SUBJECT_TYPES, OVERLORD_ORIGINS } from "./overlord-holding-data.js";
+import { ETHIC_OPTIONS, AUTHORITIES, CIVIC_REQUIREMENTS } from "./empire-data.js";
 import { syncPlanetSize, renderDesignationSelect } from "./planet-sim-planet-ui.js";
-import { currentCapital, primaryMinCount, primaryOption, secondaryOption, fixedPlanetSize, totalDistrictCount, currentCapitalSet, sanitizeCivilians, unlockedKeys, inactiveReason } from "./planet-sim-rules.js";
-import { jobAssignments, builtMap, districtState, manualConditions, manualJobs, strategicDepositChoice, selectedBlockers, selectedPlanetModifiers, branchOffice, URBAN_MIN_COUNT, buildingsById, jobCapacityMemo, MANUAL_CONDITION_LIMIT, BRANCH_MAX_SLOTS, CIVIC_INPUTS, sanitizeCivicInput, sim } from "./planet-sim-state.js";
+import { HOLDING_CATEGORY, currentCapital, primaryMinCount, primaryOption, secondaryOption, fixedPlanetSize, totalDistrictCount, currentCapitalSet, sanitizeCivilians, unlockedKeys, inactiveReason } from "./planet-sim-rules.js";
+import { jobAssignments, builtMap, districtState, manualConditions, manualJobs, strategicDepositChoice, selectedBlockers, selectedPlanetModifiers, branchOffice, overlordHoldings, HOLDING_SLOTS, URBAN_MIN_COUNT, buildingsById, jobCapacityMemo, MANUAL_CONDITION_LIMIT, BRANCH_MAX_SLOTS, CIVIC_INPUTS, sanitizeCivicInput, sim } from "./planet-sim-state.js";
 
 /**
  * Captura de la configuración del planeta para guardarlo en la biblioteca (P6,
@@ -62,8 +64,50 @@ export function capturePlanetConfig() {
         ...(branchOffice.ownerEmpireId ? { ownerEmpireId: branchOffice.ownerEmpireId, ownerEmpireName: branchOffice.ownerEmpireName || "" } : {}),
         slots: [...branchOffice.slots]
       }
+      : null,
+    // T5601: optional field, the overlord's holdings (null = none ever set up).
+    overlordHoldings: overlordHoldings.present || overlordHoldings.slots.some(Boolean) || overlordHoldings.ownerEmpireId || overlordHoldings.ownerCivicIds.length
+      ? {
+        present: overlordHoldings.present, limitTerm: overlordHoldings.limitTerm, specialistSubjectType: overlordHoldings.specialistSubjectType,
+        ...(overlordHoldings.ownerEmpireId ? { ownerEmpireId: overlordHoldings.ownerEmpireId, ownerEmpireName: overlordHoldings.ownerEmpireName || "" } : {}),
+        ownerAuthorityId: overlordHoldings.ownerAuthorityId, ownerEthicIds: [...overlordHoldings.ownerEthicIds], ownerCivicIds: [...overlordHoldings.ownerCivicIds],
+        ownerOriginId: overlordHoldings.ownerOriginId, slots: [...overlordHoldings.slots]
+      }
       : null
   };
+}
+
+/** T5601: the saved overlord holdings, checked (unknown ids dropped); older planets have none. */
+function applyOverlordHoldings(saved) {
+  const raw = saved && typeof saved === "object" ? saved : {};
+  const known = (list, valid) => [...new Set((Array.isArray(list) ? list : []).filter(valid))];
+  const owner = {
+    authorityId: AUTHORITIES.some((authority) => authority.id === raw.ownerAuthorityId) ? raw.ownerAuthorityId : null,
+    ethicIds: known(raw.ownerEthicIds, (id) => Boolean(ETHIC_OPTIONS[id])),
+    civicIds: known(raw.ownerCivicIds, (key) => key in CIVIC_REQUIREMENTS).slice(0, 3)
+  };
+  Object.assign(overlordHoldings, {
+    present: raw.present === true,
+    limitTerm: HOLDING_LIMIT_TERMS.includes(raw.limitTerm) ? raw.limitTerm : 0,
+    specialistSubjectType: SPECIALIST_SUBJECT_TYPES.some((type) => type.id === raw.specialistSubjectType) ? raw.specialistSubjectType : null,
+    ownerEmpireId: typeof raw.ownerEmpireId === "string" && raw.ownerEmpireId ? raw.ownerEmpireId : null,
+    ownerAuthorityId: owner.authorityId || null,
+    ownerEthicIds: owner.ethicIds || [],
+    ownerCivicIds: owner.civicIds || [],
+    ownerOriginId: OVERLORD_ORIGINS.some((origin) => origin.id === raw.ownerOriginId) ? raw.ownerOriginId : null,
+    slots: Array.from({ length: HOLDING_SLOTS }, (_, index) => (buildingsById.get(raw.slots?.[index])?.category === HOLDING_CATEGORY ? raw.slots[index] : null))
+  });
+  overlordHoldings.ownerEmpireName = overlordHoldings.ownerEmpireId && typeof raw.ownerEmpireName === "string" ? raw.ownerEmpireName : null;
+  // Planets saved before T5601 had the holdings in building slots: they move to the holding slots (the limit opens them).
+  [...builtMap].filter(([, id]) => buildingsById.get(id)?.category === HOLDING_CATEGORY).forEach(([key, id]) => {
+    builtMap.delete(key);
+    const free = overlordHoldings.slots.indexOf(null);
+    if (overlordHoldings.slots.includes(id) || free < 0) return;
+    overlordHoldings.slots[free] = id;
+    overlordHoldings.present = true;
+    overlordHoldings.limitTerm = Math.max(overlordHoldings.limitTerm, free + 1);
+  });
+  syncHoldingOwner();
 }
 
 /**
@@ -150,6 +194,7 @@ export function applyPlanetConfig(config) {
   branchOffice.ownerEmpireId = typeof savedBranch.ownerEmpireId === "string" && savedBranch.ownerEmpireId ? savedBranch.ownerEmpireId : null;
   branchOffice.ownerEmpireName = branchOffice.ownerEmpireId && typeof savedBranch.ownerEmpireName === "string" ? savedBranch.ownerEmpireName : null;
   syncBranchOwner();
+  applyOverlordHoldings(config.overlordHoldings);
 
   updatePlanetState({ designationId: sim.selectedDesignationId || null });
   renderDesignationSelect();

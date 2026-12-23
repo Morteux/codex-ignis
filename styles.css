@@ -3362,6 +3362,17 @@ h1 {
     margin-top: .4rem;
 }
 
+/* T5601: the two parts of the Overlord and branch offices tab */
+.holding-part {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.holding-heading {
+    margin: 1rem 0 .4rem;
+}
+
 .branch-building-title {
     display: flex;
     align-items: center;

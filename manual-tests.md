@@ -49,6 +49,15 @@ las de las tareas que se cierren desde ahora.
   subtítulo debe decir «Tejedores + Aguijones/Heraldos» (también en en y jp).
   - RESPUESTA:
 
+## Architect
+
+- **T5601** *dominador y sucursales*: abre Architect, pestaña «Dominador y sucursales». Arriba, marca «Este imperio es
+  súbdito de otro…», pon el límite de parcelas en 4 y elige cuatro parcelas distintas: las cuatro deben quedarse
+  activas, y una ya elegida sale desactivada en las otras ranuras. Las que necesitan algo del dominador (p. ej.
+  «Castillo noble» sin Élite aristocrática) salen desactivadas con el motivo. Abajo sigue la sucursal
+  como antes. En el catálogo de edificios ya no está la categoría de parcelas del dominador. Mira también el móvil.
+  - RESPUESTA:
+
 ## Lo comprueba Claude (no lo pruebas tú)
 
 | Fecha | Qué | Resultado |
@@ -57,6 +66,7 @@ las de las tareas que se cierren desde ahora.
 | 2026-12-17 | T5202: 70 preguntas `combat` de la copia 4.6 de la wiki en el banco 4.6.0, en las cuatro categorías y los cinco niveles; válidas contra esa copia, sin duplicados, ambigüedades ni texto copiado; sus cifras comprobadas con los datos de 4.6.0 (`tests/testellaris/test_wiki_46.py`); la fuente dice «(4.6)» en es/en/jp (`tests/smoke/testellaris_page.py`) | OK |
 | 2026-12-18 | T5401: las casillas de cada bingo se guardan en `localStorage` (una clave por bingo), sobreviven a una recarga, «Borrar» vacía solo el bingo visible y un valor guardado roto carga el bingo vacío (`tests/smoke/bingo.py`) | OK |
 | 2026-12-23 | T5501: filtro de DLC del árbol con casillas: «Ninguno» deja solo el juego base, dos DLC marcados añaden sus tecnologías (no las que además necesitan uno desmarcado), la elección se guarda en `localStorage` y vuelve en la siguiente visita, «Quitar filtros» no la toca, «Todos» la borra, Escape y un clic fuera lo cierran (`tests/smoke/tech_tree.py`) | OK |
+| 2026-12-23 | T5601: parcelas del dominador en su propia parte de la pestaña: el término «Límite de parcelas» abre hasta 4 ranuras y actúan 4 parcelas distintas; las reglas del dominador (principio, autoridad) bloquean; bajar el límite las deja inactivas; se guardan con el planeta; un planeta guardado antes mueve sus parcelas de las ranuras de edificio; el dominador puede ser un imperio guardado (`tests/smoke/sim_branches_swaps.py`, `sim_coverage.py`) | OK |
 
 ## Pendiente de entrega
 

@@ -1,7 +1,7 @@
 /**
  * Planet simulator: rules of the planet — capital sets, district definitions per body type,
  * slots and their specializations, district caps and deposit features, blockers, planet
- * modifiers, branch office host, building requirements and availability.
+ * modifiers, branch office host, overlord holdings, building requirements and availability.
  */
 
 import { t } from "./i18n.js";
@@ -16,8 +16,9 @@ import { getPlanetState } from "./planet-state.js";
 import { ethicsSatisfy, GESTALT_CONSCIOUSNESS } from "./empire-data.js";
 import { buildingRequirementsMet, unmetRequirements } from "./building-requirements.js";
 import { branchSlotCount, branchHostBlockReason, branchOwnerContext, getBranchBuilding, BRANCH_OFFICE_BUILDINGS, branchBuildingAvailable, branchBuildingVariant, branchSlotsWithinLimits } from "./branch-office-data.js";
+import { holdingRuleSets, holdingSlotCount } from "./overlord-holding-data.js";
 import { showNotice } from "./planet-sim-dom.js";
-import { URBAN_MIN_COUNT, districtState, selectedBlockers, selectedPlanetModifiers, strategicDepositChoice, branchOffice, buildingsById, builtMap, sim } from "./planet-sim-state.js";
+import { URBAN_MIN_COUNT, districtState, selectedBlockers, selectedPlanetModifiers, strategicDepositChoice, branchOffice, overlordHoldings, buildingsById, builtMap, sim } from "./planet-sim-state.js";
 import { describeUnmetRule } from "./planet-sim-text.js";
 
 /** Capitals of the planet: by body (habitat, Synaptic Lathe), by designation (Resort World, Thrall World) or by authority. */
@@ -507,6 +508,49 @@ export function activeBranchBuildings() {
   return branchSlotsWithinLimits(branchOffice.slots.slice(0, slots)).map((id) => getBranchBuilding(id)).filter((building) => building && branchBuildingAvailable(building, ownerCtx, hostCtx));
 }
 
+/** T5601: requirement context of the overlord (the empire this colony's empire is a subject of). */
+export function holdingOwnerContext() {
+  return { ethicIds: overlordHoldings.ownerEthicIds, authorityId: overlordHoldings.ownerAuthorityId, civicIds: overlordHoldings.ownerCivicIds, originId: overlordHoldings.ownerOriginId };
+}
+
+/** T5601: requirement context of this planet for the holdings (the planet's own, plus the subject type and the branch office). */
+export function holdingHostContext() {
+  return { ...requirementContext(), specialistSubjectType: overlordHoldings.specialistSubjectType, branchOfficePresent: branchOffice.present && !branchHostBlock() };
+}
+
+/** T5601: holding slots the agreement and the overlord give. */
+export function holdingSlotsOpen() {
+  return holdingSlotCount(overlordHoldings.limitTerm, overlordHoldings.ownerCivicIds);
+}
+
+/** T5601: unmet rules of a holding: [{ rule, scope: "owner" | "host" }]. */
+export function holdingUnmet(building, ownerCtx = holdingOwnerContext(), hostCtx = holdingHostContext()) {
+  const sets = holdingRuleSets(building.game);
+  return [...unmetRequirements(sets.owner, ownerCtx).map((rule) => ({ rule, scope: "owner" })),
+    ...unmetRequirements(sets.host, hostCtx).map((rule) => ({ rule, scope: "host" }))];
+}
+
+/**
+ * T5601: why the holding of slot `index` does not act (null = it acts): "locked" (the limit does not open the slot),
+ * "duplicate" (an earlier slot has it: one per colony) or "requirements".
+ */
+export function holdingInactiveReason(index, ownerCtx = holdingOwnerContext(), hostCtx = holdingHostContext()) {
+  const building = buildingsById.get(overlordHoldings.slots[index]);
+  if (!building) return null;
+  if (index >= holdingSlotsOpen()) return "locked";
+  if (overlordHoldings.slots.slice(0, index).includes(building.id)) return "duplicate";
+  return holdingUnmet(building, ownerCtx, hostCtx).length ? "requirements" : null;
+}
+
+/** T5601: holdings that act on the planet: [slot key, building] (keys `holding-<n>`). */
+export function activeHoldingEntries() {
+  if (!overlordHoldings.present) return [];
+  const ownerCtx = holdingOwnerContext();
+  const hostCtx = holdingHostContext();
+  return overlordHoldings.slots.map((id, index) => [`holding-${index + 1}`, buildingsById.get(id), index])
+    .filter(([, building, index]) => building && !holdingInactiveReason(index, ownerCtx, hostCtx)).map(([key, building]) => [key, building]);
+}
+
 /** Name of a branch office building (legal id or illegal twin id) for the modifier panel. */
 export function branchBuildingName(id) {
   const building = BRANCH_OFFICE_BUILDINGS.find((entry) => entry.id === id || entry.illegal?.id === id);
@@ -552,7 +596,8 @@ export function isBuildingAvailable(building, ctx = requirementContext()) {
 export function activeBuildingEntries() {
   const unlocked = unlockedKeys();
   const ctx = requirementContext();
-  return [...builtMap].map(([key, id]) => [key, buildingsById.get(id)]).filter(([key, building]) => building && !inactiveReason(key, building, unlocked, ctx));
+  return [...builtMap].map(([key, id]) => [key, buildingsById.get(id)]).filter(([key, building]) => building && !inactiveReason(key, building, unlocked, ctx))
+    .concat(activeHoldingEntries());
 }
 
 /** Context of what the buildings and jobs give (js/building-effects.js, js/job-swaps.js) with the current planet. */
@@ -589,6 +634,9 @@ export function buildingCount(id) {
 export function isLimited(building) {
   return building.colonyLimit !== "none";
 }
+
+/** T5601: catalogue category of the overlord holdings (js/game-building-data.js). */
+export const HOLDING_CATEGORY = "holding";
 
 /** Building set of the Synaptic Lathe. */
 const LATHE_SET = "cosmogenesis_world";
@@ -671,6 +719,7 @@ export function resolveSelectedSlot() {
  */
 export function inactiveReason(key, building, unlocked, ctx = requirementContext()) {
   if (!unlocked.includes(key)) return "locked";
+  if (building.category === HOLDING_CATEGORY) return "notPermitted"; // T5601: holdings go in the holding slots of the Overlord tab
   if (!isBuildingAvailable(building, ctx)) return "requirements";
   if (!slotAcceptsBuilding(key, building)) return "notPermitted";
   return null;

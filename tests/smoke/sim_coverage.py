@@ -53,7 +53,8 @@ async def run(t):
       S.districtState.generator.count=0; S.districtState.generator.optionId=null;
       out.event=put('building_great_pyramid').breakdown.food.buildingFlat;
       out.fallen=put('building_ancient_palace').jobCapacities;
-      out.holding=put('holding_garrison').conditions.crime.fromBuildings;
+      S.overlordHoldings.present=true;S.overlordHoldings.limitTerm=1;S.overlordHoldings.slots[0]='holding_garrison';
+      out.holding=put().conditions.crime.fromBuildings;S.overlordHoldings.present=false;S.overlordHoldings.slots[0]=null;
       put('paradise_domes');
       S.sim.capitalTierIndex=0; out.capital=[];
       for(const id of ['resortWorld','thrallWorld','']){S.sim.selectedDesignationId=id;P.refresh();out.capital.push(document.querySelector('#planet-capital-name').textContent)}
@@ -75,5 +76,5 @@ async def run(t):
     check("buildings (T5107–T5115): every building gives consistent totals and no raw text in the panels", bad == [], bad[:12])
     closed = await pg.evaluate("()=>[...document.querySelectorAll('.planet-catalog-category')].filter(d=>!d.open).map(d=>d.querySelector('summary').textContent)")
     notes = await pg.evaluate("()=>[...document.querySelectorAll('.planet-catalog-item')].find(x=>x.textContent.includes('Great Pyramid')).title")
-    check("catalogue (T5101): buildings no player simply builds are in closed categories, with how they are obtained", {"Overlord holdings", "Fallen empires", "Pre-FTL civilizations", "From events"} <= set(closed) and "obtained from an event" in notes, (closed, notes))
+    check("catalogue (T5101): buildings no player simply builds are in closed categories, with how they are obtained", {"Fallen empires", "Pre-FTL civilizations", "From events"} <= set(closed) and "Overlord holdings" not in closed and "obtained from an event" in notes, (closed, notes))
     await pg.evaluate("()=>localStorage.clear()"); await pg.reload(); await pg.wait_for_timeout(500)

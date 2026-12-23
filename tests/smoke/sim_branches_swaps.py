@@ -213,3 +213,46 @@ async def run(t):
           eng["educator"] == ["enforcer", {"unity": 2.5, "consumer_goods": -1}, {}], eng["educator"])
     check("engine: a drone gets the modifiers of the job it replaces", eng["chain"] == ["brain_drone_physicist", "calculator_physicist", "physicist"], eng["chain"])
     check("engine: Technophant not applied, listed as blocked by an unmodelled origin", eng["technophant"] == [None, True], eng["technophant"])
+
+    # T5601: overlord holdings — own part of the tab, slots from the agreement term, overlord rules, saved, old planets moved
+    await pg.evaluate("()=>localStorage.clear()"); await pg.reload(); await pg.wait_for_timeout(500)
+    label = await pg.inner_text(".planet-main-tab[data-main-tab=branches]")
+    in_catalog = await pg.evaluate("()=>[...document.querySelectorAll('.planet-catalog-category summary')].some(s=>s.textContent==='Overlord holdings')")
+    check("holdings (T5601): one tab for the overlord and the branch offices; holdings left the catalogue", "overlord" in label.lower() and not in_catalog, (label, in_catalog))
+    await tab("branches")
+    await pg.evaluate("()=>document.querySelector('#holding-present-toggle').click()")
+    closed = await pg.inner_text("#holding-slots-label")
+    await pg.select_option("#holding-limit-select", "4")
+    picks = ["holding_garrison", "holding_orbital_assembly_complex", "holding_satellite_campus", "holding_energy_requisitorium"]
+    for i, hid in enumerate(picks):
+        await pg.select_option(f"#holding-slot-select-{i + 1}", hid)
+    state = await pg.evaluate("""()=>[[...document.querySelectorAll('.holding-slot select')].map(s=>s.value),
+        document.querySelectorAll('.holding-slot.is-inactive').length,
+        document.querySelector('#holding-slot-select-2 option[value=holding_garrison]').disabled,
+        document.querySelector('#holding-slot-select-1 option[value=holding_noble_vacation_homes]').disabled]""")
+    check("holdings (T5601): the Holdings Limit term opens up to 4 slots and 4 different holdings act (reviewer: only 3 could be chosen)",
+          "Holding slots: 0" in closed and state[0] == picks and state[1] == 0 and state[2] is True, (closed, state))
+    crime = await pg.evaluate("async()=>(await import('./js/planet-sim-economy.js')).computeTotals().conditions.crime.fromBuildings")
+    check("holdings (T5601): a holding acts on the planet (Garrison −10 crime)", crime == -10, crime)
+    await pg.evaluate("()=>document.querySelector('.holding-civic[data-civic=civicAristocraticElite] input').click()")
+    noble = await pg.evaluate("()=>document.querySelector('#holding-slot-select-1 option[value=holding_noble_vacation_homes]').disabled")
+    check("holdings (T5601): a holding of an overlord civic (Noble Vacation Homes) needs that civic of the overlord", state[3] is True and noble is False, (state[3], noble))
+    await pg.select_option("#holding-limit-select", "1")
+    lowered = await pg.evaluate("()=>[document.querySelectorAll('.holding-slot.is-inactive').length,[...document.querySelectorAll('.holding-slot select')].map(s=>s.value).filter(Boolean).length]")
+    saved = await pg.evaluate("async()=>(await import('./js/planet-sim-config.js')).capturePlanetConfig().overlordHoldings")
+    check("holdings (T5601): lowering the limit keeps the holdings, inactive; saved with the planet", lowered == [3, 4] and saved["present"] is True and saved["limitTerm"] == 1
+          and saved["slots"] == picks and saved["ownerCivicIds"] == ["civicAristocraticElite"], (lowered, saved))
+    old = await pg.evaluate("""async()=>{const C=await import('./js/planet-sim-config.js'),S=await import('./js/planet-sim-state.js'),B=await import('./js/planet-data.js');
+        const other=B.BUILDINGS.find(b=>b.category==='research').id;
+        C.applyPlanetConfig({districts:{},built:{'base-1':'holding_garrison','base-2':other}});
+        return [[...S.builtMap.values()],S.overlordHoldings.present,S.overlordHoldings.limitTerm,S.overlordHoldings.slots]}""")
+    check("holdings (T5601): a planet saved before keeps loading; its holdings move from the building slots to the holding slots",
+          len(old[0]) == 1 and old[1] is True and old[2] == 1 and old[3] == ["holding_garrison", None, None, None], old)
+    hive_id = await pg.evaluate("""async()=>(await import('./js/empire-profiles.js')).createEmpire('Hive overlord',{ethicIds:['gestaltConsciousness'],authorityId:'hiveMind',civicIds:[]}).profile.id""")
+    await tab("branches")
+    await pg.select_option("#holding-owner-empire-select", hive_id)
+    linked = await pg.evaluate("""()=>[document.querySelector('#holding-owner-authority-select').value,document.querySelector('#holding-owner-authority-select').disabled,
+        document.querySelector('#holding-owner-status')?.dataset.status,document.querySelector('#holding-slot-select-2 option[value=holding_splinter_hive]')?.textContent||'']""")
+    check("holdings (T5601): the overlord can be a saved empire (read-only); Splinter Hive then only lacks what is not modelled",
+          linked[:3] == ["hiveMind", True, "linked"] and "Overlord:" not in linked[3], linked)
+    await pg.evaluate("()=>localStorage.clear()"); await pg.reload(); await pg.wait_for_timeout(500)

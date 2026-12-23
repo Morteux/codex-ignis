@@ -16,6 +16,8 @@
     <link rel="modulepreload" href="js/ethic-wheel.js" />
     <link rel="modulepreload" href="js/branch-office-data.js" />
     <link rel="modulepreload" href="js/branch-offices-ui.js" />
+    <link rel="modulepreload" href="js/overlord-holding-data.js" />
+    <link rel="modulepreload" href="js/planet-sim-holdings-ui.js" />
     <link rel="modulepreload" href="js/i18n-common.js" />
     <link rel="modulepreload" href="js/job-swaps.js" />
     <link rel="modulepreload" href="js/game-job-data.js" />
@@ -350,7 +352,10 @@
 
       <section id="planet-tab-panel-branches" role="tabpanel" aria-labelledby="planet-main-tab-branches" hidden>
         <div class="planet-slots-panel">
-          <h2 class="panel-heading planet-panel-heading"><img class="ui-icon" loading="lazy" src="https://morteux.github.io/StellarisAssets/modifiers/mod_branch_office_value_mult.png" alt="" /><span data-i18n="branchHeading">Branch Offices</span></h2>
+          <h2 class="panel-heading planet-panel-heading"><img class="ui-icon" loading="lazy" src="https://morteux.github.io/StellarisAssets/modifiers/mod_branch_office_value_mult.png" alt="" /><span data-i18n="otherEmpiresHeading">Overlord and branch offices</span></h2>
+          <p class="empire-note" data-i18n="otherEmpiresNote"></p>
+          <div id="overlord-holdings" class="holding-part"></div>
+          <h3 class="holding-heading" data-i18n="branchHeading">Branch Offices</h3>
           <p class="empire-note" data-i18n="branchNote"></p>
           <div id="branch-offices"></div>
         </div>

@@ -109,6 +109,19 @@ export const BRANCH_MAX_SLOTS = 4;
 export const branchOffice = { present: false, illegal: false, ownerCivicIds: [], ownerEmpireId: null, ownerEmpireName: null, slots: Array(BRANCH_MAX_SLOTS).fill(null) };
 
 /**
+ * T5601: holdings the overlord (the empire this colony's empire is a subject of) built on this planet (GDD §5.2).
+ * owner*: the overlord (a saved empire profile while ownerEmpireId exists, else the copy / custom values); limitTerm:
+ * the agreement term "Holdings limit" (0–4); specialistSubjectType: null or a SPECIALIST_SUBJECT_TYPES id; slots keep
+ * every chosen holding (game id), also in slots the limit no longer opens (they stay inactive).
+ */
+export const HOLDING_SLOTS = 4;
+export const overlordHoldings = {
+  present: false, limitTerm: 0, specialistSubjectType: null,
+  ownerEmpireId: null, ownerEmpireName: null, ownerAuthorityId: null, ownerEthicIds: [], ownerCivicIds: [], ownerOriginId: null,
+  slots: Array(HOLDING_SLOTS).fill(null)
+};
+
+/**
  * Población asignada a cada empleo (jobId -> pops trabajándolo, controlada
  * por el slider de ese empleo). Se guarda en la MISMA escala ×100 que
  * jobCapacities y que los datos de origen (planet-data.js) — no en
