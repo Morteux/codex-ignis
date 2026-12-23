@@ -203,8 +203,11 @@ export function createSearch(container, root, data, getLang, { onPick, onAreaFil
     }
     function relabelDlc(lang) {
       text.textContent = t(lang, "techTreeDlc");
+      // explicit names too: a closed <details> keeps its content laid out but with no rendered text
       all.textContent = t(lang, "techTreeDlcSelectAll");
+      all.setAttribute("aria-label", all.textContent);
       none.textContent = t(lang, "techTreeDlcSelectNone");
+      none.setAttribute("aria-label", none.textContent);
       base.textContent = t(lang, "techTreeDlcBaseIncluded");
       paintSummary(lang);
     }
