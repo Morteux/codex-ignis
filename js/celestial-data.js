@@ -45,6 +45,11 @@ export const PLANET_TYPES = [
 /** Categorías de designación (designation-data.js) que admite cada tipo de cuerpo celeste. Los 9 normales + el resto de naturales admiten las designaciones de planeta normal. */
 const NORMAL_DESIGNATION_CATEGORIES = ["unity", "urban", "standard", "specialized"];
 export function allowedDesignationCategories(typeId) {
+  // T5613: the arkship designations of a nomadic empire have no body condition in the game (only is_nomadic, not capital).
+  return [...bodyDesignationCategories(typeId), "nomad"];
+}
+
+function bodyDesignationCategories(typeId) {
   switch (typeId) {
     case "hive": return ["hiveWorld"];
     case "machine":

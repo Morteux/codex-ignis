@@ -333,6 +333,7 @@ export const strings = {
     designationCategoryRingWorld: "Ringwelt",
     designationCategoryHabitat: "Habitat",
     designationCategorySynapticLathe: "Synapsenschmiede",
+    designationCategoryNomad: "Archeschiffe",
     planetSimPageTitle: "Planet_Sim · Codex Ignis",
     planetSimMetaDescription: "Simulator für Stellaris-Planetenvorlagen: Wähle Gebäude und prüfe ihre Jobs und Ressourcen.",
     planetSimHeading: "Planetensimulator",

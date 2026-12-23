@@ -148,6 +148,7 @@ export function requirementContextKey(ctx) {
     (ctx.ethicIds || []).join(","),
     ctx.authorityId,
     ctx.originId,
+    !!ctx.nomadic, // T5613
     [...(ctx.civicIds || [])].sort().join(","),
     ctx.designationId,
     ctx.celestialTypeId,

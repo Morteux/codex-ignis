@@ -84,6 +84,9 @@ const unmodelled = (i18nKey) => ({ type: "unmodelled", i18nKey });
 // P10.6: the Wilderness origin is modelled (js/empire-data.js ORIGINS); same rules as WILDERNESS_ORIGIN in planet-data.js.
 const WILDERNESS = { type: "origin", ids: ["wilderness"], i18nKey: "reqWildernessOrigin" };
 const NOT_WILDERNESS = { type: "notOrigin", ids: ["wilderness"], i18nKey: "reqNotWildernessOrigin" };
+// T5613: `is_nomadic` of the owner (the "Imperio nómada" box of the Empire tab).
+const NOMADIC = { type: "nomadic" };
+const NOT_NOMADIC = { type: "notNomadic" };
 
 import { buildingRequirementsMet } from "./building-requirements.js";
 
@@ -98,7 +101,8 @@ export const DESIGNATION_CATEGORY_ORDER = [
   "ecumenopolis",
   "ringWorld",
   "habitat",
-  "synapticLathe"
+  "synapticLathe",
+  "nomad"
 ];
 
 export const DESIGNATION_CATEGORY_I18N_KEYS = {
@@ -112,7 +116,8 @@ export const DESIGNATION_CATEGORY_I18N_KEYS = {
   ecumenopolis: "designationCategoryEcumenopolis",
   ringWorld: "designationCategoryRingWorld",
   habitat: "designationCategoryHabitat",
-  synapticLathe: "designationCategorySynapticLathe"
+  synapticLathe: "designationCategorySynapticLathe",
+  nomad: "designationCategoryNomad"
 };
 
 // T2530: job efficiency compared with the 4.6.0 game files (colony_types: `<group>_jobs_bonus_workforce_mult`, whose jobs
@@ -175,8 +180,42 @@ export const DESIGNATIONS = [
   { id: "unificationStation", i18nKey: "designationUnificationStation", category: "habitat", img: "jobs/job_bureaucrat.png", requires: [notEthic("spiritualist")], jobEfficiency: { bureaucrat: 0.15, coordinator: 0.15 }, flat: {} },
   { id: "ecclesiasticalStation", i18nKey: "designationEcclesiasticalStation", category: "habitat", img: "jobs/job_priest.png", requires: [ethic("spiritualist")], jobEfficiency: { bureaucrat: 0.15, coordinator: 0.15 }, flat: {} },
   // P10.5: +15 % resources from jobs, −5 % job upkeep, −10 % pop housing usage; −5 % pop decline speed is not modelled (no purge).
-  { id: "synapticLathe", i18nKey: "designationSynapticLathe", category: "synapticLathe", img: "planets/Planet_synaptic_lathe.png", jobEfficiency: {}, flat: {}, jobResourcePct: { all: 15 }, jobUpkeepPct: -5, popHousingUsagePct: -10 }
+  { id: "synapticLathe", i18nKey: "designationSynapticLathe", category: "synapticLathe", img: "planets/Planet_synaptic_lathe.png", jobEfficiency: {}, flat: {}, jobResourcePct: { all: 15 }, jobUpkeepPct: -5, popHousingUsagePct: -10 },
+  // T5613: the arkship designations of a nomadic empire (4.6.0 common/colony_types/05_nomad_colony_types.txt; potential:
+  // owner is_nomadic = yes and is_capital = no, on any body). Effects: the base planet_modifier <group>_jobs_bonus_workforce_mult
+  // as job efficiency, with the same job groups as the settled designations. Not modelled, as in the other designations:
+  // the tr_adaptability_finish and resolution bonuses, the Fortress Arkship army build speed and ship modifiers and the
+  // Sanctuary Arkship bio-trophy efficiency and growth. Left out: the capital arkships (capital designations) and
+  // col_arkship_fortress_knights (needs the nomad district set, an arkship body that Architect does not have).
+  { id: "nomadCity", i18nKey: "designationNomadCity", category: "nomad", img: "jobs/job_trader.png", requires: [NOMADIC], jobEfficiency: { trader: 0.15, empathic_marketer: 0.15, logistic_drone: 0.15 }, flat: {} },
+  { id: "nomadHive", i18nKey: "designationNomadHive", category: "nomad", img: "planets/Planet_hive.png", requires: [NOMADIC, authority("hiveMind")], jobEfficiency: { trader: 0.15, empathic_marketer: 0.15, logistic_drone: 0.15 }, flat: {} },
+  { id: "nomadNexus", i18nKey: "designationNomadNexus", category: "nomad", img: "planets/Planet_machine.png", requires: [NOMADIC, authority("machineIntelligence")], jobEfficiency: { trader: 0.15, empathic_marketer: 0.15, logistic_drone: 0.15 }, flat: {} },
+  { id: "nomadFarming", i18nKey: "designationNomadFarming", category: "nomad", img: "jobs/job_farmer.png", requires: [NOMADIC, notSpecies("machine")], jobEfficiency: { farmer: 0.15 }, flat: {} },
+  { id: "nomadGenerator", i18nKey: "designationNomadGenerator", category: "nomad", img: "jobs/job_technician.png", requires: [NOMADIC], jobEfficiency: { technician: 0.15 }, flat: {} },
+  { id: "nomadFoundry", i18nKey: "designationNomadFoundry", category: "nomad", img: "jobs/job_foundry.png", requires: [NOMADIC], jobEfficiency: { metallurgist: 0.15 }, flat: {} },
+  { id: "nomadFactory", i18nKey: "designationNomadFactory", category: "nomad", img: "jobs/job_artisan.png", requires: [NOMADIC, USES_CONSUMER_GOODS], jobEfficiency: { artisan: 0.15 }, flat: {} },
+  { id: "nomadIndustrial", i18nKey: "designationNomadIndustrial", category: "nomad", img: "jobs/job_foundry.png", requires: [NOMADIC, USES_CONSUMER_GOODS], jobEfficiency: { metallurgist: 0.1, artisan: 0.1 }, flat: {} },
+  { id: "nomadResearch", i18nKey: "designationNomadResearch", category: "nomad", img: "jobs/job_biologist.png", requires: [NOMADIC], jobEfficiency: { biologist: 0.15, engineer: 0.15, physicist: 0.15, experiment_engineer: 0.15 }, flat: {} },
+  { id: "nomadFortress", i18nKey: "designationNomadFortress", category: "nomad", img: "jobs/job_soldier.png", requires: [NOMADIC], jobEfficiency: { soldier: 0.1 }, flat: {} },
+  { id: "nomadBureau", i18nKey: "designationNomadBureau", category: "nomad", img: "jobs/job_bureaucrat.png", requires: [NOMADIC, NOT_GESTALT, notEthic("spiritualist")], jobEfficiency: { bureaucrat: 0.15, coordinator: 0.15 }, flat: {} },
+  { id: "nomadBureauSpiritualist", i18nKey: "designationNomadBureauSpiritualist", category: "nomad", img: "jobs/job_priest.png", requires: [NOMADIC, NOT_GESTALT, ethic("spiritualist")], jobEfficiency: { bureaucrat: 0.15, coordinator: 0.15 }, flat: {} },
+  { id: "nomadBureauHive", i18nKey: "designationNomadBureauHive", category: "nomad", img: "jobs/job_bureaucrat.png", requires: [NOMADIC, authority("hiveMind")], jobEfficiency: { bureaucrat: 0.15, coordinator: 0.15 }, flat: {} },
+  { id: "nomadBureauMachine", i18nKey: "designationNomadBureauMachine", category: "nomad", img: "jobs/job_bureaucrat.png", requires: [NOMADIC, authority("machineIntelligence"), notCivic("civicMachineServitor")], jobEfficiency: { bureaucrat: 0.15, coordinator: 0.15 }, flat: {} },
+  { id: "nomadTrophyMachine", i18nKey: "designationNomadTrophyMachine", category: "nomad", img: "resources/Amenities.png", requires: [NOMADIC, civic("civicMachineServitor")], jobEfficiency: {}, flat: {} }
 ];
+
+// T5613: the settled designations whose game potential has is_nomadic = no (4.6.0 common/colony_types: col_city, col_hive,
+// col_nexus, col_fortress, col_research, col_generator, col_mining, col_farming, col_foundry, col_factory, col_industrial,
+// col_bureau, col_bureau_spiritualist); the arkship designations above replace them in a nomadic empire.
+["urbanWorld", "nestWorld", "machineNexus", "fortressWorld", "techWorld", "generatorWorld", "miningWorld", "agriWorld", "forgeWorld", "factoryWorld", "industrialWorld", "unificationCenter", "ecclesiasticalCenter"].forEach((id) => {
+  const designation = DESIGNATIONS.find((entry) => entry.id === id);
+  designation.requires = [...(designation.requires || []), NOT_NOMADIC];
+});
+
+/** T5613: a designation only for the other kind of empire (nomadic / settled) is not offered at all. */
+export function designationOffered(designation, ctx) {
+  return (designation.requires || []).every((rule) => (rule.type === "nomadic" ? !!ctx.nomadic : rule.type === "notNomadic" ? !ctx.nomadic : true));
+}
 
 // P10.6: designations whose game potential has is_wilderness_empire = no (designations.json 4.5.4); the Wilderness ones
 // replace them. T1011: their effects from designations.json 4.5.4 (base planet_modifier only, as the other designations):

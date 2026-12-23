@@ -333,6 +333,7 @@ export const strings = {
     designationCategoryRingWorld: "Anneau-monde",
     designationCategoryHabitat: "Habitat",
     designationCategorySynapticLathe: "Tour synaptique",
+    designationCategoryNomad: "Vaisseaux-arches",
     planetSimPageTitle: "Planet_Sim · Codex Ignis",
     planetSimMetaDescription: "Simulateur de modèles planétaires de Stellaris : choisissez des bâtiments et consultez leurs emplois et ressources.",
     planetSimHeading: "Simulateur de planète",

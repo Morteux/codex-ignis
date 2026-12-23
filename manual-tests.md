@@ -100,6 +100,13 @@ las de las tareas que se cierren desde ahora.
   metalúrgicos con la casilla marcada (el juego suma otra fila de empleos a los nómadas). Con el principio Pescadores,
   «Acuicultura» se puede elegir también en un mundo árido si el imperio es nómada.
   - RESPUESTA:
+- **T5613** *designaciones nómadas*: abre Architect con un imperio normal (no gestalt) y mira el desplegable de
+  designaciones de la pestaña Planeta: salen «Mundo minero», «Mundo agrícola», «Mundo de investigación»… y ninguna arca.
+  Marca «Imperio nómada» en la pestaña Imperio: esas desaparecen y sale el grupo «Arcas» («Arca urbana», «Arca granja»,
+  «Arca de investigación»…); «Arca colmena» y «Arca nexo» salen apagadas (piden mente colmena o inteligencia de máquinas).
+  Elige «Arca de investigación»: los investigadores producen un 15 % más. En un hábitat también salen las arcas, junto a
+  las estaciones. Desmarca la casilla: la designación de arca se quita sola.
+  - RESPUESTA:
 
 ## Lo comprueba Claude (no lo pruebas tú)
 
@@ -116,6 +123,7 @@ las de las tareas que se cierren desde ahora.
 | 2026-12-24 | T5610: las reglas de edificios, trabajos, designaciones y zonas solo nombran tipos de cuerpo de Architect (`ringworld`, `shatteredRingworld`, `savannah`), así que las de mundo anillo ya se cumplen (`tests/smoke/sim_bodies.py`) | OK |
 | 2026-12-24 | T5611: yacimientos del origen: el Árbol de la vida no hace nada sin su origen y con él da vivienda, −4 de comida y +4 distritos agrícolas máximos; Cráter enorme +6 mineros y −6 agrícolas; Región tocada por el Velo +2 de Zro y es la condición real de los observatorios del Velo (`has_deposit`); apartado propio en la pestaña con nombre oficial y requisito (`tests/smoke/sim_wilderness.py`, `sim_coverage.py`, `localisation.py`) | OK |
 | 2026-12-24 | T5612: con «Imperio nómada» las reglas `is_nomadic` cuentan (el centro de expediciones solo nómada, el generador de escudo solo asentado), el coste muestra el precio nómada y el asentado entre paréntesis, y una zona de Industria pesada suma su fila nómada de metalúrgicos (`tests/smoke/sim_wilderness.py`) | OK |
+| 2026-12-24 | T5613: con «Imperio nómada» las 13 designaciones con `is_nomadic = no` dejan de ofrecerse y se ofrecen las 15 arcas (también en hábitats), con sus requisitos de autoridad y principios; marcar o desmarcar la casilla quita la designación que ya no vale; Arca de investigación +15 % a los investigadores; nombres oficiales en los 10 idiomas (`tests/smoke/sim_wilderness.py`, `localisation.py`, `i18n.py`) | OK |
 
 ## Pendiente de entrega
 

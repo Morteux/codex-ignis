@@ -190,5 +190,26 @@ async def run(t):
     check("is_nomadic rules: Offworld Expedition Hub only nomadic, Planetary Shield Generator only settled", nom[0] == [True, False, False, True], nom[0])
     check("nomadic prices: a nomadic empire pays the nomadic amount, the settled one goes in brackets", "Volatile Motes" in nom[2].split("(")[0] and "settled" in nom[2] and "nomadic" in nom[1], nom[1:3])
     check("nomadic zone jobs: Heavy Industry +100 Metallurgists per copy for a nomadic empire", nom[3] > 0 and round(nom[4] - nom[3], 6) == round(nom[3], 6), nom[3:])
+    # T5613: a nomadic empire gets the arkship designations instead of the settled ones with is_nomadic = no.
+    arks = await pg.evaluate("""async()=>{const {updatePlanetState}=await import('./js/planet-state.js');const {computeTotals}=await import('./js/planet-sim-economy.js');
+        const sel=document.querySelector('#planet-designation-select');const opts=()=>[...sel.options].map(o=>o.value).filter(Boolean);
+        const set=(nomadic,celestialTypeId)=>updatePlanetState({ethicIds:['militarist','xenophile'],authorityId:'imperial',civicIds:[],speciesType:'organic',celestialTypeId,originId:null,nomadic});
+        set(false,'continental');const settled=opts();sel.value='miningWorld';sel.dispatchEvent(new Event('change'));
+        set(true,'continental');const nomadic=opts();const kept=sel.value;const locked=[...sel.options].filter(o=>['nomadHive','nomadNexus','nomadCity'].includes(o.value)).map(o=>o.disabled);
+        sel.value='nomadResearch';sel.dispatchEvent(new Event('change'));
+        const eff=computeTotals().modifiers.filter(m=>m.source.kind==='designation'&&m.category==='jobEfficiency').map(m=>[m.job,m.value]);
+        set(true,'habitat');const habitat=opts();
+        set(false,'continental');const back=[sel.value,opts().includes('nomadResearch')];sel.value='';sel.dispatchEvent(new Event('change'));
+        return {settled,nomadic,kept,locked,eff,habitat,back}}""")
+    check("nomadic designations: settled empire gets Mining World, no arkships", "miningWorld" in arks["settled"] and not any(i.startswith("nomad") for i in arks["settled"]), arks["settled"])
+    check("nomadic designations: Mining/Agri/Forge/Tech World and the Unification Center leave, the arkships come",
+          not set(arks["nomadic"]) & {"miningWorld", "agriWorld", "forgeWorld", "techWorld", "urbanWorld", "unificationCenter", "fortressWorld"}
+          and {"nomadCity", "nomadFarming", "nomadGenerator", "nomadFoundry", "nomadFactory", "nomadIndustrial", "nomadResearch", "nomadFortress", "nomadBureau"} <= set(arks["nomadic"])
+          and "penalColony" in arks["nomadic"], arks["nomadic"])
+    check("Hive / Nexus Arkship locked for an imperial empire, Urban Arkship free", arks["locked"] == [False, True, True], arks["locked"])
+    check("nomadic designations: ticking the box drops the chosen Mining World", arks["kept"] == "", arks["kept"])
+    check("Research Arkship: +15 % researcher job efficiency", sorted(arks["eff"]) == [["biologist", 0.15], ["engineer", 0.15], ["experiment_engineer", 0.15], ["physicist", 0.15]], arks["eff"])
+    check("arkship designations also on a habitat, next to the station ones", "nomadResearch" in arks["habitat"] and "researchStation" in arks["habitat"], arks["habitat"])
+    check("unticking the box drops the arkship designation and hides them", arks["back"] == ["", False], arks["back"])
     check("Cuerpo celeste: origin deposits under their own heading, with the official name and the origin requirement", [h.lower() for h in ui[0]] == ["origin deposits"] and ui[1].startswith("Tree of Life (") and "Requires origin: Tree of Life" in ui[1], ui)
     await pg.evaluate("()=>localStorage.clear()"); await pg.reload(); await pg.wait_for_timeout(500)

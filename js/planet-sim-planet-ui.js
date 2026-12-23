@@ -11,7 +11,7 @@ import { updatePlanetState, getPlanetState } from "./planet-state.js";
 import { unmodelledRequirements } from "./building-requirements.js";
 import { buildingGives } from "./building-effects.js";
 import { allowedDesignationCategories } from "./celestial-data.js";
-import { DESIGNATIONS, DESIGNATION_CATEGORY_ORDER, DESIGNATION_CATEGORY_I18N_KEYS, getDesignation, designationAvailable } from "./designation-data.js";
+import { DESIGNATIONS, DESIGNATION_CATEGORY_ORDER, DESIGNATION_CATEGORY_I18N_KEYS, getDesignation, designationAvailable, designationOffered } from "./designation-data.js";
 import { refresh } from "./planet-sim.js";
 import { renderCountControl } from "./planet-sim-catalog-ui.js";
 import { showNotice } from "./planet-sim-dom.js";
@@ -53,7 +53,7 @@ export function renderDesignationSelect() {
   const allowedCategories = allowedDesignationCategories(state.celestialTypeId);
   const ctx = requirementContext();
   const current = getDesignation(sim.selectedDesignationId);
-  if (current && (!allowedCategories.includes(current.category) || !designationAvailable(current, ctx))) {
+  if (current && (!allowedCategories.includes(current.category) || !designationOffered(current, ctx) || !designationAvailable(current, ctx))) {
     sim.selectedDesignationId = "";
     updatePlanetState({ designationId: null });
     showNotice(t(getLang(), "planetSimDesignationResetNotice")(t(getLang(), current.i18nKey)));
@@ -66,7 +66,7 @@ export function renderDesignationSelect() {
   designationSelect.append(noneOption);
 
   DESIGNATION_CATEGORY_ORDER.filter((category) => allowedCategories.includes(category)).forEach((category) => {
-    const items = DESIGNATIONS.filter((d) => d.category === category);
+    const items = DESIGNATIONS.filter((d) => d.category === category && designationOffered(d, ctx));
     if (!items.length) return;
     const group = document.createElement("optgroup");
     group.label = t(getLang(), DESIGNATION_CATEGORY_I18N_KEYS[category]);
