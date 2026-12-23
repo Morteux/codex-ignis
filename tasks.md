@@ -1,6 +1,6 @@
 # Codex Ignis — tareas pendientes
 
-> Progreso: **219 / 269 tareas (81%)**
+> Progreso: **220 / 269 tareas (82%)**
 
 Leyenda: `[ ]` pendiente · `[x]` hecha · ❓ espera tu decisión. Reglas: `~/.claude/CLAUDE.md` §7. Diseño de cada herramienta: su GDD (`PLANET_SIM_GDD.md`, `TECH_TREE_GDD.md`, `TESTELLARIS_GDD.md`). Secciones terminadas: `tasks-archive.md`. Pruebas manuales: `manual-tests.md`. El orden de las secciones es una propuesta.
 
@@ -90,7 +90,7 @@ Feedback de dos revisores sobre los artículos de la wiki de `js/content.js` (pr
   - Modelo: sonnet
   - ❓ Bloqueada: el dueño elige: añadir el diseño (y su captura) o cambiar el texto.
   - Respuesta: _pendiente_
-- [ ] **T5303** «Diseño de flota biológica» → Final de juego: la combinación en el título, p. ej. «Tejedores + Aguijones/Heraldos», porque el título es lo primero que se lee
+- [x] **T5303** «Diseño de flota biológica» → Final de juego: la combinación en el título, p. ej. «Tejedores + Aguijones/Heraldos», porque el título es lo primero que se lee
   - Modelo: sonnet
 - [ ] **T5304** Mismo artículo: el porcentaje de cada unidad en cada flota (p. ej. 60 % Aguijones, 40 % Tejedores), junto a la composición
   - Modelo: sonnet
@@ -107,6 +107,8 @@ Feedback de dos revisores sobre los artículos de la wiki de `js/content.js` (pr
 - [ ] **T5307** Texto de la wiki a partir del feedback de Discord (dueño, 2026-12-05): (a) las corbetas con láseres también son buenas contra la fauna espacial cuando el imperio no tiene drones mineros; (b) las fragatas con autocañones y posquemadores son más fuertes que el diseño de fragata actual: cambiar el diseño y su texto (confirmado por el dueño); (c) el módulo Nemesis M en corbetas es una de sus opciones más fuertes. Cada punto en el artículo donde encaje, comprobado con los archivos de componentes de 4.6.0
   - Modelo: sonnet
   - Nota: la captura de la nueva fragata espera al dueño o al diseñador (T5012).
+  - ❓ Bloqueada: no existe ningún componente «Nemesis M» en los archivos 4.6.0 (ni en component_templates ni en la localización; «Nemesis» solo es el DLC). ¿Cómo se llama en el juego el módulo del punto (c)? Y para (b): ¿qué autocañones y posquemadores exactos lleva la nueva fragata (los diseños son capturas)? Para (a) falta saber en qué artículo va (flotas mecánicas o de fauna espacial).
+  - Respuesta: _pendiente_
 
 ## 54 · Bingo: progreso guardado (dueño, 2026-12-05)
 - [x] **T5401** Guardar en el navegador las casillas marcadas de cada bingo (`localStorage`, una clave por id de bingo de `js/bingo-data.js`) y recuperarlas al abrir la página; un botón «borrar» vacía el bingo actual. Actualizar las páginas de cookies y privacidad (`cookies.html`, `privacy.html`) si enumeran lo que guarda el sitio

@@ -1196,7 +1196,7 @@ export const knowledgeBase = [
             { type: "paragraph", text: "Opcional añadir de 1 a 3 [[icon+:titan|titanes]]. El resto todo [[icon+:harbinger|heraldos]] con hangares y armas G de largo alcance." },
             { type: "paragraph", text: "Especialmente recomendado en este caso dividir los titanes en una flota única propia, ya que los heraldos no se van a ver tan beneficiados por las auras aliadas de los titanes en su propia flota, ya que la principal fuente de daño de los heraldos son las naves de ataque." },
 
-            { type: "heading", text: "Tejedores", level: 2 },
+            { type: "heading", text: "Tejedores + Aguijones/Heraldos", level: 2 },
             {
                 type: "list", items: [
                     "**Apoyo:** los [[icon+:weaver|tejedores]] se dedicarán a apoyar a las naves aliadas. Solo queremos usarlos con nuestros aguijones y heraldos y podemos tener conflictos al usarlos con maceros.",
@@ -1275,7 +1275,7 @@ export const knowledgeBase = [
                     { type: "paragraph", text: "Optionally add 1 to 3 [[icon+:titan|Titans]]. The rest should be [[icon+:harbinger|Harbingers]] with hangars and long-range G weapons." },
                     { type: "paragraph", text: "It is especially recommended in this case to split the Titans into a separate fleet of their own, since the Harbingers will not benefit as much from allied Titan auras within the same fleet, as the main source of Harbinger damage is strike craft." },
 
-                    { type: "heading", text: "Weavers", level: 2 },
+                    { type: "heading", text: "Weavers + Stingers/Harbingers", level: 2 },
                     {
                         type: "list", items: [
                             "**Support:** [[icon+:weaver|Weavers]] will focus on supporting allied ships. We only want to use them with our Stingers and Harbingers, and using them with Mauler can create conflicts.",
@@ -1354,7 +1354,7 @@ export const knowledgeBase = [
                     { type: "paragraph", text: "[[icon+:titan|タイタン]]を1～3隻追加するのも選択肢です。残りはすべて格納庫と長距離G兵器を搭載した[[icon+:harbinger|ヘラルド]]にします。" },
                     { type: "paragraph", text: "この場合、タイタンは特に別の単独艦隊へ分離することをおすすめします。同じ艦隊に入れても、ヘラルドは味方タイタンのオーラからそれほど大きな恩恵を受けられないためです。ヘラルドの主なダメージ源は艦載機だからです。" },
 
-                    { type: "heading", text: "ウィーバー", level: 2 },
+                    { type: "heading", text: "ウィーバー + スティンガー/ヘラルド", level: 2 },
                     {
                         type: "list", items: [
                             "**支援:** [[icon+:weaver|ウィーバー]]は味方艦の支援に専念します。基本的にはスティンガーとヘラルドと組み合わせて使用し、クラッシャーと同時に運用すると問題が発生する可能性があります。",

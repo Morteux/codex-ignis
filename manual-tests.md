@@ -43,6 +43,12 @@ las de las tareas que se cierren desde ahora.
   la elección sigue igual. «Quitar filtros» no la cambia; «Todos» la deshace. Pruébalo también en el móvil.
   - RESPUESTA:
 
+## Wiki
+
+- **T5303** *título de flota biológica*: abre el artículo «Diseño de flotas biológicas», sección «Final de juego»: el
+  subtítulo debe decir «Tejedores + Aguijones/Heraldos» (también en en y jp).
+  - RESPUESTA:
+
 ## Lo comprueba Claude (no lo pruebas tú)
 
 | Fecha | Qué | Resultado |
