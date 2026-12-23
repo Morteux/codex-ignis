@@ -1,6 +1,6 @@
 # Codex Ignis — tareas pendientes
 
-> Progreso: **217 / 268 tareas (81%)**
+> Progreso: **218 / 269 tareas (81%)**
 
 Leyenda: `[ ]` pendiente · `[x]` hecha · ❓ espera tu decisión. Reglas: `~/.claude/CLAUDE.md` §7. Diseño de cada herramienta: su GDD (`PLANET_SIM_GDD.md`, `TECH_TREE_GDD.md`, `TESTELLARIS_GDD.md`). Secciones terminadas: `tasks-archive.md`. Pruebas manuales: `manual-tests.md`. El orden de las secciones es una propuesta.
 
@@ -221,3 +221,4 @@ Pasadas de `DECISIONS_TO_REVIEW.md` al migrar al flujo global. Cuando el dueño 
 
 ## 61 · Encargos (dueño, 2026-12-23)
 - [x] **T6101** Prueba de textos sin traducir (T1507): aceptar «Shipyard» (`navShipDesigner`), que se llama igual en todos los idiomas
+- [x] **T6102** Regenerar `data/final/stellaris-pc-4.6.0/simulator-data.json`, que no estaba al día (T1405): solo cambian seis textos en inglés de la interfaz, ningún dato del juego
