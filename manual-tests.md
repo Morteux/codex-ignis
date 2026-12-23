@@ -115,6 +115,10 @@ las de las tareas que se cierren desde ahora.
   - RESPUESTA:
 
 ## Documentación
+- **T6002** *README en inglés*: abre `README.md`: está en inglés, es corto y solo trae estructura de archivos, cómo abrir y probar el sitio, pruebas, variables de entorno y claves de `localStorage`; revisa que no falte ninguna clave que uses
+  - RESPUESTA:
+- **T6003** *CREDITS.md*: abre `CREDITS.md`: revisa autor, fuente y licencia de cada recurso (Orbitron, iconos de Stellaris, marcas, proyectos de inspiración del árbol)
+  - RESPUESTA:
 - **T5803** *tasks-archive.md en español*: abre `tasks-archive.md`: los títulos y descripciones de las tareas están en español, las tareas ya no llevan el alias `(P<sección>.<paso>)` y los nombres de archivos, claves y textos citados de la interfaz siguen igual.
   - RESPUESTA:
 

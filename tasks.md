@@ -1,6 +1,6 @@
 # Codex Ignis — tareas pendientes
 
-> Progreso: **232 / 276 tareas (84%)**
+> Progreso: **234 / 277 tareas (84%)**
 
 Leyenda: `[ ]` pendiente · `[x]` hecha · ❓ espera tu decisión. Reglas: `~/.claude/CLAUDE.md` §7. Diseño de cada herramienta: su GDD (`PLANET_SIM_GDD.md`, `TECH_TREE_GDD.md`, `TESTELLARIS_GDD.md`). Secciones terminadas: `tasks-archive.md`. Pruebas manuales: `manual-tests.md`. El orden de las secciones es una propuesta.
 
@@ -243,10 +243,14 @@ Pasadas de `DECISIONS_TO_REVIEW.md` al migrar al flujo global. Cuando el dueño 
   - Respuesta: el dueño cambió el DDW por un Google Doc nuevo con las pestañas de diseño, «CLAUDE» y «CHATGPT»; sus ids están en `CLAUDE.md` §1 (dueño, 2026-12-10).
   - ❓ Bloqueada: la tarea consiste en escribir el documento de diseño y el dueño tiene que aprobar antes el índice de cada pestaña, así que no puede hacerse en el bucle `auto-tasks` (`~/.claude/CLAUDE.md` §6). ¿Abres una sesión interactiva para proponerte el índice de las pestañas «DDW» y «CLAUDE» y qué parte de cada GDD va en cada sección?
   - Respuesta: _pendiente_
-- [ ] **T6002** Traducir `README.md` al inglés y quitar lo que repite el DDW: se queda como guía técnica (estructura de archivos, cómo abrir y probar el sitio, pruebas, variables de entorno, claves de `localStorage`)
+- [x] **T6002** Traducir `README.md` al inglés y quitar lo que repite el DDW: se queda como guía técnica (estructura de archivos, cómo abrir y probar el sitio, pruebas, variables de entorno, claves de `localStorage`)
   - Modelo: sonnet
-- [ ] **T6003** Crear `CREDITS.md` con autor, título, fuente y licencia de cada recurso de terceros: la fuente Orbitron de `fonts/`, los iconos del juego de StellarisAssets, el contenido y las marcas de Stellaris y los proyectos de inspiración del árbol de tecnologías (hoy en la sección «Créditos» de `README.md`); lo que no se sepa, como tarea con `❓ Bloqueada`
+- [x] **T6003** Crear `CREDITS.md` con autor, título, fuente y licencia de cada recurso de terceros: la fuente Orbitron de `fonts/`, los iconos del juego de StellarisAssets, el contenido y las marcas de Stellaris y los proyectos de inspiración del árbol de tecnologías (hoy en la sección «Créditos» de `README.md`); lo que no se sepa, como tarea con `❓ Bloqueada`
   - Modelo: sonnet
+- [ ] **T6004** Completar `CREDITS.md`: licencia de los iconos de StellarisAssets, licencia o permiso de los dos proyectos de inspiración del árbol, y autor y licencia de las imágenes de `img/` y de las páginas de la wiki de Stellaris usadas como fuente
+  - Modelo: sonnet
+  - ❓ Bloqueada: no consta en el repositorio con qué licencia o permiso de Paradox se publican los iconos, ni de quién son las imágenes de `img/`. ¿Qué licencia o política de Paradox aplicas a los iconos y qué imágenes de `img/` no son tuyas (con autor y licencia)?
+  - Respuesta: _pendiente_
 
 ## 61 · Encargos (dueño, 2026-12-23)
 - [x] **T6101** Prueba de textos sin traducir (T1507): aceptar «Shipyard» (`navShipDesigner`), que se llama igual en todos los idiomas
