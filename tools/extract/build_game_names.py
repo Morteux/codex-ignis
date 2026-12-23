@@ -175,7 +175,8 @@ def tech_targets():
     return {"technologies": dict(sorted(techs.items())), "techAreas": areas, "techFields": fields, "unlocks": dict(sorted(unlocks.items()))}
 
 
-ITEM_FILES = ["js/game-job-data.js", "js/game-building-data.js", "js/overlord-holding-data.js", "js/origin-data.js"]  # T5609: unnamed origins
+ITEM_FILES = ["js/game-job-data.js", "js/game-building-data.js", "js/overlord-holding-data.js", "js/origin-data.js",  # T5609: unnamed origins
+              "js/planetary-features-data.js"]  # T5611: origin deposits
 ITEM_KEY = re.compile(r'gn:([\w]+/[\w.\-]+)')
 
 

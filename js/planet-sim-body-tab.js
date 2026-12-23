@@ -13,7 +13,7 @@ import { unmetRequirements, unmodelledRequirements } from "./building-requiremen
 import { refresh } from "./planet-sim.js";
 import { requiredDepositFeatures, districtDisplayName, requirementContext, blockerFitsBody, blockerInactiveReason, planetModifierFitsBody, planetModifierExcludedBy } from "./planet-sim-rules.js";
 import { strategicDepositChoice, selectedBlockers, selectedPlanetModifiers } from "./planet-sim-state.js";
-import { describeUnmetRule } from "./planet-sim-text.js";
+import { describeUnmetRule, notComputedText } from "./planet-sim-text.js";
 
 /** P10.8: "Required deposit features" panel of the Cuerpo celeste tab (computed from the built resource districts). */
 const depositFeaturesEl = document.querySelector("#celestial-deposit-features");
@@ -104,9 +104,17 @@ export function renderBlockers() {
     blockersEl.append(p);
     return;
   }
-  const list = document.createElement("ul");
-  list.className = "celestial-feature-list";
+  // T5611: the origin deposits go in a list of their own, under their heading.
+  const lists = new Map();
+  const listFor = (group) => {
+    if (lists.has(group)) return lists.get(group);
+    const list = document.createElement("ul");
+    list.className = "celestial-feature-list";
+    lists.set(group, list);
+    return list;
+  };
   fitting.forEach((blocker) => {
+    const list = listFor(blocker.group === "origin" ? "origin" : "blocker");
     const item = document.createElement("li");
     item.className = "celestial-feature celestial-blocker";
     item.dataset.blocker = blocker.id;
@@ -124,7 +132,9 @@ export function renderBlockers() {
     img.loading = "lazy";
     const name = document.createElement("span");
     const effects = [
-      ...Object.entries(blocker.flat || {}).map(([resourceId, amount]) => `+${amount} ${t(getLang(), RESOURCES[resourceId].i18nKey)}`),
+      ...Object.entries(blocker.flat || {}).map(([resourceId, amount]) => `${amount > 0 ? "+" : ""}${amount} ${t(getLang(), RESOURCES[resourceId].i18nKey)}`),
+      ...(blocker.effects ? [planetModifierEffectText(blocker)] : []),
+      ...(blocker.sizeDelta ? [t(getLang(), "depositMaxDistrictsSize")(blocker.sizeDelta)] : []),
       ...(blocker.jobBonus ? [`+${blocker.jobBonus.perJob} ${t(getLang(), RESOURCES[blocker.jobBonus.resource].i18nKey)} / ${t(getLang(), "featuresPerJobCategory_" + blocker.jobBonus.category)}`] : []),
       ...(blocker.amenities ? [`+${blocker.amenities} ${t(getLang(), "resourceAmenities")}`] : []),
       ...(blocker.locksFirstSpecialization ? [t(getLang(), "blockerLocksFirstSlot")] : [])
@@ -132,7 +142,7 @@ export function renderBlockers() {
     name.textContent = `${t(getLang(), blocker.i18nKey)} (${effects.join(", ")})`;
     label.append(box, img, name);
     item.append(label);
-    const notes = [];
+    const notes = [notComputedText(blocker.info)].filter(Boolean);
     const unmodelled = unmodelledRequirements(blocker).map((rule) => t(getLang(), rule.i18nKey));
     if (unmodelled.length) notes.push(t(getLang(), "requirementUnmodelled") + unmodelled.join("; "));
     const reason = selectedBlockers.has(blocker.id) ? blockerInactiveReason(blocker, ctx) : (unmetRequirements(blocker, ctx).map(describeUnmetRule).filter(Boolean).join("; ") || null);
@@ -147,7 +157,13 @@ export function renderBlockers() {
     }
     list.append(item);
   });
-  blockersEl.append(list);
+  if (lists.has("blocker")) blockersEl.append(lists.get("blocker"));
+  if (lists.has("origin")) {
+    const heading = document.createElement("h4");
+    heading.className = "entry-heading-subsub";
+    heading.textContent = t(getLang(), "celestialOriginDepositsHeading");
+    blockersEl.append(heading, lists.get("origin"));
+  }
 }
 
 /** P10.8: planet modifiers of the Cuerpo celeste tab, grouped like the wiki (collapsed groups, the chosen ones listed first). */

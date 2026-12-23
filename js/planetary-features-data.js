@@ -142,5 +142,32 @@ export const BLOCKERS = [
   blazingScourge("ashStorms", "blockerAshStorms", "D_ash_storms.png", { jobBonus: { category: "technicians", resource: "volatile_motes", perJob: 0.05 } }),
   { id: "naniteHarvestBasin", bodies: DEPOSIT_FEATURE_BODIES, i18nKey: "blockerNaniteHarvestBasin", img: "planetary_features/D_buried_lithoids.png", requires: [{ type: "unmodelled", i18nKey: "reqExtractNanitesSituation" }], flat: { nanites: 0.5 } },
   { id: "shroudstone", bodies: DEPOSIT_FEATURE_BODIES, i18nKey: "blockerShroudstone", img: "planetary_features/D_shroudstone.png", requires: [{ type: "unmodelled", i18nKey: "reqAuraOfStrands" }], flat: { zro: 1 } },
-  { id: "ruinedSanctumOfTheDreamer", bodies: DEPOSIT_FEATURE_BODIES, i18nKey: "blockerRuinedSanctumOfTheDreamer", img: "planetary_features/D_ruined_sanctum_of_the_lost.png", requires: [{ type: "unmodelled", i18nKey: "reqConquerMindwardens" }], flat: { zro: 1 } }
+  { id: "ruinedSanctumOfTheDreamer", bodies: DEPOSIT_FEATURE_BODIES, i18nKey: "blockerRuinedSanctumOfTheDreamer", img: "planetary_features/D_ruined_sanctum_of_the_lost.png", requires: [{ type: "unmodelled", i18nKey: "reqConquerMindwardens" }], flat: { zro: 1 } },
+  ...ORIGIN_DEPOSITS()
 ];
+
+/**
+ * T5611: deposits that come with an origin (4.6.0 `common/deposits`), listed apart in the Cuerpo celeste tab
+ * (`group: "origin"`) and saved like the blockers. `game`: deposit id (the extractor turns `has_deposit` into a
+ * `blocker` rule with it). Their own `potential` or the origin that places them is the requirement:
+ * - Tree of Life / Tree of Life Sapling (`origin_tree_of_life`): housing, +10 % society research from jobs, max
+ *   agriculture districts; their food upkeep as negative flat output. Only one of them is on a planet.
+ * - Massive Crater (`origin_lithoid`, Calamitous Birth): max mining / agriculture districts; its +6 max districts is
+ *   shown only (`sizeDelta`: the user enters the final size, as for the origins, T5609).
+ * - Shroud-Touched Region (`origin_shroud_forged`, also its Open Shroud Rift decision, not on artificial bodies):
+ *   +2 Zro; it allows the Shroud observatories. Its +5 % crime for the Shroud-Forged is not modelled.
+ * - Machine Hulk (`can_be_cleared` needs `origin_unplugged`): −1 max districts, shown only.
+ * Buried Lithoids (`origin_lithoid` only changes what clearing it gives) has no effect on the planet: not listed.
+ * `effects`: as PLANET_MODIFIERS (flat housing, jobResourcePct, maxDistricts); `info`: game modifiers not computed.
+ */
+function ORIGIN_DEPOSITS() {
+  const notArtificial = ["continental", "ocean", "tropical", "savannah", "arid", "desert", "tundra", "arctic", "alpine", "volcanic", "gaia", "tomb", "relic", "hive", "city", "machine", "nanite"];
+  const tree = (id, game, i18nKey, housing, farming, growth, food) => ({ id, game, group: "origin", i18nKey, img: "planetary_features/D_huge_tree.png", requires: [{ type: "origin", ids: ["treeOfLife"] }], flat: { food: -food }, effects: { flat: { housing }, jobResourcePct: { society: 10 }, maxDistricts: { agriculture: farming } }, "info":{"logistic_growth_mult":growth} });
+  return [
+    tree("treeOfLife", "d_tree_of_life_home", "gn:deposits/d_tree_of_life_home", 1000, 4, 0.15, 4),
+    tree("treeOfLifeSapling", "d_tree_of_life_colony", "gn:deposits/d_tree_of_life_colony", 500, 2, 0.1, 2),
+    { id: "massiveCrater", game: "d_lithoid_crater", group: "origin", i18nKey: "gn:deposits/d_lithoid_crater", img: "planetary_features/D_crater.png", bodies: notArtificial, requires: [{ type: "origin", ids: ["lithoid"] }], sizeDelta: 6, effects: { maxDistricts: { mining: 6, agriculture: -6 } }, "info":{"logistic_growth_mult":0.25} },
+    { id: "shroudTouchedRegion", game: "d_shroud_rift_deposit", group: "origin", i18nKey: "gn:deposits/d_shroud_rift_deposit", img: "planetary_features/D_psionic_region.png", bodies: notArtificial, requires: [{ type: "origin", ids: ["shroudForged"] }], flat: { zro: 2 } },
+    { id: "machineHulk", game: "d_unplugged_assimilator_hulk", group: "origin", i18nKey: "gn:deposits/d_unplugged_assimilator_hulk", img: "planetary_features/D_ship_debris_blocker.png", requires: [{ type: "origin", ids: ["unplugged"] }], sizeDelta: -1 }
+  ];
+}

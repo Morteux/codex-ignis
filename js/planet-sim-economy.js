@@ -734,6 +734,8 @@ function computeWithCrime(knownCrime) {
   addJobResourcePct(bodyType?.jobResourcePct, { kind: "celestial", id: empireState.celestialTypeId });
   if (designation) addJobResourcePct(designation.jobResourcePct, { kind: "designation", id: designation.id });
   activePlanetModifiers().forEach((modifier) => addJobResourcePct(modifier.effects.jobResourcePct, { kind: "planetModifier", id: modifier.id }));
+  // T5611: origin deposits (Tree of Life: +10 % society research from jobs).
+  activeBlockers().forEach((blocker) => addJobResourcePct(blocker.effects?.jobResourcePct, { kind: "blocker", id: blocker.id }));
   // P10.6: planet effects of the chosen primary specializations (Central Spire +15 % research), once per option.
   if (districtState.urban.count > 0) {
     new Set(districtState.urban.slots.filter(Boolean)).forEach((optionId) => {
@@ -769,7 +771,9 @@ function computeWithCrime(knownCrime) {
     const planetModifierFraction = kindFraction("planetModifier");
     const branchFraction = kindFraction("branch");
     const civicFraction = kindFraction("civic");
-    addSignedResource(resourceId, fromJobs * (fraction - policyFraction - celestialFraction - jobFraction - designationFraction - specializationFraction - planetModifierFraction - branchFraction - civicFraction), "jobBuildingMult");
+    const blockerFraction = kindFraction("blocker");
+    addSignedResource(resourceId, fromJobs * (fraction - policyFraction - celestialFraction - jobFraction - designationFraction - specializationFraction - planetModifierFraction - branchFraction - civicFraction - blockerFraction), "jobBuildingMult");
+    if (blockerFraction) addSignedResource(resourceId, fromJobs * blockerFraction, "blockers");
     if (civicFraction) addSignedResource(resourceId, fromJobs * civicFraction, "civicJobMult");
     if (branchFraction) addSignedResource(resourceId, fromJobs * branchFraction, "branchJobMult");
     if (planetModifierFraction) addSignedResource(resourceId, fromJobs * planetModifierFraction, "planetModifierJobMult");
@@ -894,6 +898,9 @@ function computeWithCrime(knownCrime) {
   // P10.8: amenities of the active blockers (Blazing Scourge with Fire Cult) and housing / amenities of the planet modifiers
   // (flat ×100 as on the wiki, then % of the planet's housing / amenities), before the conditions.
   activeBlockers().forEach((blocker) => {
+    // T5611: housing of the origin deposits (Tree of Life +1000).
+    const housingAmount = divideEffect(blocker.effects?.flat?.housing || 0);
+    if (housingAmount) { housing += housingAmount; housingSources.push({ kind: "blocker", id: blocker.id, amount: housingAmount }); }
     if (!blocker.amenities) return;
     const amount = divideEffect(blocker.amenities);
     amenities += amount;

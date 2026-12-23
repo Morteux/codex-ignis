@@ -3,7 +3,7 @@
 A job or building the simulator already had keeps its id (saved planets use it); every other one uses its game id.
 The other sets (civics, zones, designations...) are read from the simulator data with the T2522 matching.
 """
-import json, os, sys
+import json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import report_differences as rd  # noqa: E402
@@ -71,6 +71,10 @@ class Ids:
             for s, g, how in pairs:
                 if g:
                     self.game["static_modifiers" if g.get("static") else name].setdefault(g["id"], s.id)
+        # T5611: deposits the user places on the planet (js/planetary-features-data.js, BLOCKERS with a `game` id).
+        with open(os.path.join(ROOT, "js", "planetary-features-data.js"), encoding="utf-8") as f:
+            features = f.read()
+        self.game["deposits"] = {gid: sid for sid, gid in re.findall(r'(?:tree\(|id: )"(\w+)", (?:game: )?"(d_\w+)"', features)}
         for gid, (sid, _) in BUILDING_IDS.items():
             self.game["buildings"][gid] = sid
         self.zones = {z["id"]: z for z in sets["zones"]["items"]}

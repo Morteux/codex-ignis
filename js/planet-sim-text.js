@@ -120,6 +120,7 @@ export function describeUnmetRule(rule) {
     case "deposit": return t(getLang(), "requirementDeposit");
     case "notAll": return t(getLang(), "requirementNotAll") + rule.rules.map(ruleSubjects).join(" + ");
     case "notBlocker": return t(getLang(), "requirementNotBlocker") + rule.ids.map((id) => t(getLang(), BLOCKERS.find((blocker) => blocker.id === id).i18nKey)).join(", ");
+    case "blocker": return t(getLang(), "requirementBlocker") + rule.ids.map((id) => t(getLang(), BLOCKERS.find((blocker) => blocker.id === id).i18nKey)).join(", ");
     case "building": case "zone": case "designation": case "planetModifier": case "species": case "ethicExact": case "anyOf": case "all": case "not": case "unmodelled": return describeSwapRule(rule);
     default: return "";
   }

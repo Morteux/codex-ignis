@@ -151,3 +151,28 @@ async def run(t):
     check("Void Dwellers: habitat district jobs x1.5 (Reactor District 100 -> 150 Technicians)", mech[6] > 0 and round(mech[7] / mech[6], 6) == 1.5, mech[6:8])
     check("Planetary Purgers: -90 % job, building and pop upkeep", ["jobUpkeep", "all", -0.9] in mech[8] and ["upkeepMult", "buildingUpkeep", -0.9] in mech[8], mech[8])
     await pg.evaluate("()=>localStorage.clear()"); await pg.reload(); await pg.wait_for_timeout(500)
+
+    # T5611: origin deposits placed on the planet, with their origin requirement and their effects (4.6.0 common/deposits).
+    dep = await pg.evaluate("""async()=>{const {updatePlanetState}=await import('./js/planet-state.js');const {computeTotals}=await import('./js/planet-sim-economy.js');
+        const r=await import('./js/planet-sim-rules.js');const {selectedBlockers}=await import('./js/planet-sim-state.js');
+        const req=await import('./js/building-requirements.js');const d=await import('./js/planet-data.js');
+        const set=(originId,ids)=>{updatePlanetState({ethicIds:[],authorityId:null,civicIds:[],speciesType:'organic',celestialTypeId:'continental',originId});selectedBlockers.clear();ids.forEach(i=>selectedBlockers.add(i))};
+        const tree=()=>{const t=computeTotals();return [(t.housingSources.find(s=>s.kind==='blocker'&&s.id==='treeOfLife')||{}).amount||0,
+          t.modifiers.filter(m=>m.source.kind==='blocker'&&m.resource==='food').map(m=>m.value),r.requiredDepositFeatures().modifierCaps.agriculture||0]};
+        set(null,['treeOfLife']);const noOrigin=tree();set('treeOfLife',['treeOfLife']);const withOrigin=tree();
+        set('lithoid',['massiveCrater']);const crater=r.requiredDepositFeatures().modifierCaps;
+        set('shroudForged',['shroudTouchedRegion']);const zro=computeTotals().modifiers.filter(m=>m.source.kind==='blocker').map(m=>[m.resource,m.value]);
+        const obs=d.BUILDINGS.find(x=>x.id==='building_shroud_observatory_1');const ctx={ethicIds:[],authorityId:null,civicIds:[],originId:'shroudForged'};
+        const rules=[req.buildingRequirementsMet(obs,{...ctx,blockerIds:['shroudTouchedRegion']}),req.buildingRequirementsMet(obs,{...ctx,blockerIds:[]}),req.unmodelledRequirements(obs).length];
+        set(null,[]);
+        return [noOrigin,withOrigin,crater.mining||0,crater.agriculture||0,zro,rules]}""")
+    check("Tree of Life: no effect without its origin", dep[0] == [0, [], 0], dep[0])
+    check("Tree of Life: housing, -4 food upkeep and +4 max agriculture districts with its origin", dep[1][0] > 0 and dep[1][1] == [-4] and dep[1][2] == 4, dep[1])
+    check("Massive Crater (Calamitous Birth): +6 mining, -6 agriculture max districts", dep[2:4] == [6, -6], dep[2:4])
+    check("Shroud-Touched Region (Shroud-Forged): +2 Zro", dep[4] == [["zro", 2]], dep[4])
+    check("Shroud observatory needs the Shroud-Touched Region placed on the planet (has_deposit, no longer unmodelled)", dep[5] == [True, False, 0], dep[5])
+    await tab("body")
+    ui = await pg.evaluate("""()=>{const el=document.querySelector('#celestial-blockers');const h=[...el.querySelectorAll('h4')].map(e=>e.innerText);
+        const tree=el.querySelector('[data-blocker=treeOfLife]');return [h,tree?tree.innerText:'']}""")
+    check("Cuerpo celeste: origin deposits under their own heading, with the official name and the origin requirement", [h.lower() for h in ui[0]] == ["origin deposits"] and ui[1].startswith("Tree of Life (") and "Requires origin: Tree of Life" in ui[1], ui)
+    await pg.evaluate("()=>localStorage.clear()"); await pg.reload(); await pg.wait_for_timeout(500)

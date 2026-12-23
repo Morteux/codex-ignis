@@ -450,7 +450,8 @@ export function requiredDepositFeatures() {
   strategic.forEach(({ deposit }) => cats.forEach((cat, i) => { need[i] -= deposit.caps[cat] || 0; }));
   // Planet modifiers add (or remove) max districts per group (High Quality Minerals +4 mining, Bleak −4 agriculture...).
   const modifierCaps = {};
-  activePlanetModifiers().forEach((modifier) => Object.entries(modifier.effects.maxDistricts || {}).forEach(([cat, amount]) => { modifierCaps[cat] = (modifierCaps[cat] || 0) + amount; }));
+  // T5611: and the origin deposits (Tree of Life +4 agriculture, Massive Crater +6 mining −6 agriculture).
+  [...activePlanetModifiers(), ...activeBlockers()].forEach((modifier) => Object.entries(modifier.effects?.maxDistricts || {}).forEach(([cat, amount]) => { modifierCaps[cat] = (modifierCaps[cat] || 0) + amount; }));
   // Buildings too (Generator / Mining / Agricultural district buildings).
   const effects = effectContext();
   activeBuildingEntries().forEach(([, building]) => Object.entries(buildingGives(building, effects).maxDistricts || {}).forEach(([cat, amount]) => { modifierCaps[cat] = (modifierCaps[cat] || 0) + amount; }));

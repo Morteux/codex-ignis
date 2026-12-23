@@ -291,6 +291,8 @@ class Translator:
             if operator in ("<", "<="):
                 return neg({"type": "capitalTier", "min": n + (operator == "<=")})
             return combine("and", [{"type": "capitalTier", "min": n}, neg({"type": "capitalTier", "min": n + 1})])
+        if name == "has_deposit" and self.known("deposits", v):
+            return {"type": "blocker", "ids": [self.known("deposits", v)]}  # T5611: a deposit the user places on the planet
         if name in NAMED:
             return self.unmodelled(NAMED[name], v)
         self.unknown.setdefault(name, 0)
