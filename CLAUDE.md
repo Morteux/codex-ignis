@@ -37,6 +37,9 @@ differs or is specific to Codex Ignis.
 
 - No build step: static site with ES modules. `.vercelignore` keeps `tools/`, `tests/`, Python and `_to_delete/` out
   of the deploy.
+- Pages: Architect is `architect.html` and Shipyard `shipyard.html` (T5804); `vercel.json` redirects the old
+  `planet-sim` and `ship-designer` URLs. Module names (`js/planet-sim-*.js`, `js/ship-designer.js`) and `localStorage`
+  keys keep their old names.
 - The only server code is `api/hall-of-fame.js`, which needs `MONGODB_URI` in the Vercel project.
 
 ## 5. Game data and sources

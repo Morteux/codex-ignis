@@ -1,7 +1,7 @@
 /**
  * Planet simulator: deep links to a catalogue entry (T3405).
  *
- * `planet-sim.html#building=<id>` opens the Planet tab, the Buildings catalogue and the category of
+ * `architect.html#building=<id>` opens the Planet tab, the Buildings catalogue and the category of
  * that building, scrolls to its entry, highlights it and focuses it. `#district=<id>` does the same
  * with the Districts catalogue: the id is a district of DISTRICTS (planet-data.js) or of
  * SPECIAL_DISTRICTS (body-type-data.js), the ids of the tech tree data (`unlock.sim.id`). Building

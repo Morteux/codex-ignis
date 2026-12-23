@@ -19,7 +19,7 @@ import { buildTimePill, effectIcon, unlockTypeIcon } from "./tech-tree-concepts.
 export { areaName };
 
 /** Page of the planet simulator, target of the unlock links. */
-export const SIMULATOR_URL = "planet-sim.html";
+export const SIMULATOR_URL = "architect.html";
 
 /** T3405: deep link to the catalogue entry of a simulator item ({collection, id} of the tech data). */
 export function simulatorUrl(sim) {

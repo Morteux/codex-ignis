@@ -53,7 +53,7 @@ async def run(t):
       for(const [l,n] of [['es',es],['jp',jp]])(out[l]??=[]).push(...Object.keys(s.en).filter(k=>!(k in n)&&String(s[l][k])===String(s.en[k])))}
       console.log(JSON.stringify(out))""")
     same = {"planetSimPageTitle", "buildTimeLineCount", "compareScenarioA", "compareNotApplicable", "techTreeDlc",
-            "navShipDesigner"}  # "Shipyard" keeps one name in every language (owner decision)
+            "navShipDesigner", "navArchitect"}  # "Architect" and "Shipyard" keep one name in every language (owner decision)
     allowed = {"es": same | {"planetModifierTheMemorexSource", "celestialNaturalHeading", "celestialArtificialHeading", "buildTimeDays", "planetSimTotalLabel",
                              "speciesInfernal", "branchLegal", "comparePops", "conditionsSourceManual", "techTreeKindNormal", "techTreeZoomLabel", "techTreeDaysShort", "techTreeWeightBase", "cookiesLink"},
                "jp": same | {"libraryDialogAccept"}}

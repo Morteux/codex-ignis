@@ -519,7 +519,7 @@ async def page_checks(t):
     await pg.click(".tech-node[data-tech-id=tech_secrets_vultaum]")
     c4 = await pg.evaluate(card_js)
     check("tech tree card: unlocks linked to the simulator where T3007 linked them (Vultaum Reality Computer building, physicist job)",
-          c4["sim"] == [["planet-sim.html#building=vultaum_reality_computer", "buildings", "vultaum_reality_computer", "Vultaum Reality Computer"]] and c4["unlocks"] == 1 and c4["linkedJobs"][0] == "physicist", c4)
+          c4["sim"] == [["architect.html#building=vultaum_reality_computer", "buildings", "vultaum_reality_computer", "Vultaum Reality Computer"]] and c4["unlocks"] == 1 and c4["linkedJobs"][0] == "physicist", c4)
     await pg.evaluate("(id)=>document.querySelector('.tech-node[data-tech-id='+id+']').scrollIntoView({block:'center',inline:'center'})", pick["rep"])
     await pg.click(".tech-node[data-tech-id=%s]" % pick["rep"])
     c5 = await pg.evaluate(card_js)
@@ -1265,7 +1265,7 @@ async def link_checks(t):
     pg = await t.ctx.new_page()
     errors = []
     pg.on("pageerror", lambda e: errors.append(str(e)))
-    await pg.goto("file://" + ROOT + "/planet-sim.html")
+    await pg.goto("file://" + ROOT + "/architect.html")
     await pg.wait_for_timeout(600)
     await pg.click(".lang-btn[data-lang=en]")
     sim_js = r"""()=>{const a=[...document.querySelectorAll('.planet-catalog-entry .planet-catalog-tech-link')];
@@ -1286,12 +1286,12 @@ async def link_checks(t):
 
 
 async def sim_deeplink_checks(t, links):
-    """T3405: planet-sim.html#building=<id> / #district=<id> open the catalogue entry (links of the tech tree card)."""
+    """T3405: architect.html#building=<id> / #district=<id> open the catalogue entry (links of the tech tree card)."""
     pg = await t.ctx.new_page()
     errors = []
     pg.on("pageerror", lambda e: errors.append(str(e)))
     await pg.set_viewport_size({"width": 1280, "height": 900})
-    url = "file://" + ROOT + "/planet-sim.html"
+    url = "file://" + ROOT + "/architect.html"
     await pg.goto(url)
     await pg.wait_for_timeout(500)
     await pg.click(".lang-btn[data-lang=en]")

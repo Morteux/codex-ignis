@@ -23,7 +23,7 @@ async def run(t):
             if(typeof a!==typeof b)bad.push('type '+l+' '+k);
             else if(typeof b==='string'&&!b.trim())bad.push('empty '+l+' '+k);
             else if(typeof a==='function'&&a.length!==b.length)bad.push('arity '+l+' '+k)}
-        const files=['planet-sim.html','index.html','js/planet-sim.js',...simModules,'js/app.js','js/empire.js','js/edicts-ui.js','js/branch-offices-ui.js','js/info-panels.js','js/stockpile-timeline.js','js/planet-library-ui.js','js/planet-summary.js','js/scenario-compare.js','js/job-swaps.js'];
+        const files=['architect.html','index.html','js/planet-sim.js',...simModules,'js/app.js','js/empire.js','js/edicts-ui.js','js/branch-offices-ui.js','js/info-panels.js','js/stockpile-timeline.js','js/planet-library-ui.js','js/planet-summary.js','js/scenario-compare.js','js/job-swaps.js'];
         for(const f of files){const r=await fetch(f);if(!r.ok)continue;const t=await r.text();
             for(const x of t.matchAll(/data-i18n(?:-[a-z]+)?="([\\w.]+)"/g))if(!(x[1] in s.en))bad.push('missing '+x[1]+' @'+f);
             for(const x of t.matchAll(/\\bt\\(\\s*["'`](\\w+)["'`]/g))if(!(x[1] in s.en))bad.push('missing '+x[1]+' @'+f)}
@@ -32,7 +32,7 @@ async def run(t):
     audit = subprocess.run(["node", os.path.join(ROOT, "tests", "i18n-audit.mjs"), ROOT], capture_output=True, text=True)
     check("i18n audit: parity per area, no key in two areas, every page loads the areas of the keys it uses", audit.returncode == 0, audit.stdout[-600:] + audit.stderr[-300:])
     loaded = {}
-    for page_name in ("index.html", "bingo.html", "planet-sim.html", "tech-tree.html", "privacy.html"):
+    for page_name in ("index.html", "bingo.html", "architect.html", "tech-tree.html", "privacy.html"):
         area_page = await ctx.new_page()
         area_files = []
         area_page.on("request", lambda r: "/js/i18n-" in r.url and area_files.append(r.url.rsplit("/js/", 1)[1]))
@@ -41,7 +41,7 @@ async def run(t):
         loaded[page_name] = sorted(set(area_files))
         await area_page.close()
     expected = {"index.html": ["i18n-common.js", "i18n-wiki.js"], "bingo.html": ["i18n-bingo-game.js", "i18n-bingo.js","i18n-common.js", "i18n-empire-names.js"],
-                "planet-sim.html": ["i18n-common.js", "i18n-empire-names.js", "i18n-simulator.js"], "tech-tree.html": ["i18n-common.js", "i18n-tech-tree.js"],
+                "architect.html": ["i18n-common.js", "i18n-empire-names.js", "i18n-simulator.js"], "tech-tree.html": ["i18n-common.js", "i18n-tech-tree.js"],
                 "privacy.html": ["i18n-common.js", "i18n-legal.js"]}
     check("i18n: every page downloads only the text areas it uses", loaded == expected, loaded)
     # P13.8: data files keep i18n keys, never shown text; every key they name exists in es/en/jp

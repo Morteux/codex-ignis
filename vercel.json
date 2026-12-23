@@ -3,6 +3,12 @@
   "buildCommand": null,
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/planet-sim", "destination": "/architect", "permanent": true },
+    { "source": "/planet-sim.html", "destination": "/architect", "permanent": true },
+    { "source": "/ship-designer", "destination": "/shipyard", "permanent": true },
+    { "source": "/ship-designer.html", "destination": "/shipyard", "permanent": true }
+  ],
   "functions": {
     "api/hall-of-fame.js": {
       "includeFiles": "data/testellaris/*/questions.json"

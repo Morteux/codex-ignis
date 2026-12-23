@@ -13,6 +13,7 @@ export const strings = {
         a11yLangSwitch: "Selector de idioma",
         a11yLangMore: "Otros idiomas del juego",
         langMore: "Más",
+        navArchitect: "Architect",
         navShipDesigner: "Shipyard",
     },
     en: {
@@ -25,6 +26,7 @@ export const strings = {
         a11yLangSwitch: "Language selector",
         a11yLangMore: "Other game languages",
         langMore: "More",
+        navArchitect: "Architect",
         navShipDesigner: "Shipyard",
     },
     jp: {
@@ -37,6 +39,7 @@ export const strings = {
         a11yLangSwitch: "言語の選択",
         a11yLangMore: "ゲームのその他の言語",
         langMore: "その他",
+        navArchitect: "Architect",
         navShipDesigner: "Shipyard",
     },
 };

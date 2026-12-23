@@ -1,5 +1,5 @@
 /**
- * Datos del Simulador de Planetas (planet-sim.html).
+ * Datos del Simulador de Planetas (architect.html).
  *
  * Fuentes: wiki oficial de Stellaris (Buildings, Resource/Industry/Research/
  * Unity buildings, Jobs, Districts; versión 4.4). No hay números inventados;

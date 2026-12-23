@@ -13,7 +13,7 @@
  *
  * 2. STELLARIS_ASSETS_BASE → para las imágenes que SIEMPRE se sirven desde
  *    la API de assets (repo StellarisAssets en GitHub Pages): por ahora
- *    bingo.html y planet-sim.html. La estructura de esa API es siempre
+ *    bingo.html y architect.html. La estructura de esa API es siempre
  *    "https://morteux.github.io/StellarisAssets/<carpeta>/<archivo>.png",
  *    por ejemplo:
  *    https://morteux.github.io/StellarisAssets/buildings/aesthetic_wonders_holomuseum.png

@@ -60,7 +60,7 @@ async def run(t):
         await wiki.click(".lang-btn[data-lang=" + lang + "]")
         summaries.append(await wiki.evaluate("()=>{const l=[...document.querySelectorAll('#reader-body .empty-state a')];return l.slice(l.findIndex(a=>a.href.includes('discord'))+1).map(a=>[a.getAttribute('href'),a.parentElement.nextSibling.textContent.trim()])}"))
     # the ship designer is only a placeholder (T5011): its summary comes with T5010
-    nav = await wiki.evaluate("()=>[...document.querySelectorAll('.primary-nav a')].map(a=>a.getAttribute('href')).filter(h=>h!=='ship-designer.html')")
+    nav = await wiki.evaluate("()=>[...document.querySelectorAll('.primary-nav a')].map(a=>a.getAttribute('href')).filter(h=>h!=='shipyard.html')")
     check("wiki home (T4902): a summary with its link for the wiki and every page of the header",all([h for h, _ in s] == ["#archivo"] + nav and all(len(x) > 40 for _, x in s) for s in summaries), (nav, summaries))
     check("wiki home (T4902): the summaries are translated", all(len(set(x for _, x in row)) == 3 for row in zip(*summaries)), summaries)
     await wiki.goto("file://" + ROOT + "/index.html#/MUGANI")
@@ -89,7 +89,7 @@ async def run(t):
         for q in ("https", "stellaris", "color", "amp"):
             await search(q)
             bad = await wiki.evaluate(bad_markup_js)
-            hrefs = await wiki.evaluate("()=>[...document.querySelectorAll('#reader-body a')].map(a=>a.getAttribute('href')).filter(h=>!/^https:\\/\\/[^\\s<>\\[\\]]+$/.test(h)&&!/^tech-tree\\.html(#tech_\\w+)?$/.test(h)&&h!=='planet-sim.html')")
+            hrefs = await wiki.evaluate("()=>[...document.querySelectorAll('#reader-body a')].map(a=>a.getAttribute('href')).filter(h=>!/^https:\\/\\/[^\\s<>\\[\\]]+$/.test(h)&&!/^tech-tree\\.html(#tech_\\w+)?$/.test(h)&&h!=='architect.html')")
             check("wiki links (" + lang + ", search " + q + "): hrefs are clean URLs (or the tech tree page, T3402, or the simulator, T2607), no markup inside attributes", not bad and not hrefs, (bad, hrefs))
     await wiki.click(".lang-btn[data-lang=es]")
     await wiki.goto("file://" + ROOT + "/index.html#/" + "diseño-flotas-biologicas")

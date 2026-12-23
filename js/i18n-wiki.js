@@ -47,7 +47,7 @@ export const strings = {
             <br />
             <strong><a href="bingo.html">Bingo</a></strong>: Bingos de orígenes, principios, éticas, autoridades, tecnologías y DLC para marcar lo que ya has jugado o retar a tus amigos. Se descarga como imagen para compartirlo.<br />
             <br />
-            <strong><a href="planet-sim.html">Simulador de planetas</a></strong>: Planifica la economía de un planeta antes de construirlo, con distritos, edificios, trabajos, políticas, edictos y modificadores sacados de los archivos del juego. Calcula producción, mantenimiento, estabilidad y tiempo de construcción, y guarda tus planetas e imperios.<br />
+            <strong><a href="architect.html">Architect</a></strong>: Simulador de planetas. Planifica la economía de un planeta antes de construirlo, con distritos, edificios, trabajos, políticas, edictos y modificadores sacados de los archivos del juego. Calcula producción, mantenimiento, estabilidad y tiempo de construcción, y guarda tus planetas e imperios.<br />
             <br />
             <strong><a href="tech-tree.html">Árbol de tecnologías</a></strong>: Todas las tecnologías del juego por área, campo y nivel, con sus requisitos y todo lo que desbloquean. Busca una tecnología, sigue su cadena de prerrequisitos y compara versiones del juego.<br />
             <br />
@@ -184,7 +184,7 @@ export const strings = {
             <br />
             <strong><a href="bingo.html">Bingo</a></strong>: Bingos of origins, civics, ethics, authorities, technologies and DLCs to mark what you have already played or challenge your friends. Download them as an image to share.<br />
             <br />
-            <strong><a href="planet-sim.html">Planet Simulator</a></strong>: Plan the economy of a planet before building it, with districts, buildings, jobs, policies, edicts and modifiers taken from the game files. It works out production, upkeep, stability and build time, and saves your planets and empires.<br />
+            <strong><a href="architect.html">Architect</a></strong>: Planet simulator. Plan the economy of a planet before building it, with districts, buildings, jobs, policies, edicts and modifiers taken from the game files. It works out production, upkeep, stability and build time, and saves your planets and empires.<br />
             <br />
             <strong><a href="tech-tree.html">Tech Tree</a></strong>: Every technology in the game by area, field and tier, with its requirements and everything it unlocks. Search for a technology, follow its chain of prerequisites and compare game versions.<br />
             <br />
@@ -321,7 +321,7 @@ export const strings = {
             <br />
             <strong><a href="bingo.html">ビンゴ</a></strong>：起源、国是、倫理観、統治形態、技術、DLCのビンゴです。プレイ済みのものをマークしたり、友達に挑戦してもらったりできます。画像としてダウンロードして共有できます。<br />
             <br />
-            <strong><a href="planet-sim.html">惑星シミュレーター</a></strong>：ゲームファイルから取得した区域、建造物、職業、政策、布告、補正を使って、建設する前に惑星の経済を計画できます。生産、維持費、安定度、建設時間を計算し、惑星と帝国を保存できます。<br />
+            <strong><a href="architect.html">Architect</a></strong>：惑星シミュレーター。ゲームファイルから取得した区域、建造物、職業、政策、布告、補正を使って、建設する前に惑星の経済を計画できます。生産、維持費、安定度、建設時間を計算し、惑星と帝国を保存できます。<br />
             <br />
             <strong><a href="tech-tree.html">テクノロジーツリー</a></strong>：ゲーム内のすべての技術を分野・カテゴリー・ティア別に、必要条件とアンロックされるものとともに表示します。技術を検索し、前提条件のつながりをたどり、ゲームのバージョンを比較できます。<br />
             <br />

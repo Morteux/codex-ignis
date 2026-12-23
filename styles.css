@@ -7,7 +7,7 @@
  *   4. Legal pages and 404 (privacy.html, cookies.html, 404.html)
  *   5. Mobile layout (≤ 700 px) of the shell, wiki, legal pages (bingo: end of 6)
  *   6. Bingo (bingo.html)
- *   7. Planet simulator (planet-sim.html), by tab and panel; its confirm
+ *   7. Planet simulator (architect.html), by tab and panel; its confirm
  *      dialog and "i" info panels are simulator components
  *   8. Planet simulator mobile layout (≤ 700 px, last so it wins)
  *   9. Reduced motion (every page)
@@ -1151,7 +1151,7 @@ h1 {
 }
 
 /* ════════════════════════════════════════════════════════════════════
-   7. Planet simulator (planet-sim.html), by tab and panel
+   7. Planet simulator (architect.html), by tab and panel
    ════════════════════════════════════════════════════════════════════ */
 
 /* Pestañas de nivel de planeta (Planeta/Gestión/Economía/Ejércitos/
@@ -1729,7 +1729,7 @@ h1 {
     gap: .15rem;
 }
 
-/* T3405: entry opened by a deep link (planet-sim.html#building=<id> / #district=<id>) */
+/* T3405: entry opened by a deep link (architect.html#building=<id> / #district=<id>) */
 .planet-catalog-entry.is-deep-linked,
 .planet-district-card.is-deep-linked,
 .planet-capital-control.is-deep-linked {

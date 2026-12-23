@@ -116,14 +116,14 @@ function applyWordHighlights(html) {
 /**
  * Escapa el texto, convierte **negrita** en <strong> y [texto](url) en enlaces, y colorea palabras clave.
  * [texto](tech-tree.html#tech_id) enlaza con una tecnología del árbol en la misma pestaña (T3205).
- * [texto](planet-sim.html) enlaza con el simulador en la misma pestaña (T2607).
+ * [texto](architect.html) enlaza con el simulador en la misma pestaña (T2607).
  * [[icon:concepto]] muestra el icono del juego del concepto, con la palabra como tooltip y alt (T2607, js/wiki-icons.js).
  */
 function formatText(text) {
   let html = formatWikiIcons(escapeHtml(text), currentLang);
   html = html.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
   html = formatTechLinks(html);
-  html = html.replace(/\[(.+?)\]\((planet-sim\.html[^\s)]*)\)/g, '<a href="$2">$1</a>');
+  html = html.replace(/\[(.+?)\]\((architect\.html[^\s)]*)\)/g, '<a href="$2">$1</a>');
   html = html.replace(/\[(.+?)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
   return applyWordHighlights(html);
 }

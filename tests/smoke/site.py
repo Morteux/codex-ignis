@@ -11,20 +11,20 @@ async def run(t):
     # P22.9: load budget — every local file a page needs exists; static icons of the tabs hidden at start are lazy
     budget = subprocess.run(["node", os.path.join(ROOT, "tests", "load-budget.mjs"), ROOT], capture_output=True, text=True)
     check("load budget: report runs and finds every local file of every page", budget.returncode == 0 and budget.stdout.rstrip().endswith("problems 0"), budget.stdout[-300:] + budget.stderr[-300:])
-    sim_html = open(os.path.join(ROOT, "planet-sim.html"), encoding="utf-8").read()
+    sim_html = open(os.path.join(ROOT, "architect.html"), encoding="utf-8").read()
     hidden_panels = [p for p in sim_html.split('id="planet-tab-panel-')[1:] if not p.startswith('planet"')]
     hidden_imgs = [m.group(0) for p in hidden_panels for m in re.finditer(r"<img[^>]*>", p)]
     hidden_eager = [i[:80] for i in hidden_imgs if 'loading="lazy"' not in i]
     check("load budget: images of the simulator tabs hidden at start are lazy-loaded", len(hidden_panels) == 5 and len(hidden_imgs) >= 12 and not hidden_eager, hidden_eager[:3])
     # P23.8: every <link rel="modulepreload"> of the simulator is in its import graph and shortens it; the font is WOFF2 with the TTF as fallback
     preloads = re.findall(r'<link[^>]*rel="modulepreload"[^>]*href="([^"]+)"', sim_html)
-    rounds = re.search(r"planet-sim\.html:[^\n]*\n(?:[^\n]*\n)*?  fetch rounds (\d+) \((\d+) with (\d+) modulepreload\)", budget.stdout)
+    rounds = re.search(r"architect\.html:[^\n]*\n(?:[^\n]*\n)*?  fetch rounds (\d+) \((\d+) with (\d+) modulepreload\)", budget.stdout)
     check("load budget: every simulator modulepreload is in the page's graph and the browser finds every module in 2 rounds",
           preloads and "PRELOAD NOT IN GRAPH" not in budget.stdout and rounds and int(rounds.group(3)) == len(preloads) and int(rounds.group(2)) == 2 < int(rounds.group(1)), (len(preloads), rounds and rounds.groups()))
     ppg = await ctx.new_page()
     requested = []
     ppg.on("requestfinished", lambda r: requested.append(r.url))
-    await ppg.goto("file://" + ROOT + "/planet-sim.html")
+    await ppg.goto("file://" + ROOT + "/architect.html")
     await ppg.wait_for_timeout(500)
     font_ok = await ppg.evaluate("()=>document.fonts.check('16px Orbitron')")
     not_used = [p for p in preloads if not any(u.endswith("/" + p) for u in requested)]
@@ -32,7 +32,14 @@ async def run(t):
     check("load budget: the browser loads every preloaded module and the WOFF2 font (not the TTF)", not not_used and fonts == ["Orbitron-VariableFont_wght.woff2"] and font_ok, (not_used, fonts, font_ok))
     await ppg.close()
     # P22.4: every page in es/en/jp — no page/console errors, no local resource that fails to load
-    site_pages = ("index.html", "bingo.html", "planet-sim.html", "tech-tree.html", "testellaris.html", "ship-designer.html", "privacy.html", "cookies.html", "404.html")
+    site_pages = ("index.html", "bingo.html", "architect.html", "tech-tree.html", "testellaris.html", "shipyard.html", "privacy.html", "cookies.html", "404.html")
+    # T5804: Architect and Shipyard pages; the old URLs redirect permanently and every header names both tools
+    redirects = {(r["source"], r["destination"]) for r in json.load(open(os.path.join(ROOT, "vercel.json"), encoding="utf-8")).get("redirects", []) if r.get("permanent")}
+    old_pages = [p for p in ("planet-sim.html", "ship-designer.html") if os.path.exists(os.path.join(ROOT, p))]
+    unnamed = [p for p in site_pages if 'href="architect.html" data-i18n="navArchitect"' not in open(os.path.join(ROOT, p), encoding="utf-8").read()]
+    check("tool names (T5804): architect.html and shipyard.html replace the old pages, whose URLs redirect permanently, and every header links Architect",
+          not old_pages and not unnamed and {("/planet-sim", "/architect"), ("/planet-sim.html", "/architect"), ("/ship-designer", "/shipyard"), ("/ship-designer.html", "/shipyard")} <= redirects,
+          (old_pages, unnamed, sorted(redirects)))
     for lang in ("es", "en", "jp"):
         lctx = await browser.new_context(locale={"es": "es-ES", "en": "en-US", "jp": "ja-JP"}[lang])
         if os.environ.get("BLOCK_REMOTE"): await lctx.route("https://**/*", lambda r: r.abort())
@@ -77,7 +84,7 @@ async def run(t):
         await mpg.set_viewport_size({"width": width, "height": 700})
         for lang in ("es", "en", "jp"):
             for page_name, setup in (("index.html", None), ("index.html#/" + "diseño-naves-mecnicas", None), ("index.html#/enlaces-utiles", None), ("index.html#/singularidad-clase-30", None),
-                                     ("bingo.html", None), ("bingo.html", "principles"), ("bingo.html", "ethics"), ("bingo.html", "authorities"), ("privacy.html", None), ("cookies.html", None), ("404.html", None), ("tech-tree.html", None), ("testellaris.html", None), ("ship-designer.html", None)):
+                                     ("bingo.html", None), ("bingo.html", "principles"), ("bingo.html", "ethics"), ("bingo.html", "authorities"), ("privacy.html", None), ("cookies.html", None), ("404.html", None), ("tech-tree.html", None), ("testellaris.html", None), ("shipyard.html", None)):
                 await mpg.goto("file://" + ROOT + "/" + page_name)
                 await mpg.wait_for_timeout(250)
                 await mpg.click(".lang-btn[data-lang=" + lang + "]")
@@ -126,7 +133,7 @@ async def run(t):
     focus_js = """()=>{const e=document.activeElement;if(!e||e===document.body)return null;const s=getComputedStyle(e);const r=e.getBoundingClientRect();
         const ring=(x)=>{const t=getComputedStyle(x);return (t.outlineStyle!=='none'&&parseFloat(t.outlineWidth)>=1)||t.boxShadow!=='none'};
         return [e.tagName+'.'+e.className+' '+(e.textContent||e.id).trim().slice(0,16),ring(e)||(e.closest('.search-control')&&ring(e.closest('.search-control'))),r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight+2000]}"""
-    for page_name in ("index.html#/MUGANI", "bingo.html", "privacy.html", "cookies.html", "404.html", "tech-tree.html", "ship-designer.html"):
+    for page_name in ("index.html#/MUGANI", "bingo.html", "privacy.html", "cookies.html", "404.html", "tech-tree.html", "shipyard.html"):
         await a11y.goto("file://" + ROOT + "/" + page_name)
         await a11y.wait_for_timeout(300)
         await a11y.click(".lang-btn[data-lang=en]")

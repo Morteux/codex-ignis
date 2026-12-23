@@ -107,6 +107,12 @@ las de las tareas que se cierren desde ahora.
   Elige «Arca de investigación»: los investigadores producen un 15 % más. En un hábitat también salen las arcas, junto a
   las estaciones. Desmarca la casilla: la designación de arca se quita sola.
   - RESPUESTA:
+- **T5804** *nombres Architect y Shipyard*: en la cabecera de cualquier página salen «Architect» y «Shipyard» (también en
+  inglés, japonés y, en Architect, en los otros siete idiomas). Abre Architect: la pestaña del navegador dice
+  «Architect · Codex Ignis» y la dirección es `/architect`. En la página de inicio el resumen dice «Architect». En el
+  despliegue de prueba, abre la dirección antigua `/planet-sim` y `/ship-designer`: te lleva a `/architect` y
+  `/shipyard`, y los planetas e imperios guardados siguen en la biblioteca.
+  - RESPUESTA:
 
 ## Documentación
 - **T5803** *tasks-archive.md en español*: abre `tasks-archive.md`: los títulos y descripciones de las tareas están en español, las tareas ya no llevan el alias `(P<sección>.<paso>)` y los nombres de archivos, claves y textos citados de la interfaz siguen igual.
@@ -128,6 +134,7 @@ las de las tareas que se cierren desde ahora.
 | 2026-12-24 | T5611: yacimientos del origen: el Árbol de la vida no hace nada sin su origen y con él da vivienda, −4 de comida y +4 distritos agrícolas máximos; Cráter enorme +6 mineros y −6 agrícolas; Región tocada por el Velo +2 de Zro y es la condición real de los observatorios del Velo (`has_deposit`); apartado propio en la pestaña con nombre oficial y requisito (`tests/smoke/sim_wilderness.py`, `sim_coverage.py`, `localisation.py`) | OK |
 | 2026-12-24 | T5612: con «Imperio nómada» las reglas `is_nomadic` cuentan (el centro de expediciones solo nómada, el generador de escudo solo asentado), el coste muestra el precio nómada y el asentado entre paréntesis, y una zona de Industria pesada suma su fila nómada de metalúrgicos (`tests/smoke/sim_wilderness.py`) | OK |
 | 2026-12-24 | T5613: con «Imperio nómada» las 13 designaciones con `is_nomadic = no` dejan de ofrecerse y se ofrecen las 15 arcas (también en hábitats), con sus requisitos de autoridad y principios; marcar o desmarcar la casilla quita la designación que ya no vale; Arca de investigación +15 % a los investigadores; nombres oficiales en los 10 idiomas (`tests/smoke/sim_wilderness.py`, `localisation.py`, `i18n.py`) | OK |
+| 2026-12-24 | T5804: `architect.html` y `shipyard.html` sustituyen a las páginas antiguas, `vercel.json` redirige de forma permanente `/planet-sim(.html)` y `/ship-designer(.html)`, y la cabecera de todas las páginas enlaza Architect (`tests/smoke/site.py`, `localisation.py`, `legal.py`) | OK |
 
 ## Pendiente de entrega
 

@@ -4,7 +4,7 @@ from http.server import ThreadingHTTPServer
 from types import SimpleNamespace
 
 ROOT = os.getcwd()
-URL = "file://" + ROOT + "/planet-sim.html"
+URL = "file://" + ROOT + "/architect.html"
 HTML_LANG = {"es": "es", "en": "en", "jp": "ja"}  # <html lang> uses the BCP 47 tag "ja" for the site's "jp"
 failures = []
 

@@ -83,7 +83,7 @@ async def run(t):
           b.map(x=>x.dataset.lang+':'+x.getAttribute('lang')+':'+!!x.getAttribute('aria-label')).join(','),
           !!document.querySelector('.brand[aria-label][data-i18n-attr]'),document.documentElement.lang,
           b.map(x=>x.getAttribute('aria-pressed')).join(',')]}"""
-    for page_name in ("index.html", "bingo.html", "planet-sim.html", "privacy.html", "cookies.html", "404.html", "tech-tree.html", "ship-designer.html"):
+    for page_name in ("index.html", "bingo.html", "architect.html", "privacy.html", "cookies.html", "404.html", "tech-tree.html", "shipyard.html"):
         await simple.goto("file://" + ROOT + "/" + page_name)
         await simple.wait_for_timeout(250)
         await simple.click(".lang-btn[data-lang=jp]")
@@ -91,10 +91,10 @@ async def run(t):
         check("page shell: " + page_name + " header and footer outside <main>, labelled language buttons and brand, JP applied", sh[:4] == [True, True, "es:es:true,en:en:true,jp:ja:true", True] and sh[4] == "ja" and sh[5] == "false,false,true", sh)
     # T5011: the placeholder of the ship and fleet designer, linked from every header; its message stays in English
     nav_names = {"es": "Shipyard", "en": "Shipyard", "jp": "Shipyard"}
-    pages = ("index.html", "bingo.html", "planet-sim.html", "tech-tree.html", "testellaris.html", "ship-designer.html", "privacy.html", "cookies.html", "404.html")
-    unlinked = [p for p in pages if 'href="ship-designer.html" data-i18n="navShipDesigner"' not in open(os.path.join(ROOT, p), encoding="utf-8").read()]
-    check("ship designer: the header of every page links to ship-designer.html", not unlinked, unlinked)
-    await simple.goto("file://" + ROOT + "/ship-designer.html")
+    pages = ("index.html", "bingo.html", "architect.html", "tech-tree.html", "testellaris.html", "shipyard.html", "privacy.html", "cookies.html", "404.html")
+    unlinked = [p for p in pages if 'href="shipyard.html" data-i18n="navShipDesigner"' not in open(os.path.join(ROOT, p), encoding="utf-8").read()]
+    check("ship designer: the header of every page links to shipyard.html", not unlinked, unlinked)
+    await simple.goto("file://" + ROOT + "/shipyard.html")
     await simple.wait_for_timeout(250)
     seen = {}
     for lang in ("es", "en", "jp"):

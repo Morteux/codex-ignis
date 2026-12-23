@@ -1,5 +1,5 @@
 /**
- * Interface texts of the ship and fleet designer (ship-designer.html), es/en/jp.
+ * Interface texts of the ship and fleet designer (shipyard.html), es/en/jp.
  */
 
 import { addStrings } from "./i18n.js";

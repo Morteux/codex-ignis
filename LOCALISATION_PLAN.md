@@ -58,7 +58,7 @@ no string for. Everything written here is accepted by the owner (2026-12-04).
 
 | Page | Languages |
 | --- | --- |
-| Planet simulator (`planet-sim.html`) | The 10 official game languages |
+| Planet simulator (`architect.html`) | The 10 official game languages |
 | Tech tree (`tech-tree.html`) | The 10 official game languages |
 | Wiki (`index.html`), bingo, Testellaris, legal pages, 404 | es, en, jp |
 

@@ -1,5 +1,5 @@
 /**
- * Interface and data texts of the planet simulator (planet-sim.html), es/en/jp.
+ * Interface and data texts of the planet simulator (architect.html), es/en/jp.
  * Imported by the page scripts that need it; importing it registers the texts in js/i18n.js.
  */
 
@@ -428,9 +428,9 @@ export const strings = {
         designationNomadResearch: "Arca de investigación",
         designationNomadFortress: "Arca fortaleza",
         designationNomadTrophyMachine: "Arca santuario",
-        // planet-sim.html
-        planetSimPageTitle: "Planet_Sim · Codex Ignis",
-        planetSimMetaDescription: "Simulador de plantillas planetarias de Stellaris: elige edificios y comprueba sus trabajos y recursos.",
+        // architect.html
+        planetSimPageTitle: "Architect · Codex Ignis",
+        planetSimMetaDescription: "Architect, el simulador de plantillas planetarias de Stellaris: elige edificios y comprueba sus trabajos y recursos.",
         planetSimHeading: "Simulador de Planetas",
         planetSimIntroText: "Primera versión: elige edificios para tu colonia y comprueba los trabajos y recursos que aportan, respetando el límite real de ranuras de edificios del juego.",
         planetSimSlotsHeading: "Ranuras de edificios",
@@ -2228,9 +2228,9 @@ export const strings = {
         designationNomadResearch: "Research Arkship",
         designationNomadFortress: "Fortress Arkship",
         designationNomadTrophyMachine: "Sanctuary Arkship",
-        // planet-sim.html
-        planetSimPageTitle: "Planet_Sim · Codex Ignis",
-        planetSimMetaDescription: "Stellaris planet template simulator: pick buildings and check their jobs and resources.",
+        // architect.html
+        planetSimPageTitle: "Architect · Codex Ignis",
+        planetSimMetaDescription: "Architect, the Stellaris planet template simulator: pick buildings and check their jobs and resources.",
         planetSimHeading: "Planet Simulator",
         planetSimIntroText: "First version: pick buildings for your colony and check the jobs and resources they provide, respecting the game's real building slot limit.",
         planetSimSlotsHeading: "Building slots",
@@ -4028,9 +4028,9 @@ export const strings = {
         designationNomadResearch: "研究型箱舟",
         designationNomadFortress: "要塞型箱舟",
         designationNomadTrophyMachine: "保護区型箱舟",
-        // planet-sim.html
-        planetSimPageTitle: "Planet_Sim · Codex Ignis",
-        planetSimMetaDescription: "Stellarisの惑星テンプレートシミュレーター：建造物を選んで職業と資源を確認できます。",
+        // architect.html
+        planetSimPageTitle: "Architect · Codex Ignis",
+        planetSimMetaDescription: "Architect（Stellarisの惑星テンプレートシミュレーター）：建造物を選んで職業と資源を確認できます。",
         planetSimHeading: "惑星シミュレーター",
         planetSimIntroText: "最初のバージョンです。コロニーの建造物を選び、ゲーム本来の建造物スロット上限を守りながら、得られる職業と資源を確認できます。",
         planetSimSlotsHeading: "建造物スロット",
