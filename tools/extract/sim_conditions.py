@@ -30,6 +30,8 @@ PLAIN_SCOPES = {
     "hidden_trigger", "custom_tooltip", "species", "owner_species", "founder_species", "owner_main_species", "AND", "carrier",
 }
 TEXT_KEYS = {"fail_text", "success_text", "text", "tooltip"}
+# Body type ids of js/celestial-data.js (PLANET_TYPES) for the ring worlds (T5610).
+RINGWORLDS = ["ringworld", "shatteredRingworld"]
 # Scripted triggers with a direct meaning (their own text counts empire expenses, AI needs...).
 TRIGGERS = {
     "country_uses_consumer_goods": {"type": "notGestalt"},
@@ -42,7 +44,7 @@ TRIGGERS = {
     "has_upgraded_capital": {"type": "capitalTier", "min": 2},
     "has_major_upgraded_capital": {"type": "capitalTier", "min": 3},
     "has_fully_upgraded_capital": {"type": "capitalTier", "min": 4},
-    "ringworld_output_boost": {"type": "celestial", "ids": ["ringWorld", "shatteredRingWorld"]},
+    "ringworld_output_boost": {"type": "celestial", "ids": RINGWORLDS},
 }
 ARCHETYPES = {"MACHINE": ["machine"], "LITHOID": ["lithoid"], "INFERNAL": ["infernal"], "BIOLOGICAL": ["organic"], "ROBOT": []}
 TRAITS = {"trait_machine_unit": ["machine"], "trait_mechanical": [], "trait_lithoid": ["lithoid"], "trait_infernal": ["infernal"]}
@@ -56,10 +58,10 @@ ALWAYS = {
 # `has_modifier` written by a colony designation.
 DESIGNATION_MODIFIERS = {"resort_colony": "col_resort", "slave_colony": "col_slave", "penal_colony": "col_penal"}
 # `has_climate` → celestial bodies of that climate.
-CLIMATES = {"wet": ["ocean", "continental", "tropical"], "dry": ["arid", "desert", "savanna"], "frozen": ["alpine", "arctic", "tundra"]}
-BODIES = {"pc_ringworld_habitable": "ringWorld", "pc_shattered_ring_habitable": "shatteredRingWorld"}
+CLIMATES = {"wet": ["ocean", "continental", "tropical"], "dry": ["arid", "desert", "savannah"], "frozen": ["alpine", "arctic", "tundra"]}
+BODIES = {"pc_ringworld_habitable": RINGWORLDS[0], "pc_shattered_ring_habitable": RINGWORLDS[1]}
 # Bodies with `is_artificial_planet` in the game.
-ARTIFICIAL = ["ringWorld", "shatteredRingWorld", "habitat", "synapticLathe"]
+ARTIFICIAL = [*RINGWORLDS, "habitat", "synapticLathe"]
 # Edicts whose effect is written in a job (the other edicts are whole in js/edict-data.js): game id → simulator id.
 EDICTS = {"thought_enforcement": "thoughtEnforcement", "thought_enforcement_gestalt": "thoughtPreEmption"}
 # Unmodelled things with an official name: key of the condition → data set.
@@ -265,7 +267,7 @@ class Translator:
             node = {"type": "celestial", "ids": ARTIFICIAL}
             return node if value else neg(node)
         if name == "is_ringworld":
-            node = {"type": "celestial", "ids": ["ringWorld", "shatteredRingWorld"]}
+            node = {"type": "celestial", "ids": RINGWORLDS}
             return node if value else neg(node)
         if name in ("has_designation", "has_modifier"):
             gid = v if name == "has_designation" else DESIGNATION_MODIFIERS.get(v)

@@ -81,6 +81,10 @@ las de las tareas que se cierren desde ahora.
   tamaño fijo pasa de 6 a 8 y un «Distrito de reactor» da 1,5 técnicos en vez de 1. Guarda el imperio con «Imperio nómada»
   marcado y vuelve a cargarlo: sigue marcado.
   - RESPUESTA:
+- **T5610** *mundos anillo*: abre Architect y en la pestaña Cuerpo celeste elige «Mundo anillo». En el catálogo de
+  edificios, «Plantas de Purificación Mineral» ya no se puede construir (el juego no la permite en un mundo anillo); en
+  un mundo continental sí.
+  - RESPUESTA:
 
 ## Lo comprueba Claude (no lo pruebas tú)
 
@@ -94,6 +98,7 @@ las de las tareas que se cierren desde ahora.
 | 2026-12-23 | T5602: sin imperio sale el aviso y con imperio no; un edificio que necesita el imperio sale apagado con el motivo y «pestaña Imperio» al pasar el ratón y al tocarlo, y se desbloquea al cumplirlo; las designaciones dicen lo mismo (`tests/smoke/sim_coverage.py`) | OK |
 | 2026-12-24 | T5604: 57 orígenes con sus requisitos de ética, autoridad y principios (también los principios que excluyen un origen); las condiciones `has_origin` de edificios y cambios de trabajo son reglas reales (Credo cibernético, Buscadores de tormentas); Subterráneo suma +10 % al mantenimiento de edificios y distritos; los datos generados están al día (`tests/smoke/sim_wilderness.py`, `sim_branches_swaps.py`, `sim_coverage.py`) | OK |
 | 2026-12-24 | T5609: 64 orígenes (los 7 sin clave propia con su nombre oficial); un origen nómada pide imperio nómada y uno asentado lo prohíbe, y desmarcarlo quita el origen nómada; Subterráneo +2 de vivienda por distrito minero; Moradores del vacío: hábitat de 8 distritos y ×1,5 los trabajos de sus distritos; Purgadores planetarios −90 % al mantenimiento de trabajos, edificios y población (`tests/smoke/sim_wilderness.py`, `sim_coverage.py`, `localisation.py`) | OK |
+| 2026-12-24 | T5610: las reglas de edificios, trabajos, designaciones y zonas solo nombran tipos de cuerpo de Architect (`ringworld`, `shatteredRingworld`, `savannah`), así que las de mundo anillo ya se cumplen (`tests/smoke/sim_bodies.py`) | OK |
 
 ## Pendiente de entrega
 

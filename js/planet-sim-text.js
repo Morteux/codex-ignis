@@ -107,7 +107,7 @@ export function describeUnmetRule(rule) {
     case "authority": return t(getLang(), "requirementAuthority") + names(rule.ids.map((id) => t(getLang(), AUTHORITIES.find((a) => a.id === id).i18nKey)));
     case "civic": return t(getLang(), "requirementCivic") + names(rule.keys.map((key) => t(getLang(), key)));
     case "notCivic": return t(getLang(), "requirementNotCivic") + names(rule.keys.map((key) => t(getLang(), key)));
-    // T5609: an id that is not a body type (the "ringWorld" of the generated data, T5610) shows as it is instead of failing.
+    // T5609: an id that is not a body type shows as it is instead of failing.
     case "celestial": return t(getLang(), "requirementCelestial") + names(rule.ids.map((id) => t(getLang(), PLANET_TYPES.find((type) => type.id === id)?.i18nKey || id)));
     case "notCelestial": return t(getLang(), "requirementNotCelestial") + names(rule.ids.map((id) => t(getLang(), PLANET_TYPES.find((type) => type.id === id)?.i18nKey || id)));
     case "notSpecies": return t(getLang(), "requirementBiologicalSpecies");

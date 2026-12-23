@@ -254,3 +254,11 @@ async def run(t):
     sopts = await primary_opts(1)
     check("secondary urban: no Archives / Urban Expansion / Central Spire, Administrative Hub offered", "archives" not in sopts and "urbanExpansion" not in sopts and "centralSpire" not in sopts and "administrativeHub" in sopts, sopts)
     await body("Continental World")
+
+    # T5610: every body type in the generated and hand-written rules is a body type of js/celestial-data.js
+    # (the extractor wrote "ringWorld" / "shatteredRingWorld", so those rules never matched a ring world).
+    bad = await pg.evaluate("""async()=>{const types=new Set((await import('./js/celestial-data.js')).PLANET_TYPES.map(p=>p.id)),bad=new Set();
+      const walk=v=>{if(Array.isArray(v))v.forEach(walk);else if(v&&typeof v==='object'){if((v.type==='celestial'||v.type==='notCelestial')&&Array.isArray(v.ids))v.ids.forEach(id=>types.has(id)||bad.add(id));Object.values(v).forEach(walk)}};
+      for(const f of ['game-building-data','game-job-data','designation-data','planet-data','building-requirements','branch-office-data','overlord-holding-data'])walk(Object.values(await import('./js/'+f+'.js')));
+      return [...bad]}""")
+    check("rules name only known body types (ringworld, not ringWorld)", bad == [], bad)
