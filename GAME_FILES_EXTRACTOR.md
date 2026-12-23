@@ -152,6 +152,8 @@ The exact folders of the "…" icon rows are confirmed by the task of each set (
 
 ## 6b. Difference report (T2522)
 
+`python tools/extract/compare_versions.py OLD NEW [--out FILE]` (T6201) compares two `data/generated/<rulesetId>/` folders by item id and writes `reports/<new rulesetId>/versions.md`: per data set the counts and the items added, removed and changed (with the changed fields).
+
 `python tools/extract/report_differences.py [--data DIR] [--out DIR] [--simulator FILE]` compares the generated data with the simulator data and writes `reports/<rulesetId>/<set>.md`, `README.md` (summary table) and `summary.json`. The simulator data comes from `node tools/extract/dump_simulator_data.mjs` (every export of `js/*-data.js`, `js/bingo-items.js` and `js/civic-rules.js`, the policy groups and the English texts of the `js/i18n-*.js` areas); nothing in `js/` changes.
 
 - Matching: the simulator id in snake_case with the set's game prefix (`capacitySubsidies` → `capacity_subsidies`, `researchLab` → `building_research_lab`), then the English name, then the icon (only for items without a name, since icons are shared). The job swaps and authority variants are items of their own; the planet modifiers are also matched against the named static modifiers.

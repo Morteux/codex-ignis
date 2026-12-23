@@ -1,0 +1,4270 @@
+{
+ "set": "starbase_buildings",
+ "rulesetId": "stellaris-pc-4.6.2",
+ "gameVersion": "Corona Borealis v4.6.2 (9281)",
+ "sources": [
+  "common/starbase_buildings"
+ ],
+ "count": 119,
+ "items": [
+  {
+   "id": "arkship_energy_hub",
+   "file": "common/starbase_buildings/00_arkship_colony_buildings.txt",
+   "name": "Superconductive Conduits",
+   "desc": "A lattice of superconductive cabling threaded through the hull, eliminating resistance losses and maximizing power delivery to every system.",
+   "construction_days": 360,
+   "category": "sm_colony_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100,
+    "exotic_gases": 100
+   },
+   "upkeep": {
+    "energy": 2,
+    "exotic_gases": 1
+   },
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 100,
+      "exotic_gases": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2,
+      "exotic_gases": 1
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "is_arkship_starbase = yes\nowner? = {\n\thas_technology = tech_power_hub_2\n}",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_food_hub",
+   "file": "common/starbase_buildings/00_arkship_colony_buildings.txt",
+   "name": "Climate Optimization Controls",
+   "desc": "Environmental controls that push every cultivation bay and hydroponic deck to its operational limit.",
+   "construction_days": 360,
+   "category": "sm_colony_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100,
+    "volatile_motes": 100
+   },
+   "upkeep": {
+    "energy": 2,
+    "volatile_motes": 1
+   },
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 100,
+      "volatile_motes": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2,
+      "volatile_motes": 1
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "is_arkship_starbase = yes\nowner? = {\n\thas_technology = tech_food_processing_2\n}",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_trade_hub",
+   "file": "common/starbase_buildings/00_arkship_colony_buildings.txt",
+   "name": "External Logistics Systems",
+   "desc": "Cargo rails and magnetic coupling systems on the outer hull streamline resource transfer between the Arkship and partner vessels.",
+   "construction_days": 360,
+   "category": "sm_colony_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100,
+    "rare_crystals": 100
+   },
+   "upkeep": {
+    "energy": 2,
+    "rare_crystals": 1
+   },
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 100,
+      "rare_crystals": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2,
+      "rare_crystals": 1
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "is_arkship_starbase = yes\nowner? = {\n\thas_technology = tech_interstellar_economics\n}",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_bureaucracy_hub",
+   "file": "common/starbase_buildings/00_arkship_colony_buildings.txt",
+   "name": "Administrative Coordination Center",
+   "desc": "Administrative processing centers distributed across multiple decks, keeping our governance functioning as smoothly as our engines.",
+   "construction_days": 360,
+   "category": "sm_colony_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 200,
+    "rare_crystals": 300
+   },
+   "upkeep": {
+    "energy": 2,
+    "rare_crystals": 1
+   },
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 200,
+      "rare_crystals": 300
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2,
+      "rare_crystals": 1
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "is_arkship_starbase = yes\nowner? = {\n\thas_technology = tech_effective_bureaucracy\n\tis_gestalt = no\n}",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_synapse_hub",
+   "file": "common/starbase_buildings/00_arkship_colony_buildings.txt",
+   "name": "Synaptic Relays",
+   "desc": "Neural relay clusters that accelerate decision-making across the shared consciousness aboard the Arkship.",
+   "construction_days": 360,
+   "category": "sm_colony_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 200,
+    "exotic_gases": 300
+   },
+   "upkeep": {
+    "energy": 2,
+    "exotic_gases": 1
+   },
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 200,
+      "exotic_gases": 300
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2,
+      "exotic_gases": 1
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "is_arkship_starbase = yes\nowner? = {\n\thas_technology = tech_hive_cluster\n\tis_hive_empire = yes\n\tis_wilderness_empire = no\n}",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_maintenance_hub",
+   "file": "common/starbase_buildings/00_arkship_colony_buildings.txt",
+   "name": "Maintenance Hub",
+   "desc": "Dedicated repair bays ensure that every component is monitored, maintained, and replaced before it can become a problem. In space, the margin between a minor fault and catastrophe is thin.",
+   "construction_days": 360,
+   "category": "sm_colony_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 200,
+    "exotic_gases": 300
+   },
+   "upkeep": {
+    "energy": 2,
+    "exotic_gases": 1
+   },
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 200,
+      "exotic_gases": 300
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2,
+      "exotic_gases": 1
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "is_arkship_starbase = yes\nowner? = {\n\thas_technology = tech_resource_processing_algorithms\n\tis_machine_empire = yes\n}",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_consumer_goods_hub",
+   "file": "common/starbase_buildings/00_arkship_colony_buildings.txt",
+   "name": "Industrial Assemblies",
+   "desc": "Assembly lines repurposed for consumer production, supplementing what our population needs with what they want.",
+   "construction_days": 360,
+   "category": "sm_colony_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 200,
+    "rare_crystals": 300
+   },
+   "upkeep": {
+    "energy": 5,
+    "rare_crystals": 2
+   },
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 200,
+      "rare_crystals": 300
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 5,
+      "rare_crystals": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "is_arkship_starbase = yes\nowner? = {\n\thas_technology = tech_luxuries_2\n\tcountry_uses_consumer_goods = yes\n}",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_alloys_hub",
+   "file": "common/starbase_buildings/00_arkship_colony_buildings.txt",
+   "name": "High-Energy Forges",
+   "desc": "Alloy smelting facilities running at the limits of what the hull can safely contain.",
+   "construction_days": 360,
+   "category": "sm_colony_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 200,
+    "volatile_motes": 300
+   },
+   "upkeep": {
+    "energy": 5,
+    "volatile_motes": 2
+   },
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 200,
+      "volatile_motes": 300
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 5,
+      "volatile_motes": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "is_arkship_starbase = yes\nowner? = {\n\thas_technology = tech_alloys_2\n}",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_psi_corps",
+   "file": "common/starbase_buildings/00_arkship_colony_buildings.txt",
+   "name": "Psi Corps",
+   "desc": "Nestled deep within the hull of Arkship, isolated from the populated rings, this facility is devoted to training psi-gifted individuals, allowing the Psi Corps to keep a watchful eye on the population.\\n\\n§YThe Psi Corps is your Friend. Trust the Corps.§!\\n\\n£job_telepath£ Telepaths produce £unity£ §YUnity§!, decrease £crime£ §YCrime§!, and increase Job Efficiency for Psionic Pops.\\n",
+   "construction_days": 360,
+   "category": "sm_colony_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 200,
+    "rare_crystals": 300
+   },
+   "upkeep": {
+    "energy": 5,
+    "rare_crystals": 2
+   },
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 200,
+      "rare_crystals": 300
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 5,
+      "rare_crystals": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "is_arkship_starbase = yes\nowner? = {\n\tNOT = {\n\t\thas_origin = origin_endbringers\n\t}\n\thas_psi_corps_tradition = yes\n}\ncolony? = {\n\tOR = {\n\t\tNOR = {\n\t\t\thas_modifier = resort_colony\n\t\t\thas_modifier = slave_colony\n\t\t}\n\t\tAND = {\n\t\t\thas_modifier = resort_colony\n\t\t\thas_designation = col_pleasure\n\t\t}\n\t}\n}",
+   "possible": "colony? = {\n\tNOR = {\n\t\thas_building_construction = building_psi_corps\n\t\thas_building = building_psi_corps\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "arkship_shield_generator",
+   "file": "common/starbase_buildings/00_arkship_colony_buildings.txt",
+   "name": "Shield Amplifier",
+   "desc": "Secondary emitter arrays that reinforce the primary shield grid, adding another layer of protection to the hull.",
+   "construction_days": 360,
+   "category": "sm_defense_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 200,
+    "rare_crystals": 300
+   },
+   "upkeep": {
+    "energy": 5,
+    "rare_crystals": 2
+   },
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 200,
+      "rare_crystals": 300
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 5,
+      "rare_crystals": 2
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_shield_mult": 0.25,
+    "ship_shield_hardening_add": 0.25
+   },
+   "country_modifier": {},
+   "potential": "is_arkship_starbase = yes\nowner? = {\n\thas_technology = tech_planetary_shield_generator\n}",
+   "possible": "colony? = {\n\tNOR = {\n\t\thas_building_construction = building_planetary_shield_generator\n\t\thas_building = building_planetary_shield_generator\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "arkship_galactic_stock_exchange",
+   "file": "common/starbase_buildings/00_arkship_colony_buildings.txt",
+   "name": "Stock Exchange",
+   "desc": "A trading floor operating around the clock, connecting our markets to those of every empire we pass through.",
+   "construction_days": 360,
+   "category": "sm_colony_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 200,
+    "rare_crystals": 300
+   },
+   "upkeep": {
+    "energy": 5,
+    "rare_crystals": 2
+   },
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 200,
+      "rare_crystals": 300
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 5,
+      "rare_crystals": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "is_arkship_starbase = yes\nowner? = {\n\thas_technology = tech_galactic_markets\n}\ncolony? = {\n\tNOR = {\n\t\thas_modifier = resort_colony\n\t\thas_modifier = slave_colony\n\t}\n}",
+   "possible": "colony? = {\n\tNOR = {\n\t\thas_building_construction = building_galactic_stock_exchange\n\t\thas_building = building_galactic_stock_exchange\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "arkship_embassy_complex",
+   "file": "common/starbase_buildings/00_arkship_colony_buildings.txt",
+   "name": "Embassy Complex",
+   "desc": "Diplomatic suites and reception halls accommodating envoys from across the galaxy. Hospitality travels well.",
+   "construction_days": 360,
+   "category": "sm_colony_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 200,
+    "rare_crystals": 300
+   },
+   "upkeep": {
+    "energy": 5,
+    "rare_crystals": 2
+   },
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 200,
+      "rare_crystals": 300
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 5,
+      "rare_crystals": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {
+    "envoys_add": 2
+   },
+   "potential": "is_arkship_starbase = yes\nowner? = {\n\thas_technology = tech_xeno_relations\n\tis_regular_empire = yes\n}\ncolony? = {\n\tis_capital = yes\n\tNOR = {\n\t\thas_modifier = resort_colony\n\t\thas_modifier = slave_colony\n\t}\n}",
+   "possible": "colony? = {\n\tNOR = {\n\t\thas_building_construction = building_embassy\n\t\thas_building = building_embassy\n\t\thas_building_construction = building_grand_embassy\n\t\thas_building = building_grand_embassy\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "arkship_noble_estates",
+   "file": "common/starbase_buildings/00_arkship_colony_buildings.txt",
+   "name": "Noble Estates",
+   "desc": "Gilded residential quarters reserved for the aristocracy, whose wealth and influence travel with the ship.",
+   "construction_days": 360,
+   "category": "sm_colony_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 200,
+    "exotic_gases": 300
+   },
+   "upkeep": {
+    "energy": 5,
+    "exotic_gases": 2
+   },
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 200,
+      "exotic_gases": 300
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 5,
+      "exotic_gases": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "is_arkship_starbase = yes\nowner? = {\n\thas_valid_civic = civic_aristocratic_elite\n}\ncolony? = {\n\tNOT = {\n\t\thas_modifier = slave_colony\n\t}\n}",
+   "possible": "colony? = {\n\tNOR = {\n\t\thas_building_construction = building_noble_estates\n\t\thas_building = building_noble_estates\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "arkship_slave_processing_facility",
+   "file": "common/starbase_buildings/00_arkship_colony_buildings.txt",
+   "name": "Slave Processing Hub",
+   "desc": "Processing facilities for managing slave populations, keeping labor allocations efficient across every system we visit.",
+   "construction_days": 360,
+   "category": "sm_colony_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 200,
+    "volatile_motes": 300
+   },
+   "upkeep": {
+    "energy": 5,
+    "volatile_motes": 2
+   },
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 200,
+      "volatile_motes": 300
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 5,
+      "volatile_motes": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "is_arkship_starbase = yes\nowner? = {\n\thas_technology = tech_neural_implants\n\tis_regular_empire = yes\n\tOR = {\n\t\thas_policy_flag = slavery_allowed\n\t\thas_exploited_disconnected_drones = yes\n\t}\n}\ncolony? = {\n\tNOT = {\n\t\thas_modifier = resort_colony\n\t}\n}",
+   "possible": "colony? = {\n\tNOR = {\n\t\thas_building_construction = building_slave_processing\n\t\thas_building = building_slave_processing\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "arkship_resource_silo",
+   "file": "common/starbase_buildings/00_arkship_colony_buildings.txt",
+   "name": "Resource Silos",
+   "desc": "Massive resource silos and storage facilities where large quantities of resources can be safely kept.\\n",
+   "construction_days": 180,
+   "category": "sm_economy_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "is_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_listening_post",
+   "file": "common/starbase_buildings/00_arkship_colony_buildings.txt",
+   "name": "Listening Post",
+   "desc": "The Listening Post houses a team of dedicated operators tasked with analyzing hyperlane reverberations, functionally extending the range of the Starbase's sensors.\\n",
+   "construction_days": 180,
+   "category": "sm_utility_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_sensor_range_add": 2,
+    "ship_hyperlane_range_add": 4
+   },
+   "country_modifier": {},
+   "potential": "is_arkship_starbase = yes\nowner? = {\n\thas_technology = tech_sensors_2\n}",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_fleet_academy",
+   "file": "common/starbase_buildings/00_arkship_colony_buildings.txt",
+   "name": "Fleet Academy",
+   "desc": "For our newly recruited crews to be truly combat ready, they must have capable officers leading them. The Fleet Academy will ensure those officers have up-to-date knowledge on the doctrines and practice of interstellar warfare.",
+   "construction_days": 360,
+   "category": "sm_naval_support_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "is_arkship_starbase = yes\nowner? = {\n\thas_technology = tech_interstellar_fleet_traditions\n}",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_deep_space_black_site",
+   "file": "common/starbase_buildings/00_arkship_colony_buildings.txt",
+   "name": "Deep Space Black Site",
+   "desc": "A large part of this Starbase has been set aside as a Black Site that does not officially exist. The entire system is closely monitored from here, while intelligence operatives carefully manipulate local media and social events to the best of their ability.\\n",
+   "construction_days": 360,
+   "category": "sm_colony_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2
+     }
+    ],
+    "produces": [
+     {
+      "unity": 1
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "is_arkship_starbase = yes\nowner? = {\n\thas_technology = tech_living_state\n\tis_gestalt = no\n}",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_irassian_naval_yards",
+   "file": "common/starbase_buildings/00_arkship_colony_buildings.txt",
+   "name": "Irassian Naval Yards",
+   "desc": "The Irassian astronaval tradition was unmatched in their time. Their shipyards produced a constant stream of ships for their navy and merchant fleets, which would ultimately be their downfall. With so many ships, and such a high reliance on them, the Irassians were powerless to quarantine the disease that would claim their empire.\\n",
+   "construction_days": 360,
+   "category": "sm_naval_support_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100,
+    "minor_artifacts": 125
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 100,
+      "minor_artifacts": 125
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "is_arkship_starbase = yes\nowner? = {\n\thas_technology = tech_secrets_irassian\n}",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_yuht_detection_array",
+   "file": "common/starbase_buildings/00_arkship_colony_buildings.txt",
+   "name": "Yuht Astronomical Interferometer",
+   "desc": "The Yuht were a paradoxical society, obsessed with the idea of finding other sentient species, yet refusing to accept that they were not alone. They were so focused on disproving any claim of alien life, that their bias found a way into their technology. However, with the proper modifications and calibrations, we could certainly fix their powerful detection arrays.\\n",
+   "construction_days": 360,
+   "category": "sm_utility_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100,
+    "minor_artifacts": 125
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 100,
+      "minor_artifacts": 125
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "is_arkship_starbase = yes\nowner? = {\n\thas_technology = tech_secrets_yuht\n}",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_archaeo_overcharger",
+   "file": "common/starbase_buildings/00_arkship_colony_buildings.txt",
+   "name": "Ancient Shield Overcharger",
+   "desc": "Supercharging shields can be done safely thanks to ancient stabilizer coils and dampeners. In addition to the production of a stronger force field, this also has the added benefit of outright vaporizing certain incoming projectiles.\\n",
+   "construction_days": 360,
+   "category": "sm_defense_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100,
+    "minor_artifacts": 125
+   },
+   "upkeep": {
+    "energy": 15,
+    "exotic_gases": 2
+   },
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 100,
+      "minor_artifacts": 125
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 15,
+      "exotic_gases": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "is_arkship_starbase = yes\nowner? = {\n\thas_technology = tech_archaeo_overcharger\n}",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_warp_fluctuator",
+   "file": "common/starbase_buildings/00_arkship_colony_buildings.txt",
+   "name": "Hyperlane Registrar",
+   "desc": "Assists friendly ships with FTL travel in the system by identifying ideal conditions for hyperlane entry, and optimizing projected travel routes.\\n",
+   "construction_days": 360,
+   "category": "sm_aura_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "is_arkship_starbase = yes\nowner? = {\n\thas_technology = tech_interstellar_economics\n}",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_detection_array",
+   "file": "common/starbase_buildings/00_arkship_colony_buildings.txt",
+   "name": "Detection Array",
+   "desc": "A high-powered suite of external sensors, capable of detecting cloaked fleets.\\n",
+   "construction_days": 180,
+   "category": "sm_utility_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "energy": 1
+   },
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 1
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_cloaking_detection_add": 1
+   },
+   "country_modifier": {},
+   "potential": "is_arkship_starbase = yes\nowner? = {\n\thas_technology = tech_detection_array\n}",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_hydroponics_bay",
+   "file": "common/starbase_buildings/00_arkship_colony_buildings.txt",
+   "name": "Expanded Cultivation Decks",
+   "desc": "Sections of the hull repurposed for large-scale hydroponic cultivation.",
+   "construction_days": 360,
+   "category": "sm_colony_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100,
+    "exotic_gases": 100
+   },
+   "upkeep": {
+    "energy": 2,
+    "exotic_gases": 1
+   },
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 100,
+      "exotic_gases": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2,
+      "exotic_gases": 1
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "is_arkship_starbase = yes\nowner? = {\n\thas_technology = \"tech_hydroponics\"\n\tcountry_uses_food = yes\n}",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_harvest_processing_arrays",
+   "file": "common/starbase_buildings/00_arkship_colony_buildings.txt",
+   "name": "Harvest Processing Arrays",
+   "desc": "Dedicated processing arrays and EVA staging infrastructure that expand the Arkship's capacity for collecting and refining orbital deposits.",
+   "construction_days": 360,
+   "category": "sm_colony_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100,
+    "volatile_motes": 100
+   },
+   "upkeep": {
+    "energy": 2,
+    "volatile_motes": 1
+   },
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 100,
+      "volatile_motes": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2,
+      "volatile_motes": 1
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "is_arkship_starbase = yes\nowner? = {\n\thas_technology = tech_space_mining_3\n}",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_dark_matter_detector",
+   "file": "common/starbase_buildings/00_arkship_colony_buildings.txt",
+   "name": "Dark Matter Resonance Chamber",
+   "desc": "By exciting dark matter into a resonant state, this chamber will greatly improve our Detection Arrays.\\n",
+   "construction_days": 360,
+   "category": "sm_utility_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 500,
+    "sr_dark_matter": 25
+   },
+   "upkeep": {
+    "energy": 5,
+    "sr_dark_matter": 0.25
+   },
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 500,
+      "sr_dark_matter": 25
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 5,
+      "sr_dark_matter": 0.25
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "is_arkship_starbase = yes\nowner? = {\n\thas_technology = tech_dark_matter_detection\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_detection_array\"\n\tOR = {\n\t\thas_starbase_building = arkship_detection_array\n\t\tstarbase_buildable_is_in_queue_before = {\n\t\t\tfirst = arkship_detection_array\n\t\t\tsecond = arkship_dark_matter_detector\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "arkship_armor",
+   "file": "common/starbase_buildings/00_arkship_component_buildings.txt",
+   "name": "Armor Plating",
+   "desc": "Heavy plating bolted across the Arkship's most exposed sections. The mass demands more of every system, but the Arkship endures.",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 250
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 250
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_ship_armor_1\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_lm_armor",
+   "file": "common/starbase_buildings/00_arkship_component_buildings.txt",
+   "name": "Regenerative Armor Plating",
+   "desc": "Living Metal weaves through the hull plating, sealing breaches as fast as they open.",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "sr_living_metal": 265
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "sr_living_metal": 265
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\tis_galvanic_empire = yes\n\thas_technology = tech_ship_armor_1\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_archaeo_armor",
+   "file": "common/starbase_buildings/00_arkship_component_buildings.txt",
+   "name": "Ancient Pulse Armor",
+   "desc": "Excavated hull plating of unknown alloy composition. Whatever built these ships did not expect them to die easily.",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 340,
+    "minor_artifacts": 100
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 340,
+      "minor_artifacts": 100
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_archaeoarmor\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_shield",
+   "file": "common/starbase_buildings/00_arkship_component_buildings.txt",
+   "name": "Shield Arrays",
+   "desc": "Emitter arrays distributed across the hull project overlapping shield fields, absorbing the worst of what the enemy can throw at us.",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 65,
+    "exotic_gases": 45
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 65,
+      "exotic_gases": 45
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_shields_1\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_psi_shield",
+   "file": "common/starbase_buildings/00_arkship_component_buildings.txt",
+   "name": "Psionic Shields",
+   "desc": "Psionic shielding reaches into layers of reality that conventional deflectors cannot touch. Impacts that should land, do not.",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 150,
+    "sr_zro": 75
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 150,
+      "sr_zro": 75
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_psionic_shield\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_archaeo_shield",
+   "file": "common/starbase_buildings/00_arkship_component_buildings.txt",
+   "name": "Ancient Suspension Field",
+   "desc": "Recovered shield projectors of unknown design, more efficient than anything modern engineering has produced.",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 225,
+    "minor_artifacts": 100
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 225,
+      "minor_artifacts": 100
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_archaeoshield\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_crystal_plating",
+   "file": "common/starbase_buildings/00_arkship_component_buildings.txt",
+   "name": "Crystal-Infused Plating",
+   "desc": "Dense crystal composite panels bonded to the outer hull, offering substantial protection against all forms of incoming damage.",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "rare_crystals": 2.5
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "rare_crystals": 2.5
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_crystal_armor_1\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_afterburner",
+   "file": "common/starbase_buildings/00_arkship_component_buildings.txt",
+   "name": "Afterburners",
+   "desc": "Emergency thrust systems for closing distance or breaking engagement when conventional drives aren't enough.",
+   "construction_days": 180,
+   "category": "sm_utility_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 10
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 10
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_afterburners_1\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_armor_hardener",
+   "file": "common/starbase_buildings/00_arkship_component_buildings.txt",
+   "name": "Armor Hardening",
+   "desc": "Reactive plating that selectively stiffens the hull in the moments before impact.",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "rare_crystals": 20
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "rare_crystals": 20
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_armor_hardeners_1\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_shield_hardener",
+   "file": "common/starbase_buildings/00_arkship_component_buildings.txt",
+   "name": "Shield Hardening",
+   "desc": "Frequency modulators that shift shield harmonics mid-combat, reducing penetration from weapons designed to bypass them.",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "exotic_gases": 20
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "exotic_gases": 20
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_shield_hardeners_1\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_growth_chamber",
+   "file": "common/starbase_buildings/00_arkship_component_buildings.txt",
+   "name": "Growth Chamber",
+   "desc": "The construction of Growth Chambers enables the organic cultivation of biological ships within the fleet.",
+   "construction_days": 180,
+   "category": "sm_aura_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "food": 250,
+    "exotic_gases": 45
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "food": 250,
+      "exotic_gases": 45
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\tcountry_uses_bio_ships = yes\n\thas_technology = tech_growth_chamber_2\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_quantum_destabilizer",
+   "file": "common/starbase_buildings/00_arkship_component_buildings.txt",
+   "name": "Quantum Destabilizer",
+   "desc": "The Arkship's mass allows it to project a field that interferes with the weapons systems of nearby enemy vessels, reducing their rate of fire.",
+   "construction_days": 180,
+   "category": "sm_aura_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 500
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 500
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_titans\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_subspace_snare",
+   "file": "common/starbase_buildings/00_arkship_component_buildings.txt",
+   "name": "Subspace Snare",
+   "desc": "A subspace anchor field projected from the Arkship, preventing enemy vessels from escaping to FTL.",
+   "construction_days": 180,
+   "category": "sm_aura_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 500
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 500
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_titans\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_shield_dampener",
+   "file": "common/starbase_buildings/00_arkship_component_buildings.txt",
+   "name": "Shield Dampener",
+   "desc": "Interference projectors mounted across the hull suppress the shields of nearby enemy vessels, limiting their maximum protection.",
+   "construction_days": 180,
+   "category": "sm_aura_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 500
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 500
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_titans\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_aura_strike_craft",
+   "file": "common/starbase_buildings/00_arkship_component_buildings.txt",
+   "name": "Strike Command",
+   "desc": "The Arkship broadcasts flight coordination signals, boosting the combat effectiveness of nearby friendly strike craft.",
+   "construction_days": 180,
+   "category": "sm_aura_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 500
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 500
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_juggernaut\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_aura_hyperlane",
+   "file": "common/starbase_buildings/00_arkship_component_buildings.txt",
+   "name": "Subspace Amplifier",
+   "desc": "Navigation beacons projected from the Arkship improve hyperdrive calculations for all vessels in the fleet.",
+   "construction_days": 180,
+   "category": "sm_aura_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 500
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 500
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_juggernaut\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_aura_pd_penetration",
+   "file": "common/starbase_buildings/00_arkship_component_buildings.txt",
+   "name": "ECM Emitters",
+   "desc": "Electronic countermeasures broadcast from the Arkship confuse enemy point defense targeting, letting our weapons slip through.",
+   "construction_days": 180,
+   "category": "sm_aura_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 500
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 500
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_juggernaut\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_aura_bombardment",
+   "file": "common/starbase_buildings/00_arkship_component_buildings.txt",
+   "name": "Munitions Plant",
+   "desc": "Fire control relays distributed from the Arkship enhance the orbital bombardment accuracy of the entire fleet.",
+   "construction_days": 180,
+   "category": "sm_aura_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 500
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 500
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_juggernaut\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_aura_range",
+   "file": "common/starbase_buildings/00_arkship_component_buildings.txt",
+   "name": "Target Acquisition Array",
+   "desc": "Targeting data shared from the Arkship's arrays extends the effective engagement range of every ship in the fleet.",
+   "construction_days": 180,
+   "category": "sm_aura_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 500
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 500
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_juggernaut\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_offspring_outlook",
+   "file": "common/starbase_buildings/00_arkship_component_buildings.txt",
+   "name": "Offspring Outlook",
+   "desc": "A module allowing an Offspring to oversee and administrate ongoing battles within the system, while also directing spawning operations aboard the Arkship.",
+   "construction_days": 180,
+   "category": "sm_aura_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100,
+    "rare_crystals": 45
+   },
+   "upkeep": {
+    "energy": 5
+   },
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 100,
+      "rare_crystals": 45
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 5
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "is_arkship_starbase = yes\nowner? = {\n\thas_origin = origin_progenitor_hive\n}",
+   "possible": "NOT = {\n\tcolony? = {\n\t\thas_building = building_offspring_nest\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "ring_minerals_hub",
+   "file": "common/starbase_buildings/00_orbital_ring_buildings.txt",
+   "name": "Low Gravity Mega-Refiners",
+   "desc": "Centralizing mineral refining operations on the Orbital Ring allows for novel techniques that increase mining efficiency.",
+   "construction_days": 360,
+   "category": "sm_colony_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100,
+    "volatile_motes": 100
+   },
+   "upkeep": {
+    "energy": 2,
+    "volatile_motes": 1
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 100,
+      "volatile_motes": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2,
+      "volatile_motes": 1
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\thas_technology = tech_mineral_purification_2\n}\nis_orbital_ring = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "ring_energy_hub",
+   "file": "common/starbase_buildings/00_orbital_ring_buildings.txt",
+   "name": "Stratospheric Ionization Elements",
+   "desc": "These devices dramatically reduce power loss during distribution, increasing overall generator output.",
+   "construction_days": 360,
+   "category": "sm_colony_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100,
+    "exotic_gases": 100
+   },
+   "upkeep": {
+    "energy": 2,
+    "exotic_gases": 1
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 100,
+      "exotic_gases": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2,
+      "exotic_gases": 1
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\thas_technology = tech_power_hub_2\n}\nis_orbital_ring = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "ring_food_hub",
+   "file": "common/starbase_buildings/00_orbital_ring_buildings.txt",
+   "name": "Climate Optimization Stations",
+   "desc": "Detailed monitoring of local conditions means we can influence the planet's climate at a regional level, increasing agricultural yields.",
+   "construction_days": 360,
+   "category": "sm_colony_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100,
+    "volatile_motes": 100
+   },
+   "upkeep": {
+    "energy": 2,
+    "volatile_motes": 1
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 100,
+      "volatile_motes": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2,
+      "volatile_motes": 1
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\thas_technology = tech_food_processing_2\n}\nis_orbital_ring = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "ring_trade_hub",
+   "file": "common/starbase_buildings/00_orbital_ring_buildings.txt",
+   "name": "The Giga-Mall",
+   "desc": "Moving all shopping and trade facilities to the Orbital Ring means we can facilitate more business, more effectively than ever before.",
+   "construction_days": 360,
+   "category": "sm_colony_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100,
+    "rare_crystals": 100
+   },
+   "upkeep": {
+    "energy": 2,
+    "rare_crystals": 1
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 100,
+      "rare_crystals": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2,
+      "rare_crystals": 1
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\thas_technology = tech_interstellar_economics\n\tis_gestalt = no\n}\nis_orbital_ring = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "ring_bureaucracy_hub",
+   "file": "common/starbase_buildings/00_orbital_ring_buildings.txt",
+   "name": "Orbital Filing System",
+   "desc": "Efficiency and progress can be ours once more, now that our Bureaucrats have near instant access to the paperwork that defines their lives.",
+   "construction_days": 360,
+   "category": "sm_colony_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 200,
+    "rare_crystals": 300
+   },
+   "upkeep": {
+    "energy": 2,
+    "rare_crystals": 1
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 200,
+      "rare_crystals": 300
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2,
+      "rare_crystals": 1
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\thas_technology = tech_effective_bureaucracy\n\tis_gestalt = no\n}\nis_orbital_ring = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "ring_synapse_hub",
+   "file": "common/starbase_buildings/00_orbital_ring_buildings.txt",
+   "name": "Synaptic Relays",
+   "desc": "Portions of the Orbital Ring have been modified to enhance synaptic signals, improving control over drones on the surface.",
+   "construction_days": 360,
+   "category": "sm_colony_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 200,
+    "exotic_gases": 300
+   },
+   "upkeep": {
+    "energy": 2,
+    "exotic_gases": 1
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 200,
+      "exotic_gases": 300
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2,
+      "exotic_gases": 1
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\thas_technology = tech_hive_cluster\n\tis_hive_empire = yes\n\tis_wilderness_empire = no\n}\nis_orbital_ring = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "ring_maintenance_hub",
+   "file": "common/starbase_buildings/00_orbital_ring_buildings.txt",
+   "name": "Orbital Maintenance Drops",
+   "desc": "Prepackaged pods of maintenance material - and the drones necessary to distribute them - can be dropped from orbit anywhere they are needed, at a moment's notice.",
+   "construction_days": 360,
+   "category": "sm_colony_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 200,
+    "exotic_gases": 300
+   },
+   "upkeep": {
+    "energy": 2,
+    "exotic_gases": 1
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 200,
+      "exotic_gases": 300
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2,
+      "exotic_gases": 1
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\thas_technology = tech_resource_processing_algorithms\n\tis_machine_empire = yes\n}\nis_orbital_ring = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "ring_consumer_goods_hub",
+   "file": "common/starbase_buildings/00_orbital_ring_buildings.txt",
+   "name": "Orbital Logistics Systems",
+   "desc": "Transferring logistics operations to automated systems on the Orbital Ring allows planetside Factories to run continuously at full speed.",
+   "construction_days": 360,
+   "category": "sm_colony_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 200,
+    "rare_crystals": 300
+   },
+   "upkeep": {
+    "energy": 5,
+    "rare_crystals": 2
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 200,
+      "rare_crystals": 300
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 5,
+      "rare_crystals": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\thas_technology = tech_luxuries_2\n\tcountry_uses_consumer_goods = yes\n}\nis_orbital_ring = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "ring_alloys_hub",
+   "file": "common/starbase_buildings/00_orbital_ring_buildings.txt",
+   "name": "Alloy Processing Facilities",
+   "desc": "Alloys from the surface are further processed in orbit, creating usable materials from what would otherwise be wasted by-products.",
+   "construction_days": 360,
+   "category": "sm_colony_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 200,
+    "volatile_motes": 300
+   },
+   "upkeep": {
+    "energy": 5,
+    "volatile_motes": 2
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 200,
+      "volatile_motes": 300
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 5,
+      "volatile_motes": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\thas_technology = tech_alloys_2\n}\nis_orbital_ring = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "ring_psi_corps",
+   "file": "common/starbase_buildings/00_orbital_ring_buildings.txt",
+   "name": "Orbital Psi Corps",
+   "desc": "A segment of the Orbital Ring is devoted to training psi-gifted individuals, allowing the Psi Corps to keep a watchful eye on the planet below.\\n\\n§YThe Psi Corps is your friend. Trust the Corps.§!\\n\\n£job_telepath£ Telepaths produce £unity£ §YUnity§!, decrease £crime£ §YCrime§!,and increase Job Efficiency for Psionic Pops.\\n",
+   "construction_days": 360,
+   "category": "sm_colony_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 200,
+    "rare_crystals": 300
+   },
+   "upkeep": {
+    "energy": 5,
+    "rare_crystals": 2
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 200,
+      "rare_crystals": 300
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 5,
+      "rare_crystals": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\tNOT = {\n\t\thas_origin = origin_endbringers\n\t}\n\thas_psi_corps_tradition = yes\n}\nplanet? = {\n\tOR = {\n\t\tNOR = {\n\t\t\thas_modifier = resort_colony\n\t\t\thas_modifier = slave_colony\n\t\t}\n\t\tAND = {\n\t\t\thas_modifier = resort_colony\n\t\t\thas_designation = col_pleasure\n\t\t}\n\t}\n}\nis_orbital_ring = yes",
+   "possible": "planet = {\n\tNOR = {\n\t\thas_building_construction = building_psi_corps\n\t\thas_building = building_psi_corps\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "ring_orbital_shield_generator",
+   "file": "common/starbase_buildings/00_orbital_ring_buildings.txt",
+   "name": "Orbital Shield Generator",
+   "desc": "Hardening the shields of the orbital defenses will interfere with any planetary shields, but will allow them to hold off against more powerful weapons.",
+   "construction_days": 360,
+   "category": "sm_defense_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 200,
+    "rare_crystals": 300
+   },
+   "upkeep": {
+    "energy": 5,
+    "rare_crystals": 2
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 200,
+      "rare_crystals": 300
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 5,
+      "rare_crystals": 2
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_shield_mult": 0.25,
+    "ship_shield_hardening_add": 0.25
+   },
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\thas_technology = tech_planetary_shield_generator\n}\nis_orbital_ring = yes",
+   "possible": "planet = {\n\tNOR = {\n\t\thas_building_construction = building_planetary_shield_generator\n\t\thas_building = building_planetary_shield_generator\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "ring_galactic_stock_exchange",
+   "file": "common/starbase_buildings/00_orbital_ring_buildings.txt",
+   "name": "Orbital Stock Exchange",
+   "desc": "By engaging in free trade of goods and services we allow for a more specialized economy, where an individual can excel in a narrow field and trade for their needs.\\n\\n£job_merchant£ Merchants turn £consumer_goods£ §YConsumer Goods§! into £unity£ §YUnity§!, £mod_planet_amenities_add£ §YAmenities§!, and £trade£ §YTrade§!\\n",
+   "construction_days": 360,
+   "category": "sm_colony_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 200,
+    "rare_crystals": 300
+   },
+   "upkeep": {
+    "energy": 5,
+    "rare_crystals": 2
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 200,
+      "rare_crystals": 300
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 5,
+      "rare_crystals": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\thas_technology = tech_galactic_markets\n}\nis_orbital_ring = yes\nplanet = {\n\tNOR = {\n\t\thas_modifier = resort_colony\n\t\thas_modifier = slave_colony\n\t}\n}",
+   "possible": "planet = {\n\tNOR = {\n\t\thas_building_construction = building_galactic_stock_exchange\n\t\thas_building = building_galactic_stock_exchange\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "ring_embassy_complex",
+   "file": "common/starbase_buildings/00_orbital_ring_buildings.txt",
+   "name": "Orbital Embassy Complex",
+   "desc": "This orbital complex is intended to awe the viewer, rendering them more compliant in negotiations.\\n\\nDue to the need to be close to the seat of government, it can only be built in orbit of our Capital.\\n",
+   "construction_days": 360,
+   "category": "sm_colony_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 200,
+    "rare_crystals": 300
+   },
+   "upkeep": {
+    "energy": 5,
+    "rare_crystals": 2
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 200,
+      "rare_crystals": 300
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 5,
+      "rare_crystals": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {
+    "envoys_add": 2
+   },
+   "potential": "exists = owner\nowner = {\n\thas_technology = tech_xeno_relations\n\tis_regular_empire = yes\n}\nis_orbital_ring = yes\nplanet = {\n\tis_capital = yes\n\tNOR = {\n\t\thas_modifier = resort_colony\n\t\thas_modifier = slave_colony\n\t}\n}",
+   "possible": "planet = {\n\tNOR = {\n\t\thas_building_construction = building_embassy\n\t\thas_building = building_embassy\n\t\thas_building_construction = building_grand_embassy\n\t\thas_building = building_grand_embassy\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "ring_noble_estates",
+   "file": "common/starbase_buildings/00_orbital_ring_buildings.txt",
+   "name": "Noble Estates",
+   "desc": "Magnificent structures that take advantage of reduced gravitational effect in orbit house the local nobility. Significant portions of the ring are dedicated to their every whim.\\n\\n£job_noble£ Nobles turn £consumer_goods£ §YConsumer Goods§! into £unity£ §YUnity§!, £mod_planet_amenities_add£ §YAmenities§!, and £mod_planet_stability_add£ §YStability§!\\n",
+   "construction_days": 360,
+   "category": "sm_colony_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 200,
+    "exotic_gases": 300
+   },
+   "upkeep": {
+    "energy": 5,
+    "exotic_gases": 2
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 200,
+      "exotic_gases": 300
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 5,
+      "exotic_gases": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\thas_valid_civic = civic_aristocratic_elite\n}\nis_orbital_ring = yes\nplanet = {\n\tNOR = {\n\t\thas_modifier = slave_colony\n\t}\n}",
+   "possible": "planet = {\n\tNOR = {\n\t\thas_building_construction = building_noble_estates\n\t\thas_building = building_noble_estates\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "ring_slave_processing_facility",
+   "file": "common/starbase_buildings/00_orbital_ring_buildings.txt",
+   "name": "Orbital Slave Processing Hub",
+   "desc": "An orbital facility used to process slave labor for the planet below. Those that have been processed have any trace of free will extinguished. \\n\\nPermits the recruitment of §YSlave Armies§!.\\n\\n",
+   "construction_days": 360,
+   "category": "sm_colony_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 200,
+    "volatile_motes": 300
+   },
+   "upkeep": {
+    "energy": 5,
+    "volatile_motes": 2
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 200,
+      "volatile_motes": 300
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 5,
+      "volatile_motes": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\thas_technology = tech_neural_implants\n\tis_regular_empire = yes\n\tOR = {\n\t\thas_policy_flag = slavery_allowed\n\t\thas_exploited_disconnected_drones = yes\n\t}\n}\nis_orbital_ring = yes\nplanet = {\n\tNOR = {\n\t\thas_modifier = resort_colony\n\t}\n}",
+   "possible": "planet = {\n\tNOR = {\n\t\thas_building_construction = building_slave_processing\n\t\thas_building = building_slave_processing\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "ring_feeder",
+   "file": "common/starbase_buildings/00_orbital_ring_buildings.txt",
+   "name": "Orbital Garden",
+   "desc": "A vacuum garden for our Orbital Ring, blooming with genetically enhanced plantlife designed to attract spaceborne fauna.",
+   "construction_days": 360,
+   "category": "sm_utility_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 50,
+    "volatile_motes": 50
+   },
+   "upkeep": {
+    "energy": 1,
+    "volatile_motes": 1
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 50,
+      "volatile_motes": 50
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 1,
+      "volatile_motes": 1
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\thas_technology = tech_critter_feeder\n}\nis_orbital_ring = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "ring_growth_chamber",
+   "file": "common/starbase_buildings/00_orbital_ring_buildings.txt",
+   "name": "Orbital Growth Chamber",
+   "desc": "The construction of Growth Chambers enables the organic cultivation of biological ships within the fleet.",
+   "construction_days": 360,
+   "category": "sm_naval_support_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100,
+    "exotic_gases": 50
+   },
+   "upkeep": {
+    "food": 10,
+    "exotic_gases": 2
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 100,
+      "exotic_gases": 50
+     }
+    ],
+    "upkeep": [
+     {
+      "food": 10,
+      "exotic_gases": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\thas_technology = tech_growth_chamber_1\n}\nis_orbital_ring = yes",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_orbital_shipyard\"\n\tOR = {\n\t\thas_starbase_module = orbital_ring_shipyard\n\t\tstarbase_buildable_is_in_queue_before = {\n\t\t\tfirst = orbital_ring_shipyard\n\t\t\tsecond = ring_growth_chamber\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "ring_aura_emitter",
+   "file": "common/starbase_buildings/00_orbital_ring_buildings.txt",
+   "name": "Psionic Projector",
+   "desc": "The Psionic Projector establishes a fixed conduit for projected psionic energy, allowing a starbase to emanate a Psionic Aura.\\n",
+   "construction_days": 180,
+   "category": "sm_utility_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 500
+   },
+   "upkeep": {
+    "energy": 3,
+    "sr_zro": 1
+   },
+   "resources": {
+    "category": "starbase_modules",
+    "cost": [
+     {
+      "alloys": 500
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 3,
+      "sr_zro": 1
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "has_shroud_dlc = yes\nexists = owner\nis_orbital_ring = yes\nowner = {\n\thas_technology = tech_aura_resonation\n}",
+   "possible": null,
+   "dlc": [
+    "Shadows of the Shroud"
+   ]
+  },
+  {
+   "id": "recruitment_office",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Interstellar Recruitment Office",
+   "desc": "Linguists, headhunters, explorers: they work together to scour the known stars in search of talent. Here, leaders of renown can be recruited to serve our cause.",
+   "construction_days": 720,
+   "category": "sm_utility_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 50
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 50
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2
+     }
+    ]
+   },
+   "station_modifier": {
+    "ideological_push_mult": 0.05
+   },
+   "country_modifier": {
+    "external_leader_pool_add": 1,
+    "species_leader_exp_gain": 0.1
+   },
+   "potential": "OR = {\n\tis_normal_starbase = yes\n\tis_orbital_ring = yes\n}\nexists = owner\nowner = {\n\thas_technology = \"tech_xeno_linguistics\"\n\tis_homicidal = no\n}",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "crew_quarters",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Crew Quarters",
+   "desc": "Provides accommodation and support for spaceship crews, reducing the logistical burden on fleets that are berthed here.\\n",
+   "construction_days": 180,
+   "category": "sm_naval_support_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 50
+   },
+   "upkeep": {
+    "energy": 1
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 50
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 1
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "OR = {\n\tis_normal_starbase = yes\n\tis_orbital_ring = yes\n\tis_space_citadel = yes\n}",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "hydroponics_bay",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Hydroponics Bay",
+   "desc": "By dedicating a section of this Starbase to Hydroponic farming, the station will be able to feed itself and even export excess produce to other systems.",
+   "construction_days": 180,
+   "category": "sm_economy_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 50
+   },
+   "upkeep": {
+    "energy": 1
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 50
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 1
+     }
+    ],
+    "produces": [
+     {
+      "food": 10
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\thas_technology = \"tech_hydroponics\"\n}\nOR = {\n\tis_normal_starbase = yes\n\tis_orbital_ring = yes\n}",
+   "possible": "exists = owner\nOR = {\n\towner = {\n\t\tis_ai = no\n\t}\n\towner = {\n\t\tcountry_uses_food = yes\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "resource_silo",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Resource Silos",
+   "desc": "Massive resource silos and storage facilities where large quantities of resources can be safely kept.\\n",
+   "construction_days": 180,
+   "category": "sm_economy_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 50
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 50
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "OR = {\n\tis_normal_starbase = yes\n\tis_orbital_ring = yes\n}",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "nebula_refinery",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Nebula Refinery",
+   "desc": "By processing the dust clouds of a nebula, we are able to refine and extract valuable minerals.\\n",
+   "construction_days": 360,
+   "category": "sm_economy_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2
+     }
+    ],
+    "produces": [
+     {
+      "minerals": 10
+     },
+     {
+      "trigger": "exists = owner\nowner = {\n\thas_technology = tech_mine_exotic_gases\n}",
+      "exotic_gases": 1
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\thas_technology = tech_space_mining_1\n}\nOR = {\n\tis_normal_starbase = yes\n\tis_orbital_ring = yes\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_starport_or_ring\"\n\tOR = {\n\t\thas_starbase_size >= starbase_starport\n\t\tis_orbital_ring = yes\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"requires_nebula\"\n\tstar = {\n\t\tis_inside_nebula = yes\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "listening_post",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Listening Post",
+   "desc": "The Listening Post houses a team of dedicated operators tasked with analyzing hyperlane reverberations, functionally extending the range of the Starbase's sensors.\\n",
+   "construction_days": 360,
+   "category": "sm_utility_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_sensor_range_add": 2,
+    "ship_hyperlane_range_add": 4
+   },
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\thas_technology = tech_sensors_2\n}\nOR = {\n\tis_normal_starbase = yes\n\tis_space_citadel = yes\n}",
+   "possible": "NOT = {\n\thas_starbase_building = dark_matter_listening_post\n}",
+   "dlc": []
+  },
+  {
+   "id": "offworld_trading_company",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Offworld Trading Company",
+   "desc": "The offices of a non-governmental organ dedicated to improving the conditions of interstellar trade.\\n",
+   "construction_days": 360,
+   "category": "sm_economy_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "energy": 1
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 1
+     }
+    ]
+   },
+   "station_modifier": {
+    "ideological_push_mult": 0.05
+   },
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\thas_technology = tech_space_trading\n\tis_gestalt = no\n}\nis_normal_starbase = yes",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_starport\"\n\thas_starbase_size >= starbase_starport\n}\nOR = {\n\thas_starbase_module = trading_hub\n\tstarbase_buildable_is_in_queue_before = {\n\t\tfirst = trading_hub\n\t\tsecond = offworld_trading_company\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "fleet_academy",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Fleet Academy",
+   "desc": "For our newly recruited crews to be truly combat ready, they must have capable officers leading them. The Fleet Academy will ensure those officers have up-to-date knowledge on the doctrines and practice of interstellar warfare.",
+   "construction_days": 360,
+   "category": "sm_naval_support_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\thas_technology = tech_interstellar_fleet_traditions\n}\nis_normal_starbase = yes",
+   "possible": "OR = {\n\thas_starbase_module = shipyard\n\tstarbase_buildable_is_in_queue_before = {\n\t\tfirst = shipyard\n\t\tsecond = fleet_academy\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "naval_logistics_office",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Naval Logistics Office",
+   "desc": "A minimal-but-extant bureaucratic layer increases the theoretical capacity of the Starbase's Anchorages.\\n",
+   "construction_days": 360,
+   "category": "sm_naval_support_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\thas_technology = tech_interstellar_fleet_traditions\n}\nOR = {\n\tis_normal_starbase = yes\n\tis_orbital_ring = yes\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_anchorage\"\n\tOR = {\n\t\thas_starbase_module = anchorage\n\t\tstarbase_buildable_is_in_queue_before = {\n\t\t\tfirst = anchorage\n\t\t\tsecond = naval_logistics_office\n\t\t}\n\t\thas_starbase_module = orbital_ring_anchorage\n\t\tstarbase_buildable_is_in_queue_before = {\n\t\t\tfirst = orbital_ring_anchorage\n\t\t\tsecond = naval_logistics_office\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "capital_yards",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Capital Assembly Yards",
+   "desc": "Specialized drydocks erected on the Starbase's hull, supplemented by highly mobile independent construction platforms, enable the assembly of gargantuan capital-class vessels. The range of ships that can be constructed expands as new technologies are developed.\\n",
+   "construction_days": 720,
+   "category": "sm_naval_support_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 1250
+   },
+   "upkeep": {
+    "energy": 25
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 1250
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 25
+     }
+    ]
+   },
+   "station_modifier": {
+    "starbase_shipyard_capacity_add": 2
+   },
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\tOR = {\n\t\thas_technology = tech_titans\n\t\thas_technology = tech_cosmogenesis_FE_titan\n\t\thas_technology = tech_colossus\n\t\thas_technology = tech_juggernaut\n\t\thas_technology = tech_btc_1\n\t}\n}\nis_normal_starbase = yes",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_citadel\"\n\thas_starbase_size >= starbase_citadel\n}\nOR = {\n\thas_starbase_module = shipyard\n\tstarbase_buildable_is_in_queue_before = {\n\t\tfirst = shipyard\n\t\tsecond = capital_yards\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "black_hole_observatory",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Stellar Observatory",
+   "desc": "By building a specialized science facilities dedicated to studying stellar objects, our empire will surely be able to see improvements in our understanding.\\n",
+   "construction_days": 360,
+   "category": "sm_economy_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2
+     }
+    ],
+    "produces": [
+     {
+      "physics_research": 1,
+      "mult": "value:starbase_observatory_physics_output_mult"
+     },
+     {
+      "engineering_research": 1,
+      "mult": "value:starbase_observatory_engineering_output_mult"
+     },
+     {
+      "sr_dark_matter": 1,
+      "mult": "value:starbase_observatory_dark_matter_output_mult"
+     },
+     {
+      "volatile_motes": 1,
+      "exotic_gases": 1,
+      "mult": "value:starbase_observatory_toxic_star_output_mult"
+     },
+     {
+      "astral_threads": 1,
+      "mult": "value:starbase_observatory_astral_star_output_mult"
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\thas_technology = tech_sensors_3\n}\nOR = {\n\tis_normal_starbase = yes\n\tis_orbital_ring = yes\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_starport_or_ring\"\n\tOR = {\n\t\thas_starbase_size >= starbase_starport\n\t\tis_orbital_ring = yes\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "target_uplink_computer",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Target Uplink Computer",
+   "desc": "An advanced targeting computer that collects and analyzes data from all friendly sensor sources in-system. This makes it far easier for the Starbase to achieve targeting solutions.\\n",
+   "construction_days": 360,
+   "category": "sm_defense_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_weapon_range_mult": 0.5
+   },
+   "country_modifier": {},
+   "potential": "exists = owner\nOR = {\n\tis_normal_starbase = yes\n\tis_orbital_ring = yes\n\tis_space_citadel = yes\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_starport_or_ring\"\n\tOR = {\n\t\thas_starbase_size >= starbase_starport\n\t\tis_orbital_ring = yes\n\t\tis_space_citadel = yes\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "defense_grid",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Defense-Grid Supercomputer",
+   "desc": "A powerful supercomputer coordinating the relative orbit and firing arcs of the Starbase's defense platforms, increasing the number of defense platforms that can be supported.\\n",
+   "construction_days": 360,
+   "category": "sm_defense_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 150
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 150
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2
+     }
+    ]
+   },
+   "station_modifier": {
+    "starbase_defense_platform_capacity_add": 8
+   },
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\thas_technology = tech_synchronized_defences\n}\nOR = {\n\tis_normal_starbase = yes\n\tis_orbital_ring = yes\n\tis_space_citadel = yes\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_starport_or_ring\"\n\tOR = {\n\t\thas_starbase_size >= starbase_starport\n\t\tis_orbital_ring = yes\n\t\tis_space_citadel = yes\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "deep_space_black_site",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Deep Space Black Site",
+   "desc": "A large part of this Starbase has been set aside as a Black Site that does not officially exist. The entire system is closely monitored from here, while intelligence operatives carefully manipulate local media and social events to the best of their ability.\\n",
+   "construction_days": 360,
+   "category": "sm_colony_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2
+     }
+    ],
+    "produces": [
+     {
+      "unity": 1
+     }
+    ]
+   },
+   "station_modifier": {
+    "ideological_push_mult": 0.1
+   },
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\thas_technology = tech_living_state\n\tNOT = {\n\t\thas_ethic = ethic_gestalt_consciousness\n\t}\n}\nOR = {\n\tis_normal_starbase = yes\n\tis_space_citadel = yes\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_starport\"\n\tOR = {\n\t\thas_starbase_size >= starbase_starport\n\t\tis_space_citadel = yes\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"requires_colonized_planet\"\n\tsolar_system = {\n\t\tany_system_planet_colony = {\n\t\t\tis_owned_by = from\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "curator_think_tank",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Curator Think Tank",
+   "desc": "By constructing a research facility entirely focused on learning from, and cooperating with, the Curators, we are able to make significant contributions to our scientific progress.\\n",
+   "construction_days": 360,
+   "category": "sm_enclave_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2
+     }
+    ],
+    "produces": [
+     {
+      "physics_research": 5,
+      "society_research": 5,
+      "engineering_research": 5
+     },
+     {
+      "trigger": "exists = owner\nowner = {\n\tis_galactic_community_member = yes\n}\nOR = {\n\tis_active_resolution = \"resolution_galacticstudies_advanced_xenostudies\"\n\tis_active_resolution = \"resolution_galacticstudies_ethical_guideline_refactoring\"\n\tis_active_resolution = \"resolution_galacticstudies_extradimensional_experimentation\"\n}",
+      "physics_research": 5,
+      "society_research": 5,
+      "engineering_research": 5
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\tis_homicidal = no\n\thas_country_flag = curator_intro\n}\nis_normal_starbase = yes",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_starport\"\n\thas_starbase_size >= starbase_starport\n}\ncustom_tooltip = {\n\tfail_text = \"requires_curator\"\n\tsolar_system = {\n\t\thas_star_flag = enclave\n\t\tany_fleet_in_system = {\n\t\t\texists = owner\n\t\t\towner = {\n\t\t\t\thas_country_flag = curator_enclave_country\n\t\t\t}\n\t\t}\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"requires_curator_agreement\"\n\tsolar_system = {\n\t\thas_star_flag = enclave\n\t\tany_fleet_in_system = {\n\t\t\texists = owner\n\t\t\towner = {\n\t\t\t\thas_country_flag = curator_enclave_country\n\t\t\t\thas_country_flag = think_tank@root.owner\n\t\t\t}\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "art_college",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Art College",
+   "desc": "This zero-g Art College, operated in conjunction with the nearby Artisan Enclave, celebrates the beauty of outer space in the works produced by its talented students.\\n",
+   "construction_days": 360,
+   "category": "sm_enclave_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2
+     }
+    ],
+    "produces": [
+     {
+      "unity": 10
+     },
+     {
+      "trigger": "exists = owner\nowner = {\n\tis_galactic_community_member = yes\n}\nOR = {\n\tis_active_resolution = \"resolution_galacticstudies_advanced_xenostudies\"\n\tis_active_resolution = \"resolution_galacticstudies_ethical_guideline_refactoring\"\n\tis_active_resolution = \"resolution_galacticstudies_extradimensional_experimentation\"\n}",
+      "unity": 10
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\tis_homicidal = no\n\thas_country_flag = enclave_artist_encountered\n}\nis_normal_starbase = yes",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_starport\"\n\thas_starbase_size >= starbase_starport\n}\ncustom_tooltip = {\n\tfail_text = \"requires_artisans\"\n\tsolar_system = {\n\t\thas_star_flag = enclave\n\t\tany_fleet_in_system = {\n\t\t\texists = owner\n\t\t\towner = {\n\t\t\t\tis_same_value = event_target:artist_enclave_country\n\t\t\t}\n\t\t}\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"requires_artist_agreement\"\n\tsolar_system = {\n\t\thas_star_flag = enclave\n\t\tany_fleet_in_system = {\n\t\t\texists = owner\n\t\t\towner = {\n\t\t\t\tis_same_value = event_target:artist_enclave_country\n\t\t\t\thas_country_flag = art_college@root.owner\n\t\t\t}\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "salvager_workshop",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Salvage Works",
+   "desc": "This bustling annex equips our engineering teams with a cornucopia of tools and spare parts, facilitating closer collaboration with the nearby Salvager Enclave.\\n",
+   "construction_days": 360,
+   "category": "sm_enclave_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "energy": 3
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 3
+     }
+    ],
+    "produces": [
+     {
+      "trigger": "exists = owner\nowner = {\n\tis_galactic_community_member = yes\n}\nOR = {\n\tis_active_resolution = \"resolution_galacticstudies_advanced_xenostudies\"\n\tis_active_resolution = \"resolution_galacticstudies_ethical_guideline_refactoring\"\n\tis_active_resolution = \"resolution_galacticstudies_extradimensional_experimentation\"\n}",
+      "alloys": 5
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\tis_homicidal = no\n\thas_country_flag = salvager_enclave_diplomacy_engaged\n}\nOR = {\n\tis_normal_starbase = yes\n\tis_space_citadel = yes\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_starport\"\n\tOR = {\n\t\thas_starbase_size >= starbase_starport\n\t\tis_space_citadel = yes\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"requires_salvager_enclave\"\n\tsolar_system = {\n\t\thas_star_flag = enclave\n\t\tany_fleet_in_system = {\n\t\t\texists = owner\n\t\t\towner = {\n\t\t\t\thas_country_flag = salvager_enclave_country\n\t\t\t}\n\t\t}\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"requires_salvager_agreement\"\n\tsolar_system = {\n\t\thas_star_flag = enclave\n\t\tany_fleet_in_system = {\n\t\t\texists = owner\n\t\t\towner = {\n\t\t\t\thas_country_flag = salvager_enclave_country\n\t\t\t\thas_country_flag = salvage_works@root.owner\n\t\t\t}\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "shroud_beacon",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Shroud Beacon",
+   "desc": "A psionic Beacon used to spawn a Shroud Tunnel in this system. While the Shroud Beacon may be dismantled (or destroyed), the Tunnel itself cannot be removed.\\n",
+   "construction_days": 720,
+   "category": "sm_enclave_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 500,
+    "rare_crystals": 25
+   },
+   "upkeep": {
+    "energy": 3
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 500,
+      "rare_crystals": 25
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 3
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\tis_homicidal = no\n\thas_country_flag = shroudwalker_enclave_diplomacy_engaged\n\thas_country_flag = shroudwalker_enclave_bought_shroud_beacon\n}\nis_normal_starbase = yes",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_starport\"\n\thas_starbase_size >= starbase_starport\n}\ncustom_tooltip = {\n\tfail_text = \"requires_not_shroudwalker_system\"\n\tsolar_system = {\n\t\tNOR = {\n\t\t\thas_star_flag = shroudwalker_enclave_system\n\t\t\tany_fleet_in_system = {\n\t\t\t\texists = owner\n\t\t\t\towner = {\n\t\t\t\t\thas_country_flag = shroudwalker_enclave_country\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"requires_no_bypass\"\n\tsolar_system = {\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\tNOT = {\n\t\t\t\t\thas_star_flag = spawned_shroud_tunnel\n\t\t\t\t}\n\t\t\t}\n\t\t\thas_natural_wormhole = no\n\t\t}\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"limit_one_shroud_tunnel\"\n\tOR = {\n\t\towner = {\n\t\t\tNOT = {\n\t\t\t\tany_system_within_border = {\n\t\t\t\t\tOR = {\n\t\t\t\t\t\thas_star_flag = spawned_shroud_tunnel\n\t\t\t\t\t\tstarbase = {\n\t\t\t\t\t\t\thas_starbase_building = shroud_beacon\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tAND = {\n\t\t\tsolar_system = {\n\t\t\t\thas_star_flag = spawned_shroud_tunnel\n\t\t\t}\n\t\t\tNOT = {\n\t\t\t\thas_starbase_building = shroud_beacon\n\t\t\t}\n\t\t}\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"requires_shroudwalker_agreement\"\n\tOR = {\n\t\tAND = {\n\t\t\texists = event_target:shroudwalker_enclave_country\n\t\t\tevent_target:shroudwalker_enclave_country = {\n\t\t\t\thas_country_flag = shroud_beacon@root.owner\n\t\t\t}\n\t\t}\n\t\towner = {\n\t\t\thas_country_flag = shroud_beacon\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "cybrex_mining_hub",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Cybrex Mining Hub",
+   "desc": "To build their ring world, the Cybrex relied on highly efficient mining drones to survey and harvest orbital resources. Cybrex-made memory chips and sensors could augment our own mining operations, so that we might put their millennia old algorithms to good use.\\n",
+   "construction_days": 360,
+   "category": "sm_economy_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100,
+    "minor_artifacts": 50
+   },
+   "upkeep": {
+    "energy": 1
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 100,
+      "minor_artifacts": 50
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 1
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\thas_technology = tech_secrets_cybrex\n}\nis_normal_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "irassian_naval_yards",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Irassian Naval Yards",
+   "desc": "The Irassian astronaval tradition was unmatched in their time. Their shipyards produced a constant stream of ships for their navy and merchant fleets, which would ultimately be their downfall. With so many ships, and such a high reliance on them, the Irassians were powerless to quarantine the disease that would claim their empire.\\n",
+   "construction_days": 360,
+   "category": "sm_naval_support_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100,
+    "minor_artifacts": 125
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 100,
+      "minor_artifacts": 125
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\thas_technology = tech_secrets_irassian\n}\nis_normal_starbase = yes",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_shipyard\"\n\tOR = {\n\t\thas_starbase_module = shipyard\n\t\tstarbase_buildable_is_in_queue_before = {\n\t\t\tfirst = shipyard\n\t\t\tsecond = irassian_naval_yards\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "yuht_detection_array",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Yuht Astronomical Interferometer",
+   "desc": "The Yuht were a paradoxical society, obsessed with the idea of finding other sentient species, yet refusing to accept that they were not alone. They were so focused on disproving any claim of alien life, that their bias found a way into their technology. However, with the proper modifications and calibrations, we could certainly fix their powerful detection arrays.\\n",
+   "construction_days": 360,
+   "category": "sm_utility_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100,
+    "minor_artifacts": 125
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 100,
+      "minor_artifacts": 125
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\thas_technology = tech_secrets_yuht\n}\nOR = {\n\tis_normal_starbase = yes\n\tis_space_citadel = yes\n}",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "zroni_storm_caster",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Zroni Storm Caster",
+   "desc": "The Storm Caster is not quite Zroni Technology. We simply realized that exposing zro to extreme conditions could cause it to release its potential energy in an erratic manner, leading to all sorts of dangerous interferences and phenomenon. After a series of insightful incidents, we have discovered a way to harness this energy through Zroni-made crystals to produce a powerful psychic storm in a solar system.\\n",
+   "construction_days": 360,
+   "category": "sm_defense_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100,
+    "minor_artifacts": 125,
+    "sr_zro": 100
+   },
+   "upkeep": {
+    "energy": 20,
+    "sr_zro": 1
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 100,
+      "minor_artifacts": 125,
+      "sr_zro": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 20,
+      "sr_zro": 1
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\thas_technology = tech_secrets_zroni\n}\nis_normal_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "archaeo_overcharger",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Ancient Shield Overcharger",
+   "desc": "Supercharging shields can be done safely thanks to ancient stabilizer coils and dampeners. In addition to the production of a stronger force field, this also has the added benefit of outright vaporizing certain incoming projectiles.\\n",
+   "construction_days": 360,
+   "category": "sm_defense_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100,
+    "minor_artifacts": 125
+   },
+   "upkeep": {
+    "energy": 15,
+    "exotic_gases": 2
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 100,
+      "minor_artifacts": 125
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 15,
+      "exotic_gases": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\thas_technology = tech_archaeo_overcharger\n}\nOR = {\n\tis_normal_starbase = yes\n\tis_space_citadel = yes\n}",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "feeder",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Starseed Garden",
+   "desc": "A vacuum garden for our Starbase, full of plants genetically enhanced to attract spaceborne fauna.",
+   "construction_days": 180,
+   "category": "sm_utility_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 50
+   },
+   "upkeep": {
+    "energy": 1
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 50
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 1
+     }
+    ],
+    "produces": [
+     {
+      "food": 5
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "is_normal_starbase = yes\nexists = owner\nowner = {\n\thas_technology = tech_critter_feeder\n}",
+   "possible": "exists = owner",
+   "dlc": []
+  },
+  {
+   "id": "astromining_hub",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Astro-Mining Hub",
+   "desc": "These offices and processing facilities house engineers and coordinators for our resource gathering operations in the system. With careful optimization, and superior storage processes, we are able to harvest local deposits with unprecedented efficiency.\\n",
+   "construction_days": 360,
+   "category": "sm_economy_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 50
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 50
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "is_normal_starbase = yes\nexists = owner\nowner = {\n\thas_civic = civic_machine_astromining_drones\n}",
+   "possible": "OR = {\n\tis_scope_valid = no\n\tcustom_tooltip = {\n\t\tfail_text = \"requires_astromining_bay\"\n\t\tOR = {\n\t\t\thas_starbase_module = astromining_bay\n\t\t\tstarbase_buildable_is_in_queue_before = {\n\t\t\t\tfirst = astromining_bay\n\t\t\t\tsecond = astromining_hub\n\t\t\t}\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "nanite_harvester",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Nanite Harvester",
+   "desc": null,
+   "construction_days": 360,
+   "category": "sm_economy_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 500
+   },
+   "upkeep": {
+    "energy": 4
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 500
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 4,
+      "mult": "value:nanotech_harvester_deposit_num"
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\thas_tradition = tr_nanotech_adopt\n}\nis_normal_starbase = yes",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_starport\"\n\thas_starbase_size >= starbase_starport\n}\ncustom_tooltip = {\n\tfail_text = requires_planetoids_for_nanites\n\tsolar_system = {\n\t\tany_system_planet = {\n\t\t\tcan_have_mineral_deposits = yes\n\t\t\tNOT = {\n\t\t\t\thas_deposit = d_nanite_harvester_deposit\n\t\t\t}\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "communications_jammer",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Communications Jammer",
+   "desc": "These powerful jammers interfere with enemy ship-to-ship communications, making it difficult to coordinate fleet movements.\\n",
+   "construction_days": 180,
+   "category": "sm_aura_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 50
+   },
+   "upkeep": {
+    "energy": 1
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 50
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 1
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "OR = {\n\tis_normal_starbase = yes\n\tis_orbital_ring = yes\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_starport_or_ring\"\n\tOR = {\n\t\thas_starbase_size >= starbase_starport\n\t\tis_orbital_ring = yes\n\t}\n}\nsolar_system = {\n\tcount_starbase_buildings = {\n\t\ttype = communications_jammer\n\t\tcount < 1\n\t\tinclude_being_constructed = yes\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "disruption_field",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Disruption Field Generator",
+   "desc": "Generates localized fields of agitated subatomic particles around hostile ships in the system, significantly reducing the effectiveness of their shields.\\n",
+   "construction_days": 180,
+   "category": "sm_aura_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "OR = {\n\tis_normal_starbase = yes\n\tis_orbital_ring = yes\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_starport_or_ring\"\n\tOR = {\n\t\thas_starbase_size >= starbase_starport\n\t\tis_orbital_ring = yes\n\t}\n}\nsolar_system = {\n\tcount_starbase_buildings = {\n\t\ttype = disruption_field\n\t\tcount < 1\n\t\tinclude_being_constructed = yes\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "warp_fluctuator",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Hyperlane Registrar",
+   "desc": "Assists friendly ships with FTL travel in the system by identifying ideal conditions for hyperlane entry, and optimizing projected travel routes.\\n",
+   "construction_days": 180,
+   "category": "sm_aura_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2
+     }
+    ]
+   },
+   "station_modifier": {
+    "ideological_push_mult": 0.05
+   },
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\thas_technology = tech_interstellar_economics\n}\nis_normal_starbase = yes",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_starport\"\n\thas_starbase_size >= starbase_starport\n}",
+   "dlc": []
+  },
+  {
+   "id": "transit_hub",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Transit Hub",
+   "desc": "Dedicated infrastructure for non-military vessels, enabling a smooth and convenient transit network.\\n",
+   "construction_days": 180,
+   "category": "sm_colony_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "energy": 3
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 3
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\thas_technology = tech_hyper_drive_2\n\tis_wilderness_empire = no\n}\nOR = {\n\tis_normal_starbase = yes\n\tis_orbital_ring = yes\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_starport_or_ring\"\n\tOR = {\n\t\thas_starbase_size >= starbase_starport\n\t\tis_orbital_ring = yes\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"requires_colonized_planet\"\n\tsolar_system = {\n\t\tany_system_planet_colony = {\n\t\t\tis_owned_by = from\n\t\t}\n\t}\n}\nsolar_system = {\n\tcount_starbase_buildings = {\n\t\ttype = transit_hub\n\t\tcount < 1\n\t\tinclude_being_constructed = yes\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "command_center",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Command Center",
+   "desc": "All system defense efforts are coordinated from this large facility, buried deep within the hull of the Starbase. Map arrays and 3D projections track all space traffic passing through the system at any given time.\\n",
+   "construction_days": 360,
+   "category": "sm_aura_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 250
+   },
+   "upkeep": {
+    "energy": 5
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 250
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 5
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\thas_technology = tech_command_matrix\n}\nOR = {\n\tis_normal_starbase = yes\n\tis_orbital_ring = yes\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_starfortress_or_ring_3\"\n\tOR = {\n\t\thas_starbase_size >= starbase_starfortress\n\t\thas_starbase_size >= orbital_ring_tier_3\n\t}\n}\nsolar_system = {\n\tcount_starbase_buildings = {\n\t\ttype = command_center\n\t\tcount < 1\n\t\tinclude_being_constructed = yes\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "trader_proxy_office",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Trader Proxy Office",
+   "desc": "The §YTrader Enclaves§! enjoy special privileges on the Galactic Market, which can also benefit us.",
+   "construction_days": 360,
+   "category": "sm_enclave_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "produces": [
+     {
+      "trigger": "exists = owner\nowner = {\n\tis_galactic_community_member = yes\n}\nOR = {\n\tis_active_resolution = \"resolution_galacticstudies_advanced_xenostudies\"\n\tis_active_resolution = \"resolution_galacticstudies_ethical_guideline_refactoring\"\n\tis_active_resolution = \"resolution_galacticstudies_extradimensional_experimentation\"\n}",
+      "trade": 5
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {
+    "country_trade_fee": -0.05
+   },
+   "potential": "is_normal_starbase = yes\nexists = owner\nowner = {\n\tis_homicidal = no\n\tis_gestalt = no\n\thas_country_flag = has_market_access\n}\nsolar_system = {\n\tany_fleet_in_system = {\n\t\thas_fleet_flag = trader_enclave_station\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_starport\"\n\thas_starbase_size >= starbase_starport\n}\ncustom_tooltip = {\n\tfail_text = \"requires_trader_enclave\"\n\tsolar_system = {\n\t\thas_star_flag = enclave\n\t\tany_fleet_in_system = {\n\t\t\texists = owner\n\t\t\towner = {\n\t\t\t\thas_country_flag = trader_enclave_country\n\t\t\t}\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "dragon_hatchery",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Dragon Hatchery",
+   "desc": "Cutting-edge facilities for the rearing of young dragons.",
+   "construction_days": 720,
+   "category": "sm_naval_support_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 750
+   },
+   "upkeep": {
+    "energy": 10
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 750
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 10
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\tis_dragon_breeder_country = yes\n}\nOR = {\n\tis_normal_starbase = yes\n\tis_orbital_ring = yes\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_citadel\"\n\thas_starbase_size >= starbase_citadel\n}\nOR = {\n\thas_starbase_module = shipyard\n\thas_starbase_module = beastport\n\tstarbase_buildable_is_in_queue_before = {\n\t\tfirst = shipyard\n\t\tsecond = dragon_hatchery\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "ice_mining_station",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Ice Mining Station",
+   "desc": "This system is a plentiful source of unexploited ice. By setting up a harvesting station here, we could see it put to better use, creating habitable oceans for our kind.\\n\\nIce asteroids can be mined once, frozen worlds up to 3 times.\\n",
+   "construction_days": 360,
+   "category": "sm_economy_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\thas_ascension_perk = ap_hydrocentric\n}\nOR = {\n\tis_normal_starbase = yes\n\tis_orbital_ring = yes\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_starport\"\n\thas_starbase_size >= starbase_starport\n}\ncustom_tooltip = {\n\tfail_text = requires_ice_source\n\tsolar_system = {\n\t\tany_system_planet = {\n\t\t\tOR = {\n\t\t\t\tis_planet_class = pc_ice_asteroid\n\t\t\t\tis_planet_class = pc_frozen\n\t\t\t}\n\t\t\tNOT = {\n\t\t\t\thas_planet_flag = mercenary_enclave_planet\n\t\t\t}\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "offspring_outlook",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Offspring Outlook",
+   "desc": "A starbase module allowing an Offspring to oversee and administrate ongoing battles within the system.\\n",
+   "construction_days": 180,
+   "category": "sm_aura_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 150
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 150
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\thas_origin = origin_progenitor_hive\n}\nOR = {\n\tis_normal_starbase = yes\n\tis_orbital_ring = yes\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_starport\"\n\thas_starbase_size >= starbase_starport\n}",
+   "dlc": []
+  },
+  {
+   "id": "mercenary_garrison",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Mercenary Garrison",
+   "desc": "A collection of barracks hosting military contractors. These grizzled veterans organize regular drills for the rest of the crew, and stand ready to defend the station - as long as we pay them.\\n",
+   "construction_days": 360,
+   "category": "sm_enclave_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "energy": 10,
+    "trade": 5
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 10,
+      "trade": 5
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\tis_homicidal = no\n\thas_country_flag = mercenary_enclave_diplomacy_engaged\n}\nOR = {\n\tis_normal_starbase = yes\n\tis_orbital_ring = yes\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_starport\"\n\thas_starbase_size >= starbase_starport\n}\ncustom_tooltip = {\n\tfail_text = \"requires_mercenary_agreement\"\n\towner = {\n\t\thas_country_flag = mercenary_enclave_bought_mercenary_garrison\n\t}\n}\nsolar_system = {\n\tcount_starbase_buildings = {\n\t\ttype = mercenary_garrison\n\t\tcount < 1\n\t\tinclude_being_constructed = yes\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "cordyceptic_reanimation_facility",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Cordyceptic Reanimation Facility",
+   "desc": "§LNormally we have to find recently-dead subjects for our reanimation practices, but with a spawning system we can infiltrate them at an earlier stage and have a steady supply of hosts.§!\\n",
+   "construction_days": 180,
+   "category": "sm_naval_support_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "food": 10
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "food": 10
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\thas_valid_civic = civic_hive_cordyceptic_drones\n}\nOR = {\n\tis_normal_starbase = yes\n\tis_orbital_ring = yes\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_tiyanki_spawning_system\"\n\tstar.solar_system = {\n\t\tOR = {\n\t\t\thas_star_flag = tiyanki_graveyard_system\n\t\t\thas_star_flag = tiyanki_spawn_system\n\t\t\thas_star_flag = amoeba_home_system\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "dark_matter_detector",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Dark Matter Resonance Chamber",
+   "desc": "By exciting dark matter into a resonant state, this chamber will greatly improve our Detection Arrays.\\n",
+   "construction_days": 360,
+   "category": "sm_utility_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 500,
+    "sr_dark_matter": 25
+   },
+   "upkeep": {
+    "energy": 5,
+    "sr_dark_matter": 0.25
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 500,
+      "sr_dark_matter": 25
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 5,
+      "sr_dark_matter": 0.25
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\thas_technology = tech_dark_matter_detection\n}\nis_normal_starbase = yes",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_detection_array\"\n\tOR = {\n\t\thas_starbase_module = detection_array\n\t\tstarbase_buildable_is_in_queue_before = {\n\t\t\tfirst = detection_array\n\t\t\tsecond = dark_matter_detector\n\t\t}\n\t}\n}\nNOT = {\n\thas_starbase_building = dark_matter_listening_post\n}",
+   "dlc": []
+  },
+  {
+   "id": "dark_matter_listening_post",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Dark Matter Listening Post",
+   "desc": "Capable of exceptional cloaking detection, this Listening Post's suite of powerful sensors is boosted by a self-contained dark matter resonance chamber.\\n",
+   "construction_days": 360,
+   "category": "sm_utility_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 500,
+    "sr_dark_matter": 50
+   },
+   "upkeep": {
+    "energy": 10,
+    "sr_dark_matter": 0.5
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 500,
+      "sr_dark_matter": 50
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 10,
+      "sr_dark_matter": 0.5
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_sensor_range_add": 2,
+    "ship_hyperlane_range_add": 4,
+    "ship_cloaking_detection_add": 6
+   },
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\tis_fallen_empire = yes\n}\nOR = {\n\tis_normal_starbase = yes\n\tis_space_citadel = yes\n}",
+   "possible": "NOR = {\n\thas_starbase_module = detection_array\n\thas_starbase_building = dark_matter_detector\n\thas_starbase_building = listening_post\n}",
+   "dlc": []
+  },
+  {
+   "id": "dimensional_shrine",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Dimensional Shrine",
+   "desc": "Outside the known universe there are pathways to other worlds, and places where those connections are subtly made. This is where we build the holiest of our temples.\\n",
+   "construction_days": 360,
+   "category": "sm_economy_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "energy": 3
+   },
+   "resources": {
+    "category": "sb_dimensional_shrines",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 3
+     }
+    ],
+    "produces": [
+     {
+      "unity": 10
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\tOR = {\n\t\tis_dimensional_worship_empire = yes\n\t\thas_active_tenet = tenet_dimensionalism\n\t}\n}\nOR = {\n\tis_normal_starbase = yes\n\tis_space_citadel = yes\n\tis_orbital_ring = yes\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_starport_or_ring\"\n\tOR = {\n\t\tis_scope_valid = no\n\t\thas_starbase_size >= starbase_starport\n\t\tis_orbital_ring = yes\n\t\tis_space_citadel = yes\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"requires_dimensional_space_object\"\n\tif = {\n\t\tlimit = {\n\t\t\texists = solar_system\n\t\t}\n\t\tsolar_system = {\n\t\t\tOR = {\n\t\t\t\thas_natural_wormhole = yes\n\t\t\t\thas_astral_rift = yes\n\t\t\t\thas_star_flag = lgate\n\t\t\t\thas_star_flag = lcluster_lgate\n\t\t\t\thas_star_flag = spawned_shroud_tunnel\n\t\t\t\thas_star_flag = shroudwalker_enclave_system\n\t\t\t\tany_system_planet = {\n\t\t\t\t\tis_astral_scar = yes\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "reloading_bay",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Reloading Bay",
+   "desc": "Reserves a significant portion of the Starbase for reloading our weapon components, and provides for extra defense platforms.\\n",
+   "construction_days": 360,
+   "category": "sm_defense_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_fire_rate_mult": 0.25,
+    "starbase_defense_platform_capacity_add": 2
+   },
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\tis_sovereign_guardianship_empire = yes\n}\nis_waystation_starbase = no",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_starport_or_ring\"\n\tOR = {\n\t\thas_starbase_size >= starbase_starport\n\t\tis_orbital_ring = yes\n\t\tis_space_citadel = yes\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "growth_chamber",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Growth Chamber",
+   "desc": "The construction of Growth Chambers enables the organic cultivation of biological ships within the fleet.",
+   "construction_days": 360,
+   "category": "sm_naval_support_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100,
+    "exotic_gases": 50
+   },
+   "upkeep": {
+    "food": 10,
+    "exotic_gases": 2
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 100,
+      "exotic_gases": 50
+     }
+    ],
+    "upkeep": [
+     {
+      "food": 10,
+      "exotic_gases": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\thas_technology = tech_growth_chamber_1\n}\nis_normal_starbase = yes",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_shipyard\"\n\tOR = {\n\t\thas_starbase_module = shipyard\n\t\tstarbase_buildable_is_in_queue_before = {\n\t\t\tfirst = shipyard\n\t\t\tsecond = growth_chamber\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "storm_attraction_computer",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Storm Attraction Array",
+   "desc": "This component allows us to manipulate local gravitational conditions to attract storms from the depths of space.",
+   "construction_days": 360,
+   "category": "sm_utility_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "energy": 5
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 100
+     },
+     {
+      "trigger": "exists = owner\nNOT = {\n\towner = {\n\t\thas_origin = origin_storm_chasers\n\t}\n}",
+      "rare_crystals": 25
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 5
+     },
+     {
+      "trigger": "exists = owner\nNOT = {\n\towner = {\n\t\thas_origin = origin_storm_chasers\n\t}\n}",
+      "rare_crystals": 0.75
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "has_cosmic_storms_dlc = yes\nOR = {\n\tis_normal_starbase = yes\n\tis_space_citadel = yes\n}\nowner = {\n\thas_technology = \"tech_storm_manipulation\"\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = system_has_storm_repelling_tech_tt\n\tsolar_system = {\n\t\tsystem_has_storm_repelling_tech = no\n\t}\n}",
+   "dlc": [
+    "Cosmic Storms"
+   ]
+  },
+  {
+   "id": "storm_repelling_computer",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Storm Repulsion Array",
+   "desc": "This array of powerful lasers is able to create pockets of highly charged magnetic particles, creating a natural repellent force against cosmic storms.",
+   "construction_days": 360,
+   "category": "sm_utility_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100,
+    "rare_crystals": 25
+   },
+   "upkeep": {
+    "energy": 5,
+    "rare_crystals": 0.75
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 100,
+      "rare_crystals": 25
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 5,
+      "rare_crystals": 0.75
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "has_cosmic_storms_dlc = yes\nOR = {\n\tis_normal_starbase = yes\n\tis_space_citadel = yes\n}\nowner = {\n\thas_technology = \"tech_storm_manipulation\"\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = system_has_storm_attraction_tech_tt\n\tsolar_system = {\n\t\tsystem_has_storm_attraction_tech = no\n\t}\n}",
+   "dlc": [
+    "Cosmic Storms"
+   ]
+  },
+  {
+   "id": "hyperlane_detailer",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Hyperlane Detailer",
+   "desc": "Hyperlanes are far from perfectly smooth streams, but rather a tangle of hyperphasic currents that skilled navigators can take advantage of.\\n",
+   "construction_days": 180,
+   "category": "sm_utility_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 150,
+    "minor_artifacts": 45
+   },
+   "upkeep": {
+    "energy": 5
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 150,
+      "minor_artifacts": 45
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 5
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner = {\n\thas_country_flag = unlocked_hyperlane_detailer\n}\nOR = {\n\tis_normal_starbase = yes\n\tis_orbital_ring = yes\n\tis_space_citadel = yes\n}",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "voidlure_tiyanki",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Voidlure (Tiyanki)",
+   "desc": "Voidlures transmit signals into deep space that are capable of attracting specific types of Space Fauna over time. Each installation must be built in the preferred system type of the creature. Lured creatures will be rendered temporarily docile for one year.",
+   "construction_days": 360,
+   "category": "sm_utility_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "energy": 5
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 5
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {
+    "country_vivarium_max_capacity_add": 25
+   },
+   "potential": "OR = {\n\tis_normal_starbase = yes\n\tis_orbital_ring = yes\n}\nexists = owner\nowner = {\n\tis_nomadic = no\n\tOR = {\n\t\thas_tradition = tr_domestication_finish\n\t\thas_origin = origin_primal_calling\n\t}\n\tOR = {\n\t\thas_encountered_tiyanki = yes\n\t\thas_country_flag = force_voidlure_without_communication\n\t}\n}",
+   "possible": "solar_system = {\n\tis_system_home_to_tiyanki = yes\n}",
+   "dlc": []
+  },
+  {
+   "id": "voidlure_space_amoeba",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Voidlure (Space Amoeba)",
+   "desc": "Voidlures transmit signals into deep space that are capable of attracting specific types of Space Fauna over time. Each installation must be built in the preferred system type of the creature. Lured creatures will be rendered temporarily docile for one year.",
+   "construction_days": 360,
+   "category": "sm_utility_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "energy": 5
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 5
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {
+    "country_vivarium_max_capacity_add": 25
+   },
+   "potential": "OR = {\n\tis_normal_starbase = yes\n\tis_orbital_ring = yes\n}\nexists = owner\nowner = {\n\tis_nomadic = no\n\tOR = {\n\t\thas_tradition = tr_domestication_finish\n\t\thas_origin = origin_primal_calling\n\t}\n\tOR = {\n\t\thas_encountered_space_amoeba = yes\n\t\thas_country_flag = force_voidlure_without_communication\n\t}\n}",
+   "possible": "solar_system = {\n\tis_system_home_to_space_amoeba = yes\n}",
+   "dlc": []
+  },
+  {
+   "id": "voidlure_crystalline_entity",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Voidlure (Crystalline Entity)",
+   "desc": "Voidlures transmit signals into deep space that are capable of attracting specific types of Space Fauna over time. Each installation must be built in the preferred system type of the creature. Lured creatures will be rendered temporarily docile for one year.",
+   "construction_days": 360,
+   "category": "sm_utility_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "energy": 5
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 5
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {
+    "country_vivarium_max_capacity_add": 25
+   },
+   "potential": "OR = {\n\tis_normal_starbase = yes\n\tis_orbital_ring = yes\n}\nexists = owner\nowner = {\n\tis_nomadic = no\n\tOR = {\n\t\thas_tradition = tr_domestication_finish\n\t\thas_origin = origin_primal_calling\n\t}\n\tOR = {\n\t\thas_encountered_crystalline_entity = yes\n\t\thas_country_flag = force_voidlure_without_communication\n\t}\n}",
+   "possible": "solar_system = {\n\tis_system_home_to_crystalline_entity = yes\n}",
+   "dlc": []
+  },
+  {
+   "id": "voidlure_voidworm",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Voidlure (Voidworm)",
+   "desc": "Voidlures transmit signals into deep space that are capable of attracting specific types of Space Fauna over time. Each installation must be built in the preferred system type of the creature. Lured creatures will be rendered temporarily docile for one year.",
+   "construction_days": 360,
+   "category": "sm_utility_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "energy": 5
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 5
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {
+    "country_vivarium_max_capacity_add": 25
+   },
+   "potential": "OR = {\n\tis_normal_starbase = yes\n\tis_orbital_ring = yes\n}\nexists = owner\nowner = {\n\tis_nomadic = no\n\tOR = {\n\t\thas_tradition = tr_domestication_finish\n\t\thas_origin = origin_primal_calling\n\t}\n\tOR = {\n\t\thas_encountered_voidworm = yes\n\t\thas_country_flag = force_voidlure_without_communication\n\t}\n}",
+   "possible": "solar_system = {\n\tis_system_home_to_voidworm = yes\n}",
+   "dlc": []
+  },
+  {
+   "id": "voidlure_cutholoid",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Voidlure (Cutholoid)",
+   "desc": "Voidlures transmit signals into deep space that are capable of attracting specific types of Space Fauna over time. Each installation must be built in the preferred system type of the creature. Lured creatures will be rendered temporarily docile for one year.",
+   "construction_days": 360,
+   "category": "sm_utility_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "energy": 5
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 5
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {
+    "country_vivarium_max_capacity_add": 25
+   },
+   "potential": "OR = {\n\tis_normal_starbase = yes\n\tis_orbital_ring = yes\n}\nexists = owner\nowner = {\n\tis_nomadic = no\n\tOR = {\n\t\thas_tradition = tr_domestication_finish\n\t\thas_origin = origin_primal_calling\n\t}\n\tOR = {\n\t\thas_encountered_cutholoid = yes\n\t\thas_country_flag = force_voidlure_without_communication\n\t}\n}",
+   "possible": "solar_system = {\n\tis_system_home_to_cutholoid = yes\n}",
+   "dlc": []
+  },
+  {
+   "id": "pyroclastic_resonator",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Pyroclastic Resonator",
+   "desc": "Thermal resonators that can increase the energy output of any molten world in a star system.\\n£energy£ §IEnergy Credits§! production scales with the number of ['concept_pc_molten'] in the system.",
+   "construction_days": 360,
+   "category": "sm_economy_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "exotic_gases": 1
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "exotic_gases": 1
+     }
+    ],
+    "produces": [
+     {
+      "energy": 10
+     },
+     {
+      "energy": 5,
+      "mult": "value:num_planet_of_class_in_system|CLASS|pc_molten|"
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "has_shroud_dlc = yes\nexists = owner\nowner = {\n\thas_technology = tech_pyroclastic_resonation\n}\nOR = {\n\tis_normal_starbase = yes\n\tis_space_citadel = yes\n}",
+   "possible": null,
+   "dlc": [
+    "Shadows of the Shroud"
+   ]
+  },
+  {
+   "id": "aura_emitter",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Psionic Projector",
+   "desc": "The Psionic Projector establishes a fixed conduit for projected psionic energy, allowing a starbase to emanate a Psionic Aura.\\n",
+   "construction_days": 180,
+   "category": "sm_utility_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 500
+   },
+   "upkeep": {
+    "energy": 3,
+    "sr_zro": 1
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 500
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 3,
+      "sr_zro": 1
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "has_shroud_dlc = yes\nexists = owner\nowner = {\n\thas_technology = tech_aura_resonation\n}\nOR = {\n\tis_normal_starbase = yes\n\tis_space_citadel = yes\n}",
+   "possible": null,
+   "dlc": [
+    "Shadows of the Shroud"
+   ]
+  },
+  {
+   "id": "gravitational_centrifuge",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Gravitational Centrifuge",
+   "desc": "This structure exploits strong gravitational gradients to shear apart waste material on a molecular level, creating an entropic plasma that can be crystallized for further use.",
+   "construction_days": 360,
+   "category": "sm_utility_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "exists = owner\nowner = {\n\thas_crisis_level = crisis_hyperthermia_level_1\n}\nis_normal_starbase = yes",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_multiple_stars_or_or_bh\"\n\tstar = {\n\t\tOR = {\n\t\t\tis_star_class = sc_black_hole\n\t\t\tis_multiple_star = yes\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "immigration_bureau",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Immigration Bureau",
+   "desc": "A bustling administrative hub for welcoming newly arrived immigrants and managing their settlement.\\n",
+   "construction_days": 180,
+   "category": "sm_colony_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 50
+   },
+   "upkeep": {
+    "energy": 1
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 50
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 1
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {
+    "empire_size_pops_mult": 0.1
+   },
+   "potential": "owner? = {\n\tis_open_stars_sovereignty_empire = yes\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"sm_immigration_bureau_requirements\"\n\tis_immigration_bureau_valid = yes\n}",
+   "dlc": []
+  },
+  {
+   "id": "ideology_beacon",
+   "file": "common/starbase_buildings/00_starbase_buildings.txt",
+   "name": "Ideological Beacon",
+   "desc": "A communications center dedicated to the transmission of our ideological messaging to neighboring star systems.\\n",
+   "construction_days": 360,
+   "category": "sm_colony_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2
+     }
+    ],
+    "produces": [
+     {
+      "unity": 1
+     }
+    ]
+   },
+   "station_modifier": {
+    "ideological_push_mult": 0.25
+   },
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_ideology_projection_1\n}\nOR = {\n\tis_normal_starbase = yes\n\tis_space_citadel = yes\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_starport\"\n\tOR = {\n\t\thas_starbase_size >= starbase_starport\n\t\tis_space_citadel = yes\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"requires_ideology\"\n\towner = {\n\t\texists = ideology\n\t}\n}",
+   "dlc": []
+  }
+ ],
+ "warnings": []
+}

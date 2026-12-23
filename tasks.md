@@ -1,6 +1,6 @@
 # Codex Ignis — tareas pendientes
 
-> Progreso: **236 / 282 tareas (84%)**
+> Progreso: **237 / 282 tareas (84%)**
 
 Leyenda: `[ ]` pendiente · `[x]` hecha · ❓ espera tu decisión. Reglas: `~/.claude/CLAUDE.md` §7. Diseño de cada herramienta: su GDD (`PLANET_SIM_GDD.md`, `TECH_TREE_GDD.md`, `TESTELLARIS_GDD.md`). Secciones terminadas: `tasks-archive.md`. Pruebas manuales: `manual-tests.md`. El orden de las secciones es una propuesta.
 
@@ -263,5 +263,6 @@ Pasadas de `DECISIONS_TO_REVIEW.md` al migrar al flujo global. Cuando el dueño 
 
 ## 62 · Datos de Stellaris 4.6.2 en toda la web (dueño, 2026-12-24)
 El dueño pide usar siempre los datos de la última versión disponible y revisar la web con los de la nueva versión. El juego instalado es 4.6.2; 4.6.0 y 4.5.4 se quedan como versiones anteriores.
-- [ ] **T6201** Extraer los datos de 4.6.2 del juego instalado (`data/generated/stellaris-pc-4.6.2/`, con todo lo que ya extrae 4.6.0, también `extract_combat.py`), comparar con 4.6.0 y anotar las diferencias; actualizar la versión de datos en `CLAUDE.md` §5
+- [x] **T6201** Extraer los datos de 4.6.2 del juego instalado (`data/generated/stellaris-pc-4.6.2/`, con todo lo que ya extrae 4.6.0, también `extract_combat.py`), comparar con 4.6.0 y anotar las diferencias; actualizar la versión de datos en `CLAUDE.md` §5
+  - Nota: hecho con `extract_all.py` (Corona Borealis v4.6.2, 9281) y los informes de `report_differences.py` en `reports/stellaris-pc-4.6.2/`. Las diferencias con 4.6.0 están en `reports/stellaris-pc-4.6.2/versions.md` (script nuevo `compare_versions.py`). Resumen: los 9 conjuntos de combate son nuevos (no se extrajeron en 4.6.0); +1 edificio, distrito, zona, decisión, política y categoría económica; cambian 81 oficios, 50 edificios, 37 zonas, 25 eventos, 20 civismos, 17 rasgos de especie, 9 megaestructuras, 5 autoridades y otros pocos (sobre todo condiciones `potential`/`possible`/`allow` y modificadores); tecnologías: 683 en ambas, 1 cambiada
 - [ ] **T6202** Revisar la web con los datos de 4.6.2: añadirla como versión de datos actual (por defecto) en el árbol de tecnologías, Architect y Testellaris (banco nuevo), regenerar los datos finales y nombres oficiales, y comprobar que los artículos de la wiki y los bingos siguen siendo correctos con 4.6.2 (lo que cambie, una tarea nueva por cambio); con pruebas

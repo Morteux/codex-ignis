@@ -115,6 +115,7 @@ python tools/extract/build_tech_data.py                                    # js/
 node tools/build-tech-links.mjs                                            # js/tech-unlock-links.js
 python tools/extract/build_game_names.py                                   # js/game-names/<language>.js (--check lists changes)
 python tools/extract/report_differences.py                                 # reports/<rulesetId>/
+python tools/extract/compare_versions.py OLD_DIR NEW_DIR                   # reports/<new rulesetId>/versions.md
 node tools/extract/deliver_final_data.mjs [--check]                        # data/final/<rulesetId>/
 ```
 

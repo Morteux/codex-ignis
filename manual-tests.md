@@ -139,6 +139,7 @@ las de las tareas que se cierren desde ahora.
 | 2026-12-24 | T5612: con «Imperio nómada» las reglas `is_nomadic` cuentan (el centro de expediciones solo nómada, el generador de escudo solo asentado), el coste muestra el precio nómada y el asentado entre paréntesis, y una zona de Industria pesada suma su fila nómada de metalúrgicos (`tests/smoke/sim_wilderness.py`) | OK |
 | 2026-12-24 | T5613: con «Imperio nómada» las 13 designaciones con `is_nomadic = no` dejan de ofrecerse y se ofrecen las 15 arcas (también en hábitats), con sus requisitos de autoridad y principios; marcar o desmarcar la casilla quita la designación que ya no vale; Arca de investigación +15 % a los investigadores; nombres oficiales en los 10 idiomas (`tests/smoke/sim_wilderness.py`, `localisation.py`, `i18n.py`) | OK |
 | 2026-12-24 | T5804: `architect.html` y `shipyard.html` sustituyen a las páginas antiguas, `vercel.json` redirige de forma permanente `/planet-sim(.html)` y `/ship-designer(.html)`, y la cabecera de todas las páginas enlaza Architect (`tests/smoke/site.py`, `localisation.py`, `legal.py`) | OK |
+| 2026-12-24 | T6201: datos de 4.6.2 (v4.6.2, 9281) extraídos en `data/generated/stellaris-pc-4.6.2/` con los 9 conjuntos de combate; diferencias con 4.6.0 en `reports/stellaris-pc-4.6.2/versions.md` (`tests/extract/test_compare_versions.py`, `test_combat.py`, `test_extract_all.py`, área `extractor`) | OK |
 
 ## Pendiente de entrega
 

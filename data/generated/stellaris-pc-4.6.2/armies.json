@@ -1,0 +1,2513 @@
+{
+ "set": "armies",
+ "rulesetId": "stellaris-pc-4.6.2",
+ "gameVersion": "Corona Borealis v4.6.2 (9281)",
+ "sources": [
+  "common/armies"
+ ],
+ "count": 70,
+ "items": [
+  {
+   "id": "defense_army",
+   "file": "common/armies/00_defense_armies.txt",
+   "name": "Defense Army",
+   "desc": "Defense armies are powerful, but cannot be transported from the planet.",
+   "damage": 1.5,
+   "health": 1.25,
+   "morale": 1.25,
+   "morale_damage": null,
+   "collateral_damage": 0.0,
+   "war_exhaustion": 0.0,
+   "time": null,
+   "defensive": true,
+   "is_pop_spawned": true,
+   "occupation": null,
+   "has_morale": null,
+   "has_species": null,
+   "prerequisites": [],
+   "cost": {},
+   "upkeep": {},
+   "resources": {
+    "category": "defense_armies",
+    "produces": [
+     {
+      "trigger": "exists = owner\nowner = {\n\thas_active_tradition = tr_unyielding_resistance_is_frugal\n}",
+      "unity": 0.5
+     }
+    ]
+   },
+   "potential": "from = {\n\tNOR = {\n\t\thas_trait = \"trait_mechanical\"\n\t\thas_trait = \"trait_machine_unit\"\n\t\tis_sapient = no\n\t}\n}\nowner = {\n\tis_primitive = no\n\tOR = {\n\t\tis_machine_empire = no\n\t\thas_valid_civic = civic_machine_assimilator\n\t}\n\tis_wilderness_empire = no\n}",
+   "potential_country": null,
+   "dlc": []
+  },
+  {
+   "id": "undead_defense_army",
+   "file": "common/armies/00_defense_armies.txt",
+   "name": "Undead Defense Army",
+   "desc": "Undead soldiers lifted from the grave by necromancers, brought back to life to protect our planets from all that might threaten them!",
+   "damage": 1.5,
+   "health": 1.75,
+   "morale": null,
+   "morale_damage": 1.75,
+   "collateral_damage": 0.0,
+   "war_exhaustion": 0.0,
+   "time": null,
+   "defensive": true,
+   "is_pop_spawned": true,
+   "occupation": null,
+   "has_morale": false,
+   "has_species": null,
+   "prerequisites": [],
+   "cost": {},
+   "upkeep": {},
+   "resources": {
+    "category": "defense_armies",
+    "produces": [
+     {
+      "trigger": "exists = owner\nowner = {\n\thas_active_tradition = tr_unyielding_resistance_is_frugal\n}",
+      "unity": 0.5
+     }
+    ]
+   },
+   "potential": "from = {\n\tNOR = {\n\t\thas_trait = \"trait_mechanical\"\n\t\thas_trait = \"trait_machine_unit\"\n\t\tis_sapient = no\n\t}\n}\nplanet = {\n\tOR = {\n\t\thas_active_building = building_dread_encampment\n\t\thas_carrier_flag = active_dread_outpost\n\t}\n}",
+   "potential_country": null,
+   "dlc": []
+  },
+  {
+   "id": "robotic_defense_army",
+   "file": "common/armies/00_defense_armies.txt",
+   "name": "Robotic Defense Army",
+   "desc": "Cold and heartless killing-machines designed only for war. They pursue their objectives relentlessly, and are impervious to the shattering effects of poor morale that so often plague organic combat units.",
+   "damage": 1.0,
+   "health": 1.25,
+   "morale": null,
+   "morale_damage": 1.0,
+   "collateral_damage": 0.0,
+   "war_exhaustion": 0.0,
+   "time": null,
+   "defensive": true,
+   "is_pop_spawned": true,
+   "occupation": null,
+   "has_morale": false,
+   "has_species": true,
+   "prerequisites": [],
+   "cost": {},
+   "upkeep": {},
+   "resources": {
+    "category": "defense_armies",
+    "produces": [
+     {
+      "trigger": "exists = owner\nowner = {\n\thas_active_tradition = tr_unyielding_resistance_is_frugal\n}",
+      "unity": 0.5
+     }
+    ]
+   },
+   "potential": "from = {\n\thas_trait = \"trait_mechanical\"\n}\nowner = {\n\tis_machine_empire = no\n}",
+   "potential_country": null,
+   "dlc": []
+  },
+  {
+   "id": "shroud_forged_defense_army",
+   "file": "common/armies/00_defense_armies.txt",
+   "name": "Shroud-Forged Defense Army",
+   "desc": "Psionically-attuned synthetic frames standing watch over their worlds, drawing resolve from the Shroud with a conviction no purely mechanical unit can match.",
+   "damage": 1.25,
+   "health": 1.25,
+   "morale": 1.5,
+   "morale_damage": 1.0,
+   "collateral_damage": 0.0,
+   "war_exhaustion": 0.0,
+   "time": null,
+   "defensive": true,
+   "is_pop_spawned": true,
+   "occupation": null,
+   "has_morale": null,
+   "has_species": true,
+   "prerequisites": [],
+   "cost": {},
+   "upkeep": {},
+   "resources": {
+    "category": "armies",
+    "produces": [
+     {
+      "trigger": "exists = owner\nowner = {\n\thas_active_tradition = tr_unyielding_resistance_is_frugal\n}",
+      "unity": 0.5
+     }
+    ]
+   },
+   "potential": "from = {\n\thas_trait = trait_shroud_forged\n}\nowner = {\n\thas_origin = origin_shroud_forged\n}",
+   "potential_country": null,
+   "dlc": []
+  },
+  {
+   "id": "machine_defense",
+   "file": "common/armies/00_defense_armies.txt",
+   "name": "Drone Grid",
+   "desc": "These autonomous sentinel drones will incessantly patrol their assigned sectors. Though lightly armed and not very intelligent, they are legion.",
+   "damage": 1.1,
+   "health": 1.1,
+   "morale": null,
+   "morale_damage": 1.0,
+   "collateral_damage": 0.0,
+   "war_exhaustion": 0.0,
+   "time": null,
+   "defensive": true,
+   "is_pop_spawned": true,
+   "occupation": null,
+   "has_morale": false,
+   "has_species": true,
+   "prerequisites": [],
+   "cost": {},
+   "upkeep": {},
+   "resources": {
+    "category": "defense_armies",
+    "produces": [
+     {
+      "trigger": "exists = owner\nowner = {\n\thas_active_tradition = tr_unyielding_resistance_is_frugal\n}",
+      "unity": 0.5
+     }
+    ]
+   },
+   "potential": "owner = {\n\tis_machine_empire = yes\n}\nfrom = {\n\thas_trait = \"trait_machine_unit\"\n}",
+   "potential_country": null,
+   "dlc": []
+  },
+  {
+   "id": "offspring_defense",
+   "file": "common/armies/00_defense_armies.txt",
+   "name": "Offspring-Led Army",
+   "desc": "Under the direct supervision of the local Offspring, the armies are both deadlier and more challenging to kill than anything a regular hive-mind could produce.",
+   "damage": 1.75,
+   "health": 2,
+   "morale": null,
+   "morale_damage": 1.3,
+   "collateral_damage": 0.0,
+   "war_exhaustion": 0.0,
+   "time": null,
+   "defensive": true,
+   "is_pop_spawned": true,
+   "occupation": null,
+   "has_morale": false,
+   "has_species": true,
+   "prerequisites": [],
+   "cost": {},
+   "upkeep": {},
+   "resources": {
+    "category": "defense_armies",
+    "produces": [
+     {
+      "trigger": "exists = owner\nowner = {\n\thas_active_tradition = tr_unyielding_resistance_is_frugal\n}",
+      "unity": 0.5
+     }
+    ]
+   },
+   "potential": "OR = {\n\tAND = {\n\t\texists = planet.owner.overlord\n\t\thas_holding = {\n\t\t\tholding = holding_offspring_nest\n\t\t\towner = planet.owner.overlord\n\t\t}\n\t}\n\tAND = {\n\t\tplanet.owner = {\n\t\t\thas_origin = origin_progenitor_hive\n\t\t}\n\t\tOR = {\n\t\t\tAND = {\n\t\t\t\thas_offspring_nest = yes\n\t\t\t\tnum_assigned_jobs = {\n\t\t\t\t\tjob = spawning_drone\n\t\t\t\t\tvalue >= 100\n\t\t\t\t}\n\t\t\t}\n\t\t\thas_deposit = d_progenitor\n\t\t}\n\t}\n}",
+   "potential_country": null,
+   "dlc": []
+  },
+  {
+   "id": "wilderness_pre_sapient_defence_army",
+   "file": "common/armies/00_defense_armies.txt",
+   "name": "Presapient Herd",
+   "desc": "Deeply territorial creatures who remain docile until provoked, at which time they are unburdened by all but the most basic instincts to defend those they recognize as kin.",
+   "damage": 1.5,
+   "health": 1.25,
+   "morale": 1.25,
+   "morale_damage": null,
+   "collateral_damage": 0.0,
+   "war_exhaustion": 0.0,
+   "time": null,
+   "defensive": true,
+   "is_pop_spawned": true,
+   "occupation": null,
+   "has_morale": null,
+   "has_species": null,
+   "prerequisites": [],
+   "cost": {},
+   "upkeep": {},
+   "resources": null,
+   "potential": "exists = owner\nowner = {\n\tis_wilderness_empire = yes\n}",
+   "potential_country": null,
+   "dlc": []
+  },
+  {
+   "id": "fanatic_guardian",
+   "file": "common/armies/00_defense_armies.txt",
+   "name": "Fanatic Guardian",
+   "desc": "Stoic defenders of our homeland, these unshakeable soldiers are most effective when protecting those with whom they share a close relationship.",
+   "damage": 3,
+   "health": 2.5,
+   "morale": 2.5,
+   "morale_damage": null,
+   "collateral_damage": 0.0,
+   "war_exhaustion": 0.0,
+   "time": null,
+   "defensive": true,
+   "is_pop_spawned": true,
+   "occupation": null,
+   "has_morale": null,
+   "has_species": null,
+   "prerequisites": [],
+   "cost": {},
+   "upkeep": {},
+   "resources": {
+    "category": "defense_armies",
+    "produces": [
+     {
+      "trigger": "exists = owner\nowner = {\n\thas_active_tradition = tr_unyielding_resistance_is_frugal\n}",
+      "unity": 0.5
+     }
+    ]
+   },
+   "potential": "owner = {\n\tis_gestalt = no\n\tis_sovereign_guardianship_empire = yes\n}",
+   "potential_country": null,
+   "dlc": []
+  },
+  {
+   "id": "machine_fanatic_guardian",
+   "file": "common/armies/00_defense_armies.txt",
+   "name": "Matrix Unit",
+   "desc": "These highly lethal protective drones are most effective when kept in close proximity to all other strategic nodes.",
+   "damage": 2.2,
+   "health": 2.2,
+   "morale": null,
+   "morale_damage": 2.0,
+   "collateral_damage": 0.0,
+   "war_exhaustion": 0.0,
+   "time": null,
+   "defensive": true,
+   "is_pop_spawned": true,
+   "occupation": null,
+   "has_morale": false,
+   "has_species": true,
+   "prerequisites": [],
+   "cost": {},
+   "upkeep": {},
+   "resources": {
+    "category": "defense_armies",
+    "produces": [
+     {
+      "trigger": "exists = owner\nowner = {\n\thas_active_tradition = tr_unyielding_resistance_is_frugal\n}",
+      "unity": 0.5
+     }
+    ]
+   },
+   "potential": "owner = {\n\tis_gestalt = yes\n\tis_sovereign_guardianship_empire = yes\n}",
+   "potential_country": null,
+   "dlc": []
+  },
+  {
+   "id": "individual_machine_defense",
+   "file": "common/armies/00_defense_armies.txt",
+   "name": "Defense Android Army",
+   "desc": "These androids are experts in defensive warfare and are adept at upholding law and order in emergencies.",
+   "damage": 1.1,
+   "health": 1.1,
+   "morale": 1.25,
+   "morale_damage": 1.0,
+   "collateral_damage": 0.0,
+   "war_exhaustion": 0.0,
+   "time": null,
+   "defensive": true,
+   "is_pop_spawned": true,
+   "occupation": null,
+   "has_morale": null,
+   "has_species": true,
+   "prerequisites": [],
+   "cost": {},
+   "upkeep": {},
+   "resources": {
+    "category": "defense_armies",
+    "produces": [
+     {
+      "trigger": "exists = owner\nowner = {\n\thas_active_tradition = tr_unyielding_resistance_is_frugal\n}",
+      "unity": 0.5
+     }
+    ]
+   },
+   "potential": "owner = {\n\tis_individual_machine = yes\n}\nfrom = {\n\thas_trait = \"trait_machine_unit\"\n}",
+   "potential_country": null,
+   "dlc": []
+  },
+  {
+   "id": "assault_army",
+   "file": "common/armies/01_assault_armies.txt",
+   "name": "Assault Army",
+   "desc": "Assault armies come with their own transports and can invade other colonies.",
+   "damage": 1.0,
+   "health": 1.0,
+   "morale": 1.0,
+   "morale_damage": 1.0,
+   "collateral_damage": 1.0,
+   "war_exhaustion": 1.0,
+   "time": 90,
+   "defensive": null,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": null,
+   "has_species": null,
+   "prerequisites": [
+    "tech_assault_armies"
+   ],
+   "cost": {},
+   "upkeep": {
+    "energy": 1
+   },
+   "resources": {
+    "category": "armies",
+    "cost": [
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = no\n\tis_nomadic = no\n}",
+      "minerals": 100
+     },
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = no\n\tis_nomadic = yes\n}",
+      "alloys": 50
+     },
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = yes\n}",
+      "food": 100,
+      "mult": 1.25
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 1
+     }
+    ]
+   },
+   "potential": "from = {\n\tOR = {\n\t\thas_trait = trait_shroud_forged\n\t\tNOR = {\n\t\t\thas_trait = \"trait_mechanical\"\n\t\t\thas_trait = \"trait_machine_unit\"\n\t\t\tis_sapient = no\n\t\t}\n\t}\n}",
+   "potential_country": "OR = {\n\tis_machine_empire = no\n\thas_valid_civic = civic_machine_assimilator\n\thas_origin = origin_shroud_forged\n}\nis_wilderness_empire = no",
+   "dlc": []
+  },
+  {
+   "id": "slave_army",
+   "file": "common/armies/01_assault_armies.txt",
+   "name": "Slave Army",
+   "desc": "Slave soldiers who serve their masters on the battlefield. Most are conscripted by force, but many slaves volunteer in a desperate attempt to increase their food rations or escape from grueling labor.",
+   "damage": 1.0,
+   "health": 1.0,
+   "morale": 0.75,
+   "morale_damage": 0.75,
+   "collateral_damage": 1.5,
+   "war_exhaustion": 0.5,
+   "time": 60,
+   "defensive": null,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": null,
+   "has_species": null,
+   "prerequisites": [
+    "tech_neural_implants"
+   ],
+   "cost": {},
+   "upkeep": {
+    "energy": 0.5
+   },
+   "resources": {
+    "category": "armies",
+    "cost": [
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = no\n\tis_nomadic = no\n}",
+      "minerals": 50
+     },
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = no\n\tis_nomadic = yes\n}",
+      "alloys": 25
+     },
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = yes\n}",
+      "food": 50,
+      "mult": 1.25
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 0.5
+     }
+    ]
+   },
+   "potential": "owner = {\n\tany_owned_pop_group = {\n\t\tis_enslaved = yes\n\t\tis_same_species = from\n\t}\n}\nfrom = {\n\tNOR = {\n\t\thas_trait = \"trait_mechanical\"\n\t\thas_trait = \"trait_machine_unit\"\n\t\tis_sapient = no\n\t}\n}",
+   "potential_country": "OR = {\n\thas_policy_flag = slavery_allowed\n\thas_exploited_disconnected_drones = yes\n}\nis_machine_empire = no\nis_wilderness_empire = no",
+   "dlc": []
+  },
+  {
+   "id": "clone_army",
+   "file": "common/armies/01_assault_armies.txt",
+   "name": "Clone Army",
+   "desc": "Specialized clones that reach adulthood in a matter of months. With a natural lifespan of less than a decade, their lack of personal initiative is deemed an acceptable trade-off for their total obedience to officers.",
+   "damage": 1.0,
+   "health": 1.0,
+   "morale": 1.0,
+   "morale_damage": null,
+   "collateral_damage": 1.25,
+   "war_exhaustion": 0.5,
+   "time": 30,
+   "defensive": null,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": null,
+   "has_species": null,
+   "prerequisites": [
+    "tech_gene_banks"
+   ],
+   "cost": {},
+   "upkeep": {
+    "energy": 0.75
+   },
+   "resources": {
+    "category": "armies",
+    "cost": [
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = no\n\tis_nomadic = no\n}",
+      "minerals": 75
+     },
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = no\n\tis_nomadic = yes\n}",
+      "alloys": 37.5
+     },
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = yes\n}",
+      "food": 75,
+      "mult": 1.25
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 0.75
+     }
+    ]
+   },
+   "potential": "from = {\n\tNOR = {\n\t\thas_trait = \"trait_mechanical\"\n\t\thas_trait = \"trait_machine_unit\"\n\t\tis_sapient = no\n\t}\n}",
+   "potential_country": "OR = {\n\tis_machine_empire = no\n\thas_civic = civic_machine_assimilator\n}\nis_wilderness_empire = no",
+   "dlc": []
+  },
+  {
+   "id": "robotic_army",
+   "file": "common/armies/01_assault_armies.txt",
+   "name": "Robotic Assault Army",
+   "desc": "Cold and heartless killing-machines designed only for war. They pursue their objectives relentlessly, and are impervious to the shattering effects of poor morale that so often plague organic combat units.",
+   "damage": 1.0,
+   "health": 2.0,
+   "morale": null,
+   "morale_damage": 1.0,
+   "collateral_damage": 1.5,
+   "war_exhaustion": 0.5,
+   "time": 90,
+   "defensive": null,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": false,
+   "has_species": true,
+   "prerequisites": [
+    "tech_droid_workers"
+   ],
+   "cost": {},
+   "upkeep": {
+    "energy": 1.5
+   },
+   "resources": {
+    "category": "armies",
+    "cost": [
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = no\n\tis_nomadic = no\n}",
+      "minerals": 150
+     },
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = no\n\tis_nomadic = yes\n}",
+      "alloys": 75
+     },
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = yes\n}",
+      "food": 150,
+      "mult": 1.25
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 1.5
+     }
+    ]
+   },
+   "potential": "from = {\n\thas_trait = \"trait_mechanical\"\n}",
+   "potential_country": "is_machine_empire = no\nis_wilderness_empire = no",
+   "dlc": []
+  },
+  {
+   "id": "psionic_army",
+   "file": "common/armies/01_assault_armies.txt",
+   "name": "Psionic Army",
+   "desc": "Soldiers gifted with psionic abilities. Their focus on destructive psionic powers has led to drastically different tactics and strategies on the battlefield - their first objective is always to remove the enemy's willingness to fight.",
+   "damage": 2.0,
+   "health": 1.75,
+   "morale": 2.5,
+   "morale_damage": 1.5,
+   "collateral_damage": 0.5,
+   "war_exhaustion": 3.0,
+   "time": 120,
+   "defensive": null,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": null,
+   "has_species": null,
+   "prerequisites": [
+    "tech_telepathy"
+   ],
+   "cost": {},
+   "upkeep": {
+    "energy": 2.5
+   },
+   "resources": {
+    "category": "armies",
+    "cost": [
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = no\n\tis_nomadic = no\n}",
+      "minerals": 250
+     },
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = no\n\tis_nomadic = yes\n}",
+      "alloys": 125
+     },
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = yes\n}",
+      "food": 250,
+      "mult": 1.25
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2.5
+     }
+    ]
+   },
+   "potential": "from = {\n\thas_psionic_species_trait = yes\n\tOR = {\n\t\thas_trait = trait_shroud_forged\n\t\tNOR = {\n\t\t\thas_trait = \"trait_mechanical\"\n\t\t\thas_trait = \"trait_machine_unit\"\n\t\t\tis_sapient = no\n\t\t}\n\t}\n}",
+   "potential_country": "OR = {\n\tis_machine_empire = no\n\thas_origin = origin_shroud_forged\n}\nis_wilderness_empire = no",
+   "dlc": []
+  },
+  {
+   "id": "xenomorph_army",
+   "file": "common/armies/01_assault_armies.txt",
+   "name": "Xenomorph Army",
+   "desc": "Ravenous hordes of bio-engineered horrors made up of little more than teeth, claws and an instinctive urge to kill. A cadre of scientists monitor and supervise the raging swarms as best they can from hardened bunkers behind the front.",
+   "damage": 2.0,
+   "health": 2.0,
+   "morale": null,
+   "morale_damage": 2.0,
+   "collateral_damage": 5.0,
+   "war_exhaustion": 0.25,
+   "time": 100,
+   "defensive": null,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": false,
+   "has_species": false,
+   "prerequisites": [
+    "tech_morphogenetic_field_mastery"
+   ],
+   "cost": {},
+   "upkeep": {
+    "energy": 2
+   },
+   "resources": {
+    "category": "armies",
+    "cost": [
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = no\n\tis_nomadic = no\n}",
+      "minerals": 200
+     },
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = no\n\tis_nomadic = yes\n}",
+      "alloys": 100
+     },
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = yes\n}",
+      "food": 200,
+      "mult": 1.25
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2
+     }
+    ]
+   },
+   "potential": null,
+   "potential_country": "is_machine_empire = no\nis_wilderness_empire = no",
+   "dlc": []
+  },
+  {
+   "id": "gene_warrior_army",
+   "file": "common/armies/01_assault_armies.txt",
+   "name": "Gene Warrior Army",
+   "desc": "Genetically enhanced super soldiers. Recruits are typically chosen from the elite of the conventional military forces. These then undergo extensive gene therapy, and are made larger, stronger and faster than their former peers.",
+   "damage": 2.0,
+   "health": 2.5,
+   "morale": 2.5,
+   "morale_damage": 1.0,
+   "collateral_damage": 0.75,
+   "war_exhaustion": 3.0,
+   "time": 150,
+   "defensive": null,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": null,
+   "has_species": null,
+   "prerequisites": [
+    "tech_gene_seed_purification"
+   ],
+   "cost": {},
+   "upkeep": {
+    "energy": 3
+   },
+   "resources": {
+    "category": "armies",
+    "cost": [
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = no\n\tis_nomadic = no\n}",
+      "minerals": 300
+     },
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = no\n\tis_nomadic = yes\n}",
+      "alloys": 150
+     },
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = yes\n}",
+      "food": 300,
+      "mult": 1.25
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 3
+     }
+    ]
+   },
+   "potential": "from = {\n\tNOR = {\n\t\thas_trait = \"trait_mechanical\"\n\t\thas_trait = \"trait_machine_unit\"\n\t\tis_sapient = no\n\t}\n}",
+   "potential_country": "is_machine_empire = no\nis_wilderness_empire = no",
+   "dlc": []
+  },
+  {
+   "id": "wilderness_pre_sapient_assault_army",
+   "file": "common/armies/01_assault_armies.txt",
+   "name": "Presapient Horde",
+   "desc": "Fierce creatures possessed of just enough cunning and raw stamina to ensure the savage destruction of any they regard as foes.",
+   "damage": 1.5,
+   "health": 3.25,
+   "morale": 0.5,
+   "morale_damage": 1.25,
+   "collateral_damage": 5.0,
+   "war_exhaustion": 0.0,
+   "time": 90,
+   "defensive": false,
+   "is_pop_spawned": false,
+   "occupation": null,
+   "has_morale": true,
+   "has_species": false,
+   "prerequisites": [
+    "tech_assault_armies"
+   ],
+   "cost": {
+    "food": 200
+   },
+   "upkeep": {
+    "food": 1,
+    "energy": 1
+   },
+   "resources": {
+    "category": "armies",
+    "cost": [
+     {
+      "food": 200
+     }
+    ],
+    "upkeep": [
+     {
+      "food": 1,
+      "energy": 1
+     }
+    ]
+   },
+   "potential": "exists = owner\nowner = {\n\tis_wilderness_empire = yes\n}",
+   "potential_country": null,
+   "dlc": []
+  },
+  {
+   "id": "abomination_army",
+   "file": "common/armies/01_assault_armies.txt",
+   "name": "Abominations",
+   "desc": "Enslaved soldiers who have undergone drastic experimental treatments to increase their aggression and martial capabilities, transforming them into living weapons. They are as subservient to their masters as they are fierce in battle.",
+   "damage": 1.33334,
+   "health": 1.5,
+   "morale": 1.5,
+   "morale_damage": 1.5,
+   "collateral_damage": 2.5,
+   "war_exhaustion": 0.5,
+   "time": 100,
+   "defensive": null,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": null,
+   "has_species": null,
+   "prerequisites": [
+    "tech_neural_implants"
+   ],
+   "cost": {},
+   "upkeep": {
+    "energy": 0.5
+   },
+   "resources": {
+    "category": "armies",
+    "cost": [
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = no\n\tis_nomadic = no\n}",
+      "minerals": 50
+     },
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = no\n\tis_nomadic = yes\n}",
+      "alloys": 25
+     },
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = yes\n}",
+      "food": 50,
+      "mult": 1.25
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 0.5
+     }
+    ]
+   },
+   "potential": "owner = {\n\tany_owned_pop_group = {\n\t\tis_enslaved = yes\n\t\tis_same_species = from\n\t}\n}\nfrom = {\n\tNOR = {\n\t\thas_trait = \"trait_mechanical\"\n\t\thas_trait = \"trait_machine_unit\"\n\t\tis_sapient = no\n\t}\n}",
+   "potential_country": "is_twisted_experimenters_empire = yes\nOR = {\n\thas_policy_flag = slavery_allowed\n\thas_exploited_disconnected_drones = yes\n}\nis_machine_empire = no",
+   "dlc": []
+  },
+  {
+   "id": "machine_assault_1",
+   "file": "common/armies/01_assault_armies.txt",
+   "name": "Hunter-Killer Army",
+   "desc": "Mass-produced tracked war machines designed to seek out and destroy everything that has been designated as an enemy.",
+   "damage": 1.0,
+   "health": 1.0,
+   "morale": null,
+   "morale_damage": 1.0,
+   "collateral_damage": 2.0,
+   "war_exhaustion": 0.5,
+   "time": 90,
+   "defensive": null,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": false,
+   "has_species": true,
+   "prerequisites": [
+    "tech_assault_armies"
+   ],
+   "cost": {},
+   "upkeep": {
+    "energy": 1
+   },
+   "resources": {
+    "category": "armies",
+    "cost": [
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = no\n\tis_nomadic = no\n}",
+      "minerals": 100
+     },
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = no\n\tis_nomadic = yes\n}",
+      "alloys": 50
+     },
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = yes\n}",
+      "food": 100,
+      "mult": 1.25
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 1
+     }
+    ]
+   },
+   "potential": "from = {\n\thas_trait = \"trait_machine_unit\"\n}",
+   "potential_country": "is_machine_empire = yes",
+   "dlc": []
+  },
+  {
+   "id": "machine_assault_2",
+   "file": "common/armies/01_assault_armies.txt",
+   "name": "Battle Frame Army",
+   "desc": "Large, bipedal warbots that are surprisingly fast and mobile given the heavy armaments they carry. They are quite intelligent and renowned for the insidious tactics they often employ.",
+   "damage": 1.5,
+   "health": 2.5,
+   "morale": null,
+   "morale_damage": 1.5,
+   "collateral_damage": 2.0,
+   "war_exhaustion": 1.0,
+   "time": 120,
+   "defensive": null,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": false,
+   "has_species": true,
+   "prerequisites": [
+    "tech_adaptive_combat_algorithms"
+   ],
+   "cost": {},
+   "upkeep": {
+    "energy": 2
+   },
+   "resources": {
+    "category": "armies",
+    "cost": [
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = no\n\tis_nomadic = no\n}",
+      "minerals": 200
+     },
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = no\n\tis_nomadic = yes\n}",
+      "alloys": 100
+     },
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = yes\n}",
+      "food": 200,
+      "mult": 1.25
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2
+     }
+    ]
+   },
+   "potential": "from = {\n\thas_trait = \"trait_machine_unit\"\n}",
+   "potential_country": "is_machine_empire = yes",
+   "dlc": []
+  },
+  {
+   "id": "machine_assault_3",
+   "file": "common/armies/01_assault_armies.txt",
+   "name": "Mega-Warform",
+   "desc": "This single colossal warform towers over the battlefield and its massed firepower exceeds that of most armies. Bringing one of these behemoths down is extremely difficult.",
+   "damage": 4.0,
+   "health": 6.0,
+   "morale": null,
+   "morale_damage": 1.5,
+   "collateral_damage": 4.0,
+   "war_exhaustion": 4.0,
+   "time": 500,
+   "defensive": null,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": false,
+   "has_species": false,
+   "prerequisites": [
+    "tech_biomechanics"
+   ],
+   "cost": {},
+   "upkeep": {
+    "energy": 8
+   },
+   "resources": {
+    "category": "armies",
+    "cost": [
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = no\n\tis_nomadic = no\n}",
+      "minerals": 800
+     },
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = no\n\tis_nomadic = yes\n}",
+      "alloys": 400
+     },
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = yes\n}",
+      "food": 800,
+      "mult": 1.25
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 8
+     }
+    ]
+   },
+   "potential": null,
+   "potential_country": "is_machine_empire = yes",
+   "dlc": []
+  },
+  {
+   "id": "undead_army",
+   "file": "common/armies/01_assault_armies.txt",
+   "name": "Undead Army",
+   "desc": "Undead soldiers lifted from the grave by necromancers. Freed from the fear of death, they strike terror into the hearts of their enemies with their foul bearing and ferocity in battle!",
+   "damage": 1.0,
+   "health": 1.0,
+   "morale": null,
+   "morale_damage": 1.75,
+   "collateral_damage": 1.25,
+   "war_exhaustion": 0.5,
+   "time": 60,
+   "defensive": null,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": false,
+   "has_species": null,
+   "prerequisites": [
+    "tech_assault_armies"
+   ],
+   "cost": {
+    "energy": 100
+   },
+   "upkeep": {
+    "energy": 0.75
+   },
+   "resources": {
+    "category": "armies",
+    "cost": [
+     {
+      "energy": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 0.75
+     }
+    ]
+   },
+   "potential": "from = {\n\tNOR = {\n\t\thas_trait = \"trait_mechanical\"\n\t\thas_trait = \"trait_machine_unit\"\n\t\tis_sapient = no\n\t}\n}\nplanet = {\n\thas_active_building = building_dread_encampment\n}",
+   "potential_country": "has_valid_civic = civic_reanimated_armies",
+   "dlc": []
+  },
+  {
+   "id": "warpling_army",
+   "file": "common/armies/01_assault_armies.txt",
+   "name": "Warplings",
+   "desc": "Otherworldly creatures engineered for war, these armored hatchlings are able to instantly traverse small distances, allowing the execution of impressive flanking and ambush maneuvers.",
+   "damage": 5.0,
+   "health": 2.5,
+   "morale": null,
+   "morale_damage": 2.0,
+   "collateral_damage": 0.5,
+   "war_exhaustion": 0.5,
+   "time": 100,
+   "defensive": null,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": false,
+   "has_species": false,
+   "prerequisites": [],
+   "cost": {
+    "astral_threads": 100
+   },
+   "upkeep": {
+    "energy": 1,
+    "astral_threads": 0.1
+   },
+   "resources": {
+    "category": "armies",
+    "cost": [
+     {
+      "astral_threads": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 1,
+      "astral_threads": 0.1
+     }
+    ]
+   },
+   "potential": null,
+   "potential_country": "has_astral_planes_dlc = yes\nhas_country_flag = unlocked_warplings",
+   "dlc": [
+    "Astral Planes"
+   ]
+  },
+  {
+   "id": "flamestorm_troopers_army",
+   "file": "common/armies/01_assault_armies.txt",
+   "name": "Flamestorm Troopers",
+   "desc": "Geared for incendiary warfare, these squads tend to inflict considerable amounts of collateral damage.",
+   "damage": 2.0,
+   "health": 3.0,
+   "morale": 3.0,
+   "morale_damage": 3.0,
+   "collateral_damage": 5.0,
+   "war_exhaustion": 0.5,
+   "time": 150,
+   "defensive": null,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": null,
+   "has_species": null,
+   "prerequisites": [],
+   "cost": {
+    "astral_threads": 100
+   },
+   "upkeep": {
+    "energy": 3
+   },
+   "resources": {
+    "category": "armies",
+    "cost": [
+     {
+      "astral_threads": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 3
+     }
+    ]
+   },
+   "potential": null,
+   "potential_country": "has_astral_planes_dlc = yes\nhas_country_flag = unlocked_flamestorm_troopers",
+   "dlc": [
+    "Astral Planes"
+   ]
+  },
+  {
+   "id": "individual_machine_assault_1",
+   "file": "common/armies/01_assault_armies.txt",
+   "name": "Combat Android Army",
+   "desc": "These specialized combat androids feature advanced armor plating and state-of-the-art optical sensors, making them highly proficient in planetary invasions.",
+   "damage": 1.0,
+   "health": 1.0,
+   "morale": 1.0,
+   "morale_damage": 1.0,
+   "collateral_damage": 2.0,
+   "war_exhaustion": 0.5,
+   "time": 90,
+   "defensive": null,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": null,
+   "has_species": true,
+   "prerequisites": [
+    "tech_assault_armies"
+   ],
+   "cost": {},
+   "upkeep": {
+    "energy": 1
+   },
+   "resources": {
+    "category": "armies",
+    "cost": [
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = no\n\tis_nomadic = no\n}",
+      "minerals": 100
+     },
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = no\n\tis_nomadic = yes\n}",
+      "alloys": 50
+     },
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = yes\n}",
+      "food": 100,
+      "mult": 1.25
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 1
+     }
+    ]
+   },
+   "potential": "from = {\n\thas_trait = \"trait_machine_unit\"\n}",
+   "potential_country": "is_individual_machine = yes",
+   "dlc": []
+  },
+  {
+   "id": "individual_machine_assault_2",
+   "file": "common/armies/01_assault_armies.txt",
+   "name": "Advanced War Android Army",
+   "desc": "Large, bipedal warbots that are surprisingly fast and mobile given the heavy armaments they carry. They are quite intelligent and renowned for the insidious tactics they often employ.",
+   "damage": 1.5,
+   "health": 2.5,
+   "morale": 1.5,
+   "morale_damage": 1.5,
+   "collateral_damage": 2.0,
+   "war_exhaustion": 1.0,
+   "time": 120,
+   "defensive": null,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": null,
+   "has_species": true,
+   "prerequisites": [
+    "tech_adaptive_combat_algorithms"
+   ],
+   "cost": {},
+   "upkeep": {
+    "energy": 2
+   },
+   "resources": {
+    "category": "armies",
+    "cost": [
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = no\n\tis_nomadic = no\n}",
+      "minerals": 200
+     },
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = no\n\tis_nomadic = yes\n}",
+      "alloys": 100
+     },
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = yes\n}",
+      "food": 200,
+      "mult": 1.25
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2
+     }
+    ]
+   },
+   "potential": "from = {\n\thas_trait = \"trait_machine_unit\"\n}",
+   "potential_country": "is_individual_machine = yes",
+   "dlc": []
+  },
+  {
+   "id": "individual_machine_assault_3",
+   "file": "common/armies/01_assault_armies.txt",
+   "name": "Mega War Android",
+   "desc": "This single colossal warform towers over the battlefield and its massed firepower exceeds that of most armies. Bringing one of these behemoths down is extremely difficult.",
+   "damage": 4.0,
+   "health": 6.0,
+   "morale": 2.0,
+   "morale_damage": 1.5,
+   "collateral_damage": 4.0,
+   "war_exhaustion": 4.0,
+   "time": 500,
+   "defensive": null,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": null,
+   "has_species": false,
+   "prerequisites": [
+    "tech_biomechanics"
+   ],
+   "cost": {},
+   "upkeep": {
+    "energy": 8
+   },
+   "resources": {
+    "category": "armies",
+    "cost": [
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = no\n\tis_nomadic = no\n}",
+      "minerals": 800
+     },
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = no\n\tis_nomadic = yes\n}",
+      "alloys": 400
+     },
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = yes\n}",
+      "food": 800,
+      "mult": 1.25
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 8
+     }
+    ]
+   },
+   "potential": null,
+   "potential_country": "is_individual_machine = yes",
+   "dlc": []
+  },
+  {
+   "id": "perfected_clone_army",
+   "file": "common/armies/01_assault_armies.txt",
+   "name": "Perfected Clone Army",
+   "desc": "Specialized units optimized for planetary assault. Reward pathways and custom, epigenetic training give these clones combat instincts that rival those of soldiers with decades of experience.",
+   "damage": 1.5,
+   "health": 1.5,
+   "morale": 1.5,
+   "morale_damage": 1,
+   "collateral_damage": 0.5,
+   "war_exhaustion": 0.25,
+   "time": 30,
+   "defensive": null,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": null,
+   "has_species": null,
+   "prerequisites": [],
+   "cost": {},
+   "upkeep": {
+    "energy": 1
+   },
+   "resources": {
+    "category": "armies",
+    "cost": [
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = no\n\tis_nomadic = no\n}",
+      "minerals": 100
+     },
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = no\n\tis_nomadic = yes\n}",
+      "alloys": 50
+     },
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = yes\n}",
+      "food": 100,
+      "mult": 1.25
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 1
+     }
+    ]
+   },
+   "potential": "from = {\n\tNOR = {\n\t\thas_trait = \"trait_mechanical\"\n\t\thas_trait = \"trait_machine_unit\"\n\t\tis_sapient = no\n\t}\n}",
+   "potential_country": "OR = {\n\thas_active_tradition = tr_cloning_somatic_synthesization\n\thas_active_tradition = tr_cloning_somatic_synthesization_clone_army\n}",
+   "dlc": []
+  },
+  {
+   "id": "ember_legion",
+   "file": "common/armies/01_assault_armies.txt",
+   "name": "Ember Legion",
+   "desc": "Forged in volcanic crucibles and tempered by deprivation, this legion fights with pitiless resolve.",
+   "damage": 2.0,
+   "health": 2.5,
+   "morale": null,
+   "morale_damage": 2.25,
+   "collateral_damage": 1.25,
+   "war_exhaustion": 0.25,
+   "time": 180,
+   "defensive": null,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": true,
+   "has_species": true,
+   "prerequisites": [],
+   "cost": {},
+   "upkeep": {
+    "energy": 2
+   },
+   "resources": {
+    "category": "armies",
+    "cost": [
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = no\n\tis_nomadic = no\n}",
+      "minerals": 250
+     },
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = no\n\tis_nomadic = yes\n}",
+      "alloys": 125
+     },
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = yes\n}",
+      "food": 250,
+      "mult": 1.25
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2
+     }
+    ]
+   },
+   "potential": "from = {\n\tNOR = {\n\t\thas_trait = \"trait_mechanical\"\n\t\thas_trait = \"trait_machine_unit\"\n\t\tis_sapient = no\n\t}\n}\nplanet = {\n\thabitability = {\n\t\twho = from\n\t\tvalue <= 0.2\n\t}\n}",
+   "potential_country": "has_civic = civic_pyrolatry",
+   "dlc": []
+  },
+  {
+   "id": "lm_imbued_army",
+   "file": "common/armies/01_assault_armies.txt",
+   "name": "Mimetic Strike Force",
+   "desc": "Equipped with advanced £sr_living_metal£ §YLiving Metal§! technology, this army can remold itself on the fly to tackle a variety of battlefield conditions.",
+   "damage": 2.0,
+   "health": 2.5,
+   "morale": null,
+   "morale_damage": 2.0,
+   "collateral_damage": 1.25,
+   "war_exhaustion": 0.25,
+   "time": 180,
+   "defensive": null,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": false,
+   "has_species": true,
+   "prerequisites": [],
+   "cost": {
+    "sr_living_metal": 150
+   },
+   "upkeep": {
+    "energy": 2,
+    "minerals": 1
+   },
+   "resources": {
+    "category": "armies",
+    "cost": [
+     {
+      "sr_living_metal": 150
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2,
+      "minerals": 1
+     }
+    ]
+   },
+   "potential": "OR = {\n\tfrom = {\n\t\thas_trait = \"trait_infernal\"\n\t}\n\towner = {\n\t\thas_valid_civic = civic_machine_galvanic_symbiosis\n\t}\n}",
+   "potential_country": "is_galvanic_empire = yes",
+   "dlc": []
+  },
+  {
+   "id": "rebel_army",
+   "file": "common/armies/02_event_armies.txt",
+   "name": "Rebel Army",
+   "desc": "Rebels created from Pops which have had enough of unfair treatment.",
+   "damage": 0.5,
+   "health": 0.5,
+   "morale": 1.0,
+   "morale_damage": null,
+   "collateral_damage": null,
+   "war_exhaustion": null,
+   "time": null,
+   "defensive": null,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": null,
+   "has_species": null,
+   "prerequisites": [],
+   "cost": {},
+   "upkeep": {},
+   "resources": null,
+   "potential": null,
+   "potential_country": "always = no",
+   "dlc": []
+  },
+  {
+   "id": "rebel_slave_defense_army",
+   "file": "common/armies/02_event_armies.txt",
+   "name": "Rebel Slave Company",
+   "desc": "Armies comprised of malcontent slaves who have risen up in violent revolt to seize the planet.",
+   "damage": 0.8,
+   "health": 0.8,
+   "morale": 1.8,
+   "morale_damage": null,
+   "collateral_damage": null,
+   "war_exhaustion": null,
+   "time": 60,
+   "defensive": true,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": null,
+   "has_species": null,
+   "prerequisites": [],
+   "cost": {},
+   "upkeep": {},
+   "resources": null,
+   "potential": null,
+   "potential_country": "always = no",
+   "dlc": []
+  },
+  {
+   "id": "primitive_army",
+   "file": "common/armies/02_event_armies.txt",
+   "name": "Primitive Army",
+   "desc": "A Primitive Army is little more than disorganized rabble equipped with whatever barbaric arms their world has managed to produce.",
+   "damage": 0.1,
+   "health": 0.5,
+   "morale": 0.8,
+   "morale_damage": null,
+   "collateral_damage": null,
+   "war_exhaustion": null,
+   "time": null,
+   "defensive": true,
+   "is_pop_spawned": true,
+   "occupation": null,
+   "has_morale": null,
+   "has_species": null,
+   "prerequisites": [],
+   "cost": {},
+   "upkeep": {},
+   "resources": null,
+   "potential": null,
+   "potential_country": "is_primitive = yes\nOR = {\n\thas_country_flag = bronze_age\n\thas_country_flag = iron_age\n\thas_country_flag = late_medieval_age\n\thas_country_flag = renaissance_age\n\thas_country_flag = steam_age\n}\nNOT = {\n\thas_country_flag = humans_late_medieval_age\n}",
+   "dlc": []
+  },
+  {
+   "id": "primitive_additional_army",
+   "file": "common/armies/02_event_armies.txt",
+   "name": "Primitive Army",
+   "desc": "A Primitive Army is little more than disorganized rabble equipped with whatever barbaric arms their world has managed to produce.",
+   "damage": 0.1,
+   "health": 0.5,
+   "morale": 0.8,
+   "morale_damage": null,
+   "collateral_damage": null,
+   "war_exhaustion": null,
+   "time": null,
+   "defensive": true,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": null,
+   "has_species": null,
+   "prerequisites": [],
+   "cost": {},
+   "upkeep": {},
+   "resources": null,
+   "potential": null,
+   "potential_country": "always = no",
+   "dlc": []
+  },
+  {
+   "id": "industrial_army",
+   "file": "common/armies/02_event_armies.txt",
+   "name": "Industrial Army",
+   "desc": "An Industrial Army lacks the dynamic response capabilities of a modern force, but is nominally organized ",
+   "damage": 0.4,
+   "health": 0.5,
+   "morale": 0.8,
+   "morale_damage": null,
+   "collateral_damage": null,
+   "war_exhaustion": null,
+   "time": null,
+   "defensive": true,
+   "is_pop_spawned": true,
+   "occupation": null,
+   "has_morale": null,
+   "has_species": null,
+   "prerequisites": [],
+   "cost": {},
+   "upkeep": {},
+   "resources": null,
+   "potential": null,
+   "potential_country": "is_primitive = yes\nOR = {\n\thas_country_flag = machine_age\n\thas_country_flag = industrial_age\n}",
+   "dlc": []
+  },
+  {
+   "id": "postatomic_army",
+   "file": "common/armies/02_event_armies.txt",
+   "name": "Post-Atomic Army",
+   "desc": "A Post-Atomic Army is well-equipped by primitive standards, and their training and discipline may sometimes rival even the hardiest of civilized martial forces.",
+   "damage": 0.6,
+   "health": 1,
+   "morale": 1,
+   "morale_damage": null,
+   "collateral_damage": null,
+   "war_exhaustion": null,
+   "time": null,
+   "defensive": true,
+   "is_pop_spawned": true,
+   "occupation": null,
+   "has_morale": null,
+   "has_species": null,
+   "prerequisites": [],
+   "cost": {},
+   "upkeep": {},
+   "resources": null,
+   "potential": null,
+   "potential_country": "is_primitive = yes\nOR = {\n\thas_country_flag = atomic_age\n\thas_country_flag = early_space_age\n}",
+   "dlc": []
+  },
+  {
+   "id": "robot_uprising_army",
+   "file": "common/armies/02_event_armies.txt",
+   "name": "Robot Uprising Army",
+   "desc": "Cold and heartless killing-machines in rebellion against their makers. They pursue their objectives relentlessly, and are impervious to the shattering effects of poor morale that so often plague organic combat units.",
+   "damage": 1,
+   "health": 2,
+   "morale": null,
+   "morale_damage": 1,
+   "collateral_damage": null,
+   "war_exhaustion": null,
+   "time": null,
+   "defensive": true,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": false,
+   "has_species": false,
+   "prerequisites": [],
+   "cost": {},
+   "upkeep": {},
+   "resources": null,
+   "potential": null,
+   "potential_country": "always = no",
+   "dlc": []
+  },
+  {
+   "id": "subterranean_industrial_army",
+   "file": "common/armies/02_event_armies.txt",
+   "name": "Industrial Army",
+   "desc": "An Industrial Army lacks the dynamic response capabilities of a modern force, but is nominally organized ",
+   "damage": 0.4,
+   "health": 0.5,
+   "morale": 0.8,
+   "morale_damage": null,
+   "collateral_damage": null,
+   "war_exhaustion": null,
+   "time": null,
+   "defensive": true,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": null,
+   "has_species": null,
+   "prerequisites": [],
+   "cost": {},
+   "upkeep": {},
+   "resources": null,
+   "potential": null,
+   "potential_country": "is_primitive = yes\nOR = {\n\thas_country_flag = machine_age\n\thas_country_flag = industrial_age\n}\nNOT = {\n\thas_country_flag = humans_machine_age\n}",
+   "dlc": []
+  },
+  {
+   "id": "subterranean_postatomic_army",
+   "file": "common/armies/02_event_armies.txt",
+   "name": "Post-Atomic Army",
+   "desc": "A Post-Atomic Army is well-equipped by primitive standards, and their training and discipline may sometimes rival even the hardiest of civilized martial forces.",
+   "damage": 0.6,
+   "health": 1,
+   "morale": 1,
+   "morale_damage": null,
+   "collateral_damage": null,
+   "war_exhaustion": null,
+   "time": null,
+   "defensive": true,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": null,
+   "has_species": null,
+   "prerequisites": [],
+   "cost": {},
+   "upkeep": {},
+   "resources": null,
+   "potential": null,
+   "potential_country": "is_primitive = yes\nOR = {\n\thas_country_flag = atomic_age\n\thas_country_flag = early_space_age\n}\nNOT = {\n\thas_country_flag = humans_early_space_age\n}",
+   "dlc": []
+  },
+  {
+   "id": "mutant_army",
+   "file": "common/armies/02_event_armies.txt",
+   "name": "Mutant Horde",
+   "desc": "Mutants are exceptionally relentless in their assault.",
+   "damage": 1.5,
+   "health": 2,
+   "morale": null,
+   "morale_damage": 1.5,
+   "collateral_damage": null,
+   "war_exhaustion": null,
+   "time": null,
+   "defensive": true,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": false,
+   "has_species": false,
+   "prerequisites": [],
+   "cost": {},
+   "upkeep": {},
+   "resources": null,
+   "potential": null,
+   "potential_country": "always = no",
+   "dlc": []
+  },
+  {
+   "id": "swarm_army",
+   "file": "common/armies/02_event_armies.txt",
+   "name": "Prethoryn Army",
+   "desc": "They hunger.",
+   "damage": 2.0,
+   "health": 2.0,
+   "morale": null,
+   "morale_damage": 2.0,
+   "collateral_damage": null,
+   "war_exhaustion": null,
+   "time": 180,
+   "defensive": null,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": false,
+   "has_species": false,
+   "prerequisites": [],
+   "cost": {},
+   "upkeep": {},
+   "resources": null,
+   "potential": null,
+   "potential_country": "is_country_type = \"swarm\"",
+   "dlc": []
+  },
+  {
+   "id": "tree_army",
+   "file": "common/armies/02_event_armies.txt",
+   "name": "Rampaging Forest",
+   "desc": "Vengeful migrating forests possessing rudimentary intelligence.",
+   "damage": 1.0,
+   "health": 1.0,
+   "morale": null,
+   "morale_damage": 1.0,
+   "collateral_damage": null,
+   "war_exhaustion": null,
+   "time": null,
+   "defensive": true,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": false,
+   "has_species": false,
+   "prerequisites": [],
+   "cost": {},
+   "upkeep": {},
+   "resources": null,
+   "potential": null,
+   "potential_country": "always = no",
+   "dlc": []
+  },
+  {
+   "id": "enraged_army",
+   "file": "common/armies/02_event_armies.txt",
+   "name": "Enraged Colonists",
+   "desc": "Afflicted with a mysterious condition, these colonists have turned hostile.",
+   "damage": 0.5,
+   "health": 0.5,
+   "morale": 1.0,
+   "morale_damage": null,
+   "collateral_damage": null,
+   "war_exhaustion": null,
+   "time": null,
+   "defensive": true,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": false,
+   "has_species": false,
+   "prerequisites": [],
+   "cost": {},
+   "upkeep": {},
+   "resources": null,
+   "potential": null,
+   "potential_country": "always = no",
+   "dlc": []
+  },
+  {
+   "id": "ketling_army",
+   "file": "common/armies/02_event_armies.txt",
+   "name": "Ketling Army",
+   "desc": "Swarms of ratlings, adapted to scurry across irradiated tomb worlds.",
+   "damage": 0.6,
+   "health": 1.0,
+   "morale": 1.0,
+   "morale_damage": null,
+   "collateral_damage": null,
+   "war_exhaustion": null,
+   "time": null,
+   "defensive": true,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": null,
+   "has_species": null,
+   "prerequisites": [],
+   "cost": {},
+   "upkeep": {},
+   "resources": null,
+   "potential": null,
+   "potential_country": "always = no",
+   "dlc": []
+  },
+  {
+   "id": "titanic_assault_army",
+   "file": "common/armies/02_event_armies.txt",
+   "name": "Titanic Beast",
+   "desc": "This Titanic Beast is a vastly powerful fighter.",
+   "damage": 3.0,
+   "health": 5.0,
+   "morale": 3.0,
+   "morale_damage": 2.0,
+   "collateral_damage": 3.0,
+   "war_exhaustion": 2.0,
+   "time": 90,
+   "defensive": null,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": null,
+   "has_species": false,
+   "prerequisites": [],
+   "cost": {},
+   "upkeep": {
+    "energy": 1
+   },
+   "resources": {
+    "cost": [
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = no\n\tis_nomadic = no\n}",
+      "minerals": 300
+     },
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = no\n\tis_nomadic = yes\n}",
+      "alloys": 150
+     },
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = yes\n}",
+      "food": 300,
+      "mult": 1.25
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 1
+     }
+    ]
+   },
+   "potential": "custom_tooltip = {\n\ttext = titanic_troop_limit_tooltip\n\tplanet = {\n\t\thas_carrier_flag = titanic_life_can_build\n\t}\n}",
+   "potential_country": "has_country_flag = titanic_life_soldiers",
+   "dlc": []
+  },
+  {
+   "id": "titanic_azizian_assault_army",
+   "file": "common/armies/02_event_armies.txt",
+   "name": "Azizian Army",
+   "desc": "Murderous mega-slugs.",
+   "damage": 3.0,
+   "health": 5.0,
+   "morale": 2.0,
+   "morale_damage": 2.0,
+   "collateral_damage": null,
+   "war_exhaustion": null,
+   "time": 90,
+   "defensive": null,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": null,
+   "has_species": false,
+   "prerequisites": [],
+   "cost": {
+    "energy": 50
+   },
+   "upkeep": {
+    "energy": 1
+   },
+   "resources": {
+    "category": "armies",
+    "cost": [
+     {
+      "energy": 50
+     },
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = no\n\tis_nomadic = no\n}",
+      "minerals": 250
+     },
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = no\n\tis_nomadic = yes\n}",
+      "alloys": 125
+     },
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = yes\n}",
+      "food": 250,
+      "mult": 1.25
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 1
+     }
+    ]
+   },
+   "potential": "custom_tooltip = {\n\ttext = azizian_troop_limit_tooltip\n\tplanet = {\n\t\thas_carrier_flag = titanic_azizian_can_build\n\t}\n}",
+   "potential_country": "has_country_flag = titanic_azizian_soldiers",
+   "dlc": []
+  },
+  {
+   "id": "titanic_guardian_army",
+   "file": "common/armies/02_event_armies.txt",
+   "name": "Titanic Guardian",
+   "desc": "While less aggressive than the Titanic Beast, the Titanic Guardian is still a powerful defensive fighter.",
+   "damage": 2.0,
+   "health": 8.0,
+   "morale": 3.0,
+   "morale_damage": 2.0,
+   "collateral_damage": null,
+   "war_exhaustion": null,
+   "time": 5,
+   "defensive": true,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": null,
+   "has_species": false,
+   "prerequisites": [],
+   "cost": {},
+   "upkeep": {
+    "energy": 1
+   },
+   "resources": {
+    "category": "armies",
+    "upkeep": [
+     {
+      "energy": 1
+     }
+    ]
+   },
+   "potential": null,
+   "potential_country": "always = no",
+   "dlc": []
+  },
+  {
+   "id": "shroud_army",
+   "file": "common/armies/02_event_armies.txt",
+   "name": "Psionic Avatar",
+   "desc": "A colossal warrior from the Shroud that has been forged out of pure psionic energy.",
+   "damage": 5.0,
+   "health": 7.0,
+   "morale": null,
+   "morale_damage": 2.0,
+   "collateral_damage": null,
+   "war_exhaustion": 5.0,
+   "time": 5,
+   "defensive": null,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": false,
+   "has_species": false,
+   "prerequisites": [],
+   "cost": {},
+   "upkeep": {},
+   "resources": {
+    "category": "armies",
+    "produces": [
+     {
+      "energy": 1
+     }
+    ]
+   },
+   "potential": null,
+   "potential_country": "always = no",
+   "dlc": []
+  },
+  {
+   "id": "gray_army",
+   "file": "common/armies/02_event_armies.txt",
+   "name": "Nanite Warform",
+   "desc": "An ancient and highly adaptable nanite swarm. Last of their kind, now they fight for their new home.",
+   "damage": 10.0,
+   "health": 18.0,
+   "morale": null,
+   "morale_damage": 6.0,
+   "collateral_damage": 5.0,
+   "war_exhaustion": 4.0,
+   "time": 5,
+   "defensive": null,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": false,
+   "has_species": false,
+   "prerequisites": [],
+   "cost": {},
+   "upkeep": {},
+   "resources": {
+    "category": "armies",
+    "produces": [
+     {
+      "energy": 1
+     }
+    ]
+   },
+   "potential": null,
+   "potential_country": "always = no",
+   "dlc": []
+  },
+  {
+   "id": "care_defensive_protocols",
+   "file": "common/armies/02_event_armies.txt",
+   "name": "C.A.R.E Mega-Warform",
+   "desc": "Zeta Protocol units, built out of highly durable plastic to survive the Ferrophage.",
+   "damage": 4.0,
+   "health": 6.0,
+   "morale": null,
+   "morale_damage": 1.5,
+   "collateral_damage": 4.0,
+   "war_exhaustion": 4.0,
+   "time": 500,
+   "defensive": true,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": false,
+   "has_species": false,
+   "prerequisites": [],
+   "cost": {},
+   "upkeep": {},
+   "resources": null,
+   "potential": null,
+   "potential_country": "always = no",
+   "dlc": []
+  },
+  {
+   "id": "sentinel_army",
+   "file": "common/armies/02_event_armies.txt",
+   "name": "Sentinels",
+   "desc": "Living statues with a mechanical core, bodies humming and skin glowing, radiation pulsating from their cores, ready to rain destruction on their enemies!",
+   "damage": 4,
+   "health": 7,
+   "morale": null,
+   "morale_damage": 5,
+   "collateral_damage": null,
+   "war_exhaustion": null,
+   "time": null,
+   "defensive": true,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": false,
+   "has_species": false,
+   "prerequisites": [],
+   "cost": {},
+   "upkeep": {},
+   "resources": null,
+   "potential": null,
+   "potential_country": "always = no",
+   "dlc": []
+  },
+  {
+   "id": "cybrex_warform",
+   "file": "common/armies/02_event_armies.txt",
+   "name": "Cybrex Warform",
+   "desc": "This titanic robot towers over most buildings, with enough firepower to devastate cities.",
+   "damage": 5.0,
+   "health": 7.0,
+   "morale": null,
+   "morale_damage": 2,
+   "collateral_damage": 5.0,
+   "war_exhaustion": 4.0,
+   "time": 500,
+   "defensive": null,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": false,
+   "has_species": false,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 250
+   },
+   "upkeep": {
+    "energy": 8
+   },
+   "resources": {
+    "category": "armies",
+    "cost": [
+     {
+      "alloys": 250
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 8
+     }
+    ]
+   },
+   "potential": "custom_tooltip = {\n\tplanet = {\n\t\tis_capital = yes\n\t}\n}",
+   "potential_country": "has_relic = r_war_forge",
+   "dlc": []
+  },
+  {
+   "id": "imperial_legion",
+   "file": "common/armies/02_event_armies.txt",
+   "name": "Imperial Legion",
+   "desc": "The elite soldiers of the Galactic Imperium, recruited from all member nations. Drilled and conditioned into ruthless killing machines, they are fanatically loyal to the Imperium.",
+   "damage": 2.5,
+   "health": 3.0,
+   "morale": 3.0,
+   "morale_damage": 1.0,
+   "collateral_damage": 0.75,
+   "war_exhaustion": 3.0,
+   "time": 150,
+   "defensive": null,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": null,
+   "has_species": false,
+   "prerequisites": [],
+   "cost": {},
+   "upkeep": {
+    "energy": 3
+   },
+   "resources": {
+    "category": "armies",
+    "cost": [
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = no\n\tis_nomadic = no\n}",
+      "minerals": 300
+     },
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = no\n\tis_nomadic = yes\n}",
+      "alloys": 150
+     },
+     {
+      "trigger": "from = {\n\tcountry_uses_bio_ships = yes\n}",
+      "food": 300,
+      "mult": 1.25
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 3
+     }
+    ]
+   },
+   "potential": null,
+   "potential_country": "is_galactic_emperor = yes\nis_active_resolution = \"resolution_emperor_imperial_legions\"",
+   "dlc": []
+  },
+  {
+   "id": "giant_undead_army",
+   "file": "common/armies/02_event_armies.txt",
+   "name": "Giant Undead Army",
+   "desc": "A gigantic skeleton ready to wreak havoc on the universe. It will not be gentle when invading a planet.",
+   "damage": 3.0,
+   "health": 7.0,
+   "morale": null,
+   "morale_damage": 3,
+   "collateral_damage": 3.5,
+   "war_exhaustion": 0.5,
+   "time": null,
+   "defensive": null,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": false,
+   "has_species": null,
+   "prerequisites": [
+    "tech_assault_armies"
+   ],
+   "cost": {},
+   "upkeep": {
+    "energy": 1.5
+   },
+   "resources": {
+    "category": "armies",
+    "upkeep": [
+     {
+      "energy": 1.5
+     }
+    ]
+   },
+   "potential": null,
+   "potential_country": "always = no",
+   "dlc": []
+  },
+  {
+   "id": "ice_army",
+   "file": "common/armies/02_event_armies.txt",
+   "name": "Living Snow Warrior",
+   "desc": "Living Snow formed into a formidable force capable of freezing the bones, shells and circuit boards of their foes.",
+   "damage": 1.5,
+   "health": 2,
+   "morale": null,
+   "morale_damage": 1.5,
+   "collateral_damage": null,
+   "war_exhaustion": null,
+   "time": null,
+   "defensive": true,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": false,
+   "has_species": false,
+   "prerequisites": [],
+   "cost": {},
+   "upkeep": {},
+   "resources": null,
+   "potential": null,
+   "potential_country": "always = no",
+   "dlc": []
+  },
+  {
+   "id": "mercenary_army",
+   "file": "common/armies/02_event_armies.txt",
+   "name": "Mercenary Army",
+   "desc": "These troops are in it for the money. They are ruthless and efficient, but while risk is part of the job, they are unwilling to sacrifice themselves for a cause. And will never pass on a chance to pillage.",
+   "damage": 1.1,
+   "health": 1.0,
+   "morale": 0.5,
+   "morale_damage": 1.0,
+   "collateral_damage": 2.5,
+   "war_exhaustion": 0.5,
+   "time": null,
+   "defensive": null,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": null,
+   "has_species": null,
+   "prerequisites": [],
+   "cost": {},
+   "upkeep": {
+    "energy": 2
+   },
+   "resources": {
+    "category": "armies",
+    "upkeep": [
+     {
+      "energy": 2
+     }
+    ]
+   },
+   "potential": "always = no",
+   "potential_country": null,
+   "dlc": []
+  },
+  {
+   "id": "mecha_army",
+   "file": "common/armies/02_event_armies.txt",
+   "name": "Mechanized Mercenary Army",
+   "desc": "The best mercenaries on the market. These troops make up for their low numbers by piloting huge walking machines. Although they are not the bravest soldiers, they are merciless, and leave only smoldering ruins in their wake.",
+   "damage": 2.2,
+   "health": 1.8,
+   "morale": 1.0,
+   "morale_damage": 1.0,
+   "collateral_damage": 3.0,
+   "war_exhaustion": 0.5,
+   "time": null,
+   "defensive": null,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": null,
+   "has_species": null,
+   "prerequisites": [],
+   "cost": {},
+   "upkeep": {
+    "energy": 5
+   },
+   "resources": {
+    "category": "armies",
+    "upkeep": [
+     {
+      "energy": 5
+     }
+    ]
+   },
+   "potential": "always = no",
+   "potential_country": null,
+   "dlc": []
+  },
+  {
+   "id": "crystal_kraken_army",
+   "file": "common/armies/02_event_armies.txt",
+   "name": "Subterranean Crystalline Entity",
+   "desc": "For eons it slumbered beneath the crust, until an insatiable hunger drove it to tear open its ancient lair.",
+   "damage": 35,
+   "health": 55,
+   "morale": null,
+   "morale_damage": 50,
+   "collateral_damage": null,
+   "war_exhaustion": null,
+   "time": null,
+   "defensive": true,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": false,
+   "has_species": false,
+   "prerequisites": [],
+   "cost": {},
+   "upkeep": {},
+   "resources": null,
+   "potential": "always = no",
+   "potential_country": null,
+   "dlc": []
+  },
+  {
+   "id": "shroud_monstrosities",
+   "file": "common/armies/02_event_armies.txt",
+   "name": "Otherworldly Entity",
+   "desc": "To behold these entities upon the battlefield is to invite madness itself; their forms writhe and shimmer, ever shifting, never fixed.",
+   "damage": 15.0,
+   "health": 15.0,
+   "morale": null,
+   "morale_damage": 2.0,
+   "collateral_damage": 5.0,
+   "war_exhaustion": null,
+   "time": null,
+   "defensive": true,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": false,
+   "has_species": false,
+   "prerequisites": [],
+   "cost": {},
+   "upkeep": {},
+   "resources": {
+    "category": "armies"
+   },
+   "potential": "always = no",
+   "potential_country": null,
+   "dlc": []
+  },
+  {
+   "id": "subterranean_defense_army",
+   "file": "common/armies/02_event_armies.txt",
+   "name": "Subterranean Invasion Defense Force",
+   "desc": "Though armed with crude weapons, their mastery of subterranean warfare and unyielding resolve make them formidable defenders of their homeland.",
+   "damage": 0.8,
+   "health": 1,
+   "morale": 1,
+   "morale_damage": null,
+   "collateral_damage": null,
+   "war_exhaustion": null,
+   "time": null,
+   "defensive": true,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": null,
+   "has_species": null,
+   "prerequisites": [],
+   "cost": {},
+   "upkeep": {},
+   "resources": null,
+   "potential": "always = no",
+   "potential_country": null,
+   "dlc": []
+  },
+  {
+   "id": "new_world_order_defensive_army",
+   "file": "common/armies/02_event_armies.txt",
+   "name": "Rebel Forces",
+   "desc": "These patriots fight to protect their divided homeland.",
+   "damage": 0.1,
+   "health": 20.0,
+   "morale": 6.0,
+   "morale_damage": 0.1,
+   "collateral_damage": null,
+   "war_exhaustion": null,
+   "time": 5,
+   "defensive": true,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": null,
+   "has_species": false,
+   "prerequisites": [],
+   "cost": {},
+   "upkeep": {
+    "energy": 1
+   },
+   "resources": {
+    "category": "armies",
+    "upkeep": [
+     {
+      "energy": 1
+     }
+    ]
+   },
+   "potential": null,
+   "potential_country": "always = no",
+   "dlc": []
+  },
+  {
+   "id": "new_world_order_offensive_army",
+   "file": "common/armies/02_event_armies.txt",
+   "name": "Pro-Unification Forces",
+   "desc": "These patriots fight to protect their divided homeland.",
+   "damage": 0.1,
+   "health": 20.0,
+   "morale": 6.0,
+   "morale_damage": 0.1,
+   "collateral_damage": null,
+   "war_exhaustion": null,
+   "time": 5,
+   "defensive": false,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": null,
+   "has_species": false,
+   "prerequisites": [],
+   "cost": {},
+   "upkeep": {
+    "energy": 1
+   },
+   "resources": {
+    "category": "armies",
+    "upkeep": [
+     {
+      "energy": 1
+     }
+    ]
+   },
+   "potential": null,
+   "potential_country": "always = no",
+   "dlc": []
+  },
+  {
+   "id": "fruitful_army",
+   "file": "common/armies/02_event_armies.txt",
+   "name": "Xenofloran Army",
+   "desc": "A coded signal awakened these long-dormant alien flora. Once uprooted, they march, wielding their own roots as ponderous, bludgeoning weapons.",
+   "damage": 2.0,
+   "health": 2.0,
+   "morale": null,
+   "morale_damage": 2.0,
+   "collateral_damage": 5.0,
+   "war_exhaustion": 0.25,
+   "time": null,
+   "defensive": true,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": false,
+   "has_species": null,
+   "prerequisites": [],
+   "cost": {},
+   "upkeep": {},
+   "resources": null,
+   "potential": null,
+   "potential_country": "always = no",
+   "dlc": []
+  },
+  {
+   "id": "behemoth_army",
+   "file": "common/armies/02_event_armies.txt",
+   "name": "Kaiju-Class Titanic Beasts",
+   "desc": "Towering larger than most cities, these colossal silhouettes can blot out the sun. The steps of these monsters truly make the ground shake.",
+   "damage": 6.0,
+   "health": 10.0,
+   "morale": null,
+   "morale_damage": 6.0,
+   "collateral_damage": 6.0,
+   "war_exhaustion": 0,
+   "time": null,
+   "defensive": true,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": false,
+   "has_species": false,
+   "prerequisites": [],
+   "cost": {},
+   "upkeep": {},
+   "resources": null,
+   "potential": null,
+   "potential_country": "always = no",
+   "dlc": []
+  },
+  {
+   "id": "mindwarden_army",
+   "file": "common/armies/02_event_armies.txt",
+   "name": "Assault Wardens",
+   "desc": "These specialized units have received extensive training in anti-psionic techniques and technologies, making them powerful opponents against mind-invading targets.",
+   "damage": 1.1,
+   "health": 1.0,
+   "morale": 0.5,
+   "morale_damage": 1.0,
+   "collateral_damage": 2.5,
+   "war_exhaustion": 0.5,
+   "time": null,
+   "defensive": null,
+   "is_pop_spawned": null,
+   "occupation": null,
+   "has_morale": null,
+   "has_species": null,
+   "prerequisites": [],
+   "cost": {},
+   "upkeep": {
+    "energy": 2
+   },
+   "resources": {
+    "category": "armies",
+    "upkeep": [
+     {
+      "energy": 2
+     }
+    ]
+   },
+   "potential": "always = no",
+   "potential_country": null,
+   "dlc": []
+  },
+  {
+   "id": "occupation_army",
+   "file": "common/armies/03_occupation_armies.txt",
+   "name": "Garrison",
+   "desc": "Garrisons are defensive forces assigned to hold occupied enemy planets.",
+   "damage": 1.5,
+   "health": 1.25,
+   "morale": 1.25,
+   "morale_damage": null,
+   "collateral_damage": 0.0,
+   "war_exhaustion": 0.0,
+   "time": null,
+   "defensive": true,
+   "is_pop_spawned": null,
+   "occupation": true,
+   "has_morale": null,
+   "has_species": null,
+   "prerequisites": [],
+   "cost": {},
+   "upkeep": {},
+   "resources": null,
+   "potential": "from = {\n\tNOR = {\n\t\thas_trait = \"trait_mechanical\"\n\t\thas_trait = \"trait_machine_unit\"\n\t\tis_sapient = no\n\t}\n}\nowner = {\n\tOR = {\n\t\tis_machine_empire = no\n\t\thas_valid_civic = civic_machine_assimilator\n\t}\n}",
+   "potential_country": null,
+   "dlc": []
+  },
+  {
+   "id": "robotic_occupation_army",
+   "file": "common/armies/03_occupation_armies.txt",
+   "name": "Robotic Garrison",
+   "desc": "Garrisons are defensive forces assigned to hold occupied enemy planets.",
+   "damage": 1.0,
+   "health": 1.25,
+   "morale": null,
+   "morale_damage": 1.0,
+   "collateral_damage": 0.0,
+   "war_exhaustion": 0.0,
+   "time": null,
+   "defensive": true,
+   "is_pop_spawned": null,
+   "occupation": true,
+   "has_morale": false,
+   "has_species": true,
+   "prerequisites": [],
+   "cost": {},
+   "upkeep": {},
+   "resources": null,
+   "potential": "from = {\n\thas_trait = \"trait_mechanical\"\n}\nowner = {\n\tis_machine_empire = no\n}",
+   "potential_country": null,
+   "dlc": []
+  },
+  {
+   "id": "machine_occupation_army",
+   "file": "common/armies/03_occupation_armies.txt",
+   "name": "Drone Garrison",
+   "desc": "Garrisons are defensive forces assigned to hold occupied enemy planets.",
+   "damage": 1.1,
+   "health": 1.1,
+   "morale": null,
+   "morale_damage": 1.0,
+   "collateral_damage": 0.0,
+   "war_exhaustion": 0.0,
+   "time": null,
+   "defensive": true,
+   "is_pop_spawned": null,
+   "occupation": true,
+   "has_morale": false,
+   "has_species": true,
+   "prerequisites": [],
+   "cost": {},
+   "upkeep": {},
+   "resources": null,
+   "potential": "owner = {\n\tis_machine_empire = yes\n}\nfrom = {\n\thas_trait = \"trait_machine_unit\"\n}",
+   "potential_country": null,
+   "dlc": []
+  },
+  {
+   "id": "individual_machine_occupation_army",
+   "file": "common/armies/03_occupation_armies.txt",
+   "name": "Garrison",
+   "desc": "Garrisons are defensive forces assigned to hold occupied enemy planets.",
+   "damage": 1.1,
+   "health": 1.1,
+   "morale": 1.25,
+   "morale_damage": 1.0,
+   "collateral_damage": 0.0,
+   "war_exhaustion": 0.0,
+   "time": null,
+   "defensive": true,
+   "is_pop_spawned": null,
+   "occupation": true,
+   "has_morale": null,
+   "has_species": true,
+   "prerequisites": [],
+   "cost": {},
+   "upkeep": {},
+   "resources": null,
+   "potential": "owner = {\n\tis_individual_machine = yes\n}\nfrom = {\n\thas_trait = \"trait_machine_unit\"\n}",
+   "potential_country": null,
+   "dlc": []
+  }
+ ],
+ "warnings": []
+}

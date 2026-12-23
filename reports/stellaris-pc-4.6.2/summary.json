@@ -1,0 +1,323 @@
+{
+  "rulesetId": "stellaris-pc-4.6.2",
+  "sets": {
+    "agreement_presets": {
+      "game": 57,
+      "note": "no simulator data"
+    },
+    "agreement_term_values": {
+      "game": 50,
+      "note": "no simulator data"
+    },
+    "agreement_terms": {
+      "game": 19,
+      "note": "no simulator data"
+    },
+    "armies": {
+      "game": 70,
+      "note": "no simulator data"
+    },
+    "artifact_actions": {
+      "game": 27,
+      "note": "no simulator data"
+    },
+    "ascension_perks": {
+      "game": 50,
+      "note": "no simulator data"
+    },
+    "astral_rifts": {
+      "game": 32,
+      "note": "no simulator data"
+    },
+    "authorities": {
+      "simulator": 8,
+      "game": 80,
+      "matched": 8,
+      "differing": 0,
+      "differences": 0,
+      "simulator_only": 0,
+      "game_only": 72
+    },
+    "bombardment_stances": {
+      "game": 13,
+      "note": "no simulator data"
+    },
+    "buildings": {
+      "simulator": 514,
+      "game": 515,
+      "matched": 514,
+      "differing": 7,
+      "differences": 12,
+      "simulator_only": 0,
+      "game_only": 1
+    },
+    "casus_belli": {
+      "game": 47,
+      "note": "no simulator data"
+    },
+    "civics": {
+      "simulator": 236,
+      "game": 292,
+      "matched": 233,
+      "differing": 0,
+      "differences": 0,
+      "simulator_only": 3,
+      "game_only": 59
+    },
+    "councilors": {
+      "game": 189,
+      "note": "no simulator data"
+    },
+    "crisis_levels": {
+      "game": 30,
+      "note": "no simulator data"
+    },
+    "crisis_objectives": {
+      "game": 42,
+      "note": "no simulator data"
+    },
+    "crisis_paths": {
+      "game": 6,
+      "note": "no simulator data"
+    },
+    "decisions": {
+      "game": 128,
+      "note": "no simulator data"
+    },
+    "deposits": {
+      "simulator": 72,
+      "game": 592,
+      "matched": 68,
+      "differing": 0,
+      "differences": 0,
+      "simulator_only": 4,
+      "game_only": 524
+    },
+    "designations": {
+      "simulator": 68,
+      "game": 101,
+      "matched": 68,
+      "differing": 2,
+      "differences": 2,
+      "simulator_only": 0,
+      "game_only": 33
+    },
+    "districts": {
+      "simulator": 21,
+      "game": 148,
+      "matched": 13,
+      "differing": 2,
+      "differences": 3,
+      "simulator_only": 8,
+      "game_only": 135
+    },
+    "dlc": {
+      "game": 37,
+      "note": "the simulator has no DLC data yet (T3502)"
+    },
+    "economic_categories": {
+      "game": 284,
+      "note": "not modelled (the simulator applies modifiers by job and resource)"
+    },
+    "edicts": {
+      "simulator": 31,
+      "game": 183,
+      "matched": 31,
+      "differing": 1,
+      "differences": 1,
+      "simulator_only": 0,
+      "game_only": 152
+    },
+    "ethics": {
+      "simulator": 25,
+      "game": 25,
+      "matched": 25,
+      "differing": 0,
+      "differences": 0,
+      "simulator_only": 0,
+      "game_only": 0
+    },
+    "events": {
+      "game": 7223,
+      "note": "no simulator data"
+    },
+    "fallen_empires": {
+      "game": 6,
+      "note": "no simulator data"
+    },
+    "fleet_traits": {
+      "game": 107,
+      "note": "no simulator data"
+    },
+    "governments": {
+      "game": 170,
+      "note": "no simulator data"
+    },
+    "jobs": {
+      "simulator": 432,
+      "game": 514,
+      "matched": 432,
+      "differing": 0,
+      "differences": 0,
+      "simulator_only": 0,
+      "game_only": 6
+    },
+    "leader_classes": {
+      "game": 4,
+      "note": "no simulator data"
+    },
+    "leader_traits": {
+      "game": 797,
+      "note": "no simulator data"
+    },
+    "living_standards": {
+      "game": 40,
+      "note": "audited in PLANET_SIM_GDD.md \u00a75.3; the simulator data comes with P20"
+    },
+    "megastructures": {
+      "game": 173,
+      "note": "no simulator data"
+    },
+    "menace_perks": {
+      "game": 105,
+      "note": "no simulator data"
+    },
+    "origins": {
+      "simulator": 57,
+      "game": 80,
+      "matched": 57,
+      "differing": 0,
+      "differences": 0,
+      "simulator_only": 0,
+      "game_only": 23
+    },
+    "patron_accords": {
+      "game": 36,
+      "note": "no simulator data"
+    },
+    "patrons": {
+      "game": 14,
+      "note": "no simulator data"
+    },
+    "planet_classes": {
+      "simulator": 21,
+      "game": 69,
+      "matched": 18,
+      "differing": 0,
+      "differences": 0,
+      "simulator_only": 3,
+      "game_only": 51
+    },
+    "planet_modifiers": {
+      "simulator": 142,
+      "game": 70,
+      "matched": 131,
+      "differing": 0,
+      "differences": 0,
+      "simulator_only": 11,
+      "game_only": 41
+    },
+    "policies": {
+      "simulator": 19,
+      "game": 233,
+      "matched": 18,
+      "differing": 0,
+      "differences": 0,
+      "simulator_only": 1,
+      "game_only": 215
+    },
+    "relics": {
+      "game": 68,
+      "note": "no simulator data"
+    },
+    "resources": {
+      "game": 27,
+      "note": "no simulator data"
+    },
+    "ruler_titles": {
+      "game": 145,
+      "note": "no simulator data"
+    },
+    "script_values": {
+      "game": 882,
+      "note": "no simulator data"
+    },
+    "scripted_triggers": {
+      "game": 1799,
+      "note": "no simulator data"
+    },
+    "ship_components": {
+      "game": 1506,
+      "note": "no simulator data"
+    },
+    "ship_designs": {
+      "game": 436,
+      "note": "no simulator data"
+    },
+    "ship_sizes": {
+      "game": 320,
+      "note": "no simulator data"
+    },
+    "shroud_events": {
+      "game": 468,
+      "note": "no simulator data"
+    },
+    "specialist_subject_perks": {
+      "game": 47,
+      "note": "no simulator data"
+    },
+    "specialist_subject_types": {
+      "game": 3,
+      "note": "no simulator data"
+    },
+    "species_traits": {
+      "game": 370,
+      "note": "no simulator data"
+    },
+    "starbase_buildings": {
+      "game": 119,
+      "note": "no simulator data"
+    },
+    "starbase_levels": {
+      "game": 41,
+      "note": "no simulator data"
+    },
+    "starbase_modules": {
+      "game": 132,
+      "note": "no simulator data"
+    },
+    "static_modifiers": {
+      "game": 3305,
+      "note": "not modelled (only the planet modifiers, which have their own report)"
+    },
+    "technologies": {
+      "simulator": 3,
+      "game": 683,
+      "matched": 3,
+      "differing": 0,
+      "differences": 0,
+      "simulator_only": 0,
+      "game_only": 680
+    },
+    "tradition_categories": {
+      "game": 33,
+      "note": "no simulator data"
+    },
+    "traditions": {
+      "game": 234,
+      "note": "no simulator data"
+    },
+    "war_goals": {
+      "game": 90,
+      "note": "no simulator data"
+    },
+    "zone_slots": {
+      "game": 36,
+      "note": "not modelled"
+    },
+    "zones": {
+      "game": 149,
+      "note": "the simulator models district specializations inside its districts and body types, not as a data set"
+    }
+  }
+}

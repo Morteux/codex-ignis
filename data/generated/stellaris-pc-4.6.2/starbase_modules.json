@@ -1,0 +1,4781 @@
+{
+ "set": "starbase_modules",
+ "rulesetId": "stellaris-pc-4.6.2",
+ "gameVersion": "Corona Borealis v4.6.2 (9281)",
+ "sources": [
+  "common/starbase_modules"
+ ],
+ "count": 132,
+ "items": [
+  {
+   "id": "arkship_spinal_devastator_mount",
+   "file": "common/starbase_modules/00_arkship_spinal_modules.txt",
+   "name": "Devastator Mount",
+   "desc": "So great is its power demand that a single shot plunges millions of households into darkness for several hours. The decision to fire is never made lightly.",
+   "construction_days": 1800,
+   "category": "sm_spinal_cat",
+   "section": "ARKSHIP_SPINAL_DEVASTATOR",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 5000,
+    "rare_crystals": 500,
+    "unity": 500
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 5000,
+      "rare_crystals": 500,
+      "unity": 500
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_arkship_tier_3\n\thas_technology = tech_military_arkship\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_capital_shipyard",
+   "file": "common/starbase_modules/00_arkship_spinal_modules.txt",
+   "name": "Capital Shipyard",
+   "desc": "Nested at the heart of the Arkship, these yards can build ships of unprecedented size all while we travel across the stars.",
+   "construction_days": 1800,
+   "category": "sm_spinal_cat",
+   "section": "ARKSHIP_SPINAL_SHIPYARD",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 5000,
+    "volatile_motes": 500,
+    "unity": 500
+   },
+   "upkeep": {
+    "energy": 5,
+    "volatile_motes": 2
+   },
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 5000,
+      "volatile_motes": 500,
+      "unity": 500
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 5,
+      "volatile_motes": 2
+     }
+    ]
+   },
+   "station_modifier": {
+    "starbase_shipyard_build_speed_mult": 0.5
+   },
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_arkship_tier_3\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_planetary_refinery",
+   "file": "common/starbase_modules/00_arkship_spinal_modules.txt",
+   "name": "Planetary Reprocessor",
+   "desc": "Smaller celestial bodies can be crushed and processed in these enormous gears, providing us with a bounty of materials.",
+   "construction_days": 1800,
+   "category": "sm_spinal_cat",
+   "section": "ARKSHIP_SPINAL_REFINERY",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 5000,
+    "volatile_motes": 500,
+    "unity": 500
+   },
+   "upkeep": {
+    "energy": 5,
+    "volatile_motes": 1
+   },
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 5000,
+      "volatile_motes": 500,
+      "unity": 500
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 5,
+      "volatile_motes": 1
+     }
+    ]
+   },
+   "station_modifier": {
+    "arkship_harvest_resources_produces_mult": 0.25
+   },
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_arkship_planetary_refinery\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_stellar_igniter",
+   "file": "common/starbase_modules/00_arkship_spinal_modules.txt",
+   "name": "Stellar Engine",
+   "desc": "A dark matter injection system capable of triggering stellar-scale fusion events. It has no safe setting.",
+   "construction_days": 1800,
+   "category": "sm_spinal_cat",
+   "section": "ARKSHIP_SPINAL_SCIENCE",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 5000,
+    "exotic_gases": 500,
+    "unity": 500
+   },
+   "upkeep": {
+    "energy": 5,
+    "exotic_gases": 1
+   },
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 5000,
+      "exotic_gases": 500,
+      "unity": 500
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 5,
+      "exotic_gases": 1
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_arkship_stellar_igniter\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_system_scanner",
+   "file": "common/starbase_modules/00_arkship_spinal_modules.txt",
+   "name": "Subspace Imaging Array",
+   "desc": "The void speaks, and for those who know to listen, it whispers the secrets of the countless worlds in its embrace.",
+   "construction_days": 1800,
+   "category": "sm_spinal_cat",
+   "section": "ARKSHIP_SPINAL_SENSORS",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 5000,
+    "exotic_gases": 500,
+    "unity": 500
+   },
+   "upkeep": {
+    "energy": 5,
+    "exotic_gases": 1
+   },
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 5000,
+      "exotic_gases": 500,
+      "unity": 500
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 5,
+      "exotic_gases": 1
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_sensor_range_add": 3,
+    "ship_hyperlane_range_add": 6,
+    "ship_tracking_add": 15
+   },
+   "country_modifier": {
+    "add_base_country_intel": 5
+   },
+   "potential": "owner? = {\n\thas_technology = tech_arkship_system_scanner\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_exodus_jump",
+   "file": "common/starbase_modules/00_arkship_spinal_modules.txt",
+   "name": "Exodus Jump Coordinator",
+   "desc": "The Exodus Coordinator is still largely a prototype that will one day enable us to cross to different galaxies in the blink of an eye.",
+   "construction_days": 1800,
+   "category": "sm_spinal_cat",
+   "section": "ARKSHIP_SPINAL_CATAPULT",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 5000,
+    "rare_crystals": 500,
+    "influence": 250
+   },
+   "upkeep": {
+    "energy": 10,
+    "rare_crystals": 2
+   },
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 5000,
+      "rare_crystals": 500,
+      "influence": 250
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 10,
+      "rare_crystals": 2
+     }
+    ]
+   },
+   "station_modifier": {
+    "catapult_spread_base": 25
+   },
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_arkship_exodus_jump\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_engineering_bay",
+   "file": "common/starbase_modules/00_arkship_utility_modules.txt",
+   "name": "Engineering Bay",
+   "desc": "Keeping a vessel of this scale operational is a constant struggle against entropy. Parts are repurposed, systems are coaxed beyond their limits, and the work is unending.",
+   "construction_days": 180,
+   "category": "sm_naval_support_cat",
+   "section": "ARKSHIP_CONSTRUCTION_MODULE",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2
+     }
+    ]
+   },
+   "station_modifier": {
+    "megastructure_build_speed_mult": 0.15
+   },
+   "country_modifier": {},
+   "potential": "owner? = {\n\tOR = {\n\t\thas_technology = tech_space_construction\n\t\thas_country_flag = champions_forge_enclave_country\n\t}\n}\nis_arkship_starbase = yes",
+   "possible": "count_starbase_modules = {\n\ttype = arkship_beastport\n\tcount < 1\n\tinclude_being_constructed = yes\n}",
+   "dlc": []
+  },
+  {
+   "id": "arkship_beastport",
+   "file": "common/starbase_modules/00_arkship_utility_modules.txt",
+   "name": "Beastport",
+   "desc": "Beastports are specialized facilities that can clone Space Fauna and construct Utility Ships.",
+   "construction_days": 180,
+   "category": "sm_naval_support_cat",
+   "section": "ARKSHIP_CONSTRUCTION_MODULE",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "resources": {
+    "category": "starbase_modules",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {
+    "country_vivarium_max_capacity_add": 30
+   },
+   "potential": "owner? = {\n\tOR = {\n\t\thas_technology = tech_alien_cloning\n\t\tis_beastmasters_empire = yes\n\t}\n}\nis_arkship_starbase = yes",
+   "possible": "count_starbase_modules = {\n\ttype = arkship_engineering_bay\n\tcount < 1\n\tinclude_being_constructed = yes\n}",
+   "dlc": []
+  },
+  {
+   "id": "arkship_docking_bay",
+   "file": "common/starbase_modules/00_arkship_utility_modules.txt",
+   "name": "Docking Bay",
+   "desc": "The docking bays are never quiet. Traffic flows in and out without pause, a steady churn of arrivals and departures that keeps the Arkship connected to the wider galaxy.",
+   "construction_days": 180,
+   "category": "sm_utility_cat",
+   "section": "ARKSHIP_FACTORY_MODULE",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 50
+   },
+   "upkeep": {
+    "energy": 1,
+    "trade": 4
+   },
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 50
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 1,
+      "trade": 4
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_starbase_stockpile_collection_rate_mult": 0.1
+   },
+   "country_modifier": {
+    "country_naval_cap_add": 5
+   },
+   "potential": "is_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_habitation_module",
+   "file": "common/starbase_modules/00_arkship_utility_modules.txt",
+   "name": "Habitation Module",
+   "desc": "Expanded habitation increases the Arkship's carrying capacity. The corridors may be narrow, but they are home.",
+   "construction_days": 180,
+   "category": "sm_utility_cat",
+   "section": "ARKSHIP_LIVING_SPACE_MODULE",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 200,
+    "influence": 25,
+    "exotic_gases": 25
+   },
+   "upkeep": {
+    "energy": 2,
+    "exotic_gases": 1
+   },
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 200,
+      "influence": 25,
+      "exotic_gases": 25
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2,
+      "exotic_gases": 1
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\tOR = {\n\t\thas_technology = tech_housing_2\n\t\thas_country_flag = champions_forge_enclave_country\n\t}\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_sensor_array",
+   "file": "common/starbase_modules/00_arkship_utility_modules.txt",
+   "name": "Advanced Sensor Array",
+   "desc": "Sensor clusters woven into the hull scan everything within reach. Nothing in nearby space goes unnoticed for long.",
+   "construction_days": 180,
+   "category": "sm_utility_cat",
+   "section": "ARKSHIP_SCIENCE_MODULE",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100,
+    "rare_crystals": 25
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 100,
+      "rare_crystals": 25
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_sensor_range_add": 1,
+    "ship_hyperlane_range_add": 1,
+    "science_ship_survey_speed": 0.15
+   },
+   "country_modifier": {},
+   "potential": "owner? = {\n\tOR = {\n\t\thas_technology = tech_sensors_2\n\t\thas_country_flag = champions_forge_enclave_country\n\t}\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_mining_array",
+   "file": "common/starbase_modules/00_arkship_utility_modules.txt",
+   "name": "Planetary Engineering Lab",
+   "desc": "Specialized drilling and extraction equipment is capable of cracking open a planet's crust to harvest what lies within.",
+   "construction_days": 180,
+   "category": "sm_utility_cat",
+   "section": "ARKSHIP_CONSTRUCTION_MODULE",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100,
+    "volatile_motes": 25
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 100,
+      "volatile_motes": 25
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2
+     }
+    ]
+   },
+   "station_modifier": {
+    "arkship_harvest_resources_produces_mult": 0.05
+   },
+   "country_modifier": {},
+   "potential": "owner? = {\n\tOR = {\n\t\thas_technology = tech_planetary_engineering\n\t\thas_country_flag = champions_forge_enclave_country\n\t}\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_grand_archive",
+   "file": "common/starbase_modules/00_arkship_utility_modules.txt",
+   "name": "Grand Archive",
+   "desc": "A facility for collection and display of noteworthy ['concept_specimen', Specimens] we have collected throughout the galaxy, including live §YSpace Fauna§!.",
+   "construction_days": 1800,
+   "category": "sm_utility_cat",
+   "section": "ARKSHIP_LIVING_SPACE_MODULE",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 500,
+    "volatile_motes": 100
+   },
+   "upkeep": {
+    "energy": 10
+   },
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 500,
+      "volatile_motes": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 10
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {
+    "country_vivarium_max_capacity_add": 250
+   },
+   "potential": "owner? = {\n\thas_technology = tech_galactic_archivism\n\thas_grand_archive = no\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_voidlure",
+   "file": "common/starbase_modules/00_arkship_utility_modules.txt",
+   "name": "Voidlure Array",
+   "desc": "A consolidated array of voidlure emitters mounted on the Arkship. By targeting systems that match the habitat preference of Space Fauna, they can be lured to the system.",
+   "construction_days": 180,
+   "category": "sm_utility_cat",
+   "section": "ARKSHIP_SCIENCE_MODULE",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {
+    "country_vivarium_max_capacity_add": 50
+   },
+   "potential": "is_arkship_starbase = yes\nowner? = {\n\tOR = {\n\t\thas_tradition = tr_domestication_finish\n\t\thas_origin = origin_primal_calling\n\t}\n}",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_galactic_hall",
+   "file": "common/starbase_modules/00_arkship_utility_modules.txt",
+   "name": "Galactic Hall",
+   "desc": "A center dedicated to developing and promoting the fundamental values and beliefs of our society.",
+   "construction_days": 1800,
+   "category": "sm_utility_cat",
+   "section": "ARKSHIP_LIVING_SPACE_MODULE",
+   "prerequisites": [],
+   "cost": {
+    "rare_crystals": 100,
+    "alloys": 1000,
+    "unity": 2500,
+    "influence": 500
+   },
+   "upkeep": {
+    "energy": 10
+   },
+   "resources": {
+    "category": "starbase_galactic_hall_modules",
+    "cost": [
+     {
+      "rare_crystals": 100,
+      "alloys": 1000,
+      "unity": 2500,
+      "influence": 500
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 10
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_galactic_halls\n\tNOT = {\n\t\thas_country_flag = has_arkship_galactic_hall_module\n\t}\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_hangar_bay",
+   "file": "common/starbase_modules/00_arkship_weapon_modules.txt",
+   "name": "Hangar Bays",
+   "desc": "Expansive launch bays housing squadrons ready to scramble on a moment's notice. Our reach extends well beyond our hull.",
+   "construction_days": 180,
+   "category": "sm_strike_craft_cat",
+   "section": "ARKSHIP_HANGAR_MODULE",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 250,
+    "exotic_gases": 45
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 250,
+      "exotic_gases": 45
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_strike_craft_1\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_archaeo_hangar_bay",
+   "file": "common/starbase_modules/00_arkship_weapon_modules.txt",
+   "name": "Ancient Driller Drones Hangars",
+   "desc": "The dead do not rest. Strike craft from long-fallen civilizations take to the stars once more.",
+   "construction_days": 180,
+   "category": "sm_strike_craft_cat",
+   "section": "ARKSHIP_HANGAR_MODULE",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 250,
+    "minor_artifacts": 75
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 250,
+      "minor_artifacts": 75
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_archaeo_strike_crafts\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_psionic_hangar_bay",
+   "file": "common/starbase_modules/00_arkship_weapon_modules.txt",
+   "name": "Psionic Bomber Hangars",
+   "desc": "Shielded bays tuned to the resonance of psionic weaponry. The hum is ever-present, felt as much as heard.",
+   "construction_days": 180,
+   "category": "sm_strike_craft_cat",
+   "section": "ARKSHIP_HANGAR_MODULE",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 550,
+    "sr_zro": 25
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 550,
+      "sr_zro": 25
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_psionic_bombers\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_amoeba_hangar_bay",
+   "file": "common/starbase_modules/00_arkship_weapon_modules.txt",
+   "name": "Amoeba Flagella Hangars",
+   "desc": "A pressurized bay adapted to house our Space Amoeba companions. They prefer the warm sections near the reactor.",
+   "construction_days": 180,
+   "category": "sm_strike_craft_cat",
+   "section": "ARKSHIP_HANGAR_MODULE",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 120
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 120
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_amoeba_strike_craft_1\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_swarm_hangar_bay",
+   "file": "common/starbase_modules/00_arkship_weapon_modules.txt",
+   "name": "Swarm Strikers Hangars",
+   "desc": "Dense launch racks housing thousands of autonomous strike units, ready to swarm on command.",
+   "construction_days": 180,
+   "category": "sm_strike_craft_cat",
+   "section": "ARKSHIP_HANGAR_MODULE",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 85,
+    "exotic_gases": 45
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 85,
+      "exotic_gases": 45
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_swarm_strike_craft_1\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_laser_battery",
+   "file": "common/starbase_modules/00_arkship_weapon_modules.txt",
+   "name": "Laser Battery",
+   "desc": "Banks of laser emitters distributed across the outer hull, cycling through targets with mechanical precision.",
+   "construction_days": 180,
+   "category": "sm_energy_cat",
+   "section": "ARKSHIP_MEDIUM_TURRET_MODULE",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100,
+    "rare_crystals": 45
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 100,
+      "rare_crystals": 45
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_lasers_1\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_archaeo_laser_battery",
+   "file": "common/starbase_modules/00_arkship_weapon_modules.txt",
+   "name": "Ancient Cavitation Battery",
+   "desc": "Recovered weapons of unsettling design. While their operating principles are not fully understood, their lethality is unquestioned.",
+   "construction_days": 180,
+   "category": "sm_energy_cat",
+   "section": "ARKSHIP_MEDIUM_TURRET_MODULE",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 250,
+    "minor_artifacts": 75
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 250,
+      "minor_artifacts": 75
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_archaeo_lasers\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_lance_battery",
+   "file": "common/starbase_modules/00_arkship_weapon_modules.txt",
+   "name": "Energy Lance Mount",
+   "desc": "A single high-energy lance channel capable of focusing devastating beams at extreme range.",
+   "construction_days": 180,
+   "category": "sm_energy_cat",
+   "section": "ARKSHIP_XL_TURRET_MODULE",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 300,
+    "rare_crystals": 150
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 300,
+      "rare_crystals": 150
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_energy_lance_1\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_particle_launcher",
+   "file": "common/starbase_modules/00_arkship_weapon_modules.txt",
+   "name": "Particle Launcher Battery",
+   "desc": "Long-range particle projectors that deliver punishing damage at the cost of a slow rate of fire, eliminating threats before they close to striking distance.",
+   "construction_days": 180,
+   "category": "sm_energy_cat",
+   "section": "ARKSHIP_TORPEDO_TURRET_MODULE",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 500,
+    "exotic_gases": 250
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 500,
+      "exotic_gases": 250
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_energy_torpedoes_1\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_psionic_torpedo",
+   "file": "common/starbase_modules/00_arkship_weapon_modules.txt",
+   "name": "Zro Launcher Battery",
+   "desc": "Torpedo racks loaded with psionic warheads, their trajectories guided by psychic resonance rather than conventional targeting.",
+   "construction_days": 180,
+   "category": "sm_energy_cat",
+   "section": "ARKSHIP_TORPEDO_TURRET_MODULE",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 825,
+    "sr_zro": 250
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 825,
+      "sr_zro": 250
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_zro_launcher\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_arc_emitter_battery",
+   "file": "common/starbase_modules/00_arkship_weapon_modules.txt",
+   "name": "Arc Emitters Mount",
+   "desc": "An array of arc emitters that bypass armor entirely, discharging directly into a target's systems.",
+   "construction_days": 180,
+   "category": "sm_energy_cat",
+   "section": "ARKSHIP_XL_TURRET_MODULE",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 300,
+    "rare_crystals": 150
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 300,
+      "rare_crystals": 150
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_arc_emitter_1\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_psionic_lightning_battery",
+   "file": "common/starbase_modules/00_arkship_weapon_modules.txt",
+   "name": "Psionic Lightning Battery",
+   "desc": "Conduits of psychic energy crackle along the hull, ready to discharge in directed bolts that ignore conventional defenses.",
+   "construction_days": 180,
+   "category": "sm_energy_cat",
+   "section": "ARKSHIP_LARGE_TURRET_MODULE",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 175,
+    "sr_zro": 25
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 175,
+      "sr_zro": 25
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_psionic_lightning\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_mass_driver_battery",
+   "file": "common/starbase_modules/00_arkship_weapon_modules.txt",
+   "name": "Mass Driver Battery",
+   "desc": "High-velocity kinetic turrets, reliable and relentless. The oldest weapon is still among the most effective.",
+   "construction_days": 180,
+   "category": "sm_projectile_cat",
+   "section": "ARKSHIP_MEDIUM_TURRET_MODULE",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100,
+    "volatile_motes": 45
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 100,
+      "volatile_motes": 45
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_mass_drivers_1\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_archaeo_mass_driver_battery",
+   "file": "common/starbase_modules/00_arkship_weapon_modules.txt",
+   "name": "Ancient Macro Batteries",
+   "desc": "Excavated kinetic weapons of ancient manufacture, their barrel tolerances tighter than anything modern engineering can replicate.",
+   "construction_days": 180,
+   "category": "sm_projectile_cat",
+   "section": "ARKSHIP_MEDIUM_TURRET_MODULE",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 250,
+    "minor_artifacts": 75
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 250,
+      "minor_artifacts": 75
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_archaeo_mass_drivers\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_kinetic_artillery_battery",
+   "file": "common/starbase_modules/00_arkship_weapon_modules.txt",
+   "name": "Kinetic Battery",
+   "desc": "Long-range kinetic artillery for engaging targets before they can get too close.",
+   "construction_days": 180,
+   "category": "sm_projectile_cat",
+   "section": "ARKSHIP_LARGE_TURRET_MODULE",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 175,
+    "volatile_motes": 150
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 175,
+      "volatile_motes": 150
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_kinetic_artillery_1\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_lm_accelerator",
+   "file": "common/starbase_modules/00_arkship_weapon_modules.txt",
+   "name": "Reshaping Projectile Accelerator",
+   "desc": "Turrets lined with living metal conduits that repair themselves mid-engagement, maintaining peak fire rate through attrition.",
+   "construction_days": 180,
+   "category": "sm_projectile_cat",
+   "section": "ARKSHIP_LARGE_TURRET_MODULE",
+   "prerequisites": [],
+   "cost": {
+    "sr_living_metal": 500,
+    "volatile_motes": 350
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "sr_living_metal": 500,
+      "volatile_motes": 350
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\tis_galvanic_empire = yes\n\thas_technology = tech_kinetic_artillery_2\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_mass_accelerator",
+   "file": "common/starbase_modules/00_arkship_weapon_modules.txt",
+   "name": "Mass Accelerators",
+   "desc": "The heaviest kinetic weapons the hull can bear. Each shot travels fast enough to punch through shields and armor alike.",
+   "construction_days": 180,
+   "category": "sm_projectile_cat",
+   "section": "ARKSHIP_XL_TURRET_MODULE",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 300,
+    "volatile_motes": 150
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 300,
+      "volatile_motes": 150
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_mass_accelerator_1\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_archaeo_mass_accelerator",
+   "file": "common/starbase_modules/00_arkship_weapon_modules.txt",
+   "name": "Ancient Saturator Artillery",
+   "desc": "A recovered ancient accelerator of staggering scale, its mechanisms still largely intact despite the centuries.",
+   "construction_days": 180,
+   "category": "sm_projectile_cat",
+   "section": "ARKSHIP_XL_TURRET_MODULE",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 825,
+    "minor_artifacts": 125
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 825,
+      "minor_artifacts": 125
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_archaeo_mass_accelerator\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_missile_battery",
+   "file": "common/starbase_modules/00_arkship_weapon_modules.txt",
+   "name": "Missile Battery",
+   "desc": "Guided missile racks for engaging targets at range. Slower than energy weapons, but far harder to simply absorb.",
+   "construction_days": 180,
+   "category": "sm_explosive_cat",
+   "section": "ARKSHIP_SMALL_TURRET_MODULE",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 65,
+    "volatile_motes": 45
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 65,
+      "volatile_motes": 45
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_missiles_1\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_archaeo_missile_battery",
+   "file": "common/starbase_modules/00_arkship_weapon_modules.txt",
+   "name": "Ancient Nano-Missile Cloud Launcher",
+   "desc": "Ancient homing munitions of frightening accuracy, recovered from archaeological sites and pressed back into service.",
+   "construction_days": 180,
+   "category": "sm_explosive_cat",
+   "section": "ARKSHIP_SMALL_TURRET_MODULE",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 250,
+    "minor_artifacts": 150
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 250,
+      "minor_artifacts": 150
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_archaeo_missiles\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_swamer_missile_battery",
+   "file": "common/starbase_modules/00_arkship_weapon_modules.txt",
+   "name": "Swarmer Missiles",
+   "desc": "Launchers loaded with swarmer munitions, overwhelming point defense with sheer volume.",
+   "construction_days": 180,
+   "category": "sm_explosive_cat",
+   "section": "ARKSHIP_MEDIUM_TURRET_MODULE",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 120,
+    "volatile_motes": 65
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 120,
+      "volatile_motes": 65
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_swarmer_missiles_1\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_scourge_missile_battery",
+   "file": "common/starbase_modules/00_arkship_weapon_modules.txt",
+   "name": "Scourge Missile",
+   "desc": "Repurposed bio-warheads, wielded by those willing to turn the Scourge's own weapons against it.",
+   "construction_days": 180,
+   "category": "sm_explosive_cat",
+   "section": "ARKSHIP_TORPEDO_TURRET_MODULE",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 150,
+    "exotic_gases": 45
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 150,
+      "exotic_gases": 45
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_scourge_missile_1\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_flak_battery",
+   "file": "common/starbase_modules/00_arkship_weapon_modules.txt",
+   "name": "Flak Battery",
+   "desc": "Point defense clusters dedicated to shredding incoming strike craft and missiles before they reach the hull.",
+   "construction_days": 180,
+   "category": "sm_pd_cat",
+   "section": "ARKSHIP_PD_TURRET_MODULE",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 85
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 85
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_flak_batteries_1\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_pd_battery",
+   "file": "common/starbase_modules/00_arkship_weapon_modules.txt",
+   "name": "Point Defense Battery",
+   "desc": "A dense network of close-in weapon systems covering the hull, tracking and intercepting incoming threats before they can reach the ship.",
+   "construction_days": 180,
+   "category": "sm_pd_cat",
+   "section": "ARKSHIP_PD_TURRET_MODULE",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 85
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 85
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_pd_tracking_1\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "arkship_archaeo_pd_battery",
+   "file": "common/starbase_modules/00_arkship_weapon_modules.txt",
+   "name": "Ancient Defensive Web Slinger",
+   "desc": "Ancient point defense arrays of unknown origin, as effective as the day they were last fired.",
+   "construction_days": 180,
+   "category": "sm_pd_cat",
+   "section": "ARKSHIP_PD_TURRET_MODULE",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100,
+    "minor_artifacts": 400
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_arkship_upgrades",
+    "cost": [
+     {
+      "alloys": 100,
+      "minor_artifacts": 400
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_archaeo_point_defence\n}\nis_arkship_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "orbital_ring_habitation",
+   "file": "common/starbase_modules/00_orbital_ring_modules.txt",
+   "name": "Habitation Module",
+   "desc": "High-speed space elevators allow the planet to extend its habitation, resource storage and refinement facilities into orbit.\\n",
+   "construction_days": 360,
+   "category": "sm_colony_cat",
+   "section": "HABITAT_ORBITAL_RING_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 200,
+    "influence": 25
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "resources": {
+    "category": "starbase_modules",
+    "cost": [
+     {
+      "alloys": 200,
+      "influence": 25
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_housing_2\n}\nis_orbital_ring = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "orbital_ring_shipyard",
+   "file": "common/starbase_modules/00_orbital_ring_modules.txt",
+   "name": "Orbital Shipyard",
+   "desc": "A Shipyard may build one ship at a time, in parallel with other Shipyards.\\n",
+   "construction_days": 180,
+   "category": "sm_naval_support_cat",
+   "section": "SHIPYARD_ORBITAL_RING_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 50
+   },
+   "upkeep": {
+    "energy": 1
+   },
+   "resources": {
+    "category": "starbase_modules",
+    "cost": [
+     {
+      "alloys": 50
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 1
+     }
+    ]
+   },
+   "station_modifier": {
+    "starbase_shipyard_capacity_add": 1
+   },
+   "country_modifier": {},
+   "potential": "is_orbital_ring = yes\nsolar_system? = {\n\tcount_starbase_modules = {\n\t\ttype = orbital_ring_beastport\n\t\tcount < 1\n\t\tinclude_being_constructed = yes\n\t}\n}",
+   "possible": "solar_system? = {\n\tcount_starbase_modules = {\n\t\ttype = orbital_ring_beastport\n\t\tcount < 1\n\t\tinclude_being_constructed = yes\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "orbital_ring_anchorage",
+   "file": "common/starbase_modules/00_orbital_ring_modules.txt",
+   "name": "Orbital Anchorage",
+   "desc": "Fleet anchorages are necessary to support the growth of our navy.\\n",
+   "construction_days": 180,
+   "category": "sm_naval_support_cat",
+   "section": "ANCHORAGE_ORBITAL_RING_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 50
+   },
+   "upkeep": {
+    "energy": 1,
+    "trade": 4
+   },
+   "resources": {
+    "category": "starbase_modules",
+    "cost": [
+     {
+      "alloys": 50
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 1,
+      "trade": 4
+     },
+     {
+      "trigger": "is_scope_valid = yes\nhas_starbase_building = naval_logistics_office",
+      "trade": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {
+    "country_naval_cap_add": 5
+   },
+   "potential": "is_orbital_ring = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "orbital_ring_beastport",
+   "file": "common/starbase_modules/00_orbital_ring_modules.txt",
+   "name": "Orbital Beastport",
+   "desc": "Beastports are specialized facilities that can clone Space Fauna and construct Utility Ships.",
+   "construction_days": 180,
+   "category": "sm_naval_support_cat",
+   "section": "SHIPYARD_ORBITAL_RING_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 50
+   },
+   "upkeep": {
+    "energy": 1
+   },
+   "resources": {
+    "category": "starbase_modules",
+    "cost": [
+     {
+      "alloys": 50
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 1
+     }
+    ]
+   },
+   "station_modifier": {
+    "starbase_shipyard_capacity_add": 1
+   },
+   "country_modifier": {
+    "country_vivarium_max_capacity_add": 25
+   },
+   "potential": "is_orbital_ring = yes\nowner? = {\n\tOR = {\n\t\thas_technology = tech_alien_cloning\n\t\tis_beastmasters_empire = yes\n\t}\n}\nsolar_system? = {\n\tcount_starbase_modules = {\n\t\ttype = orbital_ring_shipyard\n\t\tcount < 1\n\t\tinclude_being_constructed = yes\n\t}\n}",
+   "possible": "solar_system? = {\n\tcount_starbase_modules = {\n\t\ttype = orbital_ring_shipyard\n\t\tcount < 1\n\t\tinclude_being_constructed = yes\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "orbital_ring_vivarium_tank",
+   "file": "common/starbase_modules/00_orbital_ring_modules.txt",
+   "name": "Orbital Vivarium Tank",
+   "desc": "External tanks partially exposed to space that can safely house captured §YSpace Fauna§!.",
+   "construction_days": 180,
+   "category": "sm_naval_support_cat",
+   "section": "HANGAR_ORBITAL_RING_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 50
+   },
+   "upkeep": {
+    "energy": 1
+   },
+   "resources": {
+    "category": "starbase_modules",
+    "cost": [
+     {
+      "alloys": 50
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 1
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {
+    "country_vivarium_max_capacity_add": 50
+   },
+   "potential": "is_orbital_ring = yes\nowner? = {\n\tOR = {\n\t\thas_technology = tech_gravity_wells\n\t\thas_origin = origin_primal_calling\n\t}\n}",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "shipyard",
+   "file": "common/starbase_modules/00_starbase_modules.txt",
+   "name": "Shipyard",
+   "desc": "A Shipyard may build one ship at a time, in parallel with other Shipyards.\\n",
+   "construction_days": 180,
+   "category": "sm_naval_support_cat",
+   "section": "ASSEMBLYYARD_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 50
+   },
+   "upkeep": {
+    "energy": 1
+   },
+   "resources": {
+    "category": "starbase_modules",
+    "cost": [
+     {
+      "alloys": 50
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 1
+     }
+    ]
+   },
+   "station_modifier": {
+    "starbase_shipyard_capacity_add": 1
+   },
+   "country_modifier": {},
+   "potential": "is_normal_starbase = yes\nsolar_system? = {\n\tcount_starbase_modules = {\n\t\ttype = beastport\n\t\tcount < 1\n\t\tinclude_being_constructed = yes\n\t}\n}",
+   "possible": "solar_system? = {\n\tcount_starbase_modules = {\n\t\ttype = beastport\n\t\tcount < 1\n\t\tinclude_being_constructed = yes\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "anchorage",
+   "file": "common/starbase_modules/00_starbase_modules.txt",
+   "name": "Anchorage",
+   "desc": "Fleet anchorages are necessary to support the growth of our navy.\\n",
+   "construction_days": 180,
+   "category": "sm_naval_support_cat",
+   "section": "ANCHORAGE_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 50
+   },
+   "upkeep": {
+    "energy": 1,
+    "trade": 4
+   },
+   "resources": {
+    "category": "starbase_modules",
+    "cost": [
+     {
+      "alloys": 50
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 1,
+      "trade": 4
+     },
+     {
+      "trigger": "is_scope_valid = yes\nhas_starbase_building = naval_logistics_office",
+      "trade": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {
+    "country_naval_cap_add": 5
+   },
+   "potential": "is_normal_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "solar_panel_network",
+   "file": "common/starbase_modules/00_starbase_modules.txt",
+   "name": "Solar Panel Network",
+   "desc": null,
+   "construction_days": 180,
+   "category": "sm_economy_cat",
+   "section": "SCIENCE_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 50
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_modules",
+    "cost": [
+     {
+      "alloys": 50
+     }
+    ],
+    "produces": [
+     {
+      "energy": 6
+     },
+     {
+      "trigger": "owner? = {\n\tis_galactic_community_member = yes\n}\nOR = {\n\tis_active_resolution = \"resolution_galacticstudies_astral_studies_network\"\n\tis_active_resolution = \"resolution_galacticstudies_advanced_xenostudies\"\n\tis_active_resolution = \"resolution_galacticstudies_ethical_guideline_refactoring\"\n\tis_active_resolution = \"resolution_galacticstudies_extradimensional_experimentation\"\n}",
+      "energy": 6
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "is_normal_starbase = yes\nowner? = {\n\thas_technology = \"tech_solar_panel_network\"\n\tNOT = {\n\t\thas_civic = civic_machine_astromining_drones\n\t}\n}",
+   "possible": "OR = {\n\tis_scope_valid = no\n\tsolar_system? = {\n\t\tcustom_tooltip = {\n\t\t\tfail_text = \"requires_no_black_hole_or_dyson_sphere\"\n\t\t\tNOR = {\n\t\t\t\tis_star_class = sc_black_hole\n\t\t\t\thas_megastructure = dyson_sphere_3\n\t\t\t\thas_megastructure = dyson_sphere_4\n\t\t\t\thas_megastructure = dyson_sphere_5\n\t\t\t}\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "trading_hub",
+   "file": "common/starbase_modules/00_starbase_modules.txt",
+   "name": "Trade Hub",
+   "desc": "A civilian docking area where merchants and traders can conduct business.\\n",
+   "construction_days": 180,
+   "category": "sm_economy_cat",
+   "section": "REFINERY_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 50
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "resources": {
+    "category": "sm_trading_hubs",
+    "cost": [
+     {
+      "alloys": 50
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 2
+     }
+    ],
+    "produces": [
+     {
+      "trade": 8
+     },
+     {
+      "trigger": "exists = this\nhas_starbase_building = offworld_trading_company",
+      "trade": 4
+     },
+     {
+      "trigger": "exists = this\nhas_starbase_building = warp_fluctuator",
+      "trade": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "is_normal_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "detection_array",
+   "file": "common/starbase_modules/00_starbase_modules.txt",
+   "name": "Detection Array",
+   "desc": "A high-powered suite of external sensors, capable of detecting cloaked fleets.\\n",
+   "construction_days": 180,
+   "category": "sm_utility_cat",
+   "section": "SCIENCE_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "energy": 1
+   },
+   "resources": {
+    "category": "starbase_modules",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 1
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_cloaking_detection_add": 1
+   },
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_detection_array\n}\nis_normal_starbase = yes",
+   "possible": "NOT = {\n\thas_starbase_building = dark_matter_listening_post\n}",
+   "dlc": []
+  },
+  {
+   "id": "archaeo_rampart",
+   "file": "common/starbase_modules/00_starbase_modules.txt",
+   "name": "Ancient Rampart",
+   "desc": "Defense platforms are a cost effective way to ensure our safety, but they need to be monitored from an operation center. Fortifying our Starbase to ensure its survivability in the event of an attack, and maximizing our capacity to network independent orbital defenses would give us more time to dispatch reinforcements.\\n",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": "ANCHORAGE_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 50,
+    "minor_artifacts": 125
+   },
+   "upkeep": {
+    "energy": 1
+   },
+   "resources": {
+    "category": "starbase_modules",
+    "cost": [
+     {
+      "alloys": 50,
+      "minor_artifacts": 125
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 1
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "is_normal_starbase = yes\nowner? = {\n\thas_technology = tech_archaeo_rampart\n}",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "astromining_bay",
+   "file": "common/starbase_modules/00_starbase_modules.txt",
+   "name": "Astro-Mining Bay",
+   "desc": "Hangars and warehouses to support resource collecting operations in the system.",
+   "construction_days": 180,
+   "category": "sm_economy_cat",
+   "section": "REFINERY_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 25
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_modules",
+    "cost": [
+     {
+      "alloys": 25
+     }
+    ],
+    "produces": [
+     {
+      "energy": 5
+     },
+     {
+      "trigger": "owner? = {\n\tis_galactic_community_member = yes\n}\nOR = {\n\tis_active_resolution = \"resolution_galacticstudies_astral_studies_network\"\n\tis_active_resolution = \"resolution_galacticstudies_advanced_xenostudies\"\n\tis_active_resolution = \"resolution_galacticstudies_ethical_guideline_refactoring\"\n\tis_active_resolution = \"resolution_galacticstudies_extradimensional_experimentation\"\n}",
+      "energy": 6
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "is_normal_starbase = yes\nowner? = {\n\thas_civic = civic_machine_astromining_drones\n}",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "beastport",
+   "file": "common/starbase_modules/00_starbase_modules.txt",
+   "name": "Beastport",
+   "desc": "Beastports are specialized facilities that can clone Space Fauna and construct Utility Ships.",
+   "construction_days": 180,
+   "category": "sm_naval_support_cat",
+   "section": "ASSEMBLYYARD_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 50
+   },
+   "upkeep": {
+    "energy": 1
+   },
+   "resources": {
+    "category": "starbase_modules",
+    "cost": [
+     {
+      "alloys": 50
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 1
+     }
+    ]
+   },
+   "station_modifier": {
+    "starbase_shipyard_capacity_add": 1
+   },
+   "country_modifier": {
+    "country_vivarium_max_capacity_add": 25
+   },
+   "potential": "owner? = {\n\tOR = {\n\t\thas_technology = tech_alien_cloning\n\t\tis_beastmasters_empire = yes\n\t}\n}\nis_normal_starbase = yes\nsolar_system? = {\n\tcount_starbase_modules = {\n\t\ttype = shipyard\n\t\tcount < 1\n\t\tinclude_being_constructed = yes\n\t}\n}",
+   "possible": "solar_system? = {\n\tcount_starbase_modules = {\n\t\ttype = shipyard\n\t\tcount < 1\n\t\tinclude_being_constructed = yes\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "vivarium_tank",
+   "file": "common/starbase_modules/00_starbase_modules.txt",
+   "name": "Vivarium Tank",
+   "desc": "External tanks partially exposed to space that can safely house captured §YSpace Fauna§!.",
+   "construction_days": 180,
+   "category": "sm_naval_support_cat",
+   "section": "SCIENCE_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 50
+   },
+   "upkeep": {
+    "energy": 1
+   },
+   "resources": {
+    "category": "starbase_modules",
+    "cost": [
+     {
+      "alloys": 50
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 1
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {
+    "country_vivarium_max_capacity_add": 50
+   },
+   "potential": "owner? = {\n\tOR = {\n\t\thas_technology = tech_gravity_wells\n\t\thas_origin = origin_primal_calling\n\t}\n}\nOR = {\n\tis_normal_starbase = yes\n\tis_waystation_starbase = yes\n}",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "waystation_energy_module",
+   "file": "common/starbase_modules/00_waystation_modules.txt",
+   "name": "Solar Array",
+   "desc": "These advanced arrays draw energy from local stellar radiation and store it for future use. Even in our absence, the stars continue to work for us.\\n",
+   "construction_days": 180,
+   "category": "sm_economy_cat",
+   "section": "SCIENCE_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "trade": 2
+   },
+   "resources": {
+    "category": "starbase_waystations_modules",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "trade": 2
+     }
+    ]
+   },
+   "station_modifier": {
+    "starbase_stockpile_energy_capacity_add": 500
+   },
+   "country_modifier": {},
+   "potential": "exists = owner\nis_waystation_starbase = yes",
+   "possible": "custom_tooltip = {\n\tfail_text = requires_energy_deposit\n\tsystem_has_station_resource = {\n\t\tRESOURCE = energy\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "waystation_mining_module",
+   "file": "common/starbase_modules/00_waystation_modules.txt",
+   "name": "Mining Array",
+   "desc": "Mining Arrays extract mineral wealth from nearby deposits, packaging raw materials for later retrieval.\\n",
+   "construction_days": 180,
+   "category": "sm_economy_cat",
+   "section": "REFINERY_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "trade": 2
+   },
+   "resources": {
+    "category": "starbase_waystations_modules",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "trade": 2
+     }
+    ]
+   },
+   "station_modifier": {
+    "starbase_stockpile_minerals_capacity_add": 500
+   },
+   "country_modifier": {},
+   "potential": "exists = owner\nis_waystation_starbase = yes",
+   "possible": "custom_tooltip = {\n\tfail_text = requires_mining_deposit\n\tOR = {\n\t\tsystem_has_station_resource = {\n\t\t\tRESOURCE = minerals\n\t\t}\n\t\tsystem_has_station_resource = {\n\t\t\tRESOURCE = food\n\t\t}\n\t\tsystem_has_station_resource = {\n\t\t\tRESOURCE = consumer_goods\n\t\t}\n\t\tsystem_has_station_resource = {\n\t\t\tRESOURCE = alloys\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "waystation_hydroponics_module",
+   "file": "common/starbase_modules/00_waystation_modules.txt",
+   "name": "Hydroponics Bay",
+   "desc": "Dedicated growing bays cultivate food crops in controlled environments aboard the waystation, ensuring a steady supply of provisions for passing fleets.\\n",
+   "construction_days": 180,
+   "category": "sm_economy_cat",
+   "section": "REFINERY_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 50
+   },
+   "upkeep": {
+    "trade": 2
+   },
+   "resources": {
+    "category": "starbase_waystations_modules",
+    "cost": [
+     {
+      "alloys": 50
+     }
+    ],
+    "upkeep": [
+     {
+      "trade": 2
+     }
+    ]
+   },
+   "station_modifier": {
+    "starbase_collected_system_food_add": 10,
+    "starbase_stockpile_food_capacity_add": 500
+   },
+   "country_modifier": {},
+   "potential": "is_waystation_starbase = yes\nowner? = {\n\thas_technology = \"tech_hydroponics\"\n}",
+   "possible": "owner? = {\n\tOR = {\n\t\tis_ai = no\n\t\tcountry_uses_food = yes\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "waystation_refinery_module",
+   "file": "common/starbase_modules/00_waystation_modules.txt",
+   "name": "Processing Bay",
+   "desc": "The journey is the destination. Here, rare and volatile materials are refined into usable strategic resources, ready to sustain us on the next stage of our path.\\n",
+   "construction_days": 180,
+   "category": "sm_economy_cat",
+   "section": "REFINERY_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "trade": 2
+   },
+   "resources": {
+    "category": "starbase_waystations_modules",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "trade": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_nomads_mechanized_mining\n}\nis_waystation_starbase = yes",
+   "possible": "custom_tooltip = {\n\tfail_text = requires_sr_deposit\n\tOR = {\n\t\tsystem_has_station_resource = {\n\t\t\tRESOURCE = exotic_gases\n\t\t}\n\t\tsystem_has_station_resource = {\n\t\t\tRESOURCE = rare_crystals\n\t\t}\n\t\tsystem_has_station_resource = {\n\t\t\tRESOURCE = volatile_motes\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "waystation_research_module",
+   "file": "common/starbase_modules/00_waystation_modules.txt",
+   "name": "Research Observatory",
+   "desc": "These advanced facilities monitor local phenomena and archive their findings. The knowledge gathered here will prove invaluable along the way.\\n",
+   "construction_days": 180,
+   "category": "sm_economy_cat",
+   "section": "SCIENCE_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "trade": 2
+   },
+   "resources": {
+    "category": "starbase_waystations_modules",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "trade": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "exists = owner\nis_waystation_starbase = yes",
+   "possible": "custom_tooltip = {\n\tfail_text = requires_research_deposit\n\tOR = {\n\t\tsystem_has_station_resource = {\n\t\t\tRESOURCE = physics_research\n\t\t}\n\t\tsystem_has_station_resource = {\n\t\t\tRESOURCE = society_research\n\t\t}\n\t\tsystem_has_station_resource = {\n\t\t\tRESOURCE = engineering_research\n\t\t}\n\t\tsystem_has_station_resource = {\n\t\t\tRESOURCE = unity\n\t\t}\n\t\tsystem_has_station_resource = {\n\t\t\tRESOURCE = minor_artifacts\n\t\t}\n\t\tsystem_has_station_resource = {\n\t\t\tRESOURCE = astral_threads\n\t\t}\n\t\tsystem_has_station_resource = {\n\t\t\tRESOURCE = sr_dark_matter\n\t\t}\n\t\tsystem_has_station_resource = {\n\t\t\tRESOURCE = sr_living_metal\n\t\t}\n\t\tsystem_has_station_resource = {\n\t\t\tRESOURCE = sr_zro\n\t\t}\n\t\tsystem_has_station_resource = {\n\t\t\tRESOURCE = nanites\n\t\t}\n\t\tsolar_system? = {\n\t\t\tOR = {\n\t\t\t\thas_astral_rift = yes\n\t\t\t\tany_system_planet = {\n\t\t\t\t\towner? = {\n\t\t\t\t\t\tis_country_type = primitive\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "waystation_trade_module",
+   "file": "common/starbase_modules/00_waystation_modules.txt",
+   "name": "Trade Hub",
+   "desc": "These bustling hubs facilitate exchange between passing fleets and neighboring empires. Commerce flows along our routes, leaving profit in our wake.\\n",
+   "construction_days": 180,
+   "category": "sm_economy_cat",
+   "section": "REFINERY_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_waystations_modules",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ]
+   },
+   "station_modifier": {
+    "starbase_stockpile_trade_capacity_add": 375
+   },
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_space_trading\n}\nis_waystation_starbase = yes",
+   "possible": "OR = {\n\tcustom_tooltip = {\n\t\tfail_text = requires_trade_deposit\n\t\tsystem_has_station_resource = {\n\t\t\tRESOURCE = trade\n\t\t}\n\t}\n\tAND = {\n\t\tcustom_tooltip = {\n\t\t\tfail_text = requires_colony_no\n\t\t\tsuccess_text = requires_colony\n\t\t\tsolar_system? = {\n\t\t\t\tany_system_planet = {\n\t\t\t\t\tis_colony = yes\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tcustom_tooltip = {\n\t\t\tfail_text = requires_commercial_pact_no\n\t\t\tsuccess_text = requires_commercial_pact\n\t\t\texists = owner\n\t\t\tspace_owner? = {\n\t\t\t\tbenefits_from_waystation_network = {\n\t\t\t\t\tNOMAD = root.owner\n\t\t\t\t\tSYSTEM_OWNER = this\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "waystation_treasure_vault",
+   "file": "common/starbase_modules/00_waystation_modules.txt",
+   "name": "Tribute Vault",
+   "desc": "A secure repository where tribute from subject worlds is gathered and held.\\n",
+   "construction_days": 180,
+   "category": "sm_economy_cat",
+   "section": "REFINERY_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 150
+   },
+   "upkeep": {
+    "trade": 4
+   },
+   "resources": {
+    "category": "starbase_waystations_modules",
+    "cost": [
+     {
+      "alloys": 150
+     }
+    ],
+    "upkeep": [
+     {
+      "trade": 4
+     }
+    ]
+   },
+   "station_modifier": {
+    "starbase_stockpile_capacity_add": 500,
+    "starbase_collected_colony_resources_add": 0.01
+   },
+   "country_modifier": {},
+   "potential": "is_waystation_starbase = yes",
+   "possible": "custom_tooltip = {\n\tfail_text = requires_subject_colony_no\n\tsuccess_text = requires_subject_colony\n\tsolar_system? = {\n\t\tany_system_planet = {\n\t\t\tis_colony = yes\n\t\t\towner? = {\n\t\t\t\thas_overlord = root.owner\n\t\t\t\tis_primitive = no\n\t\t\t}\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "waystation_logistics_hub",
+   "file": "common/starbase_modules/00_waystation_modules.txt",
+   "name": "Logistics Hub",
+   "desc": null,
+   "construction_days": 180,
+   "category": "sm_economy_cat",
+   "section": "SHIPYARD_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 50
+   },
+   "upkeep": {
+    "trade": 2
+   },
+   "resources": {
+    "category": "starbase_waystations_modules",
+    "cost": [
+     {
+      "alloys": 50
+     }
+    ],
+    "upkeep": [
+     {
+      "trade": 2,
+      "mult": "starbase.trigger:starbase_network_size"
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {
+    "nomadic_constructor_limit_add": 1
+   },
+   "potential": "owner? = {\n\thas_technology = tech_waystation_3\n}\nis_waystation_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "waystation_repair_bay",
+   "file": "common/starbase_modules/00_waystation_modules.txt",
+   "name": "Repair Bay",
+   "desc": "Here we service friendly vessels, restoring hull and systems before they continue their journey.\\n",
+   "construction_days": 180,
+   "category": "sm_naval_support_cat",
+   "section": "SHIPYARD_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 50
+   },
+   "upkeep": {
+    "trade": 2
+   },
+   "resources": {
+    "category": "starbase_waystations_modules",
+    "cost": [
+     {
+      "alloys": 50
+     }
+    ],
+    "upkeep": [
+     {
+      "trade": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_waystation_2\n}\nis_waystation_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "waystation_resource_silo",
+   "file": "common/starbase_modules/00_waystation_modules.txt",
+   "name": "Resource Silos",
+   "desc": "Massive resource silos and storage facilities where large quantities of resources can be safely kept.\\n",
+   "construction_days": 180,
+   "category": "sm_economy_cat",
+   "section": "REFINERY_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 50
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_waystations_modules",
+    "cost": [
+     {
+      "alloys": 50
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "is_waystation_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "waystation_nebula_refinery",
+   "file": "common/starbase_modules/00_waystation_modules.txt",
+   "name": "Nebula Refinery",
+   "desc": "By processing the dust clouds of a nebula, we are able to refine and extract valuable minerals.\\n",
+   "construction_days": 180,
+   "category": "sm_economy_cat",
+   "section": "REFINERY_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "trade": 2
+   },
+   "resources": {
+    "category": "starbase_waystations_modules",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "trade": 2
+     }
+    ]
+   },
+   "station_modifier": {
+    "starbase_collected_system_minerals_add": 10
+   },
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_space_mining_1\n}\nis_waystation_starbase = yes",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_nebula\"\n\tsolar_system? = {\n\t\tis_inside_nebula = yes\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "waystation_observatory",
+   "file": "common/starbase_modules/00_waystation_modules.txt",
+   "name": "Stellar Observatory",
+   "desc": "By building a specialized science facilities dedicated to studying stellar objects, our empire will surely be able to see improvements in our understanding.\\n",
+   "construction_days": 180,
+   "category": "sm_economy_cat",
+   "section": "SCIENCE_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "trade": 2
+   },
+   "resources": {
+    "category": "starbase_waystations_modules",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "trade": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_sensors_3\n}\nis_waystation_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "waystation_dimensional_shrine",
+   "file": "common/starbase_modules/00_waystation_modules.txt",
+   "name": "Dimensional Shrine",
+   "desc": "Outside the known universe there are pathways to other worlds, and places where those connections are subtly made. This is where we build the holiest of our temples.\\n",
+   "construction_days": 180,
+   "category": "sm_economy_cat",
+   "section": "SCIENCE_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "trade": 2
+   },
+   "resources": {
+    "category": "starbase_waystations_modules",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "trade": 2
+     }
+    ]
+   },
+   "station_modifier": {
+    "starbase_collected_system_unity_add": 10
+   },
+   "country_modifier": {},
+   "potential": "owner? = {\n\tOR = {\n\t\tis_dimensional_worship_empire = yes\n\t\thas_active_tenet = tenet_dimensionalism\n\t}\n}\nis_waystation_starbase = yes",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_dimensional_space_object\"\n\tsolar_system? = {\n\t\tOR = {\n\t\t\thas_natural_wormhole = yes\n\t\t\thas_astral_rift = yes\n\t\t\thas_star_flag = lgate\n\t\t\thas_star_flag = lcluster_lgate\n\t\t\thas_star_flag = spawned_shroud_tunnel\n\t\t\thas_star_flag = shroudwalker_enclave_system\n\t\t\tany_system_planet = {\n\t\t\t\tis_astral_scar = yes\n\t\t\t}\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "waystation_recruitment_office",
+   "file": "common/starbase_modules/00_waystation_modules.txt",
+   "name": "Interstellar Recruitment Office",
+   "desc": "Linguists, headhunters, explorers: they work together to scour the known stars in search of talent. Here, leaders of renown can be recruited to serve our cause.",
+   "construction_days": 180,
+   "category": "sm_utility_cat",
+   "section": "ANCHORAGE_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 50
+   },
+   "upkeep": {
+    "trade": 2
+   },
+   "resources": {
+    "category": "starbase_waystations_modules",
+    "cost": [
+     {
+      "alloys": 50
+     }
+    ],
+    "upkeep": [
+     {
+      "trade": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {
+    "external_leader_pool_add": 1,
+    "species_leader_exp_gain": 0.1
+   },
+   "potential": "is_waystation_starbase = yes\nowner? = {\n\thas_technology = \"tech_xeno_linguistics\"\n\tis_homicidal = no\n}",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "waystation_aura_emitter",
+   "file": "common/starbase_modules/00_waystation_modules.txt",
+   "name": "Psionic Projector",
+   "desc": "The Psionic Projector establishes a fixed conduit for projected psionic energy, allowing a starbase to emanate a Psionic Aura.\\n",
+   "construction_days": 180,
+   "category": "sm_utility_cat",
+   "section": "SCIENCE_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 500
+   },
+   "upkeep": {
+    "trade": 2,
+    "sr_zro": 1
+   },
+   "resources": {
+    "category": "starbase_waystations_modules",
+    "cost": [
+     {
+      "alloys": 500
+     }
+    ],
+    "upkeep": [
+     {
+      "trade": 2,
+      "sr_zro": 1
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "has_shroud_dlc = yes\nowner? = {\n\thas_technology = tech_aura_resonation\n}\nis_waystation_starbase = yes",
+   "possible": null,
+   "dlc": [
+    "Shadows of the Shroud"
+   ]
+  },
+  {
+   "id": "waystation_art_college",
+   "file": "common/starbase_modules/00_waystation_modules.txt",
+   "name": "Art College",
+   "desc": "This zero-g Art College, operated in conjunction with the nearby Artisan Enclave, celebrates the beauty of outer space in the works produced by its talented students.\\n",
+   "construction_days": 180,
+   "category": "sm_enclave_cat",
+   "section": "SCIENCE_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "trade": 2
+   },
+   "resources": {
+    "category": "starbase_waystations_modules",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "trade": 2
+     }
+    ]
+   },
+   "station_modifier": {
+    "starbase_collected_system_unity_add": 10
+   },
+   "country_modifier": {},
+   "potential": "owner? = {\n\tis_homicidal = no\n\thas_country_flag = enclave_artist_encountered\n}\nis_waystation_starbase = yes",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_artisans\"\n\tsolar_system? = {\n\t\thas_star_flag = enclave\n\t\tany_fleet_in_system = {\n\t\t\towner? = {\n\t\t\t\tis_same_value = event_target:artist_enclave_country\n\t\t\t}\n\t\t}\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"requires_artist_agreement\"\n\tsolar_system? = {\n\t\thas_star_flag = enclave\n\t\tany_fleet_in_system = {\n\t\t\towner? = {\n\t\t\t\tis_same_value = event_target:artist_enclave_country\n\t\t\t\thas_country_flag = art_college@root.owner\n\t\t\t}\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "waystation_curator_think_tank",
+   "file": "common/starbase_modules/00_waystation_modules.txt",
+   "name": "Curator Think Tank",
+   "desc": "By constructing a research facility entirely focused on learning from, and cooperating with, the Curators, we are able to make significant contributions to our scientific progress.\\n",
+   "construction_days": 180,
+   "category": "sm_enclave_cat",
+   "section": "SCIENCE_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "trade": 2
+   },
+   "resources": {
+    "category": "starbase_waystations_modules",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "trade": 2
+     }
+    ]
+   },
+   "station_modifier": {
+    "starbase_collected_system_physics_research_add": 5,
+    "starbase_collected_system_society_research_add": 5,
+    "starbase_collected_system_engineering_research_add": 5
+   },
+   "country_modifier": {},
+   "potential": "owner? = {\n\tis_homicidal = no\n\thas_country_flag = curator_intro\n}\nis_waystation_starbase = yes",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_curator\"\n\tsolar_system? = {\n\t\thas_star_flag = enclave\n\t\tany_fleet_in_system = {\n\t\t\towner? = {\n\t\t\t\thas_country_flag = curator_enclave_country\n\t\t\t}\n\t\t}\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"requires_curator_agreement\"\n\tsolar_system? = {\n\t\thas_star_flag = enclave\n\t\tany_fleet_in_system = {\n\t\t\towner? = {\n\t\t\t\thas_country_flag = curator_enclave_country\n\t\t\t\thas_country_flag = think_tank@root.owner\n\t\t\t}\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "waystation_trader_proxy_office",
+   "file": "common/starbase_modules/00_waystation_modules.txt",
+   "name": "Trader Proxy Office",
+   "desc": "The §YTrader Enclaves§! enjoy special privileges on the Galactic Market, which can also benefit us.",
+   "construction_days": 180,
+   "category": "sm_enclave_cat",
+   "section": "ANCHORAGE_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "trade": 2
+   },
+   "resources": {
+    "category": "starbase_waystations_modules",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "trade": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {
+    "country_trade_fee": -0.05
+   },
+   "potential": "owner? = {\n\tis_homicidal = no\n\tis_gestalt = no\n\thas_country_flag = has_market_access\n}\nis_waystation_starbase = yes",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_trader_enclave\"\n\tsolar_system? = {\n\t\thas_star_flag = enclave\n\t\tany_fleet_in_system = {\n\t\t\towner? = {\n\t\t\t\thas_country_flag = trader_enclave_country\n\t\t\t}\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "waystation_salvager_workshop",
+   "file": "common/starbase_modules/00_waystation_modules.txt",
+   "name": "Salvage Works",
+   "desc": "This bustling annex equips our engineering teams with a cornucopia of tools and spare parts, facilitating closer collaboration with the nearby Salvager Enclave.\\n",
+   "construction_days": 180,
+   "category": "sm_enclave_cat",
+   "section": "SHIPYARD_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "trade": 2
+   },
+   "resources": {
+    "category": "starbase_waystations_modules",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "trade": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\tis_homicidal = no\n\thas_country_flag = salvager_enclave_diplomacy_engaged\n}\nis_waystation_starbase = yes",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_salvager_enclave\"\n\tsolar_system? = {\n\t\thas_star_flag = enclave\n\t\tany_fleet_in_system = {\n\t\t\towner? = {\n\t\t\t\thas_country_flag = salvager_enclave_country\n\t\t\t}\n\t\t}\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"requires_salvager_agreement\"\n\tsolar_system? = {\n\t\thas_star_flag = enclave\n\t\tany_fleet_in_system = {\n\t\t\towner? = {\n\t\t\t\thas_country_flag = salvager_enclave_country\n\t\t\t\thas_country_flag = salvage_works@root.owner\n\t\t\t}\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "waystation_cybrex_mining_hub",
+   "file": "common/starbase_modules/00_waystation_modules.txt",
+   "name": "Cybrex Mining Hub",
+   "desc": "To build their ring world, the Cybrex relied on highly efficient mining drones to survey and harvest orbital resources. Cybrex-made memory chips and sensors could augment our own mining operations, so that we might put their millennia old algorithms to good use.\\n",
+   "construction_days": 180,
+   "category": "sm_economy_cat",
+   "section": "ASSEMBLYYARD_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100,
+    "minor_artifacts": 50
+   },
+   "upkeep": {
+    "trade": 2
+   },
+   "resources": {
+    "category": "starbase_waystations_modules",
+    "cost": [
+     {
+      "alloys": 100,
+      "minor_artifacts": 50
+     }
+    ],
+    "upkeep": [
+     {
+      "trade": 2
+     }
+    ]
+   },
+   "station_modifier": {
+    "starbase_collected_system_resources_mult": 1.0
+   },
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_secrets_cybrex\n}\nis_waystation_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "waystation_yuht_detection_array",
+   "file": "common/starbase_modules/00_waystation_modules.txt",
+   "name": "Yuht Astronomical Interferometer",
+   "desc": "The Yuht were a paradoxical society, obsessed with the idea of finding other sentient species, yet refusing to accept that they were not alone. They were so focused on disproving any claim of alien life, that their bias found a way into their technology. However, with the proper modifications and calibrations, we could certainly fix their powerful detection arrays.\\n",
+   "construction_days": 180,
+   "category": "sm_utility_cat",
+   "section": "SCIENCE_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100,
+    "minor_artifacts": 125
+   },
+   "upkeep": {
+    "trade": 2
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 100,
+      "minor_artifacts": 125
+     }
+    ],
+    "upkeep": [
+     {
+      "trade": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_secrets_yuht\n}\nis_waystation_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "waystation_hyperlane_detailer",
+   "file": "common/starbase_modules/00_waystation_modules.txt",
+   "name": "Hyperlane Detailer",
+   "desc": "Hyperlanes are far from perfectly smooth streams, but rather a tangle of hyperphasic currents that skilled navigators can take advantage of.\\n",
+   "construction_days": 180,
+   "category": "sm_utility_cat",
+   "section": "SCIENCE_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 150,
+    "minor_artifacts": 45
+   },
+   "upkeep": {
+    "trade": 2
+   },
+   "resources": {
+    "category": "starbase_waystations_modules",
+    "cost": [
+     {
+      "alloys": 150,
+      "minor_artifacts": 45
+     }
+    ],
+    "upkeep": [
+     {
+      "trade": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_country_flag = unlocked_hyperlane_detailer\n}\nis_waystation_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "waystation_pirate_hideout",
+   "file": "common/starbase_modules/00_waystation_modules.txt",
+   "name": "Pirate Hideout",
+   "desc": "Brethren of the void congregate here to resupply, sell their plunder and drink off their gains.",
+   "construction_days": 180,
+   "category": "sm_piracy_cat",
+   "section": "HANGAR_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 150
+   },
+   "upkeep": {
+    "trade": 8
+   },
+   "resources": {
+    "category": "starbase_waystations_modules",
+    "cost": [
+     {
+      "alloys": 150
+     }
+    ],
+    "upkeep": [
+     {
+      "trade": 8
+     }
+    ]
+   },
+   "station_modifier": {
+    "starbase_stockpile_capacity_add": 1000,
+    "starbase_collected_colony_resources_add": 0.015
+   },
+   "country_modifier": {},
+   "potential": "is_waystation_starbase = yes\nexists = owner\ncan_build_pirate_waystation_module = yes",
+   "possible": "custom_tooltip = {\n\tfail_text = requires_colony_no\n\tsuccess_text = requires_colony\n\tsolar_system? = {\n\t\tany_system_planet = {\n\t\t\tis_colony = yes\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "waystation_concealment_field",
+   "file": "common/starbase_modules/00_waystation_modules.txt",
+   "name": "Concealment Field",
+   "desc": "Advanced paneling work to minimize leaks of signals and energy will reinforce our defenses and optimize our cloaking systems.",
+   "construction_days": 180,
+   "category": "sm_piracy_cat",
+   "section": "CLOAKING_WAYSTATION_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 150
+   },
+   "upkeep": {
+    "trade": 2
+   },
+   "resources": {
+    "category": "starbase_waystations_modules",
+    "cost": [
+     {
+      "alloys": 150
+     }
+    ],
+    "upkeep": [
+     {
+      "trade": 2
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_hull_mult": 0.2
+   },
+   "country_modifier": {},
+   "potential": "is_waystation_starbase = yes\nowner? = {\n\thas_cloaking_tech = yes\n}\ncan_build_pirate_waystation_module = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "waystation_reaver_stronghold",
+   "file": "common/starbase_modules/00_waystation_modules.txt",
+   "name": "Reaver Stronghold",
+   "desc": "Static Headquarters of our pirate fleet, this formidable stronghold will help us coordinate raids across the entire galaxy.",
+   "construction_days": 180,
+   "category": "sm_piracy_cat",
+   "section": "HANGAR_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 1500
+   },
+   "upkeep": {
+    "trade": 50
+   },
+   "resources": {
+    "category": "starbase_waystations_modules",
+    "cost": [
+     {
+      "alloys": 1500
+     }
+    ],
+    "upkeep": [
+     {
+      "trade": 50
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_hull_mult": 0.25,
+    "ship_fire_rate_mult": 0.25,
+    "ship_damage_reduction_mult": 0.3
+   },
+   "country_modifier": {},
+   "potential": "is_waystation_starbase = yes\nexists = owner\ncan_build_pirate_waystation_module = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "waystation_cloaking",
+   "file": "common/starbase_modules/00_waystation_modules.txt",
+   "name": "Cloaking Field Generator",
+   "desc": "A localized cloaking field obscures the Waystation from distant sensors. We go about our business. They remain none the wiser.\\n",
+   "construction_days": 180,
+   "category": "sm_utility_cat",
+   "section": "CLOAKING_WAYSTATION_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 50
+   },
+   "upkeep": {
+    "trade": 2
+   },
+   "resources": {
+    "category": "starbase_waystations_modules",
+    "cost": [
+     {
+      "alloys": 50
+     }
+    ],
+    "upkeep": [
+     {
+      "trade": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "is_waystation_starbase = yes\nowner? = {\n\thas_technology = tech_cloaking_1\n}\ncan_build_defensive_waystation_module = no",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "waystation_nanotech_module",
+   "file": "common/starbase_modules/00_waystation_modules.txt",
+   "name": "Nanite Hub",
+   "desc": "Good things come in small packages. These facilities harvest and stabilize self-replicating nanites, keeping a little something in reserve for the road ahead.\\n",
+   "construction_days": 180,
+   "category": "sm_economy_cat",
+   "section": "SCIENCE_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 500
+   },
+   "upkeep": {
+    "trade": 4
+   },
+   "resources": {
+    "category": "starbase_waystations_modules",
+    "cost": [
+     {
+      "alloys": 500
+     }
+    ],
+    "upkeep": [
+     {
+      "trade": 4,
+      "mult": "value:nanotech_harvester_deposit_num"
+     }
+    ]
+   },
+   "station_modifier": {
+    "starbase_stockpile_nanites_capacity_add": 500
+   },
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_tradition = tr_nanotech_adopt\n}\nis_waystation_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "waystation_pyroclastic_resonator",
+   "file": "common/starbase_modules/00_waystation_modules.txt",
+   "name": "Pyroclastic Resonator",
+   "desc": "Thermal resonators that can increase the energy output of any molten world in a star system.\\n£energy£ §IEnergy Credits§! production scales with the number of ['concept_pc_molten'] in the system.",
+   "construction_days": 180,
+   "category": "sm_economy_cat",
+   "section": "REFINERY_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "exotic_gases": 1
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "exotic_gases": 1
+     }
+    ]
+   },
+   "station_modifier": {
+    "starbase_collected_system_energy_add": 10
+   },
+   "country_modifier": {},
+   "potential": "has_shroud_dlc = yes\nowner? = {\n\thas_technology = tech_pyroclastic_resonation\n}\nis_waystation_starbase = yes",
+   "possible": null,
+   "dlc": [
+    "Shadows of the Shroud"
+   ]
+  },
+  {
+   "id": "waystation_zroni_storm_caster",
+   "file": "common/starbase_modules/00_waystation_modules.txt",
+   "name": "Zroni Storm Caster",
+   "desc": "The Storm Caster is not quite Zroni Technology. We simply realized that exposing zro to extreme conditions could cause it to release its potential energy in an erratic manner, leading to all sorts of dangerous interferences and phenomenon. After a series of insightful incidents, we have discovered a way to harness this energy through Zroni-made crystals to produce a powerful psychic storm in a solar system.\\n",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": "SCIENCE_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100,
+    "minor_artifacts": 125,
+    "sr_zro": 100
+   },
+   "upkeep": {
+    "energy": 20,
+    "sr_zro": 1
+   },
+   "resources": {
+    "category": "starbase_buildings",
+    "cost": [
+     {
+      "alloys": 100,
+      "minor_artifacts": 125,
+      "sr_zro": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 20,
+      "sr_zro": 1
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_secrets_zroni\n}\nis_waystation_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "waystation_cordyceptic_reanimation_facility",
+   "file": "common/starbase_modules/00_waystation_modules.txt",
+   "name": "Cordyceptic Reanimation Facility",
+   "desc": "§LNormally we have to find recently-dead subjects for our reanimation practices, but with a spawning system we can infiltrate them at an earlier stage and have a steady supply of hosts.§!\\n",
+   "construction_days": 180,
+   "category": "sm_naval_support_cat",
+   "section": "SHIPYARD_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "trade": 2
+   },
+   "resources": {
+    "category": "starbase_waystations_modules",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "trade": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_valid_civic = civic_hive_cordyceptic_drones\n}\nis_waystation_starbase = yes",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_tiyanki_spawning_system\"\n\tstar.solar_system = {\n\t\tOR = {\n\t\t\thas_star_flag = tiyanki_graveyard_system\n\t\t\thas_star_flag = tiyanki_spawn_system\n\t\t\thas_star_flag = amoeba_home_system\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "waystation_growth_chamber",
+   "file": "common/starbase_modules/00_waystation_modules.txt",
+   "name": "Growth Chamber",
+   "desc": "The construction of Growth Chambers enables the organic cultivation of biological ships within the fleet.",
+   "construction_days": 180,
+   "category": "sm_naval_support_cat",
+   "section": "SHIPYARD_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "food": 200,
+    "exotic_gases": 50
+   },
+   "upkeep": {
+    "food": 10,
+    "exotic_gases": 2
+   },
+   "resources": {
+    "category": "starbase_waystations_modules",
+    "cost": [
+     {
+      "food": 200,
+      "exotic_gases": 50
+     }
+    ],
+    "upkeep": [
+     {
+      "food": 10,
+      "exotic_gases": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "owner? = {\n\tcountry_uses_bio_ships = yes\n\thas_technology = tech_growth_chamber_1\n}\nis_waystation_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "waystation_aetherophasic_anchor",
+   "file": "common/starbase_modules/00_waystation_modules.txt",
+   "name": "Aetherophasic Anchor",
+   "desc": "This installation tethers our mobile fleet to a fixed point in the cosmos. By anchoring our Waystation here, we designate this system as the focal point for the §HAetherophasic Engine Frame§! construction. The energies we harvest across the stars will converge here, tearing open the barrier between worlds.",
+   "construction_days": 180,
+   "category": "sm_utility_cat",
+   "section": "SCIENCE_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100,
+    "sr_dark_matter": 500
+   },
+   "upkeep": {
+    "trade": 2
+   },
+   "resources": {
+    "category": "starbase_waystations_modules",
+    "cost": [
+     {
+      "alloys": 100,
+      "sr_dark_matter": 500
+     }
+    ],
+    "upkeep": [
+     {
+      "trade": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "is_waystation_starbase = yes\nowner = {\n\tis_nomadic = yes\n\thas_ascension_perk = ap_become_the_crisis\n\tNOT = {\n\t\tany_owned_nonprimary_starbase = {\n\t\t\tcount_starbase_modules = {\n\t\t\t\ttype = waystation_aetherophasic_anchor\n\t\t\t\tinclude_being_constructed = yes\n\t\t\t\tcount > 1\n\t\t\t}\n\t\t}\n\t}\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = requires_no_existing_megastructure\n\tsolar_system = {\n\t\tOR = {\n\t\t\thas_no_non_gate_megastructure = yes\n\t\t\tany_system_megastructure = {\n\t\t\t\thas_megastructure_flag = crisis_sphere_of@root.owner\n\t\t\t}\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "waystation_gravitational_centrifuge",
+   "file": "common/starbase_modules/00_waystation_modules.txt",
+   "name": "Gravitational Centrifuge",
+   "desc": "This structure exploits strong gravitational gradients to shear apart waste material on a molecular level, creating an entropic plasma that can be crystallized for further use.",
+   "construction_days": 180,
+   "category": "sm_utility_cat",
+   "section": "SCIENCE_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "trade": 2
+   },
+   "resources": {
+    "category": "starbase_waystations_modules",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "trade": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "is_waystation_starbase = yes\nowner? = {\n\tis_nomadic = yes\n\thas_crisis_level = crisis_hyperthermia_level_1\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_multiple_stars_or_or_bh\"\n\tstar = {\n\t\tOR = {\n\t\t\tis_star_class = sc_black_hole\n\t\t\tis_multiple_star = yes\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "waystation_voidlure_tiyanki",
+   "file": "common/starbase_modules/00_waystation_modules.txt",
+   "name": "Voidlure (Tiyanki)",
+   "desc": "Voidlures transmit signals into deep space that are capable of attracting specific types of Space Fauna over time. Each installation must be built in the preferred system type of the creature. Lured creatures will be rendered temporarily docile for one year.",
+   "construction_days": 180,
+   "category": "sm_utility_cat",
+   "section": "SCIENCE_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "trade": 2
+   },
+   "resources": {
+    "category": "starbase_waystations_modules",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "trade": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {
+    "country_vivarium_max_capacity_add": 25
+   },
+   "potential": "is_waystation_starbase = yes\nexists = owner\nowner = {\n\tOR = {\n\t\thas_tradition = tr_domestication_finish\n\t\thas_origin = origin_primal_calling\n\t}\n\tOR = {\n\t\thas_encountered_tiyanki = yes\n\t\thas_country_flag = force_voidlure_without_communication\n\t}\n}",
+   "possible": "solar_system = {\n\tis_system_home_to_tiyanki = yes\n}",
+   "dlc": []
+  },
+  {
+   "id": "waystation_voidlure_space_amoeba",
+   "file": "common/starbase_modules/00_waystation_modules.txt",
+   "name": "Voidlure (Space Amoeba)",
+   "desc": "Voidlures transmit signals into deep space that are capable of attracting specific types of Space Fauna over time. Each installation must be built in the preferred system type of the creature. Lured creatures will be rendered temporarily docile for one year.",
+   "construction_days": 180,
+   "category": "sm_utility_cat",
+   "section": "SCIENCE_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "trade": 2
+   },
+   "resources": {
+    "category": "starbase_waystations_modules",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "trade": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {
+    "country_vivarium_max_capacity_add": 25
+   },
+   "potential": "is_waystation_starbase = yes\nexists = owner\nowner = {\n\tOR = {\n\t\thas_tradition = tr_domestication_finish\n\t\thas_origin = origin_primal_calling\n\t}\n\tOR = {\n\t\thas_encountered_space_amoeba = yes\n\t\thas_country_flag = force_voidlure_without_communication\n\t}\n}",
+   "possible": "solar_system = {\n\tis_system_home_to_space_amoeba = yes\n}",
+   "dlc": []
+  },
+  {
+   "id": "waystation_voidlure_crystalline_entity",
+   "file": "common/starbase_modules/00_waystation_modules.txt",
+   "name": "Voidlure (Crystalline Entity)",
+   "desc": "Voidlures transmit signals into deep space that are capable of attracting specific types of Space Fauna over time. Each installation must be built in the preferred system type of the creature. Lured creatures will be rendered temporarily docile for one year.",
+   "construction_days": 180,
+   "category": "sm_utility_cat",
+   "section": "SCIENCE_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "trade": 2
+   },
+   "resources": {
+    "category": "starbase_waystations_modules",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "trade": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {
+    "country_vivarium_max_capacity_add": 25
+   },
+   "potential": "is_waystation_starbase = yes\nexists = owner\nowner = {\n\tOR = {\n\t\thas_tradition = tr_domestication_finish\n\t\thas_origin = origin_primal_calling\n\t}\n\tOR = {\n\t\thas_encountered_crystalline_entity = yes\n\t\thas_country_flag = force_voidlure_without_communication\n\t}\n}",
+   "possible": "solar_system = {\n\tis_system_home_to_crystalline_entity = yes\n}",
+   "dlc": []
+  },
+  {
+   "id": "waystation_voidlure_voidworm",
+   "file": "common/starbase_modules/00_waystation_modules.txt",
+   "name": "Voidlure (Voidworm)",
+   "desc": "Voidlures transmit signals into deep space that are capable of attracting specific types of Space Fauna over time. Each installation must be built in the preferred system type of the creature. Lured creatures will be rendered temporarily docile for one year.",
+   "construction_days": 180,
+   "category": "sm_utility_cat",
+   "section": "SCIENCE_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "trade": 2
+   },
+   "resources": {
+    "category": "starbase_waystations_modules",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "trade": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {
+    "country_vivarium_max_capacity_add": 25
+   },
+   "potential": "is_waystation_starbase = yes\nexists = owner\nowner = {\n\tOR = {\n\t\thas_tradition = tr_domestication_finish\n\t\thas_origin = origin_primal_calling\n\t}\n\tOR = {\n\t\thas_encountered_voidworm = yes\n\t\thas_country_flag = force_voidlure_without_communication\n\t}\n}",
+   "possible": "solar_system = {\n\tis_system_home_to_voidworm = yes\n}",
+   "dlc": []
+  },
+  {
+   "id": "waystation_voidlure_cutholoid",
+   "file": "common/starbase_modules/00_waystation_modules.txt",
+   "name": "Voidlure (Cutholoid)",
+   "desc": "Voidlures transmit signals into deep space that are capable of attracting specific types of Space Fauna over time. Each installation must be built in the preferred system type of the creature. Lured creatures will be rendered temporarily docile for one year.",
+   "construction_days": 180,
+   "category": "sm_utility_cat",
+   "section": "SCIENCE_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "trade": 2
+   },
+   "resources": {
+    "category": "starbase_waystations_modules",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "trade": 2
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {
+    "country_vivarium_max_capacity_add": 25
+   },
+   "potential": "is_waystation_starbase = yes\nexists = owner\nowner = {\n\tOR = {\n\t\thas_tradition = tr_domestication_finish\n\t\thas_origin = origin_primal_calling\n\t}\n\tOR = {\n\t\thas_encountered_cutholoid = yes\n\t\thas_country_flag = force_voidlure_without_communication\n\t}\n}",
+   "possible": "solar_system = {\n\tis_system_home_to_cutholoid = yes\n}",
+   "dlc": []
+  },
+  {
+   "id": "waystation_ideology_array",
+   "file": "common/starbase_modules/00_waystation_modules.txt",
+   "name": "Ideological Array",
+   "desc": "A communications array dedicated to the relay and transmission of ideological messaging from our Arkships to neighboring star systems.\\n",
+   "construction_days": 180,
+   "category": "sm_utility_cat",
+   "section": null,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_waystations_modules",
+    "cost": [
+     {
+      "alloys": 100
+     }
+    ]
+   },
+   "station_modifier": {},
+   "country_modifier": {},
+   "potential": "is_waystation_starbase = yes\nhas_force_of_will_dlc = yes\nowner? = {\n\tis_nomadic = yes\n}",
+   "possible": "custom_tooltip = {\n\tfail_text = \"requires_ideology\"\n\towner? = {\n\t\texists = ideology\n\t}\n}\ncustom_tooltip = {\n\tfail_text = \"requires_no_ideology_array_in_network\"\n\tNOT = {\n\t\tany_starbase_in_network = {\n\t\t\tNOT = {\n\t\t\t\tis_same_value = prev\n\t\t\t}\n\t\t\tcount_starbase_modules = {\n\t\t\t\ttype = waystation_ideology_array\n\t\t\t\tinclude_being_constructed = yes\n\t\t\t\tcount > 0\n\t\t\t}\n\t\t}\n\t}\n}",
+   "dlc": [
+    "Willpower"
+   ]
+  },
+  {
+   "id": "orbital_ring_laser_battery",
+   "file": "common/starbase_modules/01_orbital_ring_weapon_modules.txt",
+   "name": "Laser Battery",
+   "desc": "Banks of laser emitters distributed across the outer hull, cycling through targets with mechanical precision.",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": "GUN_BATTERY_ORBITAL_RING_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 120
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_modules",
+    "cost": [
+     {
+      "alloys": 120
+     }
+    ],
+    "upkeep": [
+     {
+      "trigger": "owner? = {\n\tcountry_uses_bio_ships = no\n}",
+      "energy": 1
+     },
+     {
+      "trigger": "owner? = {\n\tcountry_uses_bio_ships = yes\n}",
+      "food": 1
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_hull_mult": 0.2,
+    "ship_armor_mult": 0.2
+   },
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_lasers_1\n}\nis_orbital_ring = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "orbital_ring_archaeo_laser_battery",
+   "file": "common/starbase_modules/01_orbital_ring_weapon_modules.txt",
+   "name": "Ancient Cavitation Battery",
+   "desc": "Recovered weapons of unsettling design. While their operating principles are not fully understood, their lethality is unquestioned.",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": "GUN_BATTERY_ORBITAL_RING_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 120,
+    "minor_artifacts": 45
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_modules",
+    "cost": [
+     {
+      "alloys": 120,
+      "minor_artifacts": 45
+     }
+    ],
+    "upkeep": [
+     {
+      "trigger": "owner? = {\n\tcountry_uses_bio_ships = no\n}",
+      "energy": 1
+     },
+     {
+      "trigger": "owner? = {\n\tcountry_uses_bio_ships = yes\n}",
+      "food": 1
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_hull_mult": 0.2,
+    "ship_armor_mult": 0.2
+   },
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_archaeo_lasers\n}\nis_orbital_ring = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "orbital_ring_particle_launcher",
+   "file": "common/starbase_modules/01_orbital_ring_weapon_modules.txt",
+   "name": "Particle Launcher Battery",
+   "desc": "Long-range particle projectors that deliver punishing damage at the cost of a slow rate of fire, eliminating threats before they close to striking distance.",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": "MISSILE_BATTERY_ORBITAL_RING_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 120
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_modules",
+    "cost": [
+     {
+      "alloys": 120
+     }
+    ],
+    "upkeep": [
+     {
+      "trigger": "owner? = {\n\tcountry_uses_bio_ships = no\n}",
+      "energy": 1
+     },
+     {
+      "trigger": "owner? = {\n\tcountry_uses_bio_ships = yes\n}",
+      "food": 1
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_hull_mult": 0.2,
+    "ship_armor_mult": 0.2
+   },
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_energy_torpedoes_1\n}\nis_orbital_ring = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "orbital_ring_psionic_torpedo",
+   "file": "common/starbase_modules/01_orbital_ring_weapon_modules.txt",
+   "name": "Zro Launcher Battery",
+   "desc": "Torpedo racks loaded with psionic warheads, their trajectories guided by psychic resonance rather than conventional targeting.",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": "MISSILE_BATTERY_ORBITAL_RING_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 120,
+    "sr_zro": 100
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_modules",
+    "cost": [
+     {
+      "alloys": 120,
+      "sr_zro": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "trigger": "owner? = {\n\tcountry_uses_bio_ships = no\n}",
+      "energy": 1
+     },
+     {
+      "trigger": "owner? = {\n\tcountry_uses_bio_ships = yes\n}",
+      "food": 1
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_hull_mult": 0.2,
+    "ship_armor_mult": 0.2
+   },
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_zro_launcher\n}\nis_orbital_ring = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "orbital_ring_mass_driver_battery",
+   "file": "common/starbase_modules/01_orbital_ring_weapon_modules.txt",
+   "name": "Mass Driver Battery",
+   "desc": "High-velocity kinetic turrets, reliable and relentless. The oldest weapon is still among the most effective.",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": "GUN_BATTERY_ORBITAL_RING_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 120
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_modules",
+    "cost": [
+     {
+      "alloys": 120
+     }
+    ],
+    "upkeep": [
+     {
+      "trigger": "owner? = {\n\tcountry_uses_bio_ships = no\n}",
+      "energy": 1
+     },
+     {
+      "trigger": "owner? = {\n\tcountry_uses_bio_ships = yes\n}",
+      "food": 1
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_hull_mult": 0.2,
+    "ship_armor_mult": 0.2
+   },
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_mass_drivers_1\n}\nis_orbital_ring = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "orbital_ring_archaeo_mass_driver_battery",
+   "file": "common/starbase_modules/01_orbital_ring_weapon_modules.txt",
+   "name": "Ancient Macro Batteries",
+   "desc": "Excavated kinetic weapons of ancient manufacture, their barrel tolerances tighter than anything modern engineering can replicate.",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": "GUN_BATTERY_ORBITAL_RING_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 120,
+    "minor_artifacts": 45
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_modules",
+    "cost": [
+     {
+      "alloys": 120,
+      "minor_artifacts": 45
+     }
+    ],
+    "upkeep": [
+     {
+      "trigger": "owner? = {\n\tcountry_uses_bio_ships = no\n}",
+      "energy": 1
+     },
+     {
+      "trigger": "owner? = {\n\tcountry_uses_bio_ships = yes\n}",
+      "food": 1
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_hull_mult": 0.2,
+    "ship_armor_mult": 0.2
+   },
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_archaeo_mass_drivers\n}\nis_orbital_ring = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "orbital_ring_swarmer_missile_battery",
+   "file": "common/starbase_modules/01_orbital_ring_weapon_modules.txt",
+   "name": "Swarmer Missiles",
+   "desc": "Launchers loaded with swarmer munitions, overwhelming point defense with sheer volume.",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": "GUN_BATTERY_ORBITAL_RING_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 120
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_modules",
+    "cost": [
+     {
+      "alloys": 120
+     }
+    ],
+    "upkeep": [
+     {
+      "trigger": "owner? = {\n\tcountry_uses_bio_ships = no\n}",
+      "energy": 1
+     },
+     {
+      "trigger": "owner? = {\n\tcountry_uses_bio_ships = yes\n}",
+      "food": 1
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_hull_mult": 0.2,
+    "ship_armor_mult": 0.2
+   },
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_swarmer_missiles_1\n}\nis_orbital_ring = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "orbital_ring_scourge_missile_battery",
+   "file": "common/starbase_modules/01_orbital_ring_weapon_modules.txt",
+   "name": "Scourge Missile",
+   "desc": "Repurposed bio-warheads, wielded by those willing to turn the Scourge's own weapons against it.",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": "MISSILE_BATTERY_ORBITAL_RING_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 120
+   },
+   "upkeep": {
+    "energy": 1
+   },
+   "resources": {
+    "category": "starbase_modules",
+    "cost": [
+     {
+      "alloys": 120
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 1
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_hull_mult": 0.2,
+    "ship_armor_mult": 0.2
+   },
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_scourge_missile_1\n}\nis_orbital_ring = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "orbital_ring_hangar_bay",
+   "file": "common/starbase_modules/01_orbital_ring_weapon_modules.txt",
+   "name": "Planetary Defense Hangars",
+   "desc": "Adds a hangar for Strike Craft to the Orbital Ring.\\n",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": "HANGAR_ORBITAL_RING_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 120
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_modules",
+    "cost": [
+     {
+      "alloys": 120
+     }
+    ],
+    "upkeep": [
+     {
+      "trigger": "owner? = {\n\tcountry_uses_bio_ships = no\n}",
+      "energy": 1
+     },
+     {
+      "trigger": "owner? = {\n\tcountry_uses_bio_ships = yes\n}",
+      "food": 1
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_hull_mult": 0.2,
+    "ship_armor_mult": 0.2
+   },
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_strike_craft_1\n}\nis_orbital_ring = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "orbital_ring_archaeo_hangar_bay",
+   "file": "common/starbase_modules/01_orbital_ring_weapon_modules.txt",
+   "name": "Ancient Driller Drones Hangars",
+   "desc": "The dead do not rest. Strike craft from long-fallen civilizations take to the stars once more.",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": "HANGAR_ORBITAL_RING_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 120,
+    "minor_artifacts": 45
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_modules",
+    "cost": [
+     {
+      "alloys": 120,
+      "minor_artifacts": 45
+     }
+    ],
+    "upkeep": [
+     {
+      "trigger": "owner? = {\n\tcountry_uses_bio_ships = no\n}",
+      "energy": 1
+     },
+     {
+      "trigger": "owner? = {\n\tcountry_uses_bio_ships = yes\n}",
+      "food": 1
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_hull_mult": 0.2,
+    "ship_armor_mult": 0.2
+   },
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_archaeo_strike_crafts\n}\nis_orbital_ring = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "orbital_ring_psionic_hangar_bay",
+   "file": "common/starbase_modules/01_orbital_ring_weapon_modules.txt",
+   "name": "Psionic Bomber Hangars",
+   "desc": "Shielded bays tuned to the resonance of psionic weaponry. The hum is ever-present, felt as much as heard.",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": "HANGAR_ORBITAL_RING_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 120,
+    "sr_zro": 100
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_modules",
+    "cost": [
+     {
+      "alloys": 120,
+      "sr_zro": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "trigger": "owner? = {\n\tcountry_uses_bio_ships = no\n}",
+      "energy": 1
+     },
+     {
+      "trigger": "owner? = {\n\tcountry_uses_bio_ships = yes\n}",
+      "food": 1
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_hull_mult": 0.2,
+    "ship_armor_mult": 0.2
+   },
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_psionic_bombers\n}\nis_orbital_ring = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "orbital_ring_amoeba_hangar_bay",
+   "file": "common/starbase_modules/01_orbital_ring_weapon_modules.txt",
+   "name": "Amoeba Flagella Hangars",
+   "desc": "A pressurized bay adapted to house our Space Amoeba companions. They prefer the warm sections near the reactor.",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": "HANGAR_ORBITAL_RING_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 120
+   },
+   "upkeep": {
+    "energy": 1
+   },
+   "resources": {
+    "category": "starbase_modules",
+    "cost": [
+     {
+      "alloys": 120
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 1
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_hull_mult": 0.2,
+    "ship_armor_mult": 0.2
+   },
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_amoeba_strike_craft_1\n}\nis_orbital_ring = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "orbital_ring_swarm_hangar_bay",
+   "file": "common/starbase_modules/01_orbital_ring_weapon_modules.txt",
+   "name": "Swarm Strikers Hangars",
+   "desc": "Dense launch racks housing thousands of autonomous strike units, ready to swarm on command.",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": "HANGAR_ORBITAL_RING_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 120
+   },
+   "upkeep": {
+    "energy": 1
+   },
+   "resources": {
+    "category": "starbase_modules",
+    "cost": [
+     {
+      "alloys": 120
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 1
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_hull_mult": 0.2,
+    "ship_armor_mult": 0.2
+   },
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_swarm_strike_craft_1\n}\nis_orbital_ring = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "starbase_laser_battery",
+   "file": "common/starbase_modules/01_starbase_weapon_modules.txt",
+   "name": "Laser Battery",
+   "desc": "Banks of laser emitters distributed across the outer hull, cycling through targets with mechanical precision.",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": "BATTERY_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 120
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_modules",
+    "cost": [
+     {
+      "alloys": 120
+     }
+    ],
+    "upkeep": [
+     {
+      "trigger": "owner? = {\n\tcountry_uses_bio_ships = no\n}",
+      "energy": 1
+     },
+     {
+      "trigger": "owner? = {\n\tcountry_uses_bio_ships = yes\n}",
+      "food": 1
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_hull_mult": 0.1,
+    "ship_armor_mult": 0.1
+   },
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_lasers_1\n}\nis_normal_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "starbase_archaeo_laser_battery",
+   "file": "common/starbase_modules/01_starbase_weapon_modules.txt",
+   "name": "Ancient Cavitation Battery",
+   "desc": "Recovered weapons of unsettling design. While their operating principles are not fully understood, their lethality is unquestioned.",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": "BATTERY_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 120,
+    "minor_artifacts": 45
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_modules",
+    "cost": [
+     {
+      "alloys": 120,
+      "minor_artifacts": 45
+     }
+    ],
+    "upkeep": [
+     {
+      "trigger": "owner? = {\n\tcountry_uses_bio_ships = no\n}",
+      "energy": 1
+     },
+     {
+      "trigger": "owner? = {\n\tcountry_uses_bio_ships = yes\n}",
+      "food": 1
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_hull_mult": 0.1,
+    "ship_armor_mult": 0.1
+   },
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_archaeo_lasers\n}\nis_normal_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "starbase_particle_launcher",
+   "file": "common/starbase_modules/01_starbase_weapon_modules.txt",
+   "name": "Particle Launcher Battery",
+   "desc": "Long-range particle projectors that deliver punishing damage at the cost of a slow rate of fire, eliminating threats before they close to striking distance.",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": "MISSILE_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 120
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_modules",
+    "cost": [
+     {
+      "alloys": 120
+     }
+    ],
+    "upkeep": [
+     {
+      "trigger": "owner? = {\n\tcountry_uses_bio_ships = no\n}",
+      "energy": 1
+     },
+     {
+      "trigger": "owner? = {\n\tcountry_uses_bio_ships = yes\n}",
+      "food": 1
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_hull_mult": 0.1,
+    "ship_armor_mult": 0.1
+   },
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_energy_torpedoes_1\n}\nis_normal_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "starbase_psionic_torpedo",
+   "file": "common/starbase_modules/01_starbase_weapon_modules.txt",
+   "name": "Zro Launcher Battery",
+   "desc": "Torpedo racks loaded with psionic warheads, their trajectories guided by psychic resonance rather than conventional targeting.",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": "MISSILE_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 120,
+    "sr_zro": 100
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_modules",
+    "cost": [
+     {
+      "alloys": 120,
+      "sr_zro": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "trigger": "owner? = {\n\tcountry_uses_bio_ships = no\n}",
+      "energy": 1
+     },
+     {
+      "trigger": "owner? = {\n\tcountry_uses_bio_ships = yes\n}",
+      "food": 1
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_hull_mult": 0.1,
+    "ship_armor_mult": 0.1
+   },
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_zro_launcher\n}\nis_normal_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "starbase_mass_driver_battery",
+   "file": "common/starbase_modules/01_starbase_weapon_modules.txt",
+   "name": "Mass Driver Battery",
+   "desc": "High-velocity kinetic turrets, reliable and relentless. The oldest weapon is still among the most effective.",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": "BATTERY_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 120
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_modules",
+    "cost": [
+     {
+      "alloys": 120
+     }
+    ],
+    "upkeep": [
+     {
+      "trigger": "owner? = {\n\tcountry_uses_bio_ships = no\n}",
+      "energy": 1
+     },
+     {
+      "trigger": "owner? = {\n\tcountry_uses_bio_ships = yes\n}",
+      "food": 1
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_hull_mult": 0.1,
+    "ship_armor_mult": 0.1
+   },
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_mass_drivers_1\n}\nis_normal_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "starbase_archaeo_mass_driver_battery",
+   "file": "common/starbase_modules/01_starbase_weapon_modules.txt",
+   "name": "Ancient Macro Batteries",
+   "desc": "Excavated kinetic weapons of ancient manufacture, their barrel tolerances tighter than anything modern engineering can replicate.",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": "BATTERY_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 120,
+    "minor_artifacts": 45
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_modules",
+    "cost": [
+     {
+      "alloys": 120,
+      "minor_artifacts": 45
+     }
+    ],
+    "upkeep": [
+     {
+      "trigger": "owner? = {\n\tcountry_uses_bio_ships = no\n}",
+      "energy": 1
+     },
+     {
+      "trigger": "owner? = {\n\tcountry_uses_bio_ships = yes\n}",
+      "food": 1
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_hull_mult": 0.1,
+    "ship_armor_mult": 0.1
+   },
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_archaeo_mass_drivers\n}\nis_normal_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "starbase_swarmer_missile_battery",
+   "file": "common/starbase_modules/01_starbase_weapon_modules.txt",
+   "name": "Swarmer Missiles",
+   "desc": "Launchers loaded with swarmer munitions, overwhelming point defense with sheer volume.",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": "BATTERY_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 120
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_modules",
+    "cost": [
+     {
+      "alloys": 120
+     }
+    ],
+    "upkeep": [
+     {
+      "trigger": "owner? = {\n\tcountry_uses_bio_ships = no\n}",
+      "energy": 1
+     },
+     {
+      "trigger": "owner? = {\n\tcountry_uses_bio_ships = yes\n}",
+      "food": 1
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_hull_mult": 0.1,
+    "ship_armor_mult": 0.1
+   },
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_swarmer_missiles_1\n}\nis_normal_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "starbase_scourge_missile_battery",
+   "file": "common/starbase_modules/01_starbase_weapon_modules.txt",
+   "name": "Scourge Missile",
+   "desc": "Repurposed bio-warheads, wielded by those willing to turn the Scourge's own weapons against it.",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": "MISSILE_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 120
+   },
+   "upkeep": {
+    "energy": 1
+   },
+   "resources": {
+    "category": "starbase_modules",
+    "cost": [
+     {
+      "alloys": 120
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 1
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_hull_mult": 0.1,
+    "ship_armor_mult": 0.1
+   },
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_scourge_missile_1\n}\nis_normal_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "starbase_hangar_bay",
+   "file": "common/starbase_modules/01_starbase_weapon_modules.txt",
+   "name": "Hangar Bays",
+   "desc": "Expansive launch bays housing squadrons ready to scramble on a moment's notice. Our reach extends well beyond our hull.",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": "HANGAR_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 120
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_modules",
+    "cost": [
+     {
+      "alloys": 120
+     }
+    ],
+    "upkeep": [
+     {
+      "trigger": "owner? = {\n\tcountry_uses_bio_ships = no\n}",
+      "energy": 1
+     },
+     {
+      "trigger": "owner? = {\n\tcountry_uses_bio_ships = yes\n}",
+      "food": 1
+     }
+    ],
+    "produces": [
+     {
+      "trade": 0.25,
+      "mult": "value:councilor_level|TYPE|councilor_flight_director|"
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_hull_mult": 0.1,
+    "ship_armor_mult": 0.1
+   },
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_strike_craft_1\n}\nis_normal_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "starbase_archaeo_hangar_bay",
+   "file": "common/starbase_modules/01_starbase_weapon_modules.txt",
+   "name": "Ancient Driller Drones Hangars",
+   "desc": "The dead do not rest. Strike craft from long-fallen civilizations take to the stars once more.",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": "HANGAR_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 120,
+    "minor_artifacts": 45
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_modules",
+    "cost": [
+     {
+      "alloys": 120,
+      "minor_artifacts": 45
+     }
+    ],
+    "upkeep": [
+     {
+      "trigger": "owner? = {\n\tcountry_uses_bio_ships = no\n}",
+      "energy": 1
+     },
+     {
+      "trigger": "owner? = {\n\tcountry_uses_bio_ships = yes\n}",
+      "food": 1
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_hull_mult": 0.1,
+    "ship_armor_mult": 0.1
+   },
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_archaeo_strike_crafts\n}\nis_normal_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "starbase_psionic_hangar_bay",
+   "file": "common/starbase_modules/01_starbase_weapon_modules.txt",
+   "name": "Psionic Bomber Hangars",
+   "desc": "Shielded bays tuned to the resonance of psionic weaponry. The hum is ever-present, felt as much as heard.",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": "HANGAR_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 120,
+    "sr_zro": 100
+   },
+   "upkeep": {},
+   "resources": {
+    "category": "starbase_modules",
+    "cost": [
+     {
+      "alloys": 120,
+      "sr_zro": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "trigger": "owner? = {\n\tcountry_uses_bio_ships = no\n}",
+      "energy": 1
+     },
+     {
+      "trigger": "owner? = {\n\tcountry_uses_bio_ships = yes\n}",
+      "food": 1
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_hull_mult": 0.1,
+    "ship_armor_mult": 0.1
+   },
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_psionic_bombers\n}\nis_normal_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "starbase_amoeba_hangar_bay",
+   "file": "common/starbase_modules/01_starbase_weapon_modules.txt",
+   "name": "Amoeba Flagella Hangars",
+   "desc": "A pressurized bay adapted to house our Space Amoeba companions. They prefer the warm sections near the reactor.",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": "HANGAR_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 120
+   },
+   "upkeep": {
+    "energy": 1
+   },
+   "resources": {
+    "category": "starbase_modules",
+    "cost": [
+     {
+      "alloys": 120
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 1
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_hull_mult": 0.1,
+    "ship_armor_mult": 0.1
+   },
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_amoeba_strike_craft_1\n}\nis_normal_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "starbase_swarm_hangar_bay",
+   "file": "common/starbase_modules/01_starbase_weapon_modules.txt",
+   "name": "Swarm Strikers Hangars",
+   "desc": "Dense launch racks housing thousands of autonomous strike units, ready to swarm on command.",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": "HANGAR_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 120
+   },
+   "upkeep": {
+    "energy": 1
+   },
+   "resources": {
+    "category": "starbase_modules",
+    "cost": [
+     {
+      "alloys": 120
+     }
+    ],
+    "upkeep": [
+     {
+      "energy": 1
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_hull_mult": 0.1,
+    "ship_armor_mult": 0.1
+   },
+   "country_modifier": {},
+   "potential": "owner? = {\n\thas_technology = tech_swarm_strike_craft_1\n}\nis_normal_starbase = yes",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "waystation_laser_battery",
+   "file": "common/starbase_modules/01_waystation_weapon_modules.txt",
+   "name": "Laser Battery",
+   "desc": "Banks of laser emitters distributed across the outer hull, cycling through targets with mechanical precision.",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": "BATTERY_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 150
+   },
+   "upkeep": {
+    "trade": 2
+   },
+   "resources": {
+    "category": "starbase_waystations_modules",
+    "cost": [
+     {
+      "alloys": 150
+     }
+    ],
+    "upkeep": [
+     {
+      "trade": 2
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_hull_mult": 0.1,
+    "ship_armor_mult": 0.1
+   },
+   "country_modifier": {},
+   "potential": "is_waystation_starbase = yes\nexists = owner\ncan_build_defensive_waystation_module = yes\nowner? = {\n\thas_technology = tech_lasers_1\n}",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "waystation_archaeo_laser_battery",
+   "file": "common/starbase_modules/01_waystation_weapon_modules.txt",
+   "name": "Ancient Cavitation Battery",
+   "desc": "Recovered weapons of unsettling design. While their operating principles are not fully understood, their lethality is unquestioned.",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": "BATTERY_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 150,
+    "minor_artifacts": 45
+   },
+   "upkeep": {
+    "trade": 2
+   },
+   "resources": {
+    "category": "starbase_waystations_modules",
+    "cost": [
+     {
+      "alloys": 150,
+      "minor_artifacts": 45
+     }
+    ],
+    "upkeep": [
+     {
+      "trade": 2
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_hull_mult": 0.1,
+    "ship_armor_mult": 0.1
+   },
+   "country_modifier": {},
+   "potential": "is_waystation_starbase = yes\nexists = owner\ncan_build_defensive_waystation_module = yes\nowner? = {\n\thas_technology = tech_archaeo_lasers\n}",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "waystation_mass_driver_battery",
+   "file": "common/starbase_modules/01_waystation_weapon_modules.txt",
+   "name": "Mass Driver Battery",
+   "desc": "High-velocity kinetic turrets, reliable and relentless. The oldest weapon is still among the most effective.",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": "BATTERY_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 150
+   },
+   "upkeep": {
+    "trade": 2
+   },
+   "resources": {
+    "category": "starbase_waystations_modules",
+    "cost": [
+     {
+      "alloys": 150
+     }
+    ],
+    "upkeep": [
+     {
+      "trade": 2
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_hull_mult": 0.1,
+    "ship_armor_mult": 0.1
+   },
+   "country_modifier": {},
+   "potential": "is_waystation_starbase = yes\nexists = owner\ncan_build_defensive_waystation_module = yes\nowner? = {\n\thas_technology = tech_mass_drivers_1\n}",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "waystation_archaeo_mass_driver_battery",
+   "file": "common/starbase_modules/01_waystation_weapon_modules.txt",
+   "name": "Ancient Macro Batteries",
+   "desc": "Excavated kinetic weapons of ancient manufacture, their barrel tolerances tighter than anything modern engineering can replicate.",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": "BATTERY_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 150,
+    "minor_artifacts": 45
+   },
+   "upkeep": {
+    "trade": 2
+   },
+   "resources": {
+    "category": "starbase_waystations_modules",
+    "cost": [
+     {
+      "alloys": 150,
+      "minor_artifacts": 45
+     }
+    ],
+    "upkeep": [
+     {
+      "trade": 2
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_hull_mult": 0.1,
+    "ship_armor_mult": 0.1
+   },
+   "country_modifier": {},
+   "potential": "is_waystation_starbase = yes\nexists = owner\ncan_build_defensive_waystation_module = yes\nowner? = {\n\thas_technology = tech_archaeo_mass_drivers\n}",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "waystation_swarmer_missile_battery",
+   "file": "common/starbase_modules/01_waystation_weapon_modules.txt",
+   "name": "Swarmer Missiles",
+   "desc": "Launchers loaded with swarmer munitions, overwhelming point defense with sheer volume.",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": "BATTERY_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 150
+   },
+   "upkeep": {
+    "trade": 2
+   },
+   "resources": {
+    "category": "starbase_waystations_modules",
+    "cost": [
+     {
+      "alloys": 150
+     }
+    ],
+    "upkeep": [
+     {
+      "trade": 2
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_hull_mult": 0.1,
+    "ship_armor_mult": 0.1
+   },
+   "country_modifier": {},
+   "potential": "is_waystation_starbase = yes\nexists = owner\ncan_build_defensive_waystation_module = yes\nowner? = {\n\thas_technology = tech_swarmer_missiles_1\n}",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "waystation_particle_launcher",
+   "file": "common/starbase_modules/01_waystation_weapon_modules.txt",
+   "name": "Particle Launcher Battery",
+   "desc": "Long-range particle projectors that deliver punishing damage at the cost of a slow rate of fire, eliminating threats before they close to striking distance.",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": "MISSILE_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 150
+   },
+   "upkeep": {
+    "trade": 2
+   },
+   "resources": {
+    "category": "starbase_waystations_modules",
+    "cost": [
+     {
+      "alloys": 150
+     }
+    ],
+    "upkeep": [
+     {
+      "trade": 2
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_hull_mult": 0.1,
+    "ship_armor_mult": 0.1
+   },
+   "country_modifier": {},
+   "potential": "is_waystation_starbase = yes\nexists = owner\ncan_build_defensive_waystation_module = yes\nowner? = {\n\thas_technology = tech_energy_torpedoes_1\n}",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "waystation_psionic_torpedo",
+   "file": "common/starbase_modules/01_waystation_weapon_modules.txt",
+   "name": "Zro Launcher Battery",
+   "desc": "Torpedo racks loaded with psionic warheads, their trajectories guided by psychic resonance rather than conventional targeting.",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": "MISSILE_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 150,
+    "sr_zro": 100
+   },
+   "upkeep": {
+    "trade": 2
+   },
+   "resources": {
+    "category": "starbase_waystations_modules",
+    "cost": [
+     {
+      "alloys": 150,
+      "sr_zro": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "trade": 2
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_hull_mult": 0.1,
+    "ship_armor_mult": 0.1
+   },
+   "country_modifier": {},
+   "potential": "is_waystation_starbase = yes\nexists = owner\ncan_build_defensive_waystation_module = yes\nowner? = {\n\thas_technology = tech_zro_launcher\n}",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "waystation_scourge_missile_battery",
+   "file": "common/starbase_modules/01_waystation_weapon_modules.txt",
+   "name": "Scourge Missile",
+   "desc": "Repurposed bio-warheads, wielded by those willing to turn the Scourge's own weapons against it.",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": "MISSILE_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 150
+   },
+   "upkeep": {
+    "trade": 2
+   },
+   "resources": {
+    "category": "starbase_waystations_modules",
+    "cost": [
+     {
+      "alloys": 150
+     }
+    ],
+    "upkeep": [
+     {
+      "trade": 2
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_hull_mult": 0.1,
+    "ship_armor_mult": 0.1
+   },
+   "country_modifier": {},
+   "potential": "is_waystation_starbase = yes\nexists = owner\ncan_build_defensive_waystation_module = yes\nowner? = {\n\thas_technology = tech_scourge_missile_1\n}",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "waystation_hangar_bay",
+   "file": "common/starbase_modules/01_waystation_weapon_modules.txt",
+   "name": "Hangar Bays",
+   "desc": "Expansive launch bays housing squadrons ready to scramble on a moment's notice. Our reach extends well beyond our hull.",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": "HANGAR_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 150
+   },
+   "upkeep": {
+    "trade": 2
+   },
+   "resources": {
+    "category": "starbase_waystations_modules",
+    "cost": [
+     {
+      "alloys": 150
+     }
+    ],
+    "upkeep": [
+     {
+      "trade": 2
+     }
+    ],
+    "produces": [
+     {
+      "trade": 0.25,
+      "mult": "value:councilor_level|TYPE|councilor_flight_director|"
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_hull_mult": 0.1,
+    "ship_armor_mult": 0.1
+   },
+   "country_modifier": {},
+   "potential": "is_waystation_starbase = yes\nexists = owner\nOR = {\n\tcan_build_defensive_waystation_module = yes\n\towner? = {\n\t\tis_flight_schools_empire = yes\n\t}\n}\nowner? = {\n\thas_technology = tech_strike_craft_1\n}",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "waystation_archaeo_hangar_bay",
+   "file": "common/starbase_modules/01_waystation_weapon_modules.txt",
+   "name": "Ancient Driller Drones Hangars",
+   "desc": "The dead do not rest. Strike craft from long-fallen civilizations take to the stars once more.",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": "HANGAR_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 150,
+    "minor_artifacts": 45
+   },
+   "upkeep": {
+    "trade": 2
+   },
+   "resources": {
+    "category": "starbase_waystations_modules",
+    "cost": [
+     {
+      "alloys": 150,
+      "minor_artifacts": 45
+     }
+    ],
+    "upkeep": [
+     {
+      "trade": 2
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_hull_mult": 0.1,
+    "ship_armor_mult": 0.1
+   },
+   "country_modifier": {},
+   "potential": "is_waystation_starbase = yes\nexists = owner\ncan_build_defensive_waystation_module = yes\nowner? = {\n\thas_technology = tech_archaeo_strike_crafts\n}",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "waystation_psionic_hangar_bay",
+   "file": "common/starbase_modules/01_waystation_weapon_modules.txt",
+   "name": "Psionic Bomber Hangars",
+   "desc": "Shielded bays tuned to the resonance of psionic weaponry. The hum is ever-present, felt as much as heard.",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": "HANGAR_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 150,
+    "sr_zro": 100
+   },
+   "upkeep": {
+    "trade": 2
+   },
+   "resources": {
+    "category": "starbase_waystations_modules",
+    "cost": [
+     {
+      "alloys": 150,
+      "sr_zro": 100
+     }
+    ],
+    "upkeep": [
+     {
+      "trade": 2
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_hull_mult": 0.1,
+    "ship_armor_mult": 0.1
+   },
+   "country_modifier": {},
+   "potential": "is_waystation_starbase = yes\nexists = owner\ncan_build_defensive_waystation_module = yes\nowner? = {\n\thas_technology = tech_psionic_bombers\n}",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "waystation_amoeba_hangar_bay",
+   "file": "common/starbase_modules/01_waystation_weapon_modules.txt",
+   "name": "Amoeba Flagella Hangars",
+   "desc": "A pressurized bay adapted to house our Space Amoeba companions. They prefer the warm sections near the reactor.",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": "HANGAR_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 150
+   },
+   "upkeep": {
+    "trade": 2
+   },
+   "resources": {
+    "category": "starbase_waystations_modules",
+    "cost": [
+     {
+      "alloys": 150
+     }
+    ],
+    "upkeep": [
+     {
+      "trade": 2
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_hull_mult": 0.1,
+    "ship_armor_mult": 0.1
+   },
+   "country_modifier": {},
+   "potential": "is_waystation_starbase = yes\nexists = owner\ncan_build_defensive_waystation_module = yes\nowner? = {\n\thas_technology = tech_amoeba_strike_craft_1\n}",
+   "possible": null,
+   "dlc": []
+  },
+  {
+   "id": "waystation_swarm_hangar_bay",
+   "file": "common/starbase_modules/01_waystation_weapon_modules.txt",
+   "name": "Swarm Strikers Hangars",
+   "desc": "Dense launch racks housing thousands of autonomous strike units, ready to swarm on command.",
+   "construction_days": 180,
+   "category": "sm_defense_cat",
+   "section": "HANGAR_STARBASE_SECTION",
+   "prerequisites": [],
+   "cost": {
+    "alloys": 150
+   },
+   "upkeep": {
+    "trade": 2
+   },
+   "resources": {
+    "category": "starbase_waystations_modules",
+    "cost": [
+     {
+      "alloys": 150
+     }
+    ],
+    "upkeep": [
+     {
+      "trade": 2
+     }
+    ]
+   },
+   "station_modifier": {
+    "ship_hull_mult": 0.1,
+    "ship_armor_mult": 0.1
+   },
+   "country_modifier": {},
+   "potential": "is_waystation_starbase = yes\nexists = owner\ncan_build_defensive_waystation_module = yes\nowner? = {\n\thas_technology = tech_swarm_strike_craft_1\n}",
+   "possible": null,
+   "dlc": []
+  }
+ ],
+ "warnings": []
+}

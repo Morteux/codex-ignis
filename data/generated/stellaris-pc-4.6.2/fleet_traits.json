@@ -1,0 +1,2089 @@
+{
+ "set": "fleet_traits",
+ "rulesetId": "stellaris-pc-4.6.2",
+ "gameVersion": "Corona Borealis v4.6.2 (9281)",
+ "sources": [
+  "common/traits"
+ ],
+ "count": 107,
+ "items": [
+  {
+   "id": "leader_trait_aggressive",
+   "file": "common/traits/00_admiral_traits.txt",
+   "name": "Aggressive",
+   "desc": "This leader is notoriously aggressive, overwhelming the enemy with numerous barrages from their fleet's weapons.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_fire_rate_mult": 0.05,
+    "ship_weapon_damage": 0.05
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [
+    "leader_trait_cautious"
+   ],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_cautious",
+   "file": "common/traits/00_admiral_traits.txt",
+   "name": "Cautious",
+   "desc": "This leader is a cautious commander, avoiding unnecessary risks and taking care to always maintain formations in which fleet units can mutually support each other against the enemy.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_weapon_range_mult": 0.2,
+    "ship_disengage_chance_mult": 0.05
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [
+    "leader_trait_aggressive"
+   ],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_unyielding",
+   "file": "common/traits/00_admiral_traits.txt",
+   "name": "Unyielding",
+   "desc": "This leader would prefer to fight to the death than admit defeat.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_hull_mult": 0.2,
+    "ship_disengage_chance_mult": -0.2
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [
+    "leader_trait_nervous",
+    "leader_trait_nervous_2",
+    "leader_trait_slipshod",
+    "leader_trait_slipshod_2",
+    "leader_trait_trickster"
+   ],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_trickster",
+   "file": "common/traits/00_admiral_traits.txt",
+   "name": "Trickster",
+   "desc": "This leader fights deviously, relying on misdirection and surprise to get the better of the enemy.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_emergency_ftl_mult": -0.2,
+    "ship_disengage_chance_mult": 0.4
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [
+    "leader_trait_unyielding",
+    "leader_trait_reckless",
+    "leader_trait_reckless_2"
+   ],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_wrecker",
+   "file": "common/traits/00_admiral_traits.txt",
+   "name": "Wrecker",
+   "desc": "This leader is not concerned with leaving enemy ships in a salvageable state for research, preferring to vaporize them if possible.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_weapon_damage": 0.15,
+    "create_debris_chance": -0.35
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [
+    "leader_trait_juryrigger",
+    "leader_trait_juryrigger_2"
+   ],
+   "potential": "has_paragon_dlc = yes\nhas_trait = subclass_commander_admiral",
+   "dlc": [
+    "Galactic Paragons"
+   ]
+  },
+  {
+   "id": "leader_trait_wrecker_2",
+   "file": "common/traits/00_admiral_traits.txt",
+   "name": null,
+   "desc": null,
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_weapon_damage": 0.25,
+    "create_debris_chance": -0.5
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [
+    "leader_trait_juryrigger",
+    "leader_trait_juryrigger_2"
+   ],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_annihilator",
+   "file": "common/traits/00_admiral_traits.txt",
+   "name": "Annihilator",
+   "desc": "This leader focuses on the quick destruction of planetary defenses.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_orbital_bombardment_mult": 1.0,
+    "ship_weapon_damage": 0.05
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": "has_paragon_dlc = yes\nhas_trait = subclass_commander_general",
+   "dlc": [
+    "Galactic Paragons"
+   ]
+  },
+  {
+   "id": "leader_trait_annihilator_2",
+   "file": "common/traits/00_admiral_traits.txt",
+   "name": null,
+   "desc": null,
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_orbital_bombardment_mult": 2.0,
+    "ship_weapon_damage": 0.1
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_artillerist",
+   "file": "common/traits/00_admiral_traits.txt",
+   "name": "Artillerist",
+   "desc": "This leader favors heavy ordinance and alpha strike techniques.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_weapon_damage": 0.1,
+    "ship_tracking_mult": 0.075
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": "has_paragon_dlc = yes\nhas_trait = subclass_commander_admiral",
+   "dlc": [
+    "Galactic Paragons"
+   ]
+  },
+  {
+   "id": "leader_trait_artillerist_2",
+   "file": "common/traits/00_admiral_traits.txt",
+   "name": "Artillerist II",
+   "desc": "This leader favors heavy ordinance and alpha strike techniques.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_weapon_damage": 0.15,
+    "ship_tracking_mult": 0.1,
+    "ship_accuracy_mult": 0.075
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_commanding_presence",
+   "file": "common/traits/00_admiral_traits.txt",
+   "name": "Commanding Presence",
+   "desc": "This leader holds a special place in the navy, attracting the most skilled captains and logisticians.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "command_limit_add": 50
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": "has_paragon_dlc = yes\nhas_trait = subclass_commander_admiral",
+   "dlc": [
+    "Galactic Paragons"
+   ]
+  },
+  {
+   "id": "leader_trait_commanding_presence_2",
+   "file": "common/traits/00_admiral_traits.txt",
+   "name": "Commanding Presence II",
+   "desc": "This leader holds a special place in the navy, attracting the most skilled captains and logisticians.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "command_limit_add": 80
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_demolisher",
+   "file": "common/traits/00_admiral_traits.txt",
+   "name": "Demolisher",
+   "desc": "This leader is exceptionally skilled at demolishing stationary defenses.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_damage_against_starbases_mult": 0.3
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": "has_paragon_dlc = yes\nhas_trait = subclass_commander_general",
+   "dlc": [
+    "Galactic Paragons"
+   ]
+  },
+  {
+   "id": "leader_trait_demolisher_2",
+   "file": "common/traits/00_admiral_traits.txt",
+   "name": null,
+   "desc": null,
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_damage_against_starbases_mult": 0.5
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_shipbreaker_2",
+   "file": "common/traits/00_admiral_traits.txt",
+   "name": "Shipbreaker II",
+   "desc": "This leader dismantles defeated enemy ships after every battle, recycling the alloys.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_armor_hardening_add": 0.15
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_archaeo_specialization",
+   "file": "common/traits/00_admiral_traits.txt",
+   "name": "Archaeotech Focus",
+   "desc": "This leader favors ancient technology, convinced that they will bring unexpected advantages to the battlefield.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "weapon_archaeotech_weapon_damage_mult": 0.2,
+    "weapon_archaeotech_weapon_fire_rate_mult": 0.15
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": "has_ancrel = yes\nOR = {\n\thas_paragon_dlc = no\n\thas_trait = subclass_commander_admiral\n}\nexists = owner\nowner = {\n\thas_ascension_perk = ap_archaeoengineers\n}",
+   "dlc": [
+    "Ancient Relics Story Pack",
+    "Galactic Paragons"
+   ]
+  },
+  {
+   "id": "leader_trait_archaeo_specialization_2",
+   "file": "common/traits/00_admiral_traits.txt",
+   "name": null,
+   "desc": null,
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "weapon_archaeotech_weapon_damage_mult": 0.35,
+    "weapon_archaeotech_weapon_fire_rate_mult": 0.35
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_artillery_specialization",
+   "file": "common/traits/00_admiral_traits.txt",
+   "name": "Artillery Focus",
+   "desc": "This leader favors long-range engagement with artillery playing the main role in their fleet.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "weapon_role_artillery_weapon_damage_mult": 0.2,
+    "ship_weapon_range_mult": 0.15
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": "has_paragon_dlc = yes\nhas_any_admiral_speciality = no\nhas_trait = subclass_commander_admiral",
+   "dlc": [
+    "Galactic Paragons"
+   ]
+  },
+  {
+   "id": "leader_trait_artillery_specialization_2",
+   "file": "common/traits/00_admiral_traits.txt",
+   "name": null,
+   "desc": null,
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "weapon_role_artillery_weapon_damage_mult": 0.35,
+    "ship_weapon_range_mult": 0.35
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_carrier_specialization",
+   "file": "common/traits/00_admiral_traits.txt",
+   "name": "Carrier Focus",
+   "desc": "This leader favors small strike crafts and screening ships to protect their valuable carriers.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "weapon_type_strike_craft_weapon_damage_mult": 0.15,
+    "weapon_type_strike_craft_weapon_fire_rate_mult": 0.15,
+    "ship_engagement_range_mult": 0.15
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": "has_paragon_dlc = yes\nhas_any_admiral_speciality = no\nhas_trait = subclass_commander_admiral",
+   "dlc": [
+    "Galactic Paragons"
+   ]
+  },
+  {
+   "id": "leader_trait_carrier_specialization_2",
+   "file": "common/traits/00_admiral_traits.txt",
+   "name": null,
+   "desc": null,
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "weapon_type_strike_craft_weapon_damage_mult": 0.25,
+    "weapon_type_strike_craft_weapon_fire_rate_mult": 0.25,
+    "ship_engagement_range_mult": 0.25
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_rocketry_specialization",
+   "file": "common/traits/00_admiral_traits.txt",
+   "name": "Guidance System Focus",
+   "desc": "This leader favors missile strikes above all else, aiming at delivering a devastating blow to enemy fleets.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "weapon_type_explosive_weapon_fire_rate_mult": 0.15,
+    "weapon_type_explosive_weapon_damage_mult": 0.15
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": "has_paragon_dlc = yes\nhas_any_admiral_speciality = no\nhas_trait = subclass_commander_admiral",
+   "dlc": [
+    "Galactic Paragons"
+   ]
+  },
+  {
+   "id": "leader_trait_rocketry_specialization_2",
+   "file": "common/traits/00_admiral_traits.txt",
+   "name": null,
+   "desc": null,
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "weapon_type_explosive_weapon_fire_rate_mult": 0.25,
+    "weapon_type_explosive_weapon_damage_mult": 0.25
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_gunship_specialization",
+   "file": "common/traits/00_admiral_traits.txt",
+   "name": "Gunship Focus",
+   "desc": "This leader favors point-blank engagements, hoping to neutralize the enemy's long-range weapons.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "s_slot_weapon_fire_rate_mult": 0.15,
+    "s_slot_weapon_damage_mult": 0.15,
+    "m_slot_weapon_fire_rate_mult": 0.15,
+    "m_slot_weapon_damage_mult": 0.15
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": "has_paragon_dlc = yes\nhas_any_admiral_speciality = no\nhas_trait = subclass_commander_admiral",
+   "dlc": [
+    "Galactic Paragons"
+   ]
+  },
+  {
+   "id": "leader_trait_gunship_specialization_2",
+   "file": "common/traits/00_admiral_traits.txt",
+   "name": null,
+   "desc": null,
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "s_slot_weapon_fire_rate_mult": 0.25,
+    "s_slot_weapon_damage_mult": 0.25,
+    "m_slot_weapon_fire_rate_mult": 0.25,
+    "m_slot_weapon_damage_mult": 0.25
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_juryrigger",
+   "file": "common/traits/00_admiral_traits.txt",
+   "name": "Jury-Rigger",
+   "desc": "This leader knows how to use debris to patch up a fleet before another engagement.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "create_debris_chance": -1
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [
+    "leader_trait_wrecker",
+    "leader_trait_wrecker_2"
+   ],
+   "potential": "has_paragon_dlc = yes\nhas_trait = subclass_commander_admiral",
+   "dlc": [
+    "Galactic Paragons"
+   ]
+  },
+  {
+   "id": "leader_trait_juryrigger_2",
+   "file": "common/traits/00_admiral_traits.txt",
+   "name": "Jury-Rigger II",
+   "desc": "This leader knows how to use debris to patch up a fleet before another engagement.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "create_debris_chance": -1
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [
+    "leader_trait_wrecker",
+    "leader_trait_wrecker_2"
+   ],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_surgical_bombardment",
+   "file": "common/traits/00_admiral_traits.txt",
+   "name": "Surgical Bombardment",
+   "desc": "This leader can identify valuable military targets with ease.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_orbital_bombardment_army_damage_mult": 0.33,
+    "ship_orbital_bombardment_pop_damage_mult": -0.67
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": "has_paragon_dlc = yes\nhas_trait = subclass_commander_general",
+   "dlc": [
+    "Galactic Paragons"
+   ]
+  },
+  {
+   "id": "leader_trait_surgical_bombardment_2",
+   "file": "common/traits/00_admiral_traits.txt",
+   "name": null,
+   "desc": null,
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_orbital_bombardment_army_damage_mult": 0.75,
+    "ship_orbital_bombardment_pop_damage_mult": -0.8
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_master_gunner",
+   "file": "common/traits/00_admiral_traits.txt",
+   "name": "Master Gunner",
+   "desc": "An admiral with a heavy focus on weapons development, they always keep both their person and their guns in pristine working order.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_weapon_range_mult": 0.3,
+    "ship_tracking_mult": 0.3,
+    "ship_accuracy_mult": 0.3
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": "has_paragon_dlc = yes\nhas_trait = subclass_commander_admiral",
+   "dlc": [
+    "Galactic Paragons"
+   ]
+  },
+  {
+   "id": "leader_trait_destiny_engineer",
+   "file": "common/traits/00_admiral_traits.txt",
+   "name": "Resilient Commander",
+   "desc": "In space warfare, any mistake can turn deadly. This leader insists on strict maintenance routines to keep the fleet in excellent condition.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_hull_mult": 0.25,
+    "ship_hull_regen_add_perc": 0.02
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": "has_paragon_dlc = yes\nhas_trait = subclass_commander_admiral",
+   "dlc": [
+    "Galactic Paragons"
+   ]
+  },
+  {
+   "id": "leader_trait_guerilla_tactics",
+   "file": "common/traits/00_admiral_traits.txt",
+   "name": "Guerilla Tactician",
+   "desc": "Large fleets are not always the best tool for the job. This admiral is adept at commanding small units to outmaneuver slower or more numerous opponents.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_disengage_opportunities_add": 2,
+    "ship_evasion_add": 10,
+    "fleet_mia_time_mult": -0.5,
+    "command_limit_mult": -0.25
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": "has_paragon_dlc = yes\nhas_trait = subclass_commander_admiral",
+   "dlc": [
+    "Galactic Paragons"
+   ]
+  },
+  {
+   "id": "leader_trait_survivalist",
+   "file": "common/traits/00_admiral_traits.txt",
+   "name": "Shield of the Empire",
+   "desc": "The embodiment of a protector, this admiral is a true mainstay on the front lines, obstructing any foes who dare to enter our territory.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_friendly_territory_evasion_mult": 0.45,
+    "ship_friendly_territory_fire_rate_mult": 0.45,
+    "ship_friendly_territory_shield_add": 300
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": "trait_is_nomad_check = no\nhas_paragon_dlc = yes\nhas_trait = subclass_commander_admiral",
+   "dlc": [
+    "Galactic Paragons"
+   ]
+  },
+  {
+   "id": "leader_trait_nervous",
+   "file": "common/traits/00_admiral_traits.txt",
+   "name": "Nervous",
+   "desc": "This leader is nervous and apprehensive, and is easily overwhelmed commanding large formations of starships.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_fire_rate_mult": -0.05,
+    "ship_disengage_chance_mult": 0.05
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [
+    "leader_trait_unyielding"
+   ],
+   "potential": "is_gestalt = no",
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_nervous_2",
+   "file": "common/traits/00_admiral_traits.txt",
+   "name": null,
+   "desc": null,
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_fire_rate_mult": -0.15,
+    "ship_disengage_chance_mult": 0.15
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [
+    "leader_trait_unyielding"
+   ],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_lethargic",
+   "file": "common/traits/00_admiral_traits.txt",
+   "name": "Lethargic",
+   "desc": "This leader is slow and indolent, performing duties with little energy or initiative.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_evasion_mult": -0.05,
+    "ship_speed_mult": -0.05,
+    "ships_upkeep_mult": -0.025
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [
+    "leader_trait_gale_speed",
+    "leader_trait_gale_speed_2"
+   ],
+   "potential": "is_gestalt = no",
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_lethargic_2",
+   "file": "common/traits/00_admiral_traits.txt",
+   "name": null,
+   "desc": null,
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_evasion_mult": -0.15,
+    "ship_speed_mult": -0.15,
+    "ships_upkeep_mult": -0.05
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [
+    "leader_trait_gale_speed",
+    "leader_trait_gale_speed_2"
+   ],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_micromanager",
+   "file": "common/traits/00_admiral_traits.txt",
+   "name": "Micromanager",
+   "desc": "This leader can only control a limited fleet, as they demand to oversee every detail of its operation.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ships_upkeep_mult": 0.1
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_micromanager_2",
+   "file": "common/traits/00_admiral_traits.txt",
+   "name": null,
+   "desc": null,
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ships_upkeep_mult": 0.3
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_reckless",
+   "file": "common/traits/00_admiral_traits.txt",
+   "name": "Reckless",
+   "desc": "This leader is reckless and disregards any safety procedures during combat, pushing ships to their limit.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_disengage_chance_mult": -0.2
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [
+    "leader_trait_trickster"
+   ],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_reckless_2",
+   "file": "common/traits/00_admiral_traits.txt",
+   "name": null,
+   "desc": null,
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_disengage_chance_mult": -0.6
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [
+    "leader_trait_trickster"
+   ],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_slipshod",
+   "file": "common/traits/00_admiral_traits.txt",
+   "name": "Slipshod",
+   "desc": "This leader lacks the organizational skills to maintain their fleet to combat readiness.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_armor_mult": -0.1,
+    "ship_shield_mult": -0.1
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [
+    "leader_trait_unyielding"
+   ],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_slipshod_2",
+   "file": "common/traits/00_admiral_traits.txt",
+   "name": null,
+   "desc": null,
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_armor_mult": -0.2,
+    "ship_shield_mult": -0.2
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [
+    "leader_trait_unyielding"
+   ],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_dragonslayer",
+   "file": "common/traits/00_admiral_traits.txt",
+   "name": "Dragonslayer",
+   "desc": "This Commander has proven themselves in fierce combat.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_speed_mult": 0.1,
+    "ship_fire_rate_mult": 0.1
+   },
+   "army_modifier": {
+    "army_damage_mult": 0.1,
+    "army_disengage_chance_mult": 0.1
+   },
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_clone_army_commander",
+   "file": "common/traits/00_admiral_traits.txt",
+   "name": "Clone Army Commander",
+   "desc": "From its extensive military education, this leader understands how to maximize the efficiency of ships and soldiers alike.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_fire_rate_mult": 0.25,
+    "ship_weapon_range_mult": 0.1
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_clone_army_fertile_commander",
+   "file": "common/traits/00_admiral_traits.txt",
+   "name": "Descendant Clone Army Commander",
+   "desc": "From its specialized military education, this leader holds an above-average understanding of martial procedures and how best to optimize them.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_fire_rate_mult": 0.15,
+    "ship_weapon_range_mult": 0.05
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_clone_army_full_commander",
+   "file": "common/traits/00_admiral_traits.txt",
+   "name": "Ascendant Clone Army Commander",
+   "desc": "Subjected since its creation to a military education regimen so intense few could endure it, this leader wields excellent martial and leadership abilities.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_fire_rate_mult": 0.35,
+    "ship_weapon_range_mult": 0.2
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_butcher",
+   "file": "common/traits/00_general_traits.txt",
+   "name": "Butcher",
+   "desc": "This leader is ruthless, giving no quarter to the enemy.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {},
+   "army_modifier": {
+    "army_damage_mult": 0.15,
+    "army_collateral_damage_mult": 0.5
+   },
+   "councilor_modifier": {},
+   "opposites": [
+    "leader_trait_armchair_commander",
+    "leader_trait_armchair_commander_2",
+    "leader_trait_restrained"
+   ],
+   "potential": "trait_is_crisis_faction_check = no",
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_restrained",
+   "file": "common/traits/00_general_traits.txt",
+   "name": "Careful",
+   "desc": "This leader is concerned with minimizing loss and avoiding unnecessary deaths among soldiers and non-combatants.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_orbital_bombardment_pop_damage_mult": -0.15
+   },
+   "army_modifier": {
+    "army_disengage_chance_mult": 0.15,
+    "army_collateral_damage_mult": -0.35
+   },
+   "councilor_modifier": {},
+   "opposites": [
+    "leader_trait_victory_or_death",
+    "leader_trait_victory_or_death_2",
+    "leader_trait_butcher"
+   ],
+   "potential": "trait_is_crisis_faction_check = no",
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_dreaded",
+   "file": "common/traits/00_general_traits.txt",
+   "name": "Dreaded",
+   "desc": "This leader fills their enemies with dread.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {},
+   "army_modifier": {
+    "army_morale_damage_mult": 0.25
+   },
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": "trait_is_crisis_faction_check = no\nhas_paragon_dlc = yes\nhas_trait = subclass_commander_general",
+   "dlc": [
+    "Galactic Paragons"
+   ]
+  },
+  {
+   "id": "leader_trait_dreaded_2",
+   "file": "common/traits/00_general_traits.txt",
+   "name": "Dreaded II",
+   "desc": "This leader fills their enemies with dread.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {},
+   "army_modifier": {
+    "army_morale_damage_mult": 0.5
+   },
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_heavy_hitter",
+   "file": "common/traits/00_general_traits.txt",
+   "name": "Heavy Hitter",
+   "desc": "This leader employs rapid dominance during ground combat.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {},
+   "army_modifier": {
+    "army_damage_mult": 0.15
+   },
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": "trait_is_crisis_faction_check = no\nOR = {\n\thas_paragon_dlc = no\n\thas_trait = subclass_commander_general\n}",
+   "dlc": [
+    "Galactic Paragons"
+   ]
+  },
+  {
+   "id": "leader_trait_heavy_hitter_2",
+   "file": "common/traits/00_general_traits.txt",
+   "name": "Heavy Hitter II",
+   "desc": "This leader employs rapid dominance during ground combat.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {},
+   "army_modifier": {
+    "army_damage_mult": 0.3
+   },
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_interrogator_2",
+   "file": "common/traits/00_general_traits.txt",
+   "name": null,
+   "desc": null,
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {},
+   "army_modifier": {
+    "army_morale_damage_mult": 0.15
+   },
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_crusader_2",
+   "file": "common/traits/00_general_traits.txt",
+   "name": "Crusader II",
+   "desc": "This leader is focused on destroying our enemies. [Root.GetHisHerCap] dedication to the cause is unwavering",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "damage_vs_rival_mult": 0.15
+   },
+   "army_modifier": {
+    "army_damage_mult": 0.1,
+    "army_morale": 0.25
+   },
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_hardy",
+   "file": "common/traits/00_general_traits.txt",
+   "name": "Hardy",
+   "desc": "This leader conducts quality training exercises to ensure their troops are always in prime physical condition.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {},
+   "army_modifier": {
+    "army_health": 0.25
+   },
+   "councilor_modifier": {},
+   "opposites": [
+    "leader_trait_slothful",
+    "leader_trait_slothful_2"
+   ],
+   "potential": "trait_is_crisis_faction_check = no\nhas_trait = subclass_commander_general\nhas_paragon_dlc = yes",
+   "dlc": [
+    "Galactic Paragons"
+   ]
+  },
+  {
+   "id": "leader_trait_hardy_2",
+   "file": "common/traits/00_general_traits.txt",
+   "name": "Hardy II",
+   "desc": "This leader conducts quality training exercises to ensure their troops are always in prime physical condition.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {},
+   "army_modifier": {
+    "army_health": 0.5
+   },
+   "councilor_modifier": {},
+   "opposites": [
+    "leader_trait_slothful",
+    "leader_trait_slothful_2"
+   ],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_fortress_cracker",
+   "file": "common/traits/00_general_traits.txt",
+   "name": "Fortress Cracker",
+   "desc": "It takes a combination of force, cunning, and experience to topple a well-designed defensive structure. This commander takes pleasure in the challenge and succeeds where others would give it up as a lost cause.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_weapon_damage": 0.3,
+    "ship_damage_against_starbases_mult": 0.5
+   },
+   "army_modifier": {
+    "army_damage_mult": 0.4,
+    "army_collateral_damage_mult": 1
+   },
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": "has_paragon_dlc = yes\nhas_trait = subclass_commander_general",
+   "dlc": [
+    "Galactic Paragons"
+   ]
+  },
+  {
+   "id": "leader_trait_chainbreaker",
+   "file": "common/traits/00_general_traits.txt",
+   "name": "Chainbreaker",
+   "desc": "No sentient being should be enslaved and exploited for the profit of others. This leader's reputation precedes them, with the enslaved and oppressed gladly taking up arms when called.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {},
+   "army_modifier": {
+    "army_morale": 1
+   },
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": "has_paragon_dlc = yes\nhas_trait = subclass_commander_general\nhas_ethic = ethic_egalitarian",
+   "dlc": [
+    "Galactic Paragons"
+   ]
+  },
+  {
+   "id": "leader_trait_supreme_warrior",
+   "file": "common/traits/00_general_traits.txt",
+   "name": "Supreme Warrior",
+   "desc": "This leader is one of the few commanders to have attained this title. They lead their troops in person, inspiring allies and overwhelming even the toughest of foes.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {},
+   "army_modifier": {
+    "army_damage_mult": 0.33,
+    "army_morale": 0.66,
+    "army_collateral_damage_mult": -0.33
+   },
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": "has_paragon_dlc = yes\nhas_trait = subclass_commander_general",
+   "dlc": [
+    "Galactic Paragons"
+   ]
+  },
+  {
+   "id": "leader_trait_armchair_commander",
+   "file": "common/traits/00_general_traits.txt",
+   "name": "Armchair Commander",
+   "desc": "This leader commands from the rear, which demoralizes front-line troops.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {},
+   "army_modifier": {
+    "army_morale": -0.05,
+    "army_damage_mult": -0.05
+   },
+   "councilor_modifier": {},
+   "opposites": [
+    "leader_trait_butcher"
+   ],
+   "potential": "trait_is_crisis_faction_check = no\nis_gestalt = no",
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_armchair_commander_2",
+   "file": "common/traits/00_general_traits.txt",
+   "name": null,
+   "desc": null,
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {},
+   "army_modifier": {
+    "army_morale": -0.2,
+    "army_damage_mult": -0.2
+   },
+   "councilor_modifier": {},
+   "opposites": [
+    "leader_trait_butcher"
+   ],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_uninspiring",
+   "file": "common/traits/00_general_traits.txt",
+   "name": "Uninspiring",
+   "desc": "This leader lacks charisma and makes no effort to reward or encourage, leaving their soldiers demotivated.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {},
+   "army_modifier": {
+    "army_morale": -0.15
+   },
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": "trait_is_crisis_faction_check = no\nexists = owner\nowner = {\n\tis_robot_empire = no\n}",
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_uninspiring_2",
+   "file": "common/traits/00_general_traits.txt",
+   "name": null,
+   "desc": null,
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {},
+   "army_modifier": {
+    "army_morale": -0.4
+   },
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_slothful",
+   "file": "common/traits/00_general_traits.txt",
+   "name": "Slothful",
+   "desc": "This leader's reluctance to organize training drills affects [Root.GetHisHer] army's combat prowess.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {},
+   "army_modifier": {
+    "army_health": -0.1
+   },
+   "councilor_modifier": {},
+   "opposites": [
+    "leader_trait_hardy",
+    "leader_trait_hardy_2"
+   ],
+   "potential": "trait_is_crisis_faction_check = no",
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_slothful_2",
+   "file": "common/traits/00_general_traits.txt",
+   "name": null,
+   "desc": null,
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {},
+   "army_modifier": {
+    "army_health": -0.3
+   },
+   "councilor_modifier": {},
+   "opposites": [
+    "leader_trait_hardy",
+    "leader_trait_hardy_2"
+   ],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_victory_or_death",
+   "file": "common/traits/00_general_traits.txt",
+   "name": "Disrespectful",
+   "desc": "This leader has no respect for their soldiers' lives, willing to throw them away for honor and little else.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {},
+   "army_modifier": {
+    "army_disengage_chance_mult": -0.3
+   },
+   "councilor_modifier": {},
+   "opposites": [
+    "leader_trait_restrained"
+   ],
+   "potential": "trait_is_crisis_faction_check = no\nNOT = {\n\thas_ethic = ethic_pacifist\n}",
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_victory_or_death_2",
+   "file": "common/traits/00_general_traits.txt",
+   "name": null,
+   "desc": null,
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {},
+   "army_modifier": {
+    "army_disengage_chance_mult": -0.9
+   },
+   "councilor_modifier": {},
+   "opposites": [
+    "leader_trait_restrained"
+   ],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_disorganized",
+   "file": "common/traits/00_general_traits.txt",
+   "name": "Disorganized",
+   "desc": "This leader's lack of organizational skills causes their troops to function more like a war band than a proper military.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {},
+   "army_modifier": {
+    "armies_upkeep_mult": 0.4
+   },
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": "trait_is_crisis_faction_check = no",
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_disorganized_2",
+   "file": "common/traits/00_general_traits.txt",
+   "name": null,
+   "desc": null,
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {},
+   "army_modifier": {
+    "armies_upkeep_mult": 1.0
+   },
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_tzrynn_tithe",
+   "file": "common/traits/00_general_traits.txt",
+   "name": "Tzynn Tithe",
+   "desc": "On Tzynnia it is customary for the winner of any conflict to take a third of whatever the loser values most. Gia'Zumon keeps this tradition alive.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {},
+   "army_modifier": {
+    "army_collateral_damage_mult": -0.2,
+    "army_morale_damage_mult": 0.1
+   },
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_foredoomed_to_a_rendezvous",
+   "file": "common/traits/00_horizonsignal_leader_traits.txt",
+   "name": "Foredoomed to a Rendezvous",
+   "desc": "Experienced a troubling future.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_speed_mult": 0.25
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_mercenary_warrior",
+   "file": "common/traits/00_special_leader_traits.txt",
+   "name": "Mercenary Warrior",
+   "desc": "This leader hails from a space-based warrior culture, and has been taught unorthodox hit-and-run tactics from an early age.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_evasion_mult": 0.1,
+    "ship_fire_rate_mult": 0.1
+   },
+   "army_modifier": {
+    "army_damage_mult": 0.1
+   },
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_admiral_hells_heart",
+   "file": "common/traits/06_distant_stars_traits.txt",
+   "name": "Hell's Heart",
+   "desc": "When it comes to warfare, this leader is mercilessly obsessive, and singular in purpose.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_fire_rate_mult": 0.1,
+    "ship_weapon_damage": 0.1,
+    "ship_speed_mult": 0.1,
+    "ship_evasion_mult": -0.05,
+    "ship_disengage_chance_mult": -0.33
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_caravan_counter",
+   "file": "common/traits/07_megacorp_traits.txt",
+   "name": "Caravan Counter",
+   "desc": "This leader has ample experience stopping the flighty Caravaneer fleets dead in their tracks.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_emergency_ftl_mult": -0.1
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_bulwark_watcher",
+   "file": "common/traits/09_overlord_traits.txt",
+   "name": "Bulwark Watcher",
+   "desc": "Vigilant crews stand ready to detect enemy fleets daring to attempt furtive and cowardly incursions.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_friendly_territory_evasion_mult": 0.15,
+    "ship_friendly_territory_tracking_mult": 0.15,
+    "ship_sensor_range_add": 1
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_bulwark_retaliator",
+   "file": "common/traits/09_overlord_traits.txt",
+   "name": "Bulwark Retaliator",
+   "desc": "With a righteous commander at the helm, fleets stand ready to avenge any insult to our sovereignty.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_friendly_territory_fire_rate_mult": 0.3
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_bulwark_sentinel",
+   "file": "common/traits/09_overlord_traits.txt",
+   "name": "Bulwark Sentinel",
+   "desc": "Courageous crews hold the line against invaders, ready to repel anyone foolish enough to invade our domain!",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_friendly_territory_shield_mult": 0.3
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_admiral_mind_wipe_01",
+   "file": "common/traits/09_overlord_traits.txt",
+   "name": "Shroud-Touched Commander",
+   "desc": "Passage through the Shroud is not lightly taken; this commander's mind now swirls with new ideas to enhance ship performance.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_evasion_mult": 0.2,
+    "ship_tracking_mult": 0.2,
+    "ships_upkeep_mult": 0.2
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_admiral_mind_wipe_02",
+   "file": "common/traits/09_overlord_traits.txt",
+   "name": "Shroud-Touched Commander",
+   "desc": "Passage through the Shroud is not lightly taken; this commander's mind now swirls with new ideas to enhance weapon systems.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_fire_rate_mult": 0.1,
+    "ship_weapon_range_mult": 0.1,
+    "ships_upkeep_mult": 0.1
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_general_mind_wipe_01",
+   "file": "common/traits/09_overlord_traits.txt",
+   "name": "Shroud-Touched Commander",
+   "desc": "Passage through the Shroud is not lightly taken; this commander's mind now swirls with new ideas to increase the potency of our armies.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {},
+   "army_modifier": {
+    "army_damage_mult": 0.25,
+    "army_collateral_damage_mult": 0.1,
+    "army_morale": -0.1
+   },
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_general_mind_wipe_02",
+   "file": "common/traits/09_overlord_traits.txt",
+   "name": "Shroud-Touched Commander",
+   "desc": "Passage through the Shroud is not lightly taken; this commander's mind now swirls with new ideas to enhance the performance of our armies.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {},
+   "army_modifier": {
+    "army_disengage_chance_mult": 0.2,
+    "army_morale": 0.1,
+    "armies_upkeep_mult": 0.15
+   },
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "gestalt_trait_commander_mind_wipe_01",
+   "file": "common/traits/09_overlord_traits.txt",
+   "name": "Shroud-Touched Naval Drone",
+   "desc": "Passage through the Shroud is not lightly taken; this drone is now capable of enhancing ship performance.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_evasion_mult": 0.2,
+    "ship_tracking_mult": 0.2,
+    "ships_upkeep_mult": 0.2
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "gestalt_trait_commander_mind_wipe_02",
+   "file": "common/traits/09_overlord_traits.txt",
+   "name": "Shroud-Touched Naval Drone",
+   "desc": "Passage through the Shroud is not lightly taken; this drone is now capable of enhancing weapon systems.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_fire_rate_mult": 0.1,
+    "ship_weapon_range_mult": 0.1,
+    "ships_upkeep_mult": 0.1
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "gestalt_trait_general_mind_wipe_01",
+   "file": "common/traits/09_overlord_traits.txt",
+   "name": "Shroud-Touched Assault Drone",
+   "desc": "Passage through the Shroud is not lightly taken; this drone's uplink to our armies has been enhanced.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {},
+   "army_modifier": {
+    "army_damage_mult": 0.25,
+    "army_collateral_damage_mult": 0.1,
+    "army_morale": -0.1
+   },
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "gestalt_trait_general_mind_wipe_02",
+   "file": "common/traits/09_overlord_traits.txt",
+   "name": "Shroud-Touched Assault Drone",
+   "desc": "Passage through the Shroud is not lightly taken; this drone's uplink to our armies has been improved.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {},
+   "army_modifier": {
+    "army_disengage_chance_mult": 0.2,
+    "army_morale": 0.1,
+    "armies_upkeep_mult": 0.15
+   },
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_fotd_commander",
+   "file": "common/traits/11_first_contact_traits.txt",
+   "name": "Cunning",
+   "desc": "This commander's upbringing taught them to use cloaking in ways our own commanders could never imagine.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_orbital_bombardment_mult": 0.5,
+    "ship_fire_rate_mult": 0.05,
+    "ship_cloaking_strength_add": 2
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_plague_hardened",
+   "file": "common/traits/11_first_contact_traits.txt",
+   "name": "Plague-Hardened Commander",
+   "desc": "Having gazed into the abyss, this commander possesses a keen and tempered mind.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {},
+   "army_modifier": {
+    "army_morale": 0.25,
+    "army_damage_mult": 0.15,
+    "army_disengage_chance_mult": -0.2
+   },
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_energy_weapon_specialist",
+   "file": "common/traits/12_astral_planes_traits.txt",
+   "name": "Energy Weapon Specialist",
+   "desc": "The calculations and precise focusing it takes to properly calibrate energy weapons can be incredibly time consuming, but such skills come naturally to this commander.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "weapon_type_energy_weapon_damage_mult": 0.1,
+    "weapon_type_energy_weapon_fire_rate_mult": 0.1
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": "has_astral_planes_dlc = yes",
+   "dlc": [
+    "Astral Planes"
+   ]
+  },
+  {
+   "id": "leader_trait_pirate_queen",
+   "file": "common/traits/14_grand_archive_traits.txt",
+   "name": "Pirate Queen",
+   "desc": "Years of skulduggery and outlandish exploits have created a leader who never leaves with less than she came for.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_steal_defeated_ship_chance": 0.1,
+    "ship_weapon_damage": 0.15
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": "has_trait = subclass_commander_admiral",
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_trophy_hunter",
+   "file": "common/traits/14_grand_archive_traits.txt",
+   "name": "Trophy Hunter",
+   "desc": "Tempered by hardship and armed with a lifetime of experience, this commander has an uncanny understanding of Space Fauna. The key to a successful hunt is to think like one's prey, but of course, only the perfect shot will produce a perfect trophy.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_damage_against_space_fauna_mult": 0.3,
+    "ship_tracking_mult": 0.3,
+    "ship_accuracy_mult": 0.3
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": "has_trait = subclass_commander_admiral",
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_void_hunter",
+   "file": "common/traits/14_grand_archive_traits.txt",
+   "name": "Void Hunter",
+   "desc": "A knowledgeable hunter, well-suited for taking down big game. Patient in their approach, and precise when they strike.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_damage_against_space_fauna_mult": 0.1,
+    "ship_speed_mult": 0.05,
+    "ship_weapon_range_mult": 0.05
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": "has_grand_archive_dlc = yes\nexists = owner\nowner = {\n\thas_encountered_any_fauna = yes\n}",
+   "dlc": [
+    "Grand Archive"
+   ]
+  },
+  {
+   "id": "leader_trait_void_hunter_2",
+   "file": "common/traits/14_grand_archive_traits.txt",
+   "name": "Void Hunter II",
+   "desc": "A knowledgeable hunter, well-suited for taking down big game. Patient in their approach, and precise when they strike.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_damage_against_space_fauna_mult": 0.2,
+    "ship_speed_mult": 0.05,
+    "ship_weapon_range_mult": 0.15
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_unplugged_cybernetic_positives_3",
+   "file": "common/traits/15_unplugged_traits.txt",
+   "name": "Cyber Commando",
+   "desc": "This leader has delegated several core body functions to hardware which prioritizes combat awareness.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_fire_rate_mult": 0.2
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_unplugged_cybernetic_positives_2",
+   "file": "common/traits/15_unplugged_traits.txt",
+   "name": "Cyber Shock Troop",
+   "desc": "This leader is able to integrate seamlessly and directly with military and civilian systems, at significant cost to their organic senses.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_fire_rate_mult": 0.1
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_unplugged_cybernetic_positives_1",
+   "file": "common/traits/15_unplugged_traits.txt",
+   "name": "Cyborg Soldier",
+   "desc": "Significant augmentation of this leader's senses and immune systems ensures longevity, reliability, and only minor loss of reproductive function.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_fire_rate_mult": 0.05
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_iron_will",
+   "file": "common/traits/17_shroud_leader_traits.txt",
+   "name": "Iron Will",
+   "desc": "A masterful commander of the Mindwardens, renowned for expertise in heavy fortifications and psychic resistance.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "psionic_aura_resistance_mult": 0.9,
+    "ship_armor_hardening_add": 0.2,
+    "ship_tracking_mult": 0.25
+   },
+   "army_modifier": {
+    "army_morale": 0.5,
+    "army_health": 0.25
+   },
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_paladin_ace",
+   "file": "common/traits/18_nomads_leader_traits.txt",
+   "name": "Ace Pilot",
+   "desc": "With snap decisions and reflexes, this Paladin is expert at threading the needle to strike at the heart of our enemies.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_evasion_mult": 0.5
+   },
+   "army_modifier": {},
+   "councilor_modifier": {
+    "ship_evasion_mult": 0.05
+   },
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_paladin_ambusher",
+   "file": "common/traits/18_nomads_leader_traits.txt",
+   "name": "Ranger",
+   "desc": "Patient and precise, this focused Paladin is expert at delivering the decisive strike.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_tracking_add": 15,
+    "ship_weapon_damage": 0.15
+   },
+   "army_modifier": {},
+   "councilor_modifier": {
+    "ship_tracking_add": 5
+   },
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_paladin_defender",
+   "file": "common/traits/18_nomads_leader_traits.txt",
+   "name": "Defender",
+   "desc": "This stalwart and unflinching Paladin trusts in the ship and the crew to stand firm against overwhelming odds, and is always ready to shield any ally in need.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_damage_reduction_mult": 0.4,
+    "ship_evasion_mult": -0.2
+   },
+   "army_modifier": {},
+   "councilor_modifier": {
+    "ship_damage_reduction_mult": 0.05
+   },
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_paladin_spearhead",
+   "file": "common/traits/18_nomads_leader_traits.txt",
+   "name": "Spearhead",
+   "desc": "This brave Paladin does not shy away from fighting in the front line, coordinating allies to strike down even the most fearsome foe.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_size_damage_factor": 0.1
+   },
+   "army_modifier": {},
+   "councilor_modifier": {
+    "ship_weapon_damage": 0.05
+   },
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_paladin_knight",
+   "file": "common/traits/18_nomads_leader_traits.txt",
+   "name": "Knight",
+   "desc": "This Paladin has taken the oath of valor. Their peerless skill in battle is matched only by their unshakeable resolve.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_size_damage_factor": 0.15
+   },
+   "army_modifier": {},
+   "councilor_modifier": {
+    "ship_weapon_damage": 0.075
+   },
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_nomadic_champion",
+   "file": "common/traits/18_nomads_leader_traits.txt",
+   "name": "Joyous Warrior",
+   "desc": "Each battle leaves its mark, and Th'aal Hask'Guron collects them all. His laughter turns danger into triumph, and his trophies remind the fleet what we're fighting for.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_orbital_bombardment_mult": 0.75
+   },
+   "army_modifier": {
+    "army_damage_mult": 0.25,
+    "army_morale_damage_taken_mult": -0.25
+   },
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": "has_nomads_dlc = yes\nhas_trait = subclass_commander_general",
+   "dlc": [
+    "Nomads"
+   ]
+  },
+  {
+   "id": "leader_trait_sable_pilot",
+   "file": "common/traits/18_nomads_leader_traits.txt",
+   "name": "Sable Pilot",
+   "desc": "A Mysterious pilot, and a master of speed, this leader now coordinates fleets through complex maneuvers.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_interstellar_speed_mult": 3,
+    "ship_windup_mult": -1,
+    "ship_speed_mult": 0.1,
+    "ship_evasion_add": 10
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "leader_trait_plunderer",
+   "file": "common/traits/18_nomads_leader_traits.txt",
+   "name": "Plunderer",
+   "desc": "There is no need for the wreckage of enemy ships go to waste. A resourceful admiral knows exactly how to turn scrap into value.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_speed_mult": 0.05,
+    "ship_evasion_mult": 0.05
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": "OR = {\n\thas_paragon_dlc = no\n\thas_trait = subclass_commander_admiral\n\thas_trait = subclass_commander_general\n}",
+   "dlc": [
+    "Galactic Paragons"
+   ]
+  },
+  {
+   "id": "leader_trait_plunderer_2",
+   "file": "common/traits/18_nomads_leader_traits.txt",
+   "name": "Plunderer II",
+   "desc": "There is no need for the wreckage of enemy ships go to waste. A resourceful admiral knows exactly how to turn scrap into value.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_speed_mult": 0.1,
+    "ship_evasion_mult": 0.05
+   },
+   "army_modifier": {},
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": null,
+   "dlc": []
+  },
+  {
+   "id": "subclass_commander_general",
+   "file": "common/traits/20_leader_subclasses.txt",
+   "name": "General",
+   "desc": "The presence of a General allows for improved coordination of planetary invasions.",
+   "leader_class": [
+    "commander"
+   ],
+   "fleet_modifier": {
+    "ship_damage_against_starbases_mult": 0.05,
+    "ship_orbital_bombardment_mult": 0.05
+   },
+   "army_modifier": {
+    "army_damage_mult": 0.05
+   },
+   "councilor_modifier": {},
+   "opposites": [],
+   "potential": "trait_is_crisis_faction_check = no\nNAND = {\n\towner? = {\n\t\thas_civic = civic_distinguished_admiralty\n\t}\n\tis_heir = yes\n}",
+   "dlc": []
+  }
+ ],
+ "warnings": []
+}

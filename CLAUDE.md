@@ -44,16 +44,17 @@ differs or is specific to Codex Ignis.
 
 ## 5. Game data and sources
 
-- **Game data:** Stellaris 4.6.0 (`stellaris-pc-4.6.0`, owner 2026-11-28, T2526), installed in
+- **Game data:** always the newest installed version (owner, 2026-12-24): Stellaris 4.6.2 (`stellaris-pc-4.6.2`,
+  extracted in T6201; the site switches to it in T6202), installed in
   `D:/Program Files (x86)/Steam/steamapps/common/Stellaris`: read it with the extractor (section 25 in
-  `tasks-archive.md`), never modify it. The 4.5.4 data already generated (`data/generated/stellaris-pc-4.5.4/`, its
-  tech tree and Testellaris bank) stays as the previous version. The Architect GDD says which of its data sets still
-  come from the 4.5.2 wiki (T2523).
+  `tasks-archive.md`), never modify it. 4.6.0 and 4.5.4 (`data/generated/stellaris-pc-4.6.0/`, `…-4.5.4/`, their
+  tech trees and Testellaris banks) stay as previous versions. `reports/stellaris-pc-4.6.2/versions.md` lists what
+  changed from 4.6.0 (`compare_versions.py`). The Architect GDD says which of its data sets still come from the
+  4.5.2 wiki (T2523).
 - **Sources:** the game files win over the wiki, without asking. The wiki is only a source of Testellaris questions
   (sections 44 and 52), checked against the game files.
-- **Since 2026-12-24 the Steam folder holds 4.6.2** (T5609): reading it would mix 4.6.2 into the 4.6.0 data. Until the
-  owner decides, rebuild with the saved 4.6.0 names (`build_game_names.py` without `--game-folder`; `rebuild_simulator.py`
-  passes it, so run its steps one by one) and do not re-extract.
+- **Until T6202 is done** the site still uses 4.6.0: rebuild it with the saved 4.6.0 names (`build_game_names.py`
+  without `--game-folder`; `rebuild_simulator.py` passes it, so run its steps one by one).
 
 ## 6. Site texts
 

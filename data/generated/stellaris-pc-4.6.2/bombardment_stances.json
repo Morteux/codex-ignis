@@ -1,0 +1,279 @@
+{
+ "set": "bombardment_stances",
+ "rulesetId": "stellaris-pc-4.6.2",
+ "gameVersion": "Corona Borealis v4.6.2 (9281)",
+ "sources": [
+  "common/bombardment_stances"
+ ],
+ "count": 13,
+ "items": [
+  {
+   "id": "selective",
+   "file": "common/bombardment_stances/00_bombardment_stances.txt",
+   "name": "Selective",
+   "desc": "Selective Bombardment targets only identified military sites, taking care to avoid needless civilian casualties.\\n- §YModerate§! damage to §YArmies§!\\n- §YModerate§! damage to §YColony§!\\n- §ELight§! damage to §YPops§!\\n- Will §RNOT§! bombard undefended colonies\\n- Will §RNOT§! kill the last §Y$MIN_POPS$§! Pops",
+   "default": true,
+   "stop_when_armies_dead": true,
+   "stop_when_ground_combat": true,
+   "accept_surrender": true,
+   "abduct_pops": false,
+   "planet_damage": 0.5,
+   "army_damage": 1.0,
+   "min_pops_to_kill_pop": 2100,
+   "kill_pop_chance": 0.25,
+   "kill_pop_amount": {
+    "min": 0,
+    "max": 200
+   },
+   "trigger": "owner = {\n\tOR = {\n\t\tNOT = {\n\t\t\tis_country_type = default\n\t\t}\n\t\thas_policy_flag = orbital_bombardment_selective\n\t\thas_policy_flag = orbital_bombardment_indiscriminate\n\t\thas_policy_flag = orbital_bombardment_armageddon\n\t}\n}\nNOT = {\n\tany_owned_ship = {\n\t\thas_ship_flag = behemoth_hatchling_ship\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "indiscriminate",
+   "file": "common/bombardment_stances/00_bombardment_stances.txt",
+   "name": "Indiscriminate",
+   "desc": "Indiscriminate Bombardment targets military and colony infrastructure with no regard for civilian casualties.\\n- §HHeavy§! damage to §YArmies§!\\n- §HHeavy§! damage to §YPlanet§!\\n- §YModerate§! damage to §YPops§!\\n- Will bombard undefended planets when §HOrbital Surrender Acceptance§! is §HProhibited§! \\n- Will §RNOT§! kill the last §Y$MIN_POPS$§! Pops",
+   "default": false,
+   "stop_when_armies_dead": false,
+   "stop_when_ground_combat": false,
+   "accept_surrender": true,
+   "abduct_pops": false,
+   "planet_damage": 1.0,
+   "army_damage": 1.5,
+   "min_pops_to_kill_pop": 1100,
+   "kill_pop_chance": 0.5,
+   "kill_pop_amount": {
+    "min": 0,
+    "max": 200
+   },
+   "trigger": "owner = {\n\tOR = {\n\t\tNOT = {\n\t\t\tis_country_type = default\n\t\t}\n\t\thas_policy_flag = orbital_bombardment_indiscriminate\n\t\thas_policy_flag = orbital_bombardment_armageddon\n\t}\n}\nNOT = {\n\tany_owned_ship = {\n\t\thas_ship_flag = behemoth_hatchling_ship\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "armageddon",
+   "file": "common/bombardment_stances/00_bombardment_stances.txt",
+   "name": "Armageddon",
+   "desc": "Armageddon Bombardment blankets the planet in heavy ordnance with the explicit aim of maximizing civilian casualties.\\n- §RMassive§! damage to §YArmies§!\\n- §RMassive§! damage to §YPlanet§!\\n- §RMassive§! damage to §YPops§!\\n- Will bombard undefended planets\\n- Can reduce planets to lifeless Tomb Worlds",
+   "default": false,
+   "stop_when_armies_dead": false,
+   "stop_when_ground_combat": false,
+   "accept_surrender": null,
+   "abduct_pops": false,
+   "planet_damage": 1.5,
+   "army_damage": 2.0,
+   "min_pops_to_kill_pop": 0,
+   "kill_pop_chance": 1.0,
+   "kill_pop_amount": {
+    "min": 0,
+    "max": 200
+   },
+   "trigger": "OR = {\n\towner = {\n\t\tOR = {\n\t\t\thas_policy_flag = orbital_bombardment_armageddon\n\t\t\tis_crisis_faction = yes\n\t\t\thas_crisis_perk = menp_death_from_above\n\t\t\thas_country_flag = armageddon_unlocked\n\t\t}\n\t}\n\tAND = {\n\t\towner = {\n\t\t\tis_mercenary = yes\n\t\t}\n\t\tcontroller = {\n\t\t\tOR = {\n\t\t\t\thas_policy_flag = orbital_bombardment_armageddon\n\t\t\t\tis_crisis_faction = yes\n\t\t\t\thas_menace_perk = menp_death_from_above\n\t\t\t}\n\t\t}\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "pox",
+   "file": "common/bombardment_stances/00_bombardment_stances.txt",
+   "name": "Javorian Pox",
+   "desc": "Javorian Pox Bombardment showers the planet with a deadly pathogen.\\n- §YModerate§! damage to §YArmies§!\\n- §ELight§! damage to §YPlanet§!\\n- §ENo§! damage to §YMechanical Pops§!\\n- §RCatastrophic§! damage to §YOrganic Pops§!\\n- Will bombard undefended planets\\n- Can reduce planets to lifeless Tomb Worlds",
+   "default": false,
+   "stop_when_armies_dead": false,
+   "stop_when_ground_combat": false,
+   "accept_surrender": null,
+   "abduct_pops": false,
+   "planet_damage": 0.2,
+   "army_damage": 1.5,
+   "min_pops_to_kill_pop": 0,
+   "kill_pop_chance": 1.5,
+   "kill_pop_amount": {
+    "min": 0,
+    "max": 200
+   },
+   "trigger": "owner = {\n\tOR = {\n\t\thas_relic = r_pox_sample\n\t\tAND = {\n\t\t\towner = {\n\t\t\t\tis_mercenary = yes\n\t\t\t}\n\t\t\troot.controller = {\n\t\t\t\thas_relic = r_pox_sample\n\t\t\t}\n\t\t}\n\t}\n\tOR = {\n\t\tNOT = {\n\t\t\tis_country_type = default\n\t\t}\n\t\thas_policy_flag = orbital_bombardment_indiscriminate\n\t\thas_policy_flag = orbital_bombardment_armageddon\n\t}\n}\nNOT = {\n\tany_owned_ship = {\n\t\thas_ship_flag = behemoth_hatchling_ship\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "raiding",
+   "file": "common/bombardment_stances/00_bombardment_stances.txt",
+   "name": "Raiding",
+   "desc": "Raiding Bombardment targets enemy population centers with specialized raiding craft that scoop up their people and bring them back to our worlds to put them to work.\\n- §ELight§! damage to §YArmies§!\\n- §ELight§! damage to §YColony§!\\n- Will §Yabduct§! Pops when possible instead of killing them\\n- Will §RNOT§! abduct or kill the last Pop. Each army on the colony increases the number of protected Pops.",
+   "default": false,
+   "stop_when_armies_dead": false,
+   "stop_when_ground_combat": false,
+   "accept_surrender": null,
+   "abduct_pops": true,
+   "planet_damage": 0.5,
+   "army_damage": 0.5,
+   "min_pops_to_kill_pop": 200,
+   "kill_pop_chance": 0.15,
+   "kill_pop_amount": {
+    "min": 0,
+    "max": 200
+   },
+   "trigger": "OR = {\n\towner = {\n\t\thas_ascension_perk = ap_nihilistic_acquisition\n\t}\n\towner = {\n\t\thas_valid_civic = civic_barbaric_despoilers\n\t}\n\towner = {\n\t\thas_origin = origin_slavers\n\t}\n\towner = {\n\t\thas_origin = origin_khan_successor\n\t}\n\towner = {\n\t\tis_country_type = debt_collectors\n\t}\n\tAND = {\n\t\towner = {\n\t\t\tis_mercenary = yes\n\t\t}\n\t\tcontroller = {\n\t\t\tOR = {\n\t\t\t\thas_ascension_perk = ap_nihilistic_acquisition\n\t\t\t\thas_valid_civic = civic_barbaric_despoilers\n\t\t\t\thas_origin = origin_slavers\n\t\t\t\thas_origin = origin_khan_successor\n\t\t\t}\n\t\t}\n\t}\n\tleader? = {\n\t\thas_trait = leader_trait_abduction_protocol\n\t}\n}\nNOT = {\n\tany_owned_ship = {\n\t\thas_ship_flag = behemoth_hatchling_ship\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "seed_bombing",
+   "file": "common/bombardment_stances/00_bombardment_stances.txt",
+   "name": "Seed Bombing",
+   "desc": "Seed Bombing carpets the planet with hyper-fertilized seed balls, causing an exploding growth.\\n- §ENo§! damage to §YArmies§!\\n- §HHeavy§! damage to §YPlanets§!\\n- §ENo§! damage to §YPops§!\\n- Will bombard undefended planets\\n- Spawns blockers on the planet",
+   "default": false,
+   "stop_when_armies_dead": false,
+   "stop_when_ground_combat": false,
+   "accept_surrender": null,
+   "abduct_pops": false,
+   "planet_damage": 1.0,
+   "army_damage": 0.5,
+   "min_pops_to_kill_pop": 2100,
+   "kill_pop_chance": 0,
+   "kill_pop_amount": {
+    "min": 0,
+    "max": 200
+   },
+   "trigger": "AND = {\n\towner = {\n\t\thas_origin = origin_fruitful\n\t}\n\tcontroller = {\n\t\thas_origin = origin_fruitful\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "voidworm_invasion",
+   "file": "common/bombardment_stances/00_bombardment_stances.txt",
+   "name": "Voidworm Spores",
+   "desc": "Voidworm Spores destroy population and create new Voidworm Nymphs.\\n- §YModerate§! damage to §YArmies§!\\n- §YModerate§! damage to §YPlanet§! until §Y25%§! devastation\\n- §YModerate§! damage to §YPops§!\\n- Will §RNOT§! kill the last §Y$MIN_POPS$§! £pop£ §HPops§!",
+   "default": false,
+   "stop_when_armies_dead": false,
+   "stop_when_ground_combat": false,
+   "accept_surrender": null,
+   "abduct_pops": false,
+   "planet_damage": null,
+   "army_damage": 1.0,
+   "min_pops_to_kill_pop": 1000,
+   "kill_pop_chance": 0.5,
+   "kill_pop_amount": {
+    "min": 0,
+    "max": 200
+   },
+   "trigger": "is_ship_size = voidworms_titan\nowner = {\n\tNOT = {\n\t\thas_country_flag = voidworm_crisis_active\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "voidworm_invasion_crisis",
+   "file": "common/bombardment_stances/00_bombardment_stances.txt",
+   "name": "Voidworm Spores (Crisis)",
+   "desc": "Voidworm Spores destroy population and create new Voidworm Nymphs.\\n- §YModerate§! damage to §YArmies§!\\n- §YModerate§! damage to §YPlanet§! until §Y25%§! devastation\\n- §YModerate§! damage to §YPops§!",
+   "default": false,
+   "stop_when_armies_dead": false,
+   "stop_when_ground_combat": false,
+   "accept_surrender": null,
+   "abduct_pops": false,
+   "planet_damage": null,
+   "army_damage": 1.0,
+   "min_pops_to_kill_pop": 0,
+   "kill_pop_chance": 0.5,
+   "kill_pop_amount": {
+    "min": 0,
+    "max": 200
+   },
+   "trigger": "owner = {\n\tis_country_type = voidworms_crisis\n\thas_country_flag = voidworm_crisis_active\n}\nis_ship_size = voidworms_titan",
+   "dlc": []
+  },
+  {
+   "id": "frenzied_voidworm_invasion",
+   "file": "common/bombardment_stances/00_bombardment_stances.txt",
+   "name": "Mutated Voidworm Spores",
+   "desc": "- Devastated Planets will turn into §YShattered World§!",
+   "default": false,
+   "stop_when_armies_dead": null,
+   "stop_when_ground_combat": null,
+   "accept_surrender": null,
+   "abduct_pops": null,
+   "planet_damage": 1.0,
+   "army_damage": null,
+   "min_pops_to_kill_pop": null,
+   "kill_pop_chance": null,
+   "kill_pop_amount": {},
+   "trigger": "owner = {\n\tis_country_type = frenzied_voidworms\n}",
+   "dlc": []
+  },
+  {
+   "id": "behemoth_invasion",
+   "file": "common/bombardment_stances/00_bombardment_stances.txt",
+   "name": "Brood Bombing",
+   "desc": "Land hatchlings to devour planetary biomass.",
+   "default": false,
+   "stop_when_armies_dead": false,
+   "stop_when_ground_combat": false,
+   "accept_surrender": null,
+   "abduct_pops": false,
+   "planet_damage": 3.0,
+   "army_damage": 1.0,
+   "min_pops_to_kill_pop": 0,
+   "kill_pop_chance": 2.0,
+   "kill_pop_amount": {},
+   "trigger": "any_owned_ship = {\n\thas_ship_flag = behemoth_hatchling_ship\n}",
+   "dlc": []
+  },
+  {
+   "id": "firestorm",
+   "file": "common/bombardment_stances/00_bombardment_stances.txt",
+   "name": "Firestorm",
+   "desc": "Firestorm bombardment sets parts of the planet on fire, serving as a glorious bonfire that strengthens our resolve and unifies our society.",
+   "default": false,
+   "stop_when_armies_dead": false,
+   "stop_when_ground_combat": null,
+   "accept_surrender": null,
+   "abduct_pops": false,
+   "planet_damage": 1.25,
+   "army_damage": 1.25,
+   "min_pops_to_kill_pop": 0,
+   "kill_pop_chance": 1.0,
+   "kill_pop_amount": {
+    "min": 0,
+    "max": 200
+   },
+   "trigger": "owner = {\n\tOR = {\n\t\thas_policy_flag = orbital_bombardment_devastation\n\t\thas_menace_perk = menp_hyperthermia_flames\n\t}\n}",
+   "dlc": []
+  },
+  {
+   "id": "seismic_bombing",
+   "file": "common/bombardment_stances/00_bombardment_stances.txt",
+   "name": "Seismic Carpet Bombing",
+   "desc": "Seismic Carpet Bombing targets the planet's geology, destroying infrastructure and splitting the crust to bring forth massive volcanoes.",
+   "default": false,
+   "stop_when_armies_dead": false,
+   "stop_when_ground_combat": null,
+   "accept_surrender": null,
+   "abduct_pops": false,
+   "planet_damage": 1.5,
+   "army_damage": 2.0,
+   "min_pops_to_kill_pop": 0,
+   "kill_pop_chance": 1.25,
+   "kill_pop_amount": {
+    "min": 0,
+    "max": 200
+   },
+   "trigger": "owner = {\n\thas_policy_flag = orbital_bombardment_devastation\n}",
+   "dlc": []
+  },
+  {
+   "id": "plundering",
+   "file": "common/bombardment_stances/00_bombardment_stances.txt",
+   "name": "Plundering",
+   "desc": "Plundering Bombardment targets enemy infrastructure with specialized raiding craft that haul up their resources.\\n- §EVery Light§! damage to §YArmies§!\\n- §EModerate§! damage to §YPlanet§!\\n- While under §Y70% Devastation§!: Monthly chance of §YStealing§! §G40%§! of the resources produced by the §YPlanet§!. Chance is decreased for each army on the planet.",
+   "default": false,
+   "stop_when_armies_dead": false,
+   "stop_when_ground_combat": false,
+   "accept_surrender": null,
+   "abduct_pops": null,
+   "planet_damage": 1,
+   "army_damage": 0.25,
+   "min_pops_to_kill_pop": 200,
+   "kill_pop_chance": 0.1,
+   "kill_pop_amount": {
+    "min": 0,
+    "max": 200
+   },
+   "trigger": "owner = {\n\thas_valid_civic = civic_void_reavers\n}\nNOT = {\n\tany_owned_ship = {\n\t\thas_ship_flag = behemoth_hatchling_ship\n\t}\n}",
+   "dlc": []
+  }
+ ],
+ "warnings": []
+}
