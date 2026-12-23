@@ -4390,6 +4390,86 @@ body.has-tech-card .tech-areas {
     opacity: 1;
 }
 
+/* T5501: DLC filter, a disclosure with one checkbox per DLC */
+.tech-dlc {
+    position: relative;
+}
+
+.tech-dlc-summary {
+    box-sizing: border-box;
+    min-height: 2.4rem;
+    min-width: 7rem;
+    padding: .35rem .5rem;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    font: .72rem var(--mono);
+    line-height: 1.6rem;
+    cursor: pointer;
+}
+
+.tech-dlc-summary:focus-visible {
+    border-color: var(--focus);
+}
+
+.tech-dlc-panel {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + .25rem);
+    left: 0;
+    box-sizing: border-box;
+    width: min(22rem, 90vw);
+    max-height: 60vh;
+    padding: .6rem;
+    overflow: auto;
+    background: var(--surface);
+    border: 1px solid var(--line);
+}
+
+.tech-dlc-base {
+    margin: 0 0 .5rem;
+    color: var(--muted);
+    font: .66rem var(--mono);
+}
+
+.tech-dlc-buttons {
+    display: flex;
+    gap: .4rem;
+    margin: 0 0 .5rem;
+}
+
+.tech-dlc-buttons button {
+    min-height: 2rem;
+    padding: .25rem .6rem;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    font: .68rem var(--mono);
+    cursor: pointer;
+}
+
+.tech-dlc-buttons button:disabled {
+    color: var(--muted);
+    border-color: var(--line-soft);
+    cursor: default;
+}
+
+.tech-dlc-list {
+    display: flex;
+    flex-direction: column;
+    gap: .15rem;
+}
+
+.tech-dlc-item {
+    display: flex;
+    gap: .45rem;
+    align-items: center;
+    min-height: 1.8rem;
+    color: var(--text);
+    font: .7rem var(--mono);
+    cursor: pointer;
+}
+
 .tech-filter-count {
     min-height: 1.2em;
     margin: .5rem 0 0;
@@ -4448,9 +4528,15 @@ body.has-tech-card .tech-areas {
 
     .tech-filter input,
     .tech-filter select,
-    .tech-filter-reset {
+    .tech-filter-reset,
+    .tech-dlc-summary {
         min-height: 44px;
         width: 100%;
+    }
+
+    .tech-dlc-item,
+    .tech-dlc-buttons button {
+        min-height: 44px;
     }
 }
 

@@ -564,12 +564,12 @@ async def page_checks(t):
     expect_js = """async (f)=>{const {TECH_DATA:d}=await import('./js/tech-data/stellaris-pc-4.6.0.js');
       const fold=(x)=>x.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();const words=fold(f.query||'').split(/\\s+/).filter(Boolean);
       return d.technologies.filter(t=>(!f.area||t.area===f.area)&&(!f.field||t.field===f.field)&&(f.tier===undefined||t.tier===f.tier)&&(!f.kind||t.kind===f.kind)
-        &&(!f.dlc||(f.dlc==='base'?!t.dlc.length:t.dlc.includes(f.dlc)))&&words.every(w=>fold([t.name,t.id,...t.variants.map(v=>v.name)].join(' ')).includes(w))).map(t=>t.id).sort()}"""
+        &&(!f.dlcOff||!t.dlc.some(x=>f.dlcOff.includes(x)))&&words.every(w=>fold([t.name,t.id,...t.variants.map(v=>v.name)].join(' ')).includes(w))).map(t=>t.id).sort()}"""
     form = await pg.evaluate("""()=>({search:!!document.querySelector('form.tech-filters[role=search] input[type=search]#tech-search'),
       selects:[...document.querySelectorAll('.tech-filters select')].map(s=>s.dataset.filter),reset:document.querySelector('.tech-filter-reset').disabled,
       labels:[...document.querySelectorAll('.tech-filter-label')].map(l=>l.textContent),has:document.querySelector('.tech-areas').classList.contains('has-filter')})""")
     check("tech tree search: search box and area, field, tier, kind and DLC filters, nothing filtered at first",
-          form["search"] and form["selects"] == ["area", "field", "tier", "kind", "dlc"] and form["reset"] and not form["has"]
+          form["search"] and form["selects"] == ["area", "field", "tier", "kind"] and form["reset"] and not form["has"]
           and form["labels"] == ["Search", "Area", "Field", "Tier", "Kind", "DLC"], form)
     await pg.fill("#tech-search", "lasers")
     q1 = await pg.evaluate(search_js)
@@ -579,7 +579,7 @@ async def page_checks(t):
     check("tech tree search: by name, case- and accent-insensitive ('LÁSÉRS' = 'lasers'), matches outlined, the rest and their lines dimmed, count and result buttons",
           q1["match"] == q1["kept"] == e1 and len(e1) >= 5 and q2["match"] == e1 and q1["has"] and float(q1["dimmed"]) < 0.3
           and q1["count"] == "%d of 683 technologies match" % len(e1) and sorted(q1["results"]) == e1 and 0 < q1["lineOut"] < q1["lines"], (q1, e1))
-    fold = await pg.evaluate("async ()=>{const m=await import('./js/tech-tree-search.js');return [m.foldText('Énergie Ñandú Über'),m.filterTechnologies({technologies:[{id:'x',name:'Énergie',tier:1,area:'a',field:'f',kind:'normal',dlc:[],variants:[]}]},{query:'energie',area:'',field:'',tier:'',kind:'',dlc:''}).length]}")
+    fold = await pg.evaluate("async ()=>{const m=await import('./js/tech-tree-search.js');return [m.foldText('Énergie Ñandú Über'),m.filterTechnologies({technologies:[{id:'x',name:'Énergie',tier:1,area:'a',field:'f',kind:'normal',dlc:[],variants:[]}]},{query:'energie',area:'',field:'',tier:'',kind:''}).length]}")
     check("tech tree search: the fold removes accents and case from names too ('Énergie' found by 'energie')", fold == ["energie nandu uber", 1], fold)
     await pg.fill("#tech-search", "red laser")
     q3 = await pg.evaluate(search_js)
@@ -600,14 +600,56 @@ async def page_checks(t):
     f2 = await pg.evaluate(search_js)
     check("tech tree filters: the field filter", f2["kept"] == await pg.evaluate(expect_js, {"area": "society", "tier": 3, "kind": "rare", "field": soc_fields[0]}), f2["kept"])
     await pg.click(".tech-filter-reset")
-    await pg.select_option("#tech-filter-dlc", "The Machine Age")
+    # T5501: any set of DLC can be checked; a technology stays only if every DLC it needs is checked
+    dlc_js = """()=>({open:document.getElementById('tech-filter-dlc').open,summary:document.querySelector('.tech-dlc-summary').textContent,
+      boxes:[...document.querySelectorAll('.tech-dlc-item input')].map(b=>[b.value,b.checked]),base:document.querySelector('.tech-dlc-base').textContent,
+      stored:localStorage.getItem('techTreeDlcOff'),reset:document.querySelector('.tech-filter-reset').disabled,
+      buttons:[...document.querySelectorAll('.tech-dlc-buttons button')].map(b=>[b.dataset.dlcSet,b.textContent,b.disabled])})"""
+    all_dlcs = await pg.evaluate("async ()=>{const {TECH_DATA:d}=await import('./js/tech-data/stellaris-pc-4.6.0.js');return [...new Set(d.technologies.flatMap(t=>t.dlc))].sort((a,b)=>a.localeCompare(b,'en'))}")
+    d0 = await pg.evaluate(dlc_js)
+    await pg.click(".tech-dlc-summary")
+    d1 = await pg.evaluate(dlc_js)
+    check("tech tree DLC filter (T5501): closed at first showing All, one checked box per DLC of the data, the base game note and All (disabled) / None",
+          not d0["open"] and d0["summary"] == "All" and d0["boxes"] == [[x, True] for x in all_dlcs] and len(all_dlcs) >= 15 and d1["open"]
+          and "base game is always included" in d0["base"] and d0["buttons"] == [["all", "All", True], ["none", "None", False]] and d0["stored"] is None, (d0, d1["open"]))
+    await pg.click(".tech-dlc-buttons button[data-dlc-set=none]")
     f3 = await pg.evaluate(search_js)
-    await pg.select_option("#tech-filter-dlc", "base")
+    d3 = await pg.evaluate(dlc_js)
+    e3 = await pg.evaluate(expect_js, {"dlcOff": all_dlcs})
+    check("tech tree DLC filter: None keeps only the base game technologies, stores the unchecked DLC and leaves Clear filters for the other filters",
+          f3["kept"] == e3 and len(e3) > 400 and len(f3["results"]) == 30 and str(len(e3) - 30) in f3["more"] and d3["summary"] == "0 of %d" % len(all_dlcs)
+          and sorted(__import__("json").loads(d3["stored"])) == sorted(all_dlcs) and d3["reset"] and d3["buttons"][1][2], (len(e3), d3))
+    await pg.check(".tech-dlc-item input[value='The Machine Age']")
+    await pg.check(".tech-dlc-item input[value='Apocalypse']")
     f4 = await pg.evaluate(search_js)
-    e3, e4 = await pg.evaluate(expect_js, {"dlc": "The Machine Age"}), await pg.evaluate(expect_js, {"dlc": "base"})
-    check("tech tree filters: DLC (The Machine Age: its technologies; Base game: those without DLC), with the extra matches counted under the list",
-          f3["kept"] == e3 and len(e3) > 5 and f4["kept"] == e4 and len(e4) > 400 and len(f4["results"]) == 30 and str(len(e4) - 30) in f4["more"], (len(e3), len(e4), f4["more"]))
+    off4 = [x for x in all_dlcs if x not in ("The Machine Age", "Apocalypse")]
+    e4 = await pg.evaluate(expect_js, {"dlcOff": off4})
+    d4 = await pg.evaluate(dlc_js)
+    check("tech tree DLC filter: checking two DLC adds their technologies (and not those that also need an unchecked DLC)",
+          f4["kept"] == e4 and len(e4) > len(e3) + 5 and d4["summary"] == "2 of %d" % len(all_dlcs) and "tech_archaeo_pk_devolving_beam" not in e4
+          and sorted(__import__("json").loads(d4["stored"])) == sorted(off4), (len(e4), d4["summary"]))
+    await pg.keyboard.press("Escape")
+    closed = await pg.evaluate("()=>[document.getElementById('tech-filter-dlc').open,document.activeElement.className]")
+    await pg.fill("#tech-search", "lasers")
     await pg.click(".tech-filter-reset")
+    f5 = await pg.evaluate(search_js)
+    pg2 = await t.ctx.new_page()
+    await pg2.goto(url)
+    await pg2.wait_for_selector(".tech-node")
+    d6 = await pg2.evaluate(dlc_js)
+    kept6 = await pg2.evaluate("()=>[...document.querySelectorAll('.tech-node')].filter(n=>!n.classList.contains('is-filtered-out')).map(n=>n.dataset.techId).sort()")
+    await pg2.close()
+    check("tech tree DLC filter: Escape closes it back on its button, Clear filters keeps the DLC choice, and the choice is restored on the next visit",
+          closed == [False, "tech-dlc-summary"] and f5["kept"] == e4 and d6["summary"] == "2 of %d" % len(all_dlcs) and kept6 == e4
+          and dict(map(tuple, d6["boxes"]))["Apocalypse"] and not dict(map(tuple, d6["boxes"]))["Federations"], (closed, len(f5["kept"]), d6["summary"]))
+    await pg.click(".tech-dlc-summary")
+    await pg.click(".tech-dlc-buttons button[data-dlc-set=all]")
+    d7 = await pg.evaluate(dlc_js)
+    await pg.click("h1")
+    f7 = await pg.evaluate(search_js)
+    check("tech tree DLC filter: All checks every DLC again, clears the stored choice and nothing is filtered; a click outside closes it",
+          d7["summary"] == "All" and d7["stored"] is None and not f7["has"] and len(f7["kept"]) == 683
+          and not await pg.evaluate("()=>document.getElementById('tech-filter-dlc').open"), (d7, f7["has"]))
     await pg.fill("#tech-search", "blue lasers")
     await pg.click("#tech-filter-results button[data-tech-id=tech_lasers_2]")
     pick = await pg.evaluate("()=>[document.querySelector('.tech-node.is-selected')?.dataset.techId,document.getElementById('tech-card').dataset.techId]")

@@ -34,6 +34,15 @@ las de las tareas que se cierren desde ahora.
   En la página de privacidad, «Datos guardados en tu navegador» menciona ahora las casillas del bingo (es/en/jp).
   - RESPUESTA:
 
+## Árbol de tecnologías
+
+- **T5501** *elegir tus DLC*: abre `tech-tree.html` en el despliegue de pruebas y pulsa el botón bajo «DLC» (dice
+  «Todos»). Se abre una lista con una casilla por DLC, todas marcadas, los botones «Todos» y «Ninguno» y la nota de que
+  el juego base siempre está incluido. Pulsa «Ninguno»: el árbol atenúa las tecnologías de DLC y el botón dice
+  «0 de 18». Marca dos DLC que tengas: sus tecnologías vuelven a verse y el botón dice «2 de 18». Recarga la página:
+  la elección sigue igual. «Quitar filtros» no la cambia; «Todos» la deshace. Pruébalo también en el móvil.
+  - RESPUESTA:
+
 ## Lo comprueba Claude (no lo pruebas tú)
 
 | Fecha | Qué | Resultado |
@@ -41,6 +50,7 @@ las de las tareas que se cierren desde ahora.
 | 2026-12-16 | T5201: 473 preguntas `combat` en el banco 4.6.0, de 20 a 24 por categoría y nivel; banco válido, equilibrado, sin duplicados ni ambigüedades; sus datos comprobados otra vez contra los del extractor (`tests/testellaris/test_q_combat.py`) y el extractor nuevo (`tests/extract/test_combat.py`) | OK |
 | 2026-12-17 | T5202: 70 preguntas `combat` de la copia 4.6 de la wiki en el banco 4.6.0, en las cuatro categorías y los cinco niveles; válidas contra esa copia, sin duplicados, ambigüedades ni texto copiado; sus cifras comprobadas con los datos de 4.6.0 (`tests/testellaris/test_wiki_46.py`); la fuente dice «(4.6)» en es/en/jp (`tests/smoke/testellaris_page.py`) | OK |
 | 2026-12-18 | T5401: las casillas de cada bingo se guardan en `localStorage` (una clave por bingo), sobreviven a una recarga, «Borrar» vacía solo el bingo visible y un valor guardado roto carga el bingo vacío (`tests/smoke/bingo.py`) | OK |
+| 2026-12-23 | T5501: filtro de DLC del árbol con casillas: «Ninguno» deja solo el juego base, dos DLC marcados añaden sus tecnologías (no las que además necesitan uno desmarcado), la elección se guarda en `localStorage` y vuelve en la siguiente visita, «Quitar filtros» no la toca, «Todos» la borra, Escape y un clic fuera lo cierran (`tests/smoke/tech_tree.py`) | OK |
 
 ## Pendiente de entrega
 

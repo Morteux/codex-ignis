@@ -1,6 +1,6 @@
 # Codex Ignis — tareas pendientes
 
-> Progreso: **218 / 269 tareas (81%)**
+> Progreso: **219 / 269 tareas (81%)**
 
 Leyenda: `[ ]` pendiente · `[x]` hecha · ❓ espera tu decisión. Reglas: `~/.claude/CLAUDE.md` §7. Diseño de cada herramienta: su GDD (`PLANET_SIM_GDD.md`, `TECH_TREE_GDD.md`, `TESTELLARIS_GDD.md`). Secciones terminadas: `tasks-archive.md`. Pruebas manuales: `manual-tests.md`. El orden de las secciones es una propuesta.
 
@@ -115,7 +115,8 @@ Feedback de dos revisores sobre los artículos de la wiki de `js/content.js` (pr
   - Respuesta: pasado al DDW, sección «Bingo» (dueño, 2026-12-18)
 
 ## 55 · Árbol de tecnologías: selección de DLC (dueño, 2026-12-05)
-- [ ] **T5501** El filtro de DLC de `tech-tree.html` (T3203) permite marcar y desmarcar cualquier conjunto de DLC (hoy: un DLC o todos), para que un jugador vea las tecnologías exactamente de los DLC que tiene; el juego base siempre incluido; la elección se guarda en el hash de la URL o en `localStorage`
+- [x] **T5501** El filtro de DLC de `tech-tree.html` (T3203) permite marcar y desmarcar cualquier conjunto de DLC (hoy: un DLC o todos), para que un jugador vea las tecnologías exactamente de los DLC que tiene; el juego base siempre incluido; la elección se guarda en el hash de la URL o en `localStorage`
+  - Nota: hecho (propuesta de Claude, 2026-12-23): desplegable con una casilla por DLC, «Todos» y «Ninguno»; una tecnología se ve si están marcados todos sus DLC; los desmarcados se guardan en `localStorage` (`techTreeDlcOff`; la privacidad ya cita «las preferencias del árbol de tecnologías») y «Quitar filtros» no los toca. Falta pasarlo al DDW.
 
 ## 56 · Architect: feedback de los revisores (dueño, 2026-12-05)
 - [ ] **T5601** Una pestaña para todo lo que otro imperio construye en la colonia (dueño, 2026-12-05): hoy las sucursales tienen la pestaña Sucursales y las posesiones del dominador son una categoría cerrada del catálogo de edificios. Rediseñar la pestaña Sucursales como una sola pestaña con dos partes, cada una con su dueño y sus restricciones de los archivos del juego 4.6.0: **posesiones del dominador**, construidas por el dominador (cualquier imperio que pueda tener súbditos; el imperio de la colonia es su súbdito), y **sucursales**, construidas por una megacorporación (solo imperios corporativos; legales o con Herencia criminal, como hoy). Cada parte tiene los ajustes de su dueño (principios, etc.), sus límites de ranuras y sus edificios permitidos; las posesiones salen del catálogo. Arregla también el fallo del revisor: solo se podían elegir 3 posesiones, y pulsar una una y otra vez la quitaba y dejaba elegir otras dos de forma confusa (límite de los archivos del juego, interruptor claro). Se guarda con el planeta; los planetas guardados antiguos siguen cargando; GDD §5.2 y pruebas actualizados
