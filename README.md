@@ -102,6 +102,7 @@ python tools/extract/build_bingo_game_items.py                    # casillas de 
 python tools/extract/build_game_names.py                          # nombres oficiales del juego por clave (js/game-names/<idioma>.js); --check lista los que cambian
 python tools/extract/build_civic_rules.py --report reports/stellaris-pc-4.6.0/civic_rules.md  # requisitos de los principios (js/civic-rules.js) desde potential / possible del juego; --check solo lista los que cambian
 python tools/extract/build_civic_effects.py  # efectos de los principios en el planeta (js/civic-effects-data.js); --check avisa si no está al día
+python tools/extract/build_origin_data.py  # orígenes de Architect con sus requisitos y efectos (js/origin-data.js); --check avisa si no está al día
 python tools/extract/build_sim_jobs.py                            # todos los empleos del juego para el simulador (js/game-job-data.js); --check avisa si no está al día
 python tools/extract/build_sim_buildings.py                       # todos los edificios del juego para el simulador (js/game-building-data.js); --check avisa si no está al día
 python tools/extract/rebuild_simulator.py                         # vuelve a generar, en orden, todo lo que depende de los datos extraídos y del simulador

@@ -86,3 +86,30 @@ async def run(t):
     notice = await pg.evaluate("()=>document.querySelector('#planet-sim-notice')?.innerText||''")
     check("origin removed: regular districts and Hive capital back, Solar Mycolungs reset", names[1] == "Generator District" and "Hive Core" in cap and "Solar Mycolungs" in notice, (names, cap, notice))
     await pg.evaluate("()=>localStorage.clear()"); await pg.reload(); await pg.wait_for_timeout(500)
+
+    # T5604: every origin of the 4.6.0 game files, with its ethics / authority / civics requirements and its has_origin rules.
+    await tab("empire")
+    cards = await pg.evaluate("()=>document.querySelectorAll('#empire-origin-list [data-origin-id]').length")
+    check("origins: every origin with an official name is offered", cards == 57, cards)
+    creed = "#empire-origin-list [data-origin-id=cyberneticCreed]"
+    locked = await pg.evaluate(f"()=>{{const c=document.querySelector('{creed}');return [c.disabled,c.innerText]}}")
+    check("Cybernetic Creed: locked without a Spiritualist ethic", locked[0] is True and "Requires one of: " in locked[1] and "Spiritualist" in locked[1], locked)
+    rules = await pg.evaluate("""async()=>{const r=await import('./js/building-requirements.js');const d=await import('./js/planet-data.js');
+        const e=await import('./js/empire-data.js');const s=await import('./js/job-swaps.js');s.registerSwapJobs();
+        const b=(id)=>d.BUILDINGS.find(x=>x.id===id);const c={ethicIds:['spiritualist','militarist','xenophobe'],authorityId:'imperial',civicIds:[],capitalTierNumber:3};
+        const creed=e.ORIGINS.find(o=>o.id==='cyberneticCreed');
+        return [e.originAvailable(creed,c.ethicIds,'imperial',[]),e.originAvailable(creed,c.ethicIds,'imperial',['civicNaturalDesign']),e.civicExcludedByOrigin('civicNaturalDesign','cyberneticCreed'),
+          r.buildingRequirementsMet(b('building_grand_cathedral_of_toil'),{...c,originId:'cyberneticCreed'}),r.buildingRequirementsMet(b('building_grand_cathedral_of_toil'),{...c,originId:null}),
+          r.buildingRequirementsMet(b('building_storm_resistant_production'),{...c,originId:'stormChasers'}),r.buildingRequirementsMet(b('building_storm_resistant_production'),{...c,originId:null}),
+          s.swapMap(s.resolveJobSwaps({...c,originId:'cyberneticCreed'})).politician||null,s.swapMap(s.resolveJobSwaps({...c,originId:null})).politician||null]}""")
+    check("Cybernetic Creed: Spiritualist ok, Natural Design excluded both ways", rules[:3] == [True, False, True], rules[:3])
+    check("has_origin rules: Cathedral of Toil needs Cybernetic Creed, Storm Chasers forbid Storm-Resistant Production", rules[3:7] == [True, False, False, True], rules[3:7])
+    check("has_origin swaps: Technophants replace Politicians only with Cybernetic Creed", rules[7] == "technophant" and rules[8] != "technophant", rules[7:])
+    # T5604: the origin's own planet modifier (Subterranean: +10 % building and district upkeep), named after the origin.
+    sub = await pg.evaluate("""async()=>{const {updatePlanetState}=await import('./js/planet-state.js');const {computeTotals}=await import('./js/planet-sim-economy.js');
+        const {modifierSourceName}=await import('./js/planet-sim-conditions-ui.js');
+        const run=(originId)=>{updatePlanetState({ethicIds:[],authorityId:null,civicIds:[],speciesType:'organic',originId});return computeTotals().modifiers.filter(m=>m.source.kind==='origin')};
+        const a=run(null),b=run('subterranean');updatePlanetState({originId:null});
+        return [a.length,b.map(m=>[m.category,m.value]),b[0]?modifierSourceName(b[0].source):'']}""")
+    check("Subterranean: +10 % building and district upkeep from its origin", sub[0] == 0 and sub[1] == [["upkeepMult", 0.1], ["upkeepMult", 0.1]] and sub[2] == "Subterranean", sub)
+    await pg.evaluate("()=>localStorage.clear()"); await pg.reload(); await pg.wait_for_timeout(500)

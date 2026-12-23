@@ -171,9 +171,9 @@ async def run(t):
     jobs = await pg.inner_text("#planet-summary")
     check("swap: no swap civics -> Politicians back", "Politician · created" in jobs and "Merchant · created" not in jobs, jobs[:300])
     unap = await pg.evaluate("()=>{const d=document.querySelector('.planet-job-swaps-unapplied');return d?d.innerText:''}")
-    check("swap: not-applied list names the unmodelled origin (Politician -> Technophant)", "Job swaps not applied" in unap, unap)
+    check("swap: not-applied list names the unmodelled conditions (Politician -> High Pilgrim)", "Job swaps not applied" in unap, unap)
     items = await pg.evaluate("()=>{const d=document.querySelector('.planet-job-swaps-unapplied');if(!d)return '';d.open=true;return d.innerText}")
-    check("swap: Technophant listed with Cybernetic Creed", "Technophant" in items and "Cybernetic Creed" in items, items)
+    check("swap: Technophant not listed (T5604: its origin, Cybernetic Creed, is modelled and not chosen)", "High Pilgrim" in items and "Technophant" not in items, items)
 
     # P21.5 / T5102: job engine (js/job-swaps.js) on the game data — precedence, outputs by condition, gestalt drones, unmodelled conditions
     eng = await pg.evaluate("""async()=>{const m=await import('./js/job-swaps.js');
@@ -212,7 +212,7 @@ async def run(t):
     check("engine: the Educator is the Enforcer of Civil Education (+2.5 unity, -1 consumer goods; the Enforcer produces nothing)",
           eng["educator"] == ["enforcer", {"unity": 2.5, "consumer_goods": -1}, {}], eng["educator"])
     check("engine: a drone gets the modifiers of the job it replaces", eng["chain"] == ["brain_drone_physicist", "calculator_physicist", "physicist"], eng["chain"])
-    check("engine: Technophant not applied, listed as blocked by an unmodelled origin", eng["technophant"] == [None, True], eng["technophant"])
+    check("engine: Technophant not applied without its origin, not listed as unmodelled (T5604)", eng["technophant"] == [None, False], eng["technophant"])
 
     # T5601: overlord holdings — own part of the tab, slots from the agreement term, overlord rules, saved, old planets moved
     await pg.evaluate("()=>localStorage.clear()"); await pg.reload(); await pg.wait_for_timeout(500)

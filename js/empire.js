@@ -52,7 +52,7 @@ import {
   MAX_CIVICS,
   civicAvailable,
   ORIGINS,
-  originAvailable,
+  originUnmetGroup,
   civicExcludedByOrigin,
   authorityVariant
 } from "./empire-data.js";
@@ -223,9 +223,10 @@ function selectAuthority(authorityId) {
 
 function pruneUnavailableCivics() {
   // P10.6: an origin the authority no longer allows is dropped; the civics the origin excludes cannot be chosen while it is set.
-  const origin = ORIGINS.find((entry) => entry.id === selectedOriginId);
-  if (origin && !origin.authorities.includes(selectedAuthorityId)) selectedOriginId = null;
+  // T5604: the origin is dropped when the ethics or the authority no longer allow it (the civics it excludes go instead).
   const ethics = currentEthicIds();
+  const origin = ORIGINS.find((entry) => entry.id === selectedOriginId);
+  if (origin && originUnmetGroup(origin, ethics, selectedAuthorityId, [])) selectedOriginId = null;
   [...selectedCivics].forEach((key) => {
     if (!civicAvailable(key, ethics, selectedAuthorityId, [...selectedCivics]) || civicExcludedByOrigin(key, selectedOriginId)) selectedCivics.delete(key);
   });
@@ -384,12 +385,28 @@ function renderAuthorityList() {
   });
 }
 
-/** P10.6: origin cards (only the modelled origins; none chosen = no modelled origin). */
+/** T5604: why an origin cannot be chosen, from its first unmet requirement group. */
+function originLockReason(group) {
+  const ethicNames = (ids) => ids.map((id) => t(currentLang, ETHIC_OPTIONS[id].i18nKey));
+  const authorityNames = (ids) => ids.map((id) => t(currentLang, AUTHORITIES.find((a) => a.id === id).i18nKey));
+  if (group.exclude) {
+    const ethics = currentEthicIds();
+    const chosen = [...ethicNames(group.ethics.filter((id) => ethics.includes(id))),
+      ...authorityNames(group.authorities.filter((id) => id === selectedAuthorityId)),
+      ...group.civics.filter((key) => selectedCivics.has(key)).map((key) => t(currentLang, key))];
+    return t(currentLang, "empireBlockedBy") + chosen.join(", ");
+  }
+  if (group.authorities.length && !group.ethics.length && !group.civics.length) return t(currentLang, "empireOriginRequiresAuthority") + authorityNames(group.authorities).join(", ");
+  return t(currentLang, "empireOriginRequiresOneOf") + [...ethicNames(group.ethics), ...authorityNames(group.authorities), ...group.civics.map((key) => t(currentLang, key))].join(", ");
+}
+
+/** P10.6 / T5604: origin cards (every origin of the game data; none chosen = an origin with no effect here). */
 function renderOriginList() {
   if (!originListEl) return;
   originListEl.replaceChildren();
   ORIGINS.forEach((origin) => {
-    const available = originAvailable(origin, selectedAuthorityId, [...selectedCivics]);
+    const unmet = originUnmetGroup(origin, currentEthicIds(), selectedAuthorityId, [...selectedCivics]);
+    const available = !unmet;
     const isSelected = selectedOriginId === origin.id;
     const card = document.createElement("button");
     card.type = "button";
@@ -406,17 +423,17 @@ function renderOriginList() {
     const title = document.createElement("strong");
     title.textContent = t(currentLang, origin.i18nKey);
     header.append(img, title);
-    const blurb = document.createElement("span");
-    blurb.className = "empire-authority-blurb";
-    blurb.textContent = t(currentLang, origin.blurbI18nKey);
-    card.append(header, blurb);
+    card.append(header);
+    if (origin.blurbI18nKey) {
+      const blurb = document.createElement("span");
+      blurb.className = "empire-authority-blurb";
+      blurb.textContent = t(currentLang, origin.blurbI18nKey);
+      card.append(blurb);
+    }
     if (!available && !isSelected) {
       const lock = document.createElement("em");
       lock.className = "empire-authority-lock";
-      const blocking = origin.excludedCivics.filter((key) => selectedCivics.has(key)).map((key) => t(currentLang, key));
-      lock.textContent = !origin.authorities.includes(selectedAuthorityId)
-        ? t(currentLang, "empireOriginRequiresAuthority") + origin.authorities.map((id) => t(currentLang, AUTHORITIES.find((a) => a.id === id).i18nKey)).join(", ")
-        : t(currentLang, "empireBlockedBy") + blocking.join(", ");
+      lock.textContent = originLockReason(unmet);
       card.append(lock);
     }
     card.addEventListener("click", () => { if (available || isSelected) selectOrigin(origin.id); });
@@ -802,7 +819,7 @@ function applyConfig(config) {
   selectedAuthorityId = authority && authorityAvailable(authority, currentEthicIds()) ? authority.id : null;
   // P10.6: an unknown origin or one the authority does not allow is dropped (older profiles: none).
   const origin = ORIGINS.find((entry) => entry.id === config.originId);
-  selectedOriginId = origin && origin.authorities.includes(selectedAuthorityId) ? origin.id : null;
+  selectedOriginId = origin && !originUnmetGroup(origin, currentEthicIds(), selectedAuthorityId, []) ? origin.id : null;
   selectedCivics.clear();
   (config.civicIds || []).forEach((key) => {
     if (selectedCivics.size >= MAX_CIVICS) return;

@@ -14,7 +14,7 @@ import { getEdict } from "./edict-data.js";
 import { getLivingStandard } from "./living-standard-data.js";
 import { getPolicyOption } from "./policy-data.js";
 import { createInfoPanel, syncInfoButtons } from "./info-panels.js";
-import { ethicsSatisfy, GESTALT_CONSCIOUSNESS, ETHIC_OPTIONS, AUTHORITIES, MUTUALISTIC_INTELLIGENCE } from "./empire-data.js";
+import { ethicsSatisfy, GESTALT_CONSCIOUSNESS, ETHIC_OPTIONS, AUTHORITIES, MUTUALISTIC_INTELLIGENCE, ORIGINS } from "./empire-data.js";
 import { PLANET_TYPES } from "./celestial-data.js";
 import { getDesignation } from "./designation-data.js";
 import { refreshEconomyOnly } from "./planet-sim-production-ui.js";
@@ -62,6 +62,7 @@ export function modifierSourceName(source) {
   if (source.kind === "stability") return t(getLang(), "conditionsStability");
   if (source.kind === "edict") return t(getLang(), getEdict(source.id).i18nKey);
   if (source.kind === "civic") return t(getLang(), source.id);
+  if (source.kind === "origin") { const origin = ORIGINS.find((entry) => entry.id === source.id); return origin ? t(getLang(), origin.i18nKey) : source.id; }
   if (source.kind === "livingStandard") return t(getLang(), getLivingStandard(source.id).i18nKey);
   if (source.kind === "species") return t(getLang(), SPECIES_TYPES.find((type) => type.id === source.id).i18nKey);
   if (source.kind === "planetModifier") { const modifier = PLANET_MODIFIERS.find((entry) => entry.id === source.id); return modifier ? t(getLang(), modifier.i18nKey) : source.id; }

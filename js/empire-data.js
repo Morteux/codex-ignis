@@ -31,6 +31,7 @@
  */
 
 import { CIVIC_REQUIREMENTS, CIVIC_AUTHORITIES } from "./civic-rules.js";
+import { ORIGIN_DATA } from "./origin-data.js";
 
 /** Presupuesto total de puntos para elegir autoridades (éticas). */
 export const ETHICS_MAX_POINTS = 3;
@@ -177,36 +178,30 @@ export const AUTHORITIES = [
 ];
 
 /**
- * P10.6: origins (game files 4.5.4, common/governments/civics/00_origins.txt). Only Wilderness is modelled; every
- * other origin is "no modelled origin" (originId null). Wilderness `possible`: Hive Mind authority and none of these
- * civics (graphical culture and "no Volcanic homeworld" are not modelled). Its authority shows as the Mutualistic
- * Intelligence (MUTUALISTIC_INTELLIGENCE below).
+ * T5604: the origins of the game files 4.6.0 (js/origin-data.js, generated; P10.6 modelled only Wilderness). Choosing
+ * one makes the buildings, jobs, designations and specializations that ask for it (`has_origin`) act; Wilderness also
+ * has its own districts, capitals and authority (Mutualistic Intelligence, MUTUALISTIC_INTELLIGENCE below). The other
+ * mechanics of each origin are listed in the Architect GDD §10.1. No origin chosen = an origin with no effect here.
  */
-export const ORIGINS = [
-  {
-    id: "wilderness",
-    i18nKey: "originWilderness",
-    blurbI18nKey: "originWildernessBlurb",
-    img: "origin_icons/Origins_wilderness.png",
-    authorities: ["hiveMind"],
-    excludedCivics: [
-      "civicHiveCatalyticProcessing", "civicHiveToxicBaths", "civicHiveMemorialist", "civicHiveGuidedSapience",
-      "civicHiveAstrometeorology", "civicHivePlanetscapers", "civicHiveEntropyDrinkers",
-      "civicHiveSuperstitiousBeliefs", "civicHiveTwistedExperimenters", "civicHiveChosen", "civicHiveWorldForgers",
-      "civicHiveScorchedEarth", "civicHiveGalvanicSymbiosis"
-    ]
-  }
-];
+export const ORIGINS = ORIGIN_DATA.map((origin) => (origin.id === "wilderness" ? { ...origin, blurbI18nKey: "originWildernessBlurb" } : origin));
 
-/** Is the origin available with this authority and these civics? */
-export function originAvailable(origin, authorityId, civicIds = []) {
-  if (!origin) return true;
-  return origin.authorities.includes(authorityId) && !origin.excludedCivics.some((key) => civicIds.includes(key));
+/** First requirement group of the origin that the empire does not meet (null = available). */
+export function originUnmetGroup(origin, ethicIds, authorityId, civicIds = []) {
+  if (!origin) return null;
+  return origin.groups.find((group) => {
+    const anyMatch = civicGroupMatches(group, ethicIds || [], authorityId, civicIds);
+    return group.exclude ? anyMatch : !anyMatch;
+  }) || null;
+}
+
+/** Is the origin available with these ethics, authority and civics? */
+export function originAvailable(origin, ethicIds, authorityId, civicIds = []) {
+  return !originUnmetGroup(origin, ethicIds, authorityId, civicIds);
 }
 
 /** Is the civic excluded by the chosen origin? */
 export function civicExcludedByOrigin(civicKey, originId) {
-  return (ORIGINS.find((origin) => origin.id === originId)?.excludedCivics || []).includes(civicKey);
+  return (ORIGINS.find((origin) => origin.id === originId)?.groups || []).some((group) => group.exclude && group.civics.includes(civicKey));
 }
 
 /**

@@ -65,6 +65,13 @@ las de las tareas que se cierren desde ahora.
   desactivadas con el mismo motivo. Al poner éticas y autoridad, el aviso desaparece y se desbloquea lo que cumple.
   - RESPUESTA:
 
+- **T5604** *orígenes*: abre Architect, pestaña Imperio. En «Origen» salen todos los orígenes del juego 4.6.0 (57).
+  Sin ética Espiritualista, «Credo cibernético» sale apagado con «Requiere uno de: …Espiritualista…»; al ponerla se
+  puede elegir, y entonces en el catálogo de edificios se desbloquean sus edificios (p. ej. la Gran catedral del esfuerzo)
+  y los Tecnofantes sustituyen a los Políticos. Elige «Subterráneo»: el mantenimiento de edificios y distritos sube
+  un 10 % y el desglose lo atribuye a «Subterráneo». Quita el origen: todo vuelve como antes.
+  - RESPUESTA:
+
 ## Lo comprueba Claude (no lo pruebas tú)
 
 | Fecha | Qué | Resultado |
@@ -75,6 +82,7 @@ las de las tareas que se cierren desde ahora.
 | 2026-12-23 | T5501: filtro de DLC del árbol con casillas: «Ninguno» deja solo el juego base, dos DLC marcados añaden sus tecnologías (no las que además necesitan uno desmarcado), la elección se guarda en `localStorage` y vuelve en la siguiente visita, «Quitar filtros» no la toca, «Todos» la borra, Escape y un clic fuera lo cierran (`tests/smoke/tech_tree.py`) | OK |
 | 2026-12-23 | T5601: parcelas del dominador en su propia parte de la pestaña: el término «Límite de parcelas» abre hasta 4 ranuras y actúan 4 parcelas distintas; las reglas del dominador (principio, autoridad) bloquean; bajar el límite las deja inactivas; se guardan con el planeta; un planeta guardado antes mueve sus parcelas de las ranuras de edificio; el dominador puede ser un imperio guardado (`tests/smoke/sim_branches_swaps.py`, `sim_coverage.py`) | OK |
 | 2026-12-23 | T5602: sin imperio sale el aviso y con imperio no; un edificio que necesita el imperio sale apagado con el motivo y «pestaña Imperio» al pasar el ratón y al tocarlo, y se desbloquea al cumplirlo; las designaciones dicen lo mismo (`tests/smoke/sim_coverage.py`) | OK |
+| 2026-12-24 | T5604: 57 orígenes con sus requisitos de ética, autoridad y principios (también los principios que excluyen un origen); las condiciones `has_origin` de edificios y cambios de trabajo son reglas reales (Credo cibernético, Buscadores de tormentas); Subterráneo suma +10 % al mantenimiento de edificios y distritos; los datos generados están al día (`tests/smoke/sim_wilderness.py`, `sim_branches_swaps.py`, `sim_coverage.py`) | OK |
 
 ## Pendiente de entrega
 

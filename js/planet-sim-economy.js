@@ -13,7 +13,7 @@ import { getEdict } from "./edict-data.js";
 import { civicEffects } from "./civic-effects-data.js";
 import { getPolicyOption } from "./policy-data.js";
 import { getLivingStandard, resolveLivingStandard, SPECIES_POP_UPKEEP } from "./living-standard-data.js";
-import { ethicsSatisfy, GESTALT_CONSCIOUSNESS, ETHIC_EFFECTS, AUTHORITY_EFFECTS, authorityVariant } from "./empire-data.js";
+import { ethicsSatisfy, GESTALT_CONSCIOUSNESS, ETHIC_EFFECTS, AUTHORITY_EFFECTS, authorityVariant, ORIGINS } from "./empire-data.js";
 import { buildingGives } from "./building-effects.js";
 import { ruleHolds } from "./building-requirements.js";
 import { DISTRICT_CIVIC_JOBS, AUTOMATION_UPKEEP } from "./game-building-data.js";
@@ -138,9 +138,13 @@ function computeWithCrime(knownCrime) {
     pushModifier({ kind: "building", id: building.id }, "upkeepMult", { stat: target === "buildings" ? "buildingUpkeep" : "districtEnergyUpkeep" }, fraction);
   }));
   // Civics: species type (the default one when the saved one does not fit the authority) decides some effects.
-  const activeCivicEffects = civicEffects(civicState.civicIds, civicSpecies.includes(civicState.speciesType) ? civicState.speciesType : civicSpecies[0], civicState.originId);
+  // T5604: the planet effects of the origin's own modifier join them (Subterranean: +10 % structure upkeep).
+  const activeCivicEffects = [
+    ...civicEffects(civicState.civicIds, civicSpecies.includes(civicState.speciesType) ? civicState.speciesType : civicSpecies[0], civicState.originId),
+    ...(ORIGINS.find((origin) => origin.id === civicState.originId)?.effects || []).map((effect) => ({ ...effect, originId: civicState.originId }))
+  ];
   const civicEffectsOf = (type) => activeCivicEffects.filter((effect) => effect.type === type);
-  const civicSource = (effect) => ({ kind: "civic", id: effect.civicKey });
+  const civicSource = (effect) => (effect.originId ? { kind: "origin", id: effect.originId } : { kind: "civic", id: effect.civicKey });
   civicEffectsOf("structureUpkeep").forEach((effect) => {
     upkeepMultValues.buildings.push(effect.value);
     upkeepMultValues.districtEnergy.push(effect.value);

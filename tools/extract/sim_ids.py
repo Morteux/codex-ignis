@@ -7,6 +7,7 @@ import json, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import report_differences as rd  # noqa: E402
+from build_origin_data import origin_keys, origin_sim_id  # noqa: E402
 
 ROOT = rd.ROOT
 newest_data_dir = rd.newest_data_dir
@@ -61,6 +62,8 @@ class Ids:
         sims = rd.sim_items(self.sim)
         self.sims = sims
         self.game = {n: {} for n in sets}
+        # T5604: the origins the simulator offers (js/origin-data.js), by their game id.
+        self.game["origins"] = {gid: origin_sim_id(gid) for gid in origin_keys()}
         # Branch offices: js/branch-office-data.js (the other buildings are in BUILDING_IDS).
         for name in ("buildings", "designations", "authorities", "ethics", "planet_classes", "planet_modifiers"):
             own = [s for s in sims[name] if not getattr(s, "generated", False)]

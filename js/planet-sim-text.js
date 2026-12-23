@@ -10,7 +10,7 @@ import { jobName as jobNameIn, resourceName as resourceNameIn } from "./sim-text
 import { PLANET_MODIFIERS } from "./planet-modifier-data.js";
 import { BLOCKERS } from "./planetary-features-data.js";
 import { STELLARIS_ASSETS_BASE as IMAGE_BASE } from "./asset-config.js";
-import { ETHIC_OPTIONS, AUTHORITIES, ethicsComplete } from "./empire-data.js";
+import { ETHIC_OPTIONS, AUTHORITIES, ORIGINS, ethicsComplete } from "./empire-data.js";
 import { unmetRequirements, unmodelledRequirements } from "./building-requirements.js";
 import { PLANET_TYPES } from "./celestial-data.js";
 import { getDesignation } from "./designation-data.js";
@@ -113,7 +113,8 @@ export function describeUnmetRule(rule) {
     case "gestalt": return t(getLang(), "ethicGestaltConsciousness");
     case "capitalTier": return `${t(getLang(), "planetSimCapitalTierWord")} ${rule.min}`;
     case "empireCapital": return t(getLang(), "planetSimEmpireCapital");
-    case "origin": case "notOrigin": return t(getLang(), rule.i18nKey);
+    case "origin": case "notOrigin": return rule.i18nKey ? t(getLang(), rule.i18nKey)
+      : t(getLang(), rule.type === "origin" ? "requirementOrigin" : "requirementNotOrigin") + names(rule.ids.map((id) => t(getLang(), ORIGINS.find((origin) => origin.id === id)?.i18nKey || id)));
     case "districtBuildable": return t(getLang(), "requirementDistrictBuildable") + districtDisplayName(rule.district);
     case "deposit": return t(getLang(), "requirementDeposit");
     case "notAll": return t(getLang(), "requirementNotAll") + rule.rules.map(ruleSubjects).join(" + ");

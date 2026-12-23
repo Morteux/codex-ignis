@@ -1,6 +1,6 @@
 # Codex Ignis — tareas pendientes
 
-> Progreso: **224 / 271 tareas (83%)**
+> Progreso: **225 / 272 tareas (83%)**
 
 Leyenda: `[ ]` pendiente · `[x]` hecha · ❓ espera tu decisión. Reglas: `~/.claude/CLAUDE.md` §7. Diseño de cada herramienta: su GDD (`PLANET_SIM_GDD.md`, `TECH_TREE_GDD.md`, `TESTELLARIS_GDD.md`). Secciones terminadas: `tasks-archive.md`. Pruebas manuales: `manual-tests.md`. El orden de las secciones es una propuesta.
 
@@ -128,8 +128,8 @@ Feedback de dos revisores sobre los artículos de la wiki de `js/content.js` (pr
 - [ ] **T5603** Plantillas de planeta: planetas preparados para un objetivo (mundo de investigación, forja de aleaciones, comercio, comida, etc.) que el usuario carga en Architect y adapta, como guía visual para especializar mundos. Plantillas hechas en Architect con los datos de 4.6.0 y guardadas como la biblioteca de planetas (`js/planet-library.js`); sustituye la idea del «asesor» (D10)
   - ❓ Bloqueada: el dueño decide la lista de plantillas y comprueba que cada una es óptima antes de publicarla.
   - Respuesta: _pendiente_
-- [ ] **T5604** Orígenes que faltan en Architect (solo está modelado Naturaleza salvaje, GDD §10): listar los orígenes con efectos en el planeta de los archivos de 4.6.0 (orígenes de `common/governments/civics`, los edificios, distritos y modificadores que añaden) y modelarlos uno a uno; Nómadas también en la lista
-  - Nota: a medias (2026-12-23): hecha la lista de 4.6.0 (GDD §10.1: unos 40 orígenes, Nómadas incluidos) y el plan para modelarlos. Falta modelarlos uno a uno: elegirlos en el panel Origen con sus requisitos, que el extractor convierta sus condiciones en reglas reales y aplicar su modificador del planeta; demasiado para una sola conversación.
+- [x] **T5604** Orígenes que faltan en Architect (solo está modelado Naturaleza salvaje, GDD §10): listar los orígenes con efectos en el planeta de los archivos de 4.6.0 (orígenes de `common/governments/civics`, los edificios, distritos y modificadores que añaden) y modelarlos uno a uno; Nómadas también en la lista
+  - Nota: hecho (2026-12-24): lista en el GDD §10.1. Los 57 orígenes con nombre oficial se eligen en el panel Origen con sus requisitos de ética, autoridad y principios (`js/origin-data.js`, generado por `tools/extract/build_origin_data.py`); las condiciones `has_origin` de edificios, trabajos, designaciones y zonas son reglas reales; el modificador de planeta que el simulador ya sabe aplicar cuenta (Subterráneo: +10 % de mantenimiento). Lo demás de cada origen va en T5609. Falta pasarlo al DDW.
 - [x] **T5605** Estudio (GDD §10) de lo que haría falta para modelar dos cosas que Architect deja fuera y que cambian la producción del planeta (dueño, 2026-12-05: solo estas dos): las tecnologías con modificadores de eficiencia de empleo y de producción (hoy solo cuentan las de vivienda) y las tradiciones. Para cada una: los archivos del juego implicados, el tamaño del trabajo y cómo elegirlas en la pestaña Imperio. Resultado: una propuesta por punto para el dueño
   - Nota: hecho (2026-12-23): estudio en el GDD §10.2 con una propuesta por punto; las decisiones van en T5607. Falta pasarlo al DDW.
 - [x] **T5606** Estudio: leer una partida guardada de Stellaris (`.sav`, un zip con `gamestate`) para rellenar el imperio y un planeta en Architect: qué se puede leer, cada cuánto cambia el formato entre versiones, cuánto cuesta mantenerlo y el tamaño de los archivos en el navegador. Resultado: un informe con una propuesta de sí o no para el dueño, sin código
@@ -140,6 +140,7 @@ Feedback de dos revisores sobre los artículos de la wiki de `js/content.js` (pr
 - [ ] **T5608** Decidir el informe T5606 (GDD §10.3): importar el imperio y un planeta desde una partida guardada
   - ❓ Bloqueada: ¿sí, en dos fases (primero el imperio, luego un planeta; recomendado) o no? Si es sí: ¿solo partidas de la versión de datos actual (4.6.0) o también importar lo que coincida de versiones anteriores?
   - Respuesta: _pendiente_
+- [ ] **T5609** Mecánicas propias de los orígenes en Architect que T5604 deja fuera (GDD §10.1), de los archivos de 4.6.0: distritos máximos y vivienda de Subterráneo, distritos y empleos de hábitat de Moradores del vacío (y `origin_void_machines`), habitabilidad volcánica de Gigante roja, mantenimiento reducido de `origin_nomadic_purger`, los orígenes de 4.6.0 sin nombre oficial en `js/game-names/` (hoy no se ofrecen), yacimientos y niveles de vida que piden un origen, y que un origen nómada exija un imperio nómada; con pruebas
 
 ## 57 · Árbol de tecnologías: por qué las tecnologías peligrosas son peligrosas (dueño, 2026-12-06)
 - [ ] **T5701** En la ficha de cada tecnología peligrosa de `tech-tree.html` (T3201), un botón de spoiler (cerrado por defecto, usable con teclado y en móvil) que muestra por qué es peligrosa: qué puede desencadenar (p. ej. una crisis o una cadena de eventos) y en qué condiciones, sacado de los archivos del juego (eventos, desencadenantes de crisis, comprobaciones de `is_dangerous`) de cada versión de datos; textos en es/en/jp (`js/i18n-tech-tree.js`) y nombres oficiales del juego. Con prueba

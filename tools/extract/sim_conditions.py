@@ -241,7 +241,11 @@ class Translator:
             civic = self.known("civics", v)
             return {"type": "civic", "keys": [civic]} if civic else self.unmodelled("civics", v)
         if name == "has_origin":
-            return {"type": "origin", "ids": ["wilderness"], "i18nKey": "reqWildernessOrigin"} if v == "origin_wilderness" else self.unmodelled("origins", v)
+            # T5604: every origin the simulator offers (js/origin-data.js) is a real rule; Wilderness keeps its own text.
+            origin = self.known("origins", v)
+            if not origin:
+                return self.unmodelled("origins", v)
+            return {"type": "origin", "ids": [origin], **({"i18nKey": "reqWildernessOrigin"} if origin == "wilderness" else {})}
         if name in ("has_active_building", "has_building"):
             return {"type": "building", "ids": [self.known("buildings", v) or v]}
         if name == "has_edict" and v in EDICTS:
@@ -351,7 +355,7 @@ def to_rule(node):
         if isinstance(inner, dict) and inner["type"] in OPPOSITE:
             return {**inner, "type": OPPOSITE[inner["type"]]}
         if isinstance(inner, dict) and inner["type"] == "origin":
-            return {"type": "notOrigin", "ids": inner["ids"], "i18nKey": "reqNotWildernessOrigin"}
+            return {"type": "notOrigin", "ids": inner["ids"], **({"i18nKey": "reqNotWildernessOrigin"} if inner["ids"] == ["wilderness"] else {})}
         return {"type": "not", "rule": to_rule(inner)}
     return {"type": "all" if node[0] == "and" else "anyOf", "rules": [to_rule(n) for n in node[1]]}
 

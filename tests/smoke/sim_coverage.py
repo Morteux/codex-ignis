@@ -26,7 +26,7 @@ async def run(t):
     branch = [b["id"] for b in items("buildings") if b["file"] == "common/buildings/14_branch_office_buildings.txt" and b["id"] in ids.game["buildings"]]
     missing = [b["id"] for b in items("buildings") if b["id"] not in shown and b["id"] not in branch]
     check("coverage (T5101): every building of the game files is in the simulator", not missing, missing)
-    stale = [s for s in ("build_sim_jobs.py", "build_sim_buildings.py") if subprocess.run([sys.executable, os.path.join(ROOT, "tools", "extract", s), "--check"], cwd=ROOT, capture_output=True).returncode]
+    stale = [s for s in ("build_sim_jobs.py", "build_sim_buildings.py", "build_origin_data.py") if subprocess.run([sys.executable, os.path.join(ROOT, "tools", "extract", s), "--check"], cwd=ROOT, capture_output=True).returncode]
     check("coverage (T5101): the generated simulator data is up to date with the extracted files", not stale, stale)
 
     # T5103: jobs no building gives, entered by hand and saved with the planet
