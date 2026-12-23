@@ -1,6 +1,6 @@
 # Codex Ignis — tareas pendientes
 
-> Progreso: **230 / 276 tareas (83%)**
+> Progreso: **231 / 276 tareas (84%)**
 
 Leyenda: `[ ]` pendiente · `[x]` hecha · ❓ espera tu decisión. Reglas: `~/.claude/CLAUDE.md` §7. Diseño de cada herramienta: su GDD (`PLANET_SIM_GDD.md`, `TECH_TREE_GDD.md`, `TESTELLARIS_GDD.md`). Secciones terminadas: `tasks-archive.md`. Pruebas manuales: `manual-tests.md`. El orden de las secciones es una propuesta.
 
@@ -160,7 +160,7 @@ Feedback de dos revisores sobre los artículos de la wiki de `js/content.js` (pr
 
 ## 58 · Flujo de trabajo unificado (dueño, 2026-12-10)
 Aplica las reglas de idioma del flujo global (`~/.claude/CLAUDE.md` §2): los archivos que lee o edita el dueño, en español; los que solo usa Claude, en inglés. Al traducir no cambia el contenido ni la estructura: rutas, claves, ids, código, cifras y citas de los archivos del juego se quedan tal cual, y los nombres del juego van con su nombre oficial en español (de la localización que lee el extractor), con el inglés entre paréntesis la primera vez en cada sección. Los archivos grandes se leen y se escriben por partes.
-- [ ] **T5803** Traducir `tasks-archive.md` al español y quitar de sus tareas el alias antiguo `(P<sección>.<paso>)`
+- [x] **T5803** Traducir `tasks-archive.md` al español y quitar de sus tareas el alias antiguo `(P<sección>.<paso>)`
   - Modelo: sonnet
 - [ ] **T5804** Architect y Shipyard con nombres unificados: el simulador de planetas pasa a ser la herramienta «Architect», igual que el diseñador de naves y flotas es «Shipyard». Nombre en la cabecera de todas las páginas, título y metadatos de la página, resumen de la página de inicio, textos de los diez idiomas, `README.md`, `CLAUDE.md` y las menciones de `tasks.md`; página `planet-sim.html` → `architect.html` y `ship-designer.html` → `shipyard.html`, con redirección permanente de las URL antiguas en `vercel.json`. Los nombres internos de los módulos (`js/planet-sim-*.js`) y las claves de `localStorage` no cambian, para que los planetas e imperios guardados sigan cargando. Pruebas actualizadas
   - Nota: un solo nombre en todos los idiomas, sin traducir: «Architect» y «Shipyard» (dueño, 2026-12-10).

@@ -108,6 +108,10 @@ las de las tareas que se cierren desde ahora.
   las estaciones. Desmarca la casilla: la designación de arca se quita sola.
   - RESPUESTA:
 
+## Documentación
+- **T5803** *tasks-archive.md en español*: abre `tasks-archive.md`: los títulos y descripciones de las tareas están en español, las tareas ya no llevan el alias `(P<sección>.<paso>)` y los nombres de archivos, claves y textos citados de la interfaz siguen igual.
+  - RESPUESTA:
+
 ## Lo comprueba Claude (no lo pruebas tú)
 
 | Fecha | Qué | Resultado |
