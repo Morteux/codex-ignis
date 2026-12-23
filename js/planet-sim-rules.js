@@ -13,7 +13,7 @@ import { buildingGives } from "./building-effects.js";
 import { PLANET_MODIFIERS } from "./planet-modifier-data.js";
 import { DEPOSIT_FEATURES, DEPOSIT_FEATURE_BODIES, UNCAPPED_DISTRICTS, STRATEGIC_DEPOSITS, JOB_CATEGORIES, BLOCKERS } from "./planetary-features-data.js";
 import { getPlanetState } from "./planet-state.js";
-import { ethicsSatisfy, GESTALT_CONSCIOUSNESS } from "./empire-data.js";
+import { ethicsSatisfy, GESTALT_CONSCIOUSNESS, originMaxDistricts, originPlanet } from "./empire-data.js";
 import { buildingRequirementsMet, unmetRequirements } from "./building-requirements.js";
 import { branchSlotCount, branchHostBlockReason, branchOwnerContext, getBranchBuilding, BRANCH_OFFICE_BUILDINGS, branchBuildingAvailable, branchBuildingVariant, branchSlotsWithinLimits } from "./branch-office-data.js";
 import { holdingRuleSets, holdingSlotCount } from "./overlord-holding-data.js";
@@ -72,11 +72,26 @@ export function specializationJobMultiplier() {
 }
 
 /** P10.3: district slots fixed by the body (Ring World 10, Shattered Ring World 25); null = editable planet size.
- * P10.5: on a Synaptic Lathe the capital adds Max Districts (2 + 0 / 2 / 4). */
+ * P10.5: on a Synaptic Lathe the capital adds Max Districts (2 + 0 / 2 / 4).
+ * T5609: the origin's max districts too (Void Dwellers +2 on habitats; Subterranean +2 on a Synaptic Lathe, which is not
+ * an artificial planet class). On the other bodies the user enters the final district slots (size tooltip). */
 export function fixedPlanetSize() {
   const rules = bodyRules();
   if (!rules?.fixedSize) return null;
-  return rules.fixedSize + (rules.capitalSet === "synapticLathe" ? currentCapital().maxDistrictsAdd || 0 : 0);
+  const state = getPlanetState();
+  return rules.fixedSize + (rules.capitalSet === "synapticLathe" ? currentCapital().maxDistrictsAdd || 0 : 0)
+    + originMaxDistricts(state.originId, state.celestialTypeId);
+}
+
+/** T5609: housing the origin adds to each mining district and mining zone (Subterranean: +200, ×100 like the districts). */
+export function originMiningDistrictHousing() {
+  return originPlanet(getPlanetState().originId).miningDistrictHousing || 0;
+}
+
+/** T5609: multiplier of the jobs of the habitat districts (Void Dwellers ×1.5); 1 elsewhere. */
+export function habitatDistrictJobMultiplier() {
+  if (bodyRules()?.districtLayout !== "habitat") return 1;
+  return 1 + (originPlanet(getPlanetState().originId).habitatDistrictJobsMult || 0);
 }
 
 /** P10.5: Synaptic Lathe layout (Neural Gate + Ampliative Speculator, no specializations). */

@@ -90,7 +90,8 @@ async def run(t):
     # T5604: every origin of the 4.6.0 game files, with its ethics / authority / civics requirements and its has_origin rules.
     await tab("empire")
     cards = await pg.evaluate("()=>document.querySelectorAll('#empire-origin-list [data-origin-id]').length")
-    check("origins: every origin with an official name is offered", cards == 57, cards)
+    # T5609: 57 with a name key + 7 without one (4 machine versions, Separatists, Liberated, Planetary Purgers).
+    check("origins: every origin with an official name is offered, and the unnamed ones that are playable or act on a planet", cards == 64, cards)
     creed = "#empire-origin-list [data-origin-id=cyberneticCreed]"
     locked = await pg.evaluate(f"()=>{{const c=document.querySelector('{creed}');return [c.disabled,c.innerText]}}")
     check("Cybernetic Creed: locked without a Spiritualist ethic", locked[0] is True and "Requires one of: " in locked[1] and "Spiritualist" in locked[1], locked)
@@ -112,4 +113,41 @@ async def run(t):
         const a=run(null),b=run('subterranean');updatePlanetState({originId:null});
         return [a.length,b.map(m=>[m.category,m.value]),b[0]?modifierSourceName(b[0].source):'']}""")
     check("Subterranean: +10 % building and district upkeep from its origin", sub[0] == 0 and sub[1] == [["upkeepMult", 0.1], ["upkeepMult", 0.1]] and sub[2] == "Subterranean", sub)
+    await pg.evaluate("()=>localStorage.clear()"); await pg.reload(); await pg.wait_for_timeout(500)
+
+    # T5609: unnamed origins get the official game name; a nomadic origin needs a nomadic empire, a settled one forbids it.
+    await tab("empire")
+    void = await pg.evaluate("()=>document.querySelector('#empire-origin-list [data-origin-id=voidMachines] strong')?.innerText||''")
+    check("unnamed origins: Voidforged offered with its official name", void == "Voidforged", void)
+    card = lambda oid: f"()=>{{const c=document.querySelector('#empire-origin-list [data-origin-id={oid}]');return [c.disabled,c.innerText]}}"
+    settled = [await pg.evaluate(card("defaultNomads")), await pg.evaluate(card("subterranean"))]
+    check("nomadic: Voidfarers locked in a settled empire, Subterranean free", settled[0][0] is True and "Requires a nomadic empire" in settled[0][1] and settled[1][0] is False, settled)
+    await pg.click("#empire-nomadic")
+    nomadic = [await pg.evaluate(card("defaultNomads")), await pg.evaluate(card("subterranean"))]
+    check("nomadic: Voidfarers free in a nomadic empire, Subterranean locked", nomadic[0][0] is False and nomadic[1][0] is True and "Requires a non-nomadic empire" in nomadic[1][1], nomadic)
+    await pg.evaluate("()=>document.querySelector('#empire-origin-list [data-origin-id=defaultNomads]').click()")
+    await pg.click("#empire-nomadic")
+    dropped = await pg.evaluate("async()=>{const {getPlanetState}=await import('./js/planet-state.js');const s=getPlanetState();return [s.nomadic,s.originId]}")
+    check("nomadic: unticking it drops the nomadic origin", dropped == [False, None], dropped)
+    sub = await pg.evaluate("()=>document.querySelector('#empire-origin-list [data-origin-id=subterranean]').innerText")
+    check("Subterranean card lists its district and housing modifiers", "+2 max districts on non-artificial planets" in sub and "+2 housing per mining district and zone" in sub, sub)
+
+    # T5609: district, housing, job and upkeep modifiers of the origins.
+    mech = await pg.evaluate("""async()=>{const {updatePlanetState}=await import('./js/planet-state.js');const {computeTotals}=await import('./js/planet-sim-economy.js');
+        const r=await import('./js/planet-sim-rules.js');const {districtState}=await import('./js/planet-sim-state.js');
+        const set=(o)=>updatePlanetState({ethicIds:[],authorityId:null,civicIds:[],speciesType:'organic',...o});
+        const minesHousing=()=>(computeTotals().housingSources.find(s=>s.kind==='district'&&s.district==='mining')||{}).amount||0;
+        set({celestialTypeId:'continental',originId:null});districtState.mining.count=2;const h0=minesHousing();
+        set({originId:'subterranean'});const h1=minesHousing();const natural=r.fixedPlanetSize();
+        districtState.mining.count=0;
+        set({celestialTypeId:'habitat',originId:null});const s0=r.fixedPlanetSize();districtState.generator.count=1;const j0=computeTotals().jobCapacities.technician||0;
+        set({originId:'voidDwellers'});const s1=r.fixedPlanetSize();const j1=computeTotals().jobCapacities.technician||0;
+        set({originId:'subterranean'});const s2=r.fixedPlanetSize();districtState.generator.count=0;
+        set({celestialTypeId:'continental',originId:'nomadicPurger'});const m=computeTotals().modifiers.filter(x=>x.source.kind==='origin').map(x=>[x.category,x.stat||x.job||x.resource,x.value]);
+        set({celestialTypeId:'continental',originId:null});
+        return [h0,h1,natural,s0,s1,s2,j0,j1,m]}""")
+    check("Subterranean: +2 housing per Mining District (2 districts: +4)", round(mech[1] - mech[0], 6) == 4, mech[:2])
+    check("max districts: an editable planet keeps the user's size; habitat 6, 8 with Void Dwellers, Subterranean nothing there", mech[2] is None and mech[3:6] == [6, 8, 6], mech[2:6])
+    check("Void Dwellers: habitat district jobs x1.5 (Reactor District 100 -> 150 Technicians)", mech[6] > 0 and round(mech[7] / mech[6], 6) == 1.5, mech[6:8])
+    check("Planetary Purgers: -90 % job, building and pop upkeep", ["jobUpkeep", "all", -0.9] in mech[8] and ["upkeepMult", "buildingUpkeep", -0.9] in mech[8], mech[8])
     await pg.evaluate("()=>localStorage.clear()"); await pg.reload(); await pg.wait_for_timeout(500)

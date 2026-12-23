@@ -53,6 +53,7 @@ import {
   civicAvailable,
   ORIGINS,
   originUnmetGroup,
+  originNomadicConflict,
   civicExcludedByOrigin,
   authorityVariant
 } from "./empire-data.js";
@@ -85,6 +86,7 @@ const axisOfOption = new Map(ETHIC_AXES.flatMap((axis) => axis.options.map((opti
 let gestaltActive = false;
 let selectedAuthorityId = null;
 let selectedOriginId = null; // P10.6: ORIGINS id or null (no modelled origin)
+let selectedNomadic = false; // T5609: nomadic empire (nomadic origins need it, settled ones forbid it)
 const selectedCivics = new Set();
 let selectedSpeciesType = "organic";
 let selectedEmpireId = null; // imperio guardado seleccionado (null = borrador sin guardar)
@@ -226,7 +228,8 @@ function pruneUnavailableCivics() {
   // T5604: the origin is dropped when the ethics or the authority no longer allow it (the civics it excludes go instead).
   const ethics = currentEthicIds();
   const origin = ORIGINS.find((entry) => entry.id === selectedOriginId);
-  if (origin && originUnmetGroup(origin, ethics, selectedAuthorityId, [])) selectedOriginId = null;
+  // T5609: also when the empire is no longer nomadic (nomadic origins) or becomes nomadic (settled origins).
+  if (origin && (originUnmetGroup(origin, ethics, selectedAuthorityId, []) || originNomadicConflict(origin, selectedNomadic))) selectedOriginId = null;
   [...selectedCivics].forEach((key) => {
     if (!civicAvailable(key, ethics, selectedAuthorityId, [...selectedCivics]) || civicExcludedByOrigin(key, selectedOriginId)) selectedCivics.delete(key);
   });
@@ -234,6 +237,13 @@ function pruneUnavailableCivics() {
 
 function selectOrigin(originId) {
   selectedOriginId = selectedOriginId === originId ? null : originId;
+  pruneUnavailableCivics();
+  refresh();
+}
+
+/** T5609: nomadic empire on / off (an origin that no longer fits is dropped). */
+function setNomadic(nomadic) {
+  selectedNomadic = nomadic;
   pruneUnavailableCivics();
   refresh();
 }
@@ -404,9 +414,22 @@ function originLockReason(group) {
 function renderOriginList() {
   if (!originListEl) return;
   originListEl.replaceChildren();
+  // T5609: nomadic empire switch, above the cards.
+  const nomadicLabel = document.createElement("label");
+  nomadicLabel.className = "empire-nomadic-toggle";
+  const nomadicBox = document.createElement("input");
+  nomadicBox.type = "checkbox";
+  nomadicBox.id = "empire-nomadic";
+  nomadicBox.checked = selectedNomadic;
+  nomadicBox.addEventListener("change", () => setNomadic(nomadicBox.checked));
+  const nomadicText = document.createElement("span");
+  nomadicText.textContent = t(currentLang, "empireNomadicLabel");
+  nomadicLabel.append(nomadicBox, nomadicText);
+  originListEl.append(nomadicLabel);
   ORIGINS.forEach((origin) => {
     const unmet = originUnmetGroup(origin, currentEthicIds(), selectedAuthorityId, [...selectedCivics]);
-    const available = !unmet;
+    const conflict = originNomadicConflict(origin, selectedNomadic);
+    const available = !unmet && !conflict;
     const isSelected = selectedOriginId === origin.id;
     const card = document.createElement("button");
     card.type = "button";
@@ -430,10 +453,27 @@ function renderOriginList() {
       blurb.textContent = t(currentLang, origin.blurbI18nKey);
       card.append(blurb);
     }
+    // T5609: its district, housing and habitability modifiers (the cost and the habitability are shown, not computed).
+    const planet = origin.planet || {};
+    const pct = (value) => Math.round(value * 100);
+    const lines = [
+      planet.maxDistricts?.natural && t(currentLang, "originEffectMaxDistrictsNatural")(planet.maxDistricts.natural),
+      planet.maxDistricts?.habitat && t(currentLang, "originEffectMaxDistrictsHabitat")(planet.maxDistricts.habitat),
+      planet.miningDistrictHousing && t(currentLang, "originEffectMiningHousing")(planet.miningDistrictHousing / 100),
+      planet.habitatDistrictJobsMult && t(currentLang, "originEffectHabitatJobs")(pct(planet.habitatDistrictJobsMult)),
+      planet.habitatDistrictCostMult && t(currentLang, "originEffectHabitatCost")(pct(planet.habitatDistrictCostMult)),
+      planet.habitability?.volcanic && t(currentLang, "originEffectVolcanicHabitability")(pct(planet.habitability.volcanic))
+    ].filter(Boolean);
+    if (lines.length) {
+      const effects = document.createElement("span");
+      effects.className = "empire-authority-blurb empire-origin-effects";
+      effects.textContent = lines.join(" · ");
+      card.append(effects);
+    }
     if (!available && !isSelected) {
       const lock = document.createElement("em");
       lock.className = "empire-authority-lock";
-      lock.textContent = originLockReason(unmet);
+      lock.textContent = unmet ? originLockReason(unmet) : t(currentLang, conflict === "nomadic" ? "empireOriginRequiresNomadic" : "empireOriginRequiresSettled");
       card.append(lock);
     }
     card.addEventListener("click", () => { if (available || isSelected) selectOrigin(origin.id); });
@@ -723,11 +763,11 @@ function publishSelection() {
   const civicIds = [...selectedCivics];
   const modified = isModified();
   const policyKey = Object.entries(selectedPolicies).sort().map(([group, option]) => `${group}:${option}`).join(",");
-  const key = `${ethicIds.join(",")}|${selectedAuthorityId}|${selectedOriginId}|${[...civicIds].sort().join(",")}|${selectedSpeciesType}|${selectedEmpireId}|${modified}|${policyKey}|${selectedEdicts.join(",")}|${selectedLivingStandard}`;
+  const key = `${ethicIds.join(",")}|${selectedAuthorityId}|${selectedOriginId}|${selectedNomadic}|${[...civicIds].sort().join(",")}|${selectedSpeciesType}|${selectedEmpireId}|${modified}|${policyKey}|${selectedEdicts.join(",")}|${selectedLivingStandard}`;
   if (key === lastPublishedKey) return;
   lastPublishedKey = key;
   storeLastEmpire(selectedEmpireId);
-  updatePlanetState({ ethicIds, authorityId: selectedAuthorityId, originId: selectedOriginId, civicIds, speciesType: selectedSpeciesType, policyIds: { ...selectedPolicies }, edictIds: [...selectedEdicts], livingStandardId: selectedLivingStandard, empireId: selectedEmpireId, empireModified: modified });
+  updatePlanetState({ ethicIds, authorityId: selectedAuthorityId, originId: selectedOriginId, nomadic: selectedNomadic, civicIds, speciesType: selectedSpeciesType, policyIds: { ...selectedPolicies }, edictIds: [...selectedEdicts], livingStandardId: selectedLivingStandard, empireId: selectedEmpireId, empireModified: modified });
 }
 
 /** P17.5: paneles "i" de la pestaña Imperio (efectos aplicados/informativos, límites de principios, políticas y conversión de comercio). */
@@ -787,7 +827,7 @@ function refresh() {
 
 /** Configuración actual de la pestaña Imperio, con la misma forma que un perfil guardado. */
 function currentConfig() {
-  return { ethicIds: currentEthicIds(), authorityId: selectedAuthorityId, originId: selectedOriginId, civicIds: [...selectedCivics], speciesType: selectedSpeciesType, policyIds: { ...selectedPolicies }, edictIds: [...selectedEdicts], livingStandardId: selectedLivingStandard };
+  return { ethicIds: currentEthicIds(), authorityId: selectedAuthorityId, originId: selectedOriginId, nomadic: selectedNomadic, civicIds: [...selectedCivics], speciesType: selectedSpeciesType, policyIds: { ...selectedPolicies }, edictIds: [...selectedEdicts], livingStandardId: selectedLivingStandard };
 }
 
 /** ¿Hay un imperio guardado seleccionado y la pestaña ya no coincide con lo guardado? (sin imperio seleccionado no hay "cambios sin guardar": es un borrador) */
@@ -818,8 +858,10 @@ function applyConfig(config) {
   const authority = AUTHORITIES.find((entry) => entry.id === config.authorityId);
   selectedAuthorityId = authority && authorityAvailable(authority, currentEthicIds()) ? authority.id : null;
   // P10.6: an unknown origin or one the authority does not allow is dropped (older profiles: none).
+  // T5609: nomadic empire (older profiles: settled); an origin that does not fit it is dropped too.
+  selectedNomadic = config.nomadic === true;
   const origin = ORIGINS.find((entry) => entry.id === config.originId);
-  selectedOriginId = origin && !originUnmetGroup(origin, currentEthicIds(), selectedAuthorityId, []) ? origin.id : null;
+  selectedOriginId = origin && !originUnmetGroup(origin, currentEthicIds(), selectedAuthorityId, []) && !originNomadicConflict(origin, selectedNomadic) ? origin.id : null;
   selectedCivics.clear();
   (config.civicIds || []).forEach((key) => {
     if (selectedCivics.size >= MAX_CIVICS) return;

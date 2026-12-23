@@ -48,6 +48,9 @@ differs or is specific to Codex Ignis.
   come from the 4.5.2 wiki (T2523).
 - **Sources:** the game files win over the wiki, without asking. The wiki is only a source of Testellaris questions
   (sections 44 and 52), checked against the game files.
+- **Since 2026-12-24 the Steam folder holds 4.6.2** (T5609): reading it would mix 4.6.2 into the 4.6.0 data. Until the
+  owner decides, rebuild with the saved 4.6.0 names (`build_game_names.py` without `--game-folder`; `rebuild_simulator.py`
+  passes it, so run its steps one by one) and do not re-extract.
 
 ## 6. Site texts
 

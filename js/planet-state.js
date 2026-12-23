@@ -16,6 +16,7 @@ const state = {
   ethicIds: [],
   authorityId: null,
   originId: null, // P10.6: origin of the empire (js/empire-data.js ORIGINS; null = no modelled origin)
+  nomadic: false, // T5609: nomadic empire (a nomadic origin needs it, a settled one forbids it)
   civicIds: [],
   policyIds: {}, // políticas del imperio { grupo: idOpcion } (js/policy-data.js, P16); solo los grupos que aplican al tipo de imperio
   edictIds: [], // edictos activos del imperio (js/edict-data.js, P18)

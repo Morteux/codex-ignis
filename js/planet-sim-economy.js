@@ -4,7 +4,7 @@
  * syncJobAssignments() keeps the staffing within the job capacities.
  */
 
-import { JOBS, CIVILIAN_OUTPUTS, civilianOutputKind, divideEffect, SPECIES_TYPES, allowedSpeciesTypes, RESOURCE_DISTRICT_ORDER } from "./planet-data.js";
+import { JOBS, CIVILIAN_OUTPUTS, civilianOutputKind, divideEffect, SPECIES_TYPES, allowedSpeciesTypes, RESOURCE_DISTRICT_ORDER, DISTRICTS } from "./planet-data.js";
 import { resolveJobSwaps, swapMap, baseJob, empireJob, jobChain, jobGives, jobTags } from "./job-swaps.js";
 import { SPECIAL_DISTRICTS, SPECIAL_BODY_JOBS } from "./body-type-data.js";
 import { getStackingRules, combineFraction, stackFactor } from "./stacking-rules.js";
@@ -20,7 +20,7 @@ import { DISTRICT_CIVIC_JOBS, AUTOMATION_UPKEEP } from "./game-building-data.js"
 import { districtGameId } from "./planet-sim-build-time.js";
 import { BRANCH_OFFICE_VALUE, ILLEGAL_BRANCH_RULES, branchBuildingVariant, branchBuildingJobs, branchJobTrade, isIllegalVariant } from "./branch-office-data.js";
 import { getDesignation } from "./designation-data.js";
-import { activeBuildingEntries, isEmpireCapital, currentCapital, primaryDistrictDef, specializationJobMultiplier, primaryOption, secondaryDistrictDef, secondaryOption, secondaryHousingPenaltyMultiplier, districtBaseJobs, specializationJobs, isLatheLayout, activeBranchBuildings, swapContext, activePlanetModifiers, featureJobBonuses, bodyRules, activeBlockers, branchHostBlock } from "./planet-sim-rules.js";
+import { activeBuildingEntries, isEmpireCapital, currentCapital, primaryDistrictDef, specializationJobMultiplier, primaryOption, secondaryDistrictDef, secondaryOption, secondaryHousingPenaltyMultiplier, districtBaseJobs, specializationJobs, isLatheLayout, activeBranchBuildings, swapContext, activePlanetModifiers, featureJobBonuses, bodyRules, activeBlockers, branchHostBlock, habitatDistrictJobMultiplier, originMiningDistrictHousing } from "./planet-sim-rules.js";
 import { districtState, branchOffice, jobAssignments, jobStats, jobInfo, manualJobs, manualConditions, jobCapacityMemo, sim } from "./planet-sim-state.js";
 
 /**
@@ -151,6 +151,11 @@ function computeWithCrime(knownCrime) {
     pushModifier(civicSource(effect), "upkeepMult", { stat: "buildingUpkeep" }, effect.value);
     pushModifier(civicSource(effect), "upkeepMult", { stat: "districtEnergyUpkeep" }, effect.value);
   });
+  // T5609: building upkeep only (Planetary Purgers −90 %).
+  civicEffectsOf("buildingUpkeep").forEach((effect) => {
+    upkeepMultValues.buildings.push(effect.value);
+    pushModifier(civicSource(effect), "upkeepMult", { stat: "buildingUpkeep" }, effect.value);
+  });
   const buildingUpkeepFactor = stackFactor(upkeepStacking, upkeepMultValues.buildings);
   const districtEnergyUpkeepFactor = stackFactor(upkeepStacking, upkeepMultValues.districtEnergy);
   const districtUpkeep = (resourceId, amount) => (resourceId === "energy" && amount < 0 ? amount * districtEnergyUpkeepFactor : amount);
@@ -173,10 +178,24 @@ function computeWithCrime(knownCrime) {
   const districtGestalt = ethicsSatisfy(districtCtx.ethicIds || [], GESTALT_CONSCIOUSNESS.id);
   const agrarianIdyll = (districtCtx.civicIds || []).includes("civicAgrarianIdyll");
   const urbanDef = primaryDistrictDef();
-  const jobMultiplier = specializationJobMultiplier();
+  // T5609: the origin's habitat district jobs (Void Dwellers ×1.5) multiply every job of the districts of a habitat.
+  const habitatJobs = habitatDistrictJobMultiplier();
+  const jobMultiplier = specializationJobMultiplier() * habitatJobs;
   // T5117: jobs a district gives only with a civic (Tankbound: Production Overseers in the urban districts).
   ["urban", ...RESOURCE_DISTRICT_ORDER].forEach((group) => (districtState[group].count > 0 ? DISTRICT_CIVIC_JOBS[districtGameId(group)] || [] : [])
-    .filter((entry) => ruleHolds(entry.when, swapCtx)).forEach((entry) => Object.entries(entry.jobs).forEach(([jobId, raw]) => addJobCapacity(jobId, raw * districtState[group].count))));
+    .filter((entry) => ruleHolds(entry.when, swapCtx)).forEach((entry) => Object.entries(entry.jobs).forEach(([jobId, raw]) => addJobCapacity(jobId, raw * habitatJobs * districtState[group].count))));
+  // T5609: the origin's housing per mining district (Subterranean +200: Mining District, Magma Conduit) and per mining
+  // zone of a secondary urban district (the Mineral Extraction zones of Hive and Machine Worlds).
+  const miningHousing = originMiningDistrictHousing();
+  const miningDistrictHousing = (cat, def) => {
+    if (!miningHousing) return 0;
+    if (def.secondaryUrban) {
+      const option = secondaryOption(cat, districtState[cat].optionId);
+      return option && DISTRICTS.mining.specializationOptions.some((entry) => entry.id === option.id) ? miningHousing : 0;
+    }
+    const volcanicMining = bodyRules()?.districtLayout === "volcanic" && cat === "mining";
+    return cat === "mining" && (def === DISTRICTS.mining || volcanicMining) ? miningHousing : 0;
+  };
   // Imperial Cult: +100 Priests per level of the ruler on their home planet (read as the capital of the empire).
   const imperialCult = (districtCtx.civicIds || []).includes("civicImperialCult") && isEmpireCapital();
   if (imperialCult) addJobCapacity("bureaucrat", 100 * sim.civicInputs.rulerLevel);
@@ -219,6 +238,7 @@ function computeWithCrime(knownCrime) {
       const option = secondaryOption(cat, districtState[cat].optionId);
       if (option) perDistrict += (option.housing || 0) * secondaryHousingPenaltyMultiplier();
     }
+    perDistrict += miningDistrictHousing(cat, def);
     housing += divideEffect(perDistrict * count);
     housingSources.push({ kind: "district", district: cat, count, amount: divideEffect(perDistrict * count) });
     addTechnologyHousing(def, count);
@@ -231,7 +251,7 @@ function computeWithCrime(knownCrime) {
     const state = districtState[cat];
     const def = secondaryDistrictDef(cat);
     if (state.count > 0) {
-      Object.entries(districtBaseJobs(def)).forEach(([jobId, raw]) => addJobCapacity(jobId, raw * state.count));
+      Object.entries(districtBaseJobs(def)).forEach(([jobId, raw]) => addJobCapacity(jobId, raw * habitatJobs * state.count));
       const option = secondaryOption(cat, state.optionId);
       if (option) {
         Object.entries(specializationJobs(option)).forEach(([jobId, raw]) => addJobCapacity(jobId, raw * jobMultiplier * state.count));
@@ -244,7 +264,7 @@ function computeWithCrime(knownCrime) {
   // aporta sus empleos, multiplicados por el número de copias construidas.
   if (districtState.urban.count > 0) {
     // P10.2: base jobs of the body's own primary district (Residential Arcology: Clerks / Logistic Drones).
-    Object.entries(districtBaseJobs(urbanDef)).forEach(([jobId, raw]) => addJobCapacity(jobId, raw * districtState.urban.count));
+    Object.entries(districtBaseJobs(urbanDef)).forEach(([jobId, raw]) => addJobCapacity(jobId, raw * habitatJobs * districtState.urban.count));
     districtState.urban.slots.forEach((optionId) => {
       const option = primaryOption(optionId);
       if (!option) return;

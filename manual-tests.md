@@ -72,6 +72,16 @@ las de las tareas que se cierren desde ahora.
   un 10 % y el desglose lo atribuye a «Subterráneo». Quita el origen: todo vuelve como antes.
   - RESPUESTA:
 
+- **T5609** *mecánicas de los orígenes*: abre Architect, pestaña Imperio. En «Origen» hay 64 orígenes: ahora también
+  «Forjados en el vacío», «Máquinas subterráneas», «Purgadores planetarios», etc., con su nombre del juego. Arriba está
+  la casilla «Imperio nómada»: sin marcar, «Surcavacíos» sale apagado («Requiere un imperio nómada»); al marcarla
+  se puede elegir y «Subterráneo» se apaga («Requiere un imperio no nómada»). La tarjeta de «Subterráneo» dice +2
+  distritos máximos y +2 de vivienda por distrito minero: elígelo y construye distritos mineros en un planeta normal; la
+  vivienda de la cabecera sube 2 por distrito. Elige «Moradores del vacío» y en la pestaña Cuerpo celeste un hábitat: el
+  tamaño fijo pasa de 6 a 8 y un «Distrito de reactor» da 1,5 técnicos en vez de 1. Guarda el imperio con «Imperio nómada»
+  marcado y vuelve a cargarlo: sigue marcado.
+  - RESPUESTA:
+
 ## Lo comprueba Claude (no lo pruebas tú)
 
 | Fecha | Qué | Resultado |
@@ -83,6 +93,7 @@ las de las tareas que se cierren desde ahora.
 | 2026-12-23 | T5601: parcelas del dominador en su propia parte de la pestaña: el término «Límite de parcelas» abre hasta 4 ranuras y actúan 4 parcelas distintas; las reglas del dominador (principio, autoridad) bloquean; bajar el límite las deja inactivas; se guardan con el planeta; un planeta guardado antes mueve sus parcelas de las ranuras de edificio; el dominador puede ser un imperio guardado (`tests/smoke/sim_branches_swaps.py`, `sim_coverage.py`) | OK |
 | 2026-12-23 | T5602: sin imperio sale el aviso y con imperio no; un edificio que necesita el imperio sale apagado con el motivo y «pestaña Imperio» al pasar el ratón y al tocarlo, y se desbloquea al cumplirlo; las designaciones dicen lo mismo (`tests/smoke/sim_coverage.py`) | OK |
 | 2026-12-24 | T5604: 57 orígenes con sus requisitos de ética, autoridad y principios (también los principios que excluyen un origen); las condiciones `has_origin` de edificios y cambios de trabajo son reglas reales (Credo cibernético, Buscadores de tormentas); Subterráneo suma +10 % al mantenimiento de edificios y distritos; los datos generados están al día (`tests/smoke/sim_wilderness.py`, `sim_branches_swaps.py`, `sim_coverage.py`) | OK |
+| 2026-12-24 | T5609: 64 orígenes (los 7 sin clave propia con su nombre oficial); un origen nómada pide imperio nómada y uno asentado lo prohíbe, y desmarcarlo quita el origen nómada; Subterráneo +2 de vivienda por distrito minero; Moradores del vacío: hábitat de 8 distritos y ×1,5 los trabajos de sus distritos; Purgadores planetarios −90 % al mantenimiento de trabajos, edificios y población (`tests/smoke/sim_wilderness.py`, `sim_coverage.py`, `localisation.py`) | OK |
 
 ## Pendiente de entrega
 

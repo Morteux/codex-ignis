@@ -199,6 +199,32 @@ export function originAvailable(origin, ethicIds, authorityId, civicIds = []) {
   return !originUnmetGroup(origin, ethicIds, authorityId, civicIds);
 }
 
+/** T5609: what the origin needs from the nomadic choice of the empire: "nomadic", "settled" or null (it is met). */
+export function originNomadicConflict(origin, nomadic) {
+  if (!origin) return null;
+  if (origin.nomadic && !nomadic) return "nomadic";
+  if (origin.settled && nomadic) return "settled";
+  return null;
+}
+
+/** T5609: the district, housing and habitability modifiers of the origin (js/origin-data.js `planet`; {} = none). */
+export function originPlanet(originId) {
+  return ORIGINS.find((origin) => origin.id === originId)?.planet || {};
+}
+
+/**
+ * T5609: simulator bodies of the planet classes with `is_artificial_planet = yes` (game files 4.6.0,
+ * common/planet_classes: habitats, ring worlds, shattered ring worlds); an origin's "non artificial" max districts skip
+ * them (Ecumenopolis, Hive, Machine and Nanite Worlds and the Synaptic Lathe are not artificial there).
+ */
+export const ARTIFICIAL_BODIES = ["habitat", "ringworld", "shatteredRingworld"];
+
+/** T5609: max districts the origin adds on this body type (natural = not artificial; habitat). */
+export function originMaxDistricts(originId, celestialTypeId) {
+  const max = originPlanet(originId).maxDistricts || {};
+  return (ARTIFICIAL_BODIES.includes(celestialTypeId) ? 0 : max.natural || 0) + (celestialTypeId === "habitat" ? max.habitat || 0 : 0);
+}
+
 /** Is the civic excluded by the chosen origin? */
 export function civicExcludedByOrigin(civicKey, originId) {
   return (ORIGINS.find((origin) => origin.id === originId)?.groups || []).some((group) => group.exclude && group.civics.includes(civicKey));

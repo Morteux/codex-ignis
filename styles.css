@@ -2348,6 +2348,16 @@ h1 {
     font-style: normal;
 }
 
+/* T5609: nomadic empire switch above the origin cards */
+.empire-nomadic-toggle {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    margin-bottom: .6rem;
+    font-size: .8rem;
+    cursor: pointer;
+}
+
 .empire-civics-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
