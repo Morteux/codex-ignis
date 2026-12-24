@@ -76,6 +76,12 @@ las de las tareas que se cierren desde ahora.
 - **T5303** *título de flota biológica*: abre el artículo «Diseño de flotas biológicas», sección «Final de juego»: el
   subtítulo debe decir «Tejedores + Aguijones/Heraldos» (también en en y jp).
   - RESPUESTA:
+- **T5911** *iconos en cada mención*: abre «Diseño de flotas mecánicas», «Flotas contra las crisis» y «Titanes y sus
+  auras» en es/en/jp: cada vez que se nombra un tipo de arma, de nave, ranura, base estelar, cañón de iones, comida o
+  aleaciones sale su icono, aunque se repita en la misma línea; los títulos, pies de imagen y los artículos de diseños
+  de naves siguen sin iconos. Propuesta: la palabra «flota» no lleva icono en cada mención (sale en casi todas las
+  líneas); solo donde ya lo tenía (simulación de combate). Dime si «flota» también debe llevarlo siempre.
+  - RESPUESTA:
 
 ## Architect
 

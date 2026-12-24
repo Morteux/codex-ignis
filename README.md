@@ -32,6 +32,7 @@ redirects (`planet-sim.html` → `architect.html`, `ship-designer.html` → `shi
 | `tools/extract/` | Game-file extractor (Python, see `GAME_FILES_EXTRACTOR.md`). |
 | `tools/testellaris/` | Question bank format, validator, generator and review. |
 | `tools/build-tech-links.mjs` | Generates `js/tech-unlock-links.js`. |
+| `tools/wiki_icon_marks.py` | Puts a concept icon at every mention of a word that already carries one in the wiki (`--write`; `--check` lists what is left). |
 | `data/generated/<rulesetId>/`, `data/final/<rulesetId>/`, `reports/<rulesetId>/` | Extractor output, final data delivery and difference reports. |
 | `tests/` | Tests (below). |
 | `fonts/` | Orbitron (see `CREDITS.md`). |

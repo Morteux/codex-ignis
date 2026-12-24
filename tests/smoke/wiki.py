@@ -1,4 +1,5 @@
 """Wiki QA: navigation, hashes, search, easter eggs, block types, languages, images (P22.1)."""
+import os, subprocess, sys
 from smoke.common import check, ROOT, HTML_LANG
 
 
@@ -180,11 +181,14 @@ async def run(t):
         wrong = {}
         for slug, expected in article_icons.items():
             r = await wiki.evaluate(article_js, slug)
-            if set(r["concepts"]) != expected or r["repeated"] or r["heading"] or r["bad"] or r["raw"]:
-                wrong[slug] = (r, sorted(expected ^ set(r["concepts"])))
-        check("wiki icons (T4803, " + lang + "): each combat article shows its icons with their words, once per line and not in headings", not wrong, wrong)
+            # T5911: no limit per line any more (owner, 2026-12-24), so the articles may show more concepts
+            if not expected <= set(r["concepts"]) or r["heading"] or r["bad"] or r["raw"]:
+                wrong[slug] = (r, sorted(expected - set(r["concepts"])))
+        check("wiki icons (T4803, T5911, " + lang + "): each combat article shows its icons with their words, not in headings", not wrong, wrong)
         designs = [s for s in no_icons if (await wiki.evaluate(article_js, s))["concepts"]]
         check("wiki icons (T4803, " + lang + "): the ship design articles have no icons", not designs, designs)
+    marks = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "wiki_icon_marks.py"), "--check"], capture_output=True, text=True, encoding="utf-8")
+    check("wiki icons (T5911): every mention of a word that carries an icon carries it in every article (tools/wiki_icon_marks.py)", marks.returncode == 0, marks.stdout[-600:])
     await wiki.click(".lang-btn[data-lang=es]")
     await wiki.evaluate(article_js, "flotas-contra-crisis")
     colour = await wiki.evaluate("()=>{const n=document.querySelector('#reader-body img[data-concept=armor]').nextSibling;return [n.className,n.textContent,n.style&&n.style.color]}")

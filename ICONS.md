@@ -112,6 +112,11 @@ Articles: **crisis** = `flotas-contra-crisis`, **mechanical** = `diseño-flotas-
 | Envoys | `envoy` | `GFX_text_envoy` (`text_icon_envoy.dds`) | `text_icons/text_envoy.png` | diplomacy (T4701) |
 | Federation | `federation` | `GFX_text_federation` (`text_icon_federation.dds`) | `text_icons/text_federation.png` | diplomacy (T4701) |
 
+**Rule (T5911, owner 2026-12-24):** as many icons as make sense, with no limit per line; a word that shows its icon
+somewhere shows it at every mention in every article. Explicit exceptions: headings, image texts, quotes and the ship
+design articles. `python tools/wiki_icon_marks.py --write` marks the mentions left (the word forms already marked,
+per language); "fleet" (`flota`) is not propagated, as the word is in almost every line (proposal, owner to confirm).
+
 Upkeep in alloys or energy uses the resource tokens of section 1 (`[[icon+:upkeep:alloys]]`, `[[icon+:upkeep:energy]]`).
 
 **Stay as text** (the game has no icon for the general concept): auras (only one icon per aura component, `ship_components/ship_part_aura_*.png`), weapon range, growth of biological ships (only the Growth Chamber and pheromone components), torpedoes and missiles as separate types (both are explosive weapons).

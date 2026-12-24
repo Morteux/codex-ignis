@@ -1,6 +1,6 @@
 # Codex Ignis — tareas pendientes
 
-> Progreso: **252 / 294 tareas (86%)**
+> Progreso: **253 / 294 tareas (86%)**
 
 Leyenda: `[ ]` pendiente · `[x]` hecha · ❓ espera tu decisión. Reglas: `~/.claude/CLAUDE.md` §7. Diseño: el DDW (`docs/DDW.md`, `CLAUDE.md` §1). Secciones terminadas: `tasks-archive.md`. Pruebas manuales: `manual-tests.md`. El orden de las secciones es una propuesta.
 
@@ -169,7 +169,7 @@ Pasadas de `DECISIONS_TO_REVIEW.md` al migrar al flujo global. Cuando el dueño 
 - [x] **T5910** Menú de la cabecera (T5011): con cinco enlaces ocupa dos líneas entre unos 700 y 900 px de ancho
   - Pregunta: ¿se deja así o se cambia? Si se cambia, ¿cómo?
   - Respuesta: A partir de ese ancho, dividelo en las lineas que hagan falta pero repartiendo los enlaces entre sus lineas. Por ejemplo, ahora por debajo del ancho necesario, haces dos lineas con 3 enlaces centrados en cada linea (dueño, 2026-12-24)
-- [ ] **T5911** Iconos de la wiki (T4803): regla «como mucho una vez por línea»
+- [x] **T5911** Iconos de la wiki (T4803): regla «como mucho una vez por línea»
   - Nota: se entendió por concepto, así que una línea que nombra tres tipos de arma muestra tres iconos.
   - Pregunta: ¿es por concepto (como ahora) o un solo icono por línea?
   - Respuesta: Puedes poner tantos iconos como se necesario sin límite siempre que tengan sentido. Si un arma siempre muestra su icono al ser nombrada, debe mostrarlo siempre en cualquier articulo de la wiki salvo excepciones explícitas. (dueño, 2026-12-24)

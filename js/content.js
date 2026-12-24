@@ -521,24 +521,24 @@ export const knowledgeBase = [
             { type: "heading", text: "Solo corbetas", level: 2 },
             { type: "paragraph", text: "Lo más básico para el año 2200." },
             { type: "paragraph", text: "Los enemigos serán aleatorios y no podrás saber nada de ellos ya que no podrás espiarles efectivamente. Solo podrás saber como contrarrestar su flota una vez que ocurra la primera batalla (viendo el log y los componentes enemigos), que en el early game suele ser también la última, así que lo más viable es prepararse contra todo." },
-            { type: "paragraph", text: "Si tienes problemas de amebas o drones mineros, usa [[icon+:energyWeapon|armas de energía]]. Si tienes problemas con entidades de energía, usa [[icon+:kineticWeapon|armas cinéticas]]. Simplemente, haz el protocolo de primer contacto y mira el blindaje y escudo." },
+            { type: "paragraph", text: "Si tienes problemas de amebas o drones mineros, usa [[icon+:energyWeapon|armas de energía]]. Si tienes problemas con entidades de energía, usa [[icon+:kineticWeapon|armas cinéticas]]. Simplemente, haz el protocolo de primer contacto y mira el [[icon+:armor|blindaje]] y escudo." },
             { type: "paragraph", text: "Recomendado usar láser de dron minero si lo tienes disponible hasta contar con plasma y/o cañones automáticos." },
 
             { type: "heading", text: "Solo destructores", level: 2 },
-            { type: "paragraph", text: "Con un diseño especializado, puede superar una flota de corbetas híbrida con armas de energía y cinéticas. El problema es que escalan bastante mal en las siguientes etapas del juego." },
-            { type: "paragraph", text: "No obstante, ahora las corbetas también escalan bastante mal, así que en partidas de larga duración, no es mala idea hacer algunos destructores para tener ventaja sobre las corbetas del early game." },
+            { type: "paragraph", text: "Con un diseño especializado, puede superar una flota de [[icon+:corvette|corbetas]] híbrida con [[icon+:energyWeapon|armas de energía]] y cinéticas. El problema es que escalan bastante mal en las siguientes etapas del juego." },
+            { type: "paragraph", text: "No obstante, ahora las [[icon+:corvette|corbetas]] también escalan bastante mal, así que en partidas de larga duración, no es mala idea hacer algunos [[icon+:destroyer|destructores]] para tener ventaja sobre las [[icon+:corvette|corbetas]] del early game." },
 
             { type: "heading", text: "Apoyo de fragatas", level: 2 },
-            { type: "paragraph", text: "Con el nuevo [[icon+:combatComputer|ordenador de combate]] de asedio, combinar fragatas con corbetas y/o destructores en el early game es muy buena idea para destruir puntos de choque y estaciones defensivas con mucha potencia de flota. Puesto que son objetivos muy duros para las corbetas y los destructores, pero con unas fragatas torpederas, puedes darle fácilmente la vuelta al combate." },
+            { type: "paragraph", text: "Con el nuevo [[icon+:combatComputer|ordenador de combate]] de asedio, combinar fragatas con [[icon+:corvette|corbetas]] y/o [[icon+:destroyer|destructores]] en el early game es muy buena idea para destruir puntos de choque y estaciones defensivas con mucha [[icon+:fleetPower|potencia de flota]]. Puesto que son objetivos muy duros para las [[icon+:corvette|corbetas]] y los [[icon+:destroyer|destructores]], pero con unas fragatas torpederas, puedes darle fácilmente la vuelta al combate." },
             { type: "divider" },
 
             { type: "heading", text: "Mitad de juego" },
 
             { type: "heading", text: "Solo corbetas", level: 2 },
-            { type: "paragraph", text: "En caso de una flota solo de corbetas híbridas puede funcionar, pero las pérdidas tras cada combate son aseguradas, lo que socavará tu economía aún en desarrollo. Poco recomendable en guerras de desgaste. Llegados a este punto, deja de construir corbetas y centrate en fragatas y cruceros." },
+            { type: "paragraph", text: "En caso de una flota solo de [[icon+:corvette|corbetas]] híbridas puede funcionar, pero las pérdidas tras cada combate son aseguradas, lo que socavará tu economía aún en desarrollo. Poco recomendable en guerras de desgaste. Llegados a este punto, deja de construir [[icon+:corvette|corbetas]] y centrate en fragatas y [[icon+:cruiser|cruceros]]." },
 
             { type: "heading", text: "Solo cruceros", level: 2 },
-            { type: "paragraph", text: "Primera versión de una flota de hangares. Dado que aún no tenemos muchas opciones para nuestras armas, puedes acompañar los [[icon+:strikeCraft|hangares]] con solo [[icon+:explosiveWeapon|misiles]] y [[icon+:pointDefense|defensa de punto]]. Si tuvieras los torpedos de largo alcance sería la mejor opción." },
+            { type: "paragraph", text: "Primera versión de una flota de [[icon+:strikeCraft|hangares]]. Dado que aún no tenemos muchas opciones para nuestras armas, puedes acompañar los [[icon+:strikeCraft|hangares]] con solo [[icon+:explosiveWeapon|misiles]] y [[icon+:pointDefense|defensa de punto]]. Si tuvieras los [[icon+:explosiveWeapon|torpedos]] de largo alcance sería la mejor opción." },
 
             { type: "heading", text: "Solo fragatas", level: 2 },
             { type: "paragraph", text: "Las fragatas que podamos hacer en el early game, pueden ayudarnos en esta fase a destruir mayores puntos defensivos del enemigo. Si contamos con un componente de [[icon+:cloaking|sigilo]], es altamente recomendable utilizarlo." },
@@ -546,18 +546,18 @@ export const knowledgeBase = [
 
             { type: "heading", text: "Juego tardío" },
             { type: "heading", text: "Solo acorazados portahangares", level: 2 },
-            { type: "paragraph", text: "Acorazados portahangares. Haciendo uso de la potencia de fuego de largo alcance de las [[icon+:slotX|armas X]], junto con la versatilidad de los [[icon+:strikeCraft|hangares]], además de tener espacio para [[icon+:pointDefense|defensa de punto]] y armas M y S, tenemos el diseño definitivo que lo hará, al menos, decentemente bien contra todo lo que podamos echarnos encima. Si bien, habrá ocasiones donde una flota especializada puede ser superior. Para la mayoría de amenazas como las crisis de mitad de juego, imperios caídos y despertados e incluso algunas crisis de fin de juego, lo hará más que suficientemente bien. Para el arma X puedes elegir entre la lanza de energía y lanzador de arco, en ningún caso utilices el gigacañón." },
+            { type: "paragraph", text: "[[icon+:battleship|Acorazados]] portahangares. Haciendo uso de la potencia de fuego de largo alcance de las [[icon+:slotX|armas X]], junto con la versatilidad de los [[icon+:strikeCraft|hangares]], además de tener espacio para [[icon+:pointDefense|defensa de punto]] y armas M y S, tenemos el diseño definitivo que lo hará, al menos, decentemente bien contra todo lo que podamos echarnos encima. Si bien, habrá ocasiones donde una flota especializada puede ser superior. Para la mayoría de amenazas como las crisis de mitad de juego, imperios caídos y despertados e incluso algunas crisis de fin de juego, lo hará más que suficientemente bien. Para el [[icon+:slotX|arma X]] puedes elegir entre la lanza de energía y lanzador de arco, en ningún caso utilices el [[icon+:kineticWeapon|gigacañón]]." },
             { type: "divider" },
 
             { type: "heading", text: "Final de juego" },
 
             { type: "heading", text: "Acorazados", level: 2 },
-            { type: "paragraph", text: "De 1 a 3 [[icon+:titan|titanes]] (opcional), el resto mitad de [[icon+:battleship|acorazados]] artilleros y mitad de acorazados portahangares." },
+            { type: "paragraph", text: "De 1 a 3 [[icon+:titan|titanes]] (opcional), el resto mitad de [[icon+:battleship|acorazados]] artilleros y mitad de [[icon+:battleship|acorazados]] portahangares." },
             {
                 type: "columns",
                 columns: [
                     [{ type: "paragraph", text: "Si elijes llevar titán, sirve de apoyo con sus auras. Si llevas más de uno, cada uno debe llevar un aura ofensiva distinta." }],
-                    [{ type: "paragraph", text: "Los acorazados portahangares sirve de escudo defensivo contra naves más pequeñas como corbetas, destructores, naves de ataque y fragatas, mientras que lo hacen bien contra naves más grandes. Además, cuenta con un arma X que le sirve de artillería contra objetivos grandes." }]
+                    [{ type: "paragraph", text: "Los [[icon+:battleship|acorazados]] portahangares sirve de escudo defensivo contra naves más pequeñas como [[icon+:corvette|corbetas]], [[icon+:destroyer|destructores]], naves de ataque y fragatas, mientras que lo hacen bien contra naves más grandes. Además, cuenta con un [[icon+:slotX|arma X]] que le sirve de artillería contra objetivos grandes." }]
                 ]
             },
 
@@ -566,29 +566,29 @@ export const knowledgeBase = [
             {
                 type: "columns",
                 columns: [
-                    [{ type: "paragraph", text: "Si elijes cruceros torpederos de corto alcance con [[icon+:cloaking|sigilo]]. Son el ariete que derrumba grandes objetivos haciendo un daño absurdamente devastador contra enemigos estáticos o de gran tamaño, como naves capitales, titanes, estaciones estelars, leviatanes, etc. Corres el riesgo de sufrir grandes pérdidas." }],
-                    [{ type: "paragraph", text: "Si elijes cruceros torpederos de largo alance. Son la artillería de asedio que destruye puntos de choque y otras defensa desde la seguridad de la distancia. Brindan la potencia destructora del fuego de artillería que tienen más limitados los acorazados portahangares. Cabe destacar que son muy débiles cuando el enemigo te supera o iguala en alcance de armas." }]
+                    [{ type: "paragraph", text: "Si elijes [[icon+:cruiser|cruceros]] torpederos de corto alcance con [[icon+:cloaking|sigilo]]. Son el ariete que derrumba grandes objetivos haciendo un daño absurdamente devastador contra enemigos estáticos o de gran tamaño, como naves capitales, [[icon+:titan|titanes]], estaciones estelars, leviatanes, etc. Corres el riesgo de sufrir grandes pérdidas." }],
+                    [{ type: "paragraph", text: "Si elijes [[icon+:cruiser|cruceros]] torpederos de largo alance. Son la artillería de asedio que destruye puntos de choque y otras defensa desde la seguridad de la distancia. Brindan la potencia destructora del fuego de artillería que tienen más limitados los [[icon+:battleship|acorazados]] portahangares. Cabe destacar que son muy débiles cuando el enemigo te supera o iguala en alcance de armas." }]
                 ]
             },
 
             { type: "heading", text: "Titanes", level: 2 },
-            { type: "paragraph", text: "En caso de no querer repartir los [[icon+:titan|titanes]] en distintas flotas, puedes hacer una flota únicamente con todos tus titanes. Agrupando distintas auras ofensivas y defensivas, te aseguras tenerlas todas activas aunque pierdas algunos titanes, ya que siempre tendrás más de un titán con cada tipo de arma. Esta flota es más vulnerable en solitario, así que combiene acompañarla de una flota de acorazados portahangares normal." },
+            { type: "paragraph", text: "En caso de no querer repartir los [[icon+:titan|titanes]] en distintas flotas, puedes hacer una flota únicamente con todos tus [[icon+:titan|titanes]]. Agrupando distintas auras ofensivas y defensivas, te aseguras tenerlas todas activas aunque pierdas algunos [[icon+:titan|titanes]], ya que siempre tendrás más de un titán con cada tipo de arma. Esta flota es más vulnerable en solitario, así que combiene acompañarla de una flota de [[icon+:battleship|acorazados]] portahangares normal." },
             { type: "divider" },
 
             { type: "heading", text: "Defensas" },
 
             { type: "heading", text: "Combinación de plataformas de defensa con cañones de iones.", level: 2 },
-            { type: "paragraph", text: "Puedes combinar plataformas y cañones de formas distintas según la necesidad, aunque una vez construyas las defensas de una base estelar, difícilmente podrás cambiarla hasta que sean destruidas." },
+            { type: "paragraph", text: "Puedes combinar plataformas y cañones de formas distintas según la necesidad, aunque una vez construyas las defensas de una [[icon+:starbase|base estelar]], difícilmente podrás cambiarla hasta que sean destruidas." },
             {
                 type: "list", items: [
-                    "**Un [[icon+:ionCannon|cañón de iones]] con muchas plataformas de defensa:** efectiva contra flotas de imperios de IA. Se utiliza un único cañón de iones por dos motivos: el principal, es poder tener rango suficiente para atacar a naves en cualquier parte del sistema, de forma que ninguna pueda cruzar por el borde sin que la base estelar la ataque por estar fuera de rango; el segundo, tener algo de daño extra contra naves de gran tamaño como titanes, acorazados y bionaves ancianas. Por otro lado, las plataformas de defensas, ya sean de hangares o torpedos de largo alcance, serán la fuente principal de daño para cualquier tipo de naves, especialmente las de pequeño y mediano tamaño. Puede funcionar como única defensa en el sistema, dañando seriamente la flota enemiga o incluso repeliendo el ataque. No obstante, sufrirá muchisimas bajas y es recomendable usar una flota completa que reciba principalmente el daño.",
-                    "**Todos los [[icon+:ionCannon|cañones de iones]] posibles y rellenar los espacios sobrantes con plataformas de defensa:** efectiva contra flotas de imperios caídos/despertados y crisis de mitad y fin de juego. Los cañones de iones serán capaces de casi barrer al completo las naves grandes en las primeras dos salvas, mientras que estarán desprotegidas contra naves pequeñas. Por esto, recomiendo rellenar los huevos con plataformas de defensa con hangares, que proporcionan algo de defensa extra contra misiles y torpedos. No obstante, este tipo de defensas suelen usarse como apoyo a una flota completa y nunca como defensa única. Aunque gracias al daño colateral de las armas T, ahora es viable utilizar solo cañones de iones, ya que podrán acabar con flotas enteras de naves pequeñas si consiguen acertar dos o tres disparos de un arma T."
+                    "**Un [[icon+:ionCannon|cañón de iones]] con muchas plataformas de defensa:** efectiva contra flotas de imperios de IA. Se utiliza un único [[icon+:ionCannon|cañón de iones]] por dos motivos: el principal, es poder tener rango suficiente para atacar a naves en cualquier parte del sistema, de forma que ninguna pueda cruzar por el borde sin que la [[icon+:starbase|base estelar]] la ataque por estar fuera de rango; el segundo, tener algo de daño extra contra naves de gran tamaño como [[icon+:titan|titanes]], [[icon+:battleship|acorazados]] y bionaves ancianas. Por otro lado, las plataformas de defensas, ya sean de [[icon+:strikeCraft|hangares]] o [[icon+:explosiveWeapon|torpedos]] de largo alcance, serán la fuente principal de daño para cualquier tipo de naves, especialmente las de pequeño y mediano tamaño. Puede funcionar como única defensa en el sistema, dañando seriamente la flota enemiga o incluso repeliendo el ataque. No obstante, sufrirá muchisimas bajas y es recomendable usar una flota completa que reciba principalmente el daño.",
+                    "**Todos los [[icon+:ionCannon|cañones de iones]] posibles y rellenar los espacios sobrantes con plataformas de defensa:** efectiva contra flotas de imperios caídos/despertados y crisis de mitad y fin de juego. Los [[icon+:ionCannon|cañones de iones]] serán capaces de casi barrer al completo las naves grandes en las primeras dos salvas, mientras que estarán desprotegidas contra naves pequeñas. Por esto, recomiendo rellenar los huevos con plataformas de defensa con [[icon+:strikeCraft|hangares]], que proporcionan algo de defensa extra contra [[icon+:explosiveWeapon|misiles]] y [[icon+:explosiveWeapon|torpedos]]. No obstante, este tipo de defensas suelen usarse como apoyo a una flota completa y nunca como defensa única. Aunque gracias al daño colateral de las [[icon+:slotT|armas T]], ahora es viable utilizar solo [[icon+:ionCannon|cañones de iones]], ya que podrán acabar con flotas enteras de naves pequeñas si consiguen acertar dos o tres disparos de un arma T."
                 ]
             },
 
             { type: "heading", text: "Posicionamiento de la ciudadela de espacio profundo.", level: 2 },
-            { type: "paragraph", text: "Para la [[icon+:spaceCitadel|ciudadela de espacio profundo]] el posicionamiento es clave. Ya que el único diseño que tenemos para la ciudadela de nivel tres es de largo alcance, queremos posicionar nuestras ciudadelas en los bordes de los sistemas lejos de los saltos de hipervías por donde puedan entrar las posibles flotas hostiles. Así pues, necesitaremos alejar la ciudadela lo suficiente para que no esté cerca de cada entrada de hipervía, ni de la base estelar central, pero que sus hangares y arma X estén a rango para disparar." },
-            { type: "paragraph", text: "Una segunda opción, es posicionar nuestra ciudadela justo en el borde del salto. Si bien desperdiciaremos el arma X y las armas L en la gran mayoría de casos, podemos construir en la propia ciudadela plataformas de defensa de corto alcance con armas híbridas de energía y cinéticas o directamente con torpedos de corto alcance, para que puedan comenzar a atacar en cuanto la flota enemiga salte al sistema." },
+            { type: "paragraph", text: "Para la [[icon+:spaceCitadel|ciudadela de espacio profundo]] el posicionamiento es clave. Ya que el único diseño que tenemos para la ciudadela de nivel tres es de largo alcance, queremos posicionar nuestras ciudadelas en los bordes de los sistemas lejos de los saltos de hipervías por donde puedan entrar las posibles flotas hostiles. Así pues, necesitaremos alejar la ciudadela lo suficiente para que no esté cerca de cada entrada de hipervía, ni de la [[icon+:starbase|base estelar]] central, pero que sus [[icon+:strikeCraft|hangares]] y [[icon+:slotX|arma X]] estén a rango para disparar." },
+            { type: "paragraph", text: "Una segunda opción, es posicionar nuestra ciudadela justo en el borde del salto. Si bien desperdiciaremos el [[icon+:slotX|arma X]] y las armas L en la gran mayoría de casos, podemos construir en la propia ciudadela plataformas de defensa de corto alcance con armas híbridas de energía y cinéticas o directamente con [[icon+:explosiveWeapon|torpedos]] de corto alcance, para que puedan comenzar a atacar en cuanto la flota enemiga salte al sistema." },
 
             { type: "divider" },
             { type: "quote", text: "Hay batallas que se ganan antes de ser libradas. Hay guerras que se ganan antes de que el enemigo comprenda que han comenzado.", cite: "Apóstata Sin Nombre, sobre estrategias para derrotar a Cetana, La Reina Sintética", portrait: "img/citas/Nameless_Apostate.png", portraitAlt: "Apóstata Sin Nombre" }
@@ -603,11 +603,11 @@ export const knowledgeBase = [
                     { type: "heading", text: "Corvettes Only", level: 2 },
                     { type: "paragraph", text: "The most basic option for the year 2200." },
                     { type: "paragraph", text: "Enemies will be random, and you won't be able to know much about them since you won't be able to effectively spy on them. You'll only be able to figure out how to counter their fleet once the first battle takes place (by checking the log and enemy components), which in the early game is usually also the last one, so the most viable approach is to prepare for everything." },
-                    { type: "paragraph", text: "If you're having trouble with amoebas or mining drones, use [[icon+:energyWeapon|energy weapons]]. If you're having trouble with energy entities, use [[icon+:kineticWeapon|kinetic weapons]]. Simply complete the First Contact procedure and check their armor and shields." },
+                    { type: "paragraph", text: "If you're having trouble with amoebas or mining drones, use [[icon+:energyWeapon|energy weapons]]. If you're having trouble with energy entities, use [[icon+:kineticWeapon|kinetic weapons]]. Simply complete the First Contact procedure and check their [[icon+:armor|armor]] and shields." },
                     { type: "paragraph", text: "Using a Mining Drone Laser is recommended if available, until you have access to plasma and/or autocannons." },
 
                     { type: "heading", text: "Destroyers Only", level: 2 },
-                    { type: "paragraph", text: "With a specialized design, they can overcome a hybrid corvette fleet using both energy and kinetic weapons. The problem is that they scale rather poorly in the later stages of the game." },
+                    { type: "paragraph", text: "With a specialized design, they can overcome a hybrid corvette fleet using both energy and [[icon+:kineticWeapon|kinetic weapons]]. The problem is that they scale rather poorly in the later stages of the game." },
                     { type: "paragraph", text: "However, corvettes also scale rather poorly now, so in long games, building a few destroyers is not a bad idea to gain an advantage over early-game corvettes." },
 
                     { type: "heading", text: "Frigate Support", level: 2 },
@@ -617,7 +617,7 @@ export const knowledgeBase = [
                     { type: "heading", text: "Mid Game" },
 
                     { type: "heading", text: "Corvettes Only", level: 2 },
-                    { type: "paragraph", text: "A fleet consisting only of hybrid corvettes can work, but losses after every battle are guaranteed, which will hurt your still-developing economy. Not recommended for wars of attrition. At this point, stop building corvettes and focus on frigates and cruisers." },
+                    { type: "paragraph", text: "A fleet consisting only of hybrid corvettes can work, but losses after every battle are guaranteed, which will hurt your still-developing economy. Not recommended for wars of attrition. At this point, stop building corvettes and focus on frigates and [[icon+:cruiser|cruisers]]." },
 
                     { type: "heading", text: "Cruisers Only", level: 2 },
                     { type: "paragraph", text: "First version of a carrier fleet. Since we still don't have many options for our weapons, you can pair the [[icon+:strikeCraft|hangars]] with only [[icon+:explosiveWeapon|missiles]] and [[icon+:pointDefense|point-defense weapons]]. If you have access to long-range torpedoes, that would be the best option." },
@@ -628,18 +628,18 @@ export const knowledgeBase = [
 
                     { type: "heading", text: "Late Game" },
                     { type: "heading", text: "Carrier Battleships Only", level: 2 },
-                    { type: "paragraph", text: "Carrier battleships. Making use of the long-range firepower of [[icon+:slotX|X-slot weapons]], together with the versatility of [[icon+:strikeCraft|hangars]], while also having room for [[icon+:pointDefense|point defense]] and M and S weapons, we have the ultimate design that will perform at least decently against anything we can throw at it. There will still be situations where a specialized fleet can perform better. Against most threats, such as mid-game crises, Fallen and Awakened Empires, and even some end-game crises, it will perform more than well enough. For the X-slot weapon, you can choose between the energy lance and arc emitter. Under no circumstances should you use the Giga Cannon." },
+                    { type: "paragraph", text: "Carrier [[icon+:battleship|battleships]]. Making use of the long-range firepower of [[icon+:slotX|X-slot weapons]], together with the versatility of [[icon+:strikeCraft|hangars]], while also having room for [[icon+:pointDefense|point defense]] and M and S weapons, we have the ultimate design that will perform at least decently against anything we can throw at it. There will still be situations where a specialized fleet can perform better. Against most threats, such as mid-game crises, Fallen and Awakened Empires, and even some end-game crises, it will perform more than well enough. For the X-slot weapon, you can choose between the energy lance and arc emitter. Under no circumstances should you use the Giga Cannon." },
                     { type: "divider" },
 
                     { type: "heading", text: "End Game" },
 
                     { type: "heading", text: "Battleships", level: 2 },
-                    { type: "paragraph", text: "1 to 3 [[icon+:titan|Titans]] (optional), with the rest split evenly between artillery [[icon+:battleship|battleships]] and carrier battleships." },
+                    { type: "paragraph", text: "1 to 3 [[icon+:titan|Titans]] (optional), with the rest split evenly between artillery [[icon+:battleship|battleships]] and carrier [[icon+:battleship|battleships]]." },
                     {
                         type: "columns",
                         columns: [
                             [{ type: "paragraph", text: "If you choose to bring a Titan, it serves as support through its auras. If you bring more than one, each should use a different offensive aura." }],
-                            [{ type: "paragraph", text: "Carrier battleships serve as a defensive shield against smaller ships such as corvettes, destroyers, strike craft, and frigates, while also performing well against larger ships. They also have an X-slot weapon that serves as artillery against large targets." }]
+                            [{ type: "paragraph", text: "Carrier [[icon+:battleship|battleships]] serve as a defensive shield against smaller ships such as corvettes, destroyers, strike craft, and frigates, while also performing well against larger ships. They also have an X-slot weapon that serves as artillery against large targets." }]
                         ]
                     },
 
@@ -648,29 +648,29 @@ export const knowledgeBase = [
                     {
                         type: "columns",
                         columns: [
-                            [{ type: "paragraph", text: "If you choose short-range torpedo cruisers with [[icon+:cloaking|cloaking]], they are the battering ram that brings down large targets, dealing absurdly devastating damage against stationary or massive enemies such as capital ships, Titans, Starbases, Leviathans, etc. You run the risk of suffering heavy losses." }],
-                            [{ type: "paragraph", text: "If you choose long-range torpedo cruisers, they are the siege artillery that destroys chokepoints and other defenses from the safety of long range. They provide the destructive firepower of artillery that carrier battleships have more limited access to. It should be noted that they are very weak when the enemy outranges you or has equal weapon range." }]
+                            [{ type: "paragraph", text: "If you choose short-range torpedo [[icon+:cruiser|cruisers]] with [[icon+:cloaking|cloaking]], they are the battering ram that brings down large targets, dealing absurdly devastating damage against stationary or massive enemies such as capital ships, [[icon+:titan|Titans]], Starbases, Leviathans, etc. You run the risk of suffering heavy losses." }],
+                            [{ type: "paragraph", text: "If you choose long-range torpedo [[icon+:cruiser|cruisers]], they are the siege artillery that destroys chokepoints and other defenses from the safety of long range. They provide the destructive firepower of artillery that carrier [[icon+:battleship|battleships]] have more limited access to. It should be noted that they are very weak when the enemy outranges you or has equal weapon range." }]
                         ]
                     },
 
                     { type: "heading", text: "Titans", level: 2 },
-                    { type: "paragraph", text: "If you don't want to distribute your [[icon+:titan|Titans]] among different fleets, you can create a fleet consisting entirely of your Titans. By grouping different offensive and defensive auras together, you can ensure that they remain active even if you lose some Titans, since you will always have more than one Titan with each type of weapon. This fleet is more vulnerable on its own, so it is advisable to support it with a standard carrier battleship fleet." },
+                    { type: "paragraph", text: "If you don't want to distribute your [[icon+:titan|Titans]] among different fleets, you can create a fleet consisting entirely of your [[icon+:titan|Titans]]. By grouping different offensive and defensive auras together, you can ensure that they remain active even if you lose some [[icon+:titan|Titans]], since you will always have more than one Titan with each type of weapon. This fleet is more vulnerable on its own, so it is advisable to support it with a standard carrier [[icon+:battleship|battleship]] fleet." },
                     { type: "divider" },
 
                     { type: "heading", text: "Defenses" },
 
                     { type: "heading", text: "Defense Platforms with Ion Cannons", level: 2 },
-                    { type: "paragraph", text: "You can combine platforms and ion cannons in different ways depending on your needs, although once you build a starbase's defenses, you will hardly be able to change them until they are destroyed." },
+                    { type: "paragraph", text: "You can combine platforms and [[icon+:ionCannon|ion cannons]] in different ways depending on your needs, although once you build a [[icon+:starbase|starbase]]'s defenses, you will hardly be able to change them until they are destroyed." },
                     {
                         type: "list", items: [
-                            "**One [[icon+:ionCannon|Ion Cannon]] with many Defense Platforms:** effective against AI empire fleets. A single Ion Cannon is used for two reasons: the main one is to have enough range to attack ships anywhere in the system, so that none of them can slip past the edge without the starbase attacking them because they are out of range; the second is to have some extra damage against large ships such as Titans, Battleships, and Ancient Dreadnoughts. Meanwhile, the defense platforms, whether equipped with hangars or long-range torpedoes, will be the primary source of damage against all types of ships, especially small and medium-sized ones. It can work as the only defense in the system, seriously damaging the enemy fleet or even repelling the attack. However, it will suffer very heavy losses, so it is recommended to use a full fleet to absorb most of the damage.",
-                            "**As many [[icon+:ionCannon|Ion Cannons]] as possible, filling the remaining slots with Defense Platforms:** effective against Fallen/Awakened Empire fleets and mid-game and end-game crises. The Ion Cannons will be capable of almost completely wiping out large ships in the first two volleys, while leaving the defense vulnerable against small ships. For this reason, I recommend filling the gaps with hangar-equipped Defense Platforms, which provide some additional defense against missiles and torpedoes. However, this type of defense is usually used to support a full fleet and never as the sole defense. Thanks to the collateral damage from T-slot weapons, it is now viable to use only Ion Cannons, as they can wipe out entire fleets of small ships if they manage to land two or three hits from a T-slot weapon."
+                            "**One [[icon+:ionCannon|Ion Cannon]] with many Defense Platforms:** effective against AI empire fleets. A single [[icon+:ionCannon|Ion Cannon]] is used for two reasons: the main one is to have enough range to attack ships anywhere in the system, so that none of them can slip past the edge without the [[icon+:starbase|starbase]] attacking them because they are out of range; the second is to have some extra damage against large ships such as [[icon+:titan|Titans]], [[icon+:battleship|Battleships]], and Ancient Dreadnoughts. Meanwhile, the defense platforms, whether equipped with [[icon+:strikeCraft|hangars]] or long-range torpedoes, will be the primary source of damage against all types of ships, especially small and medium-sized ones. It can work as the only defense in the system, seriously damaging the enemy fleet or even repelling the attack. However, it will suffer very heavy losses, so it is recommended to use a full fleet to absorb most of the damage.",
+                            "**As many [[icon+:ionCannon|Ion Cannons]] as possible, filling the remaining slots with Defense Platforms:** effective against Fallen/Awakened Empire fleets and mid-game and end-game crises. The [[icon+:ionCannon|Ion Cannons]] will be capable of almost completely wiping out large ships in the first two volleys, while leaving the defense vulnerable against small ships. For this reason, I recommend filling the gaps with hangar-equipped Defense Platforms, which provide some additional defense against [[icon+:explosiveWeapon|missiles]] and torpedoes. However, this type of defense is usually used to support a full fleet and never as the sole defense. Thanks to the collateral damage from T-slot weapons, it is now viable to use only [[icon+:ionCannon|Ion Cannons]], as they can wipe out entire fleets of small ships if they manage to land two or three hits from a T-slot weapon."
                         ]
                     },
 
                     { type: "heading", text: "Deep Space Citadel Positioning", level: 2 },
-                    { type: "paragraph", text: "For a [[icon+:spaceCitadel|Deep Space Citadel]], positioning is key. Since the only design we have for a level-three Citadel is long-range, we want to position our Citadels on the edges of systems, far from hyperlane entrances where hostile fleets may enter. We therefore need to place the Citadel far enough away that it is not close to each hyperlane entrance or the central starbase, while still keeping its hangars and X-slot weapon within firing range." },
-                    { type: "paragraph", text: "A second option is to place our Citadel right at the edge of the hyperlane entrance. Although we will waste the X-slot weapon and L weapons in most cases, we can build short-range Defense Platforms directly at the Citadel, equipped with hybrid energy and kinetic weapons or simply short-range torpedoes, allowing them to begin attacking as soon as the enemy fleet jumps into the system." },
+                    { type: "paragraph", text: "For a [[icon+:spaceCitadel|Deep Space Citadel]], positioning is key. Since the only design we have for a level-three Citadel is long-range, we want to position our Citadels on the edges of systems, far from hyperlane entrances where hostile fleets may enter. We therefore need to place the Citadel far enough away that it is not close to each hyperlane entrance or the central [[icon+:starbase|starbase]], while still keeping its [[icon+:strikeCraft|hangars]] and X-slot weapon within firing range." },
+                    { type: "paragraph", text: "A second option is to place our Citadel right at the edge of the hyperlane entrance. Although we will waste the X-slot weapon and L weapons in most cases, we can build short-range Defense Platforms directly at the Citadel, equipped with hybrid energy and [[icon+:kineticWeapon|kinetic weapons]] or simply short-range torpedoes, allowing them to begin attacking as soon as the enemy fleet jumps into the system." },
 
                     { type: "divider" },
                     { type: "quote", text: "Some battles are won before they are fought. Some wars are won before the enemy understands they have begun.", cite: "Nameless Apostate, on strategies for defeating Cetana, the Synthetic Queen", portrait: "img/citas/Nameless_Apostate.png", portraitAlt: "Nameless Apostate" }
@@ -685,11 +685,11 @@ export const knowledgeBase = [
                     { type: "heading", text: "コルベットのみ", level: 2 },
                     { type: "paragraph", text: "2200年における最も基本的な選択肢です。" },
                     { type: "paragraph", text: "敵はランダムであり、効果的に諜報できないため、敵について事前に知ることはほとんどできません。敵艦隊への対策を判断できるのは、最初の戦闘が発生した後（戦闘ログと敵艦のコンポーネントを確認してから）だけです。しかも序盤では、その最初の戦闘が最後の戦闘になることも珍しくありません。そのため、可能な限りあらゆる状況に備えるのが現実的です。" },
-                    { type: "paragraph", text: "スペースアメーバや採掘ドローンに苦戦する場合は、[[icon+:energyWeapon|エネルギー兵器]]を使用してください。エネルギー存在に苦戦する場合は、[[icon+:kineticWeapon|実弾兵器]]を使用してください。第一次接触プロトコルを完了させ、相手の装甲とシールドを確認するだけで十分です。" },
+                    { type: "paragraph", text: "スペースアメーバや採掘ドローンに苦戦する場合は、[[icon+:energyWeapon|エネルギー兵器]]を使用してください。エネルギー存在に苦戦する場合は、[[icon+:kineticWeapon|実弾兵器]]を使用してください。第一次接触プロトコルを完了させ、相手の[[icon+:armor|装甲]]とシールドを確認するだけで十分です。" },
                     { type: "paragraph", text: "利用可能であれば、プラズマおよび／またはオートキャノンを入手するまで、採掘ドローンレーザーを使用することを推奨します。" },
 
                     { type: "heading", text: "駆逐艦のみ", level: 2 },
-                    { type: "paragraph", text: "特化した設計であれば、エネルギー兵器と実弾兵器を組み合わせたハイブリッド型コルベット艦隊を上回ることができます。問題は、ゲーム後半になるにつれてスケーリングがかなり悪くなることです。" },
+                    { type: "paragraph", text: "特化した設計であれば、[[icon+:energyWeapon|エネルギー兵器]]と[[icon+:kineticWeapon|実弾兵器]]を組み合わせたハイブリッド型コルベット艦隊を上回ることができます。問題は、ゲーム後半になるにつれてスケーリングがかなり悪くなることです。" },
                     { type: "paragraph", text: "ただし、現在ではコルベットもスケーリングがかなり悪いため、長期戦になるゲームでは、序盤のコルベットに対して優位を取るために駆逐艦を数隻建造するのも悪くありません。" },
 
                     { type: "heading", text: "フリゲートによる支援", level: 2 },
@@ -699,7 +699,7 @@ export const knowledgeBase = [
                     { type: "heading", text: "中盤" },
 
                     { type: "heading", text: "コルベットのみ", level: 2 },
-                    { type: "paragraph", text: "ハイブリッド型コルベットのみで構成した艦隊でも機能する場合はありますが、戦闘のたびに損害が発生することが確実であり、発展途上の経済に大きな負担をかけます。消耗戦にはあまりおすすめできません。この段階ではコルベットの建造をやめ、フリゲートと巡洋艦に集中しましょう。" },
+                    { type: "paragraph", text: "ハイブリッド型コルベットのみで構成した艦隊でも機能する場合はありますが、戦闘のたびに損害が発生することが確実であり、発展途上の経済に大きな負担をかけます。消耗戦にはあまりおすすめできません。この段階ではコルベットの建造をやめ、フリゲートと[[icon+:cruiser|巡洋艦]]に集中しましょう。" },
 
                     { type: "heading", text: "巡洋艦のみ", level: 2 },
                     { type: "paragraph", text: "空母艦隊の初期型です。まだ兵器の選択肢が多くないため、[[icon+:strikeCraft|ハンガー]]に加えて[[icon+:explosiveWeapon|ミサイル]]と[[icon+:pointDefense|ポイント・ディフェンス]]のみを搭載することができます。長距離魚雷を利用できるのであれば、それが最良の選択肢です。" },
@@ -720,7 +720,7 @@ export const knowledgeBase = [
                     {
                         type: "columns",
                         columns: [
-                            [{ type: "paragraph", text: "タイタンを編成する場合は、オーラによる支援役として機能します。複数編成する場合は、それぞれ異なる攻撃オーラを持たせるべきです。" }],
+                            [{ type: "paragraph", text: "[[icon+:titan|タイタン]]を編成する場合は、オーラによる支援役として機能します。複数編成する場合は、それぞれ異なる攻撃オーラを持たせるべきです。" }],
                             [{ type: "paragraph", text: "空母型戦艦は、コルベット、駆逐艦、艦載機、フリゲートなどの小型艦に対する防御の盾として機能すると同時に、大型艦に対しても高い性能を発揮します。また、Xスロット兵器によって大型目標に対する砲撃も可能です。" }]
                         ]
                     },
@@ -730,29 +730,29 @@ export const knowledgeBase = [
                     {
                         type: "columns",
                         columns: [
-                            [{ type: "paragraph", text: "短距離魚雷と[[icon+:cloaking|クローキング]]を搭載した巡洋艦を選ぶ場合、それは大型目標を打ち倒す破城槌となります。静止している敵や、主力艦、タイタン、星系基地、リヴァイアサンなどの巨大な敵に対して、非常に強烈なダメージを与えられます。ただし、大きな損害を受けるリスクがあります。" }],
+                            [{ type: "paragraph", text: "短距離魚雷と[[icon+:cloaking|クローキング]]を搭載した[[icon+:cruiser|巡洋艦]]を選ぶ場合、それは大型目標を打ち倒す破城槌となります。静止している敵や、主力艦、[[icon+:titan|タイタン]]、[[icon+:starbase|星系基地]]、リヴァイアサンなどの巨大な敵に対して、非常に強烈なダメージを与えられます。ただし、大きな損害を受けるリスクがあります。" }],
                             [{ type: "paragraph", text: "長距離魚雷巡洋艦を選ぶ場合、それは安全な長距離からチョークポイントやその他の防衛拠点を破壊する攻城砲となります。空母型戦艦では限られている、砲撃艦隊としての破壊力を提供します。ただし、敵に射程で上回られるか、同等の射程を持たれると非常に脆弱になります。" }]
                         ]
                     },
 
                     { type: "heading", text: "タイタン", level: 2 },
-                    { type: "paragraph", text: "[[icon+:titan|タイタン]]を複数の艦隊に分散させたくない場合は、すべてのタイタンだけで構成された艦隊を作ることもできます。異なる攻撃オーラと防御オーラを集約することで、複数のタイタンが同じ種類の兵装を持つようにすれば、一部のタイタンを失ってもすべてのオーラを維持できます。この艦隊は単独ではより脆弱なので、通常の空母型戦艦艦隊を随伴させることを推奨します。" },
+                    { type: "paragraph", text: "[[icon+:titan|タイタン]]を複数の艦隊に分散させたくない場合は、すべての[[icon+:titan|タイタン]]だけで構成された艦隊を作ることもできます。異なる攻撃オーラと防御オーラを集約することで、複数の[[icon+:titan|タイタン]]が同じ種類の兵装を持つようにすれば、一部の[[icon+:titan|タイタン]]を失ってもすべてのオーラを維持できます。この艦隊は単独ではより脆弱なので、通常の空母型戦艦艦隊を随伴させることを推奨します。" },
                     { type: "divider" },
 
                     { type: "heading", text: "防衛" },
 
                     { type: "heading", text: "防衛プラットフォームとイオンキャノンの組み合わせ", level: 2 },
-                    { type: "paragraph", text: "必要に応じて防衛プラットフォームとイオンキャノンをさまざまな形で組み合わせることができます。ただし、星系基地の防衛設備を建造してしまうと、それらが破壊されるまで変更するのは困難です。" },
+                    { type: "paragraph", text: "必要に応じて防衛プラットフォームと[[icon+:ionCannon|イオンキャノン]]をさまざまな形で組み合わせることができます。ただし、[[icon+:starbase|星系基地]]の防衛設備を建造してしまうと、それらが破壊されるまで変更するのは困難です。" },
                     {
                         type: "list", items: [
-                            "**[[icon+:ionCannon|イオンキャノン]]1基＋大量の防衛プラットフォーム：** AI帝国の艦隊に対して有効です。イオンキャノンを1基だけ使用する理由は2つあります。主な理由は、星系内のどこにいる艦船にも攻撃できるだけの射程を確保し、射程外にいるという理由で星系基地が攻撃できない範囲を敵艦がすり抜けるのを防ぐことです。2つ目は、タイタン、戦艦、古代のドレッドノートなどの大型艦に対して追加のダメージを与えることです。一方、防衛プラットフォームは、ハンガー型でも長距離魚雷型でも、あらゆる艦船に対する主なダメージ源となり、特に小型・中型艦に対して有効です。システム内で唯一の防衛として機能させ、敵艦隊に深刻な損害を与えたり、攻撃を撃退したりすることも可能です。ただし、大量の損失を受けるため、主なダメージを受ける役として完全な艦隊を用意することを推奨します。",
-                            "**可能な限り[[icon+:ionCannon|イオンキャノン]]を配置し、残りのスロットを防衛プラットフォームで埋める：** 没落した帝国／覚醒した帝国の艦隊、および中盤・終盤の危機に対して有効です。イオンキャノンは最初の2斉射で大型艦をほぼ完全に一掃できる一方、小型艦に対しては防衛が手薄になります。そのため、残りの枠をハンガー搭載型の防衛プラットフォームで埋めることを推奨します。これにより、ミサイルや魚雷に対する防御力を追加できます。ただし、この種の防衛は通常、完全な艦隊を支援するために使用するものであり、単独の防衛として使用するべきではありません。Tスロット兵器の範囲ダメージのおかげで、イオンキャノンのみを使用する構成も現在では実用的です。Tスロット兵器が2～3発命中すれば、小型艦のみで構成された艦隊を丸ごと撃破できる可能性があります。"
+                            "**[[icon+:ionCannon|イオンキャノン]]1基＋大量の防衛プラットフォーム：** AI帝国の艦隊に対して有効です。[[icon+:ionCannon|イオンキャノン]]を1基だけ使用する理由は2つあります。主な理由は、星系内のどこにいる艦船にも攻撃できるだけの射程を確保し、射程外にいるという理由で[[icon+:starbase|星系基地]]が攻撃できない範囲を敵艦がすり抜けるのを防ぐことです。2つ目は、[[icon+:titan|タイタン]]、[[icon+:battleship|戦艦]]、古代のドレッドノートなどの大型艦に対して追加のダメージを与えることです。一方、防衛プラットフォームは、ハンガー型でも長距離魚雷型でも、あらゆる艦船に対する主なダメージ源となり、特に小型・中型艦に対して有効です。システム内で唯一の防衛として機能させ、敵艦隊に深刻な損害を与えたり、攻撃を撃退したりすることも可能です。ただし、大量の損失を受けるため、主なダメージを受ける役として完全な艦隊を用意することを推奨します。",
+                            "**可能な限り[[icon+:ionCannon|イオンキャノン]]を配置し、残りのスロットを防衛プラットフォームで埋める：** 没落した帝国／覚醒した帝国の艦隊、および中盤・終盤の危機に対して有効です。[[icon+:ionCannon|イオンキャノン]]は最初の2斉射で大型艦をほぼ完全に一掃できる一方、小型艦に対しては防衛が手薄になります。そのため、残りの枠をハンガー搭載型の防衛プラットフォームで埋めることを推奨します。これにより、[[icon+:explosiveWeapon|ミサイル]]や魚雷に対する防御力を追加できます。ただし、この種の防衛は通常、完全な艦隊を支援するために使用するものであり、単独の防衛として使用するべきではありません。Tスロット兵器の範囲ダメージのおかげで、[[icon+:ionCannon|イオンキャノン]]のみを使用する構成も現在では実用的です。Tスロット兵器が2～3発命中すれば、小型艦のみで構成された艦隊を丸ごと撃破できる可能性があります。"
                         ]
                     },
 
                     { type: "heading", text: "深宇宙要塞の配置", level: 2 },
-                    { type: "paragraph", text: "[[icon+:spaceCitadel|深宇宙要塞]]では配置が重要です。レベル3の要塞で使用できる設計が長距離型しかないため、敵対艦隊が侵入する可能性のあるハイパーレーンの入口から離れた、星系の端に要塞を配置したいところです。したがって、各ハイパーレーン入口や中央の星系基地から十分に離しつつ、ハンガーとXスロット兵器が射程内に収まる位置に要塞を配置する必要があります。" },
-                    { type: "paragraph", text: "もう1つの選択肢は、ハイパーレーンの入口そのもののすぐ近くに要塞を配置することです。この場合、ほとんどの状況でXスロット兵器とLスロット兵器を無駄にすることになりますが、要塞そのものに短距離型の防衛プラットフォームを建造し、エネルギー兵器と実弾兵器のハイブリッド、あるいは短距離魚雷を搭載できます。これにより、敵艦隊が星系へジャンプした直後から攻撃を開始できます。" },
+                    { type: "paragraph", text: "[[icon+:spaceCitadel|深宇宙要塞]]では配置が重要です。レベル3の要塞で使用できる設計が長距離型しかないため、敵対艦隊が侵入する可能性のあるハイパーレーンの入口から離れた、星系の端に要塞を配置したいところです。したがって、各ハイパーレーン入口や中央の[[icon+:starbase|星系基地]]から十分に離しつつ、[[icon+:strikeCraft|ハンガー]]とXスロット兵器が射程内に収まる位置に要塞を配置する必要があります。" },
+                    { type: "paragraph", text: "もう1つの選択肢は、ハイパーレーンの入口そのもののすぐ近くに要塞を配置することです。この場合、ほとんどの状況でXスロット兵器とLスロット兵器を無駄にすることになりますが、要塞そのものに短距離型の防衛プラットフォームを建造し、[[icon+:energyWeapon|エネルギー兵器]]と[[icon+:kineticWeapon|実弾兵器]]のハイブリッド、あるいは短距離魚雷を搭載できます。これにより、敵艦隊が星系へジャンプした直後から攻撃を開始できます。" },
 
                     { type: "divider" },
                     { type: "quote", text: "戦いの中には、戦われる前に勝敗が決まるものがある。敵が戦争の始まりを理解する前に、勝敗が決まる戦争もある。", cite: "名もなき背教者、セタナ――「合成の女王」撃破のための戦略について", portrait: "img/citas/Nameless_Apostate.png", portraitAlt: "名もなき背教者" }
@@ -1160,71 +1160,71 @@ export const knowledgeBase = [
             { type: "paragraph", text: "Lo más básico para el año 2200." },
             { type: "paragraph", text: "Los enemigos serán aleatorios y no podrás saber nada de ellos ya que no podrás espiarles efectivamente." },
             { type: "paragraph", text: "Solo podrás saber como contrarrestar su flota una vez que ocurra la primera batalla (viendo el log y los componentes enemigos), que en el early game suele ser también la última, así que lo más viable es prepararse contra todo." },
-            { type: "paragraph", text: "Si tienes problemas de amebas o drones mineros, usa [[icon+:energyWeapon|armas de energía]]. Si tienes problemas con entidades de energía, usa [[icon+:kineticWeapon|armas cinéticas]]. Simplemente, haz el protocolo de primer contacto y mira el blindaje y escudo." },
+            { type: "paragraph", text: "Si tienes problemas de amebas o drones mineros, usa [[icon+:energyWeapon|armas de energía]]. Si tienes problemas con entidades de energía, usa [[icon+:kineticWeapon|armas cinéticas]]. Simplemente, haz el protocolo de primer contacto y mira el [[icon+:armor|blindaje]] y escudo." },
             { type: "paragraph", text: "Recomendado usar láser de dron minero si lo tienes disponible hasta contar con plasma y/o cañones automáticos." },
 
             { type: "heading", text: "Sobre los tejedores" },
-            { type: "paragraph", text: "Mejor no usarlos tan pronto. Se vuelven de mayor valor cuando los combinas con heraldos y aguijones." },
+            { type: "paragraph", text: "Mejor no usarlos tan pronto. Se vuelven de mayor valor cuando los combinas con [[icon+:harbinger|heraldos]] y aguijones." },
             { type: "divider" },
 
             { type: "heading", text: "Mitad de juego" },
 
             { type: "heading", text: "Solo maceros", level: 2 },
-            { type: "paragraph", text: "Mantenemos una flota de solo maceros, a ser posible ancianos, con armas híbridas. En este caso, los maceros al contar con las pinzas de [[icon+:slotG|armas G]] que escalan contra naves de mayor tamaño, tenemos una flota decente contra naves pequeñas por las armas equilibradas de tamaño S y contra naves medianas y grandes porque llevamos las pinzas." },
-            { type: "paragraph", text: "No obstante, debemos tener cuidado porque tendremos muy poca movilidad en comparación con las corbetas tradicionales. Estos maceros serán nuestra línea de combate principal, pero también una gran fuente de daño a corta distancia. El problema es que tiene poca [[icon+:speed|velocidad sublumínica]] y poca [[icon+:evasion|evasión]] en comparación con las corbetas, por tanto sufrirán muchas bajas antes de alcanzar a naves más grandes en la retaguardia enemiga." },
+            { type: "paragraph", text: "Mantenemos una flota de solo [[icon+:mauler|maceros]], a ser posible ancianos, con armas híbridas. En este caso, los [[icon+:mauler|maceros]] al contar con las pinzas de [[icon+:slotG|armas G]] que escalan contra naves de mayor tamaño, tenemos una flota decente contra naves pequeñas por las armas equilibradas de tamaño S y contra naves medianas y grandes porque llevamos las pinzas." },
+            { type: "paragraph", text: "No obstante, debemos tener cuidado porque tendremos muy poca movilidad en comparación con las [[icon+:corvette|corbetas]] tradicionales. Estos [[icon+:mauler|maceros]] serán nuestra línea de combate principal, pero también una gran fuente de daño a corta distancia. El problema es que tiene poca [[icon+:speed|velocidad sublumínica]] y poca [[icon+:evasion|evasión]] en comparación con las [[icon+:corvette|corbetas]], por tanto sufrirán muchas bajas antes de alcanzar a naves más grandes en la retaguardia enemiga." },
 
             { type: "heading", text: "Heraldos y tejedores", level: 2 },
-            { type: "paragraph", text: "Si has conseguido las armas G de largo alcance, puedes hacer flotas solo de [[icon+:harbinger|heraldos]] con hangares y lanzadores de [protones](tech-tree.html#tech_energy_torpedoes_1)/[neutrones](tech-tree.html#tech_energy_torpedoes_2) desde ahora." },
-            { type: "paragraph", text: "Los heraldos ya se pueden beneficiar de los tejedores usando el arma de apoyo que aumenta la [[icon+:speed|velocidad sublumínica]] y la [[icon+:evasion|evasión]] (Dardos de evasión) y el arma que protege y recupera [[icon+:armor|blindaje]] (Lanzador de esporas adaptativas inteligente)." },
+            { type: "paragraph", text: "Si has conseguido las [[icon+:slotG|armas G]] de largo alcance, puedes hacer flotas solo de [[icon+:harbinger|heraldos]] con [[icon+:strikeCraft|hangares]] y lanzadores de [protones](tech-tree.html#tech_energy_torpedoes_1)/[neutrones](tech-tree.html#tech_energy_torpedoes_2) desde ahora." },
+            { type: "paragraph", text: "Los [[icon+:harbinger|heraldos]] ya se pueden beneficiar de los [[icon+:weaver|tejedores]] usando el arma de apoyo que aumenta la [[icon+:speed|velocidad sublumínica]] y la [[icon+:evasion|evasión]] (Dardos de [[icon+:evasion|evasión]]) y el arma que protege y recupera [[icon+:armor|blindaje]] (Lanzador de esporas adaptativas inteligente)." },
             { type: "paragraph", text: "La proporción será de cada una de estas armas de apoyo por heraldo." },
             { type: "divider" },
 
             { type: "heading", text: "Juego tardío" },
 
             { type: "heading", text: "Heraldos y tejedores", level: 2 },
-            { type: "paragraph", text: "La evolución lógica del diseño de flotas de Middle Game. Debemos asegurar que tenemos heraldos con hangares y lanzadores de protones listos. Equipándolos con postquemadores para reducir la mayor cantidad de daño entrante mientras huímos del enemigo y atacamos con nuestras naves de ataque y nuestros torpedos de largo alcance." },
-            { type: "paragraph", text: "La configuración mimetiza a las flotas de acorazados portahangares. En este caso, tendremos mucha mayor potencia de fuego contra naves grande al utilizar [[icon+:slotG|armas G]], pero perdemos el alcance de las [[icon+:slotX|armas X]]. En cuanto a defensa contra naves pequeñas y medianas, si bien no tenemos espacios de armas S y M, tendremos muchos más hangares para cumplir dicho rol." },
-            { type: "paragraph", text: "Los tejedores seguirán cubriendo el rol de apoyo para reparar daños y mejorar nuestra potencia de ataque y supervivencia." },
+            { type: "paragraph", text: "La evolución lógica del diseño de flotas de Middle Game. Debemos asegurar que tenemos [[icon+:harbinger|heraldos]] con [[icon+:strikeCraft|hangares]] y lanzadores de protones listos. Equipándolos con postquemadores para reducir la mayor cantidad de daño entrante mientras huímos del enemigo y atacamos con nuestras naves de ataque y nuestros [[icon+:explosiveWeapon|torpedos]] de largo alcance." },
+            { type: "paragraph", text: "La configuración mimetiza a las flotas de [[icon+:battleship|acorazados]] portahangares. En este caso, tendremos mucha mayor potencia de fuego contra naves grande al utilizar [[icon+:slotG|armas G]], pero perdemos el alcance de las [[icon+:slotX|armas X]]. En cuanto a defensa contra naves pequeñas y medianas, si bien no tenemos espacios de armas S y M, tendremos muchos más [[icon+:strikeCraft|hangares]] para cumplir dicho rol." },
+            { type: "paragraph", text: "Los [[icon+:weaver|tejedores]] seguirán cubriendo el rol de apoyo para reparar daños y mejorar nuestra potencia de ataque y supervivencia." },
 
             { type: "heading", text: "Solo maceros de sigilo de corto alcance", level: 2 },
-            { type: "paragraph", text: "Con la llegada del daño colateral de las [[icon+:slotT|armas T]], las flotas de carne de cañón ya no son recomendables. Por tanto, el mejor uso para los maceros es el de emboscadores sigilosos." },
+            { type: "paragraph", text: "Con la llegada del daño colateral de las [[icon+:slotT|armas T]], las flotas de carne de cañón ya no son recomendables. Por tanto, el mejor uso para los [[icon+:mauler|maceros]] es el de emboscadores sigilosos." },
             { type: "divider" },
 
             { type: "heading", text: "Final de juego" },
 
             { type: "heading", text: "Heraldos y titanes", level: 2 },
-            { type: "paragraph", text: "Opcional añadir de 1 a 3 [[icon+:titan|titanes]]. El resto todo [[icon+:harbinger|heraldos]] con hangares y armas G de largo alcance." },
-            { type: "paragraph", text: "Especialmente recomendado en este caso dividir los titanes en una flota única propia, ya que los heraldos no se van a ver tan beneficiados por las auras aliadas de los titanes en su propia flota, ya que la principal fuente de daño de los heraldos son las naves de ataque." },
+            { type: "paragraph", text: "Opcional añadir de 1 a 3 [[icon+:titan|titanes]]. El resto todo [[icon+:harbinger|heraldos]] con [[icon+:strikeCraft|hangares]] y [[icon+:slotG|armas G]] de largo alcance." },
+            { type: "paragraph", text: "Especialmente recomendado en este caso dividir los [[icon+:titan|titanes]] en una flota única propia, ya que los [[icon+:harbinger|heraldos]] no se van a ver tan beneficiados por las auras aliadas de los [[icon+:titan|titanes]] en su propia flota, ya que la principal fuente de daño de los [[icon+:harbinger|heraldos]] son las naves de ataque." },
 
             { type: "heading", text: "Tejedores + Aguijones/Heraldos", level: 2 },
             {
                 type: "list", items: [
-                    "**Apoyo:** los [[icon+:weaver|tejedores]] se dedicarán a apoyar a las naves aliadas. Solo queremos usarlos con nuestros aguijones y heraldos y podemos tener conflictos al usarlos con maceros.",
+                    "**Apoyo:** los [[icon+:weaver|tejedores]] se dedicarán a apoyar a las naves aliadas. Solo queremos usarlos con nuestros aguijones y [[icon+:harbinger|heraldos]] y podemos tener conflictos al usarlos con [[icon+:mauler|maceros]].",
                     "**Supresor:** los [[icon+:weaver|tejedores]] aturden a las naves enemigas. Con el arma de supresión que aturde con un 90% de probabilidad, es suficiente siempre que estés en igualdad numérica de armas/cantidad de enemigos. Especialmente recomendada contra enemigos en altas dificultades, como crisis de mitad o fin de juego o imperios caídos/despertados. Importante destacar que no funcionan contra leviatanes."
                 ]
             },
 
             { type: "heading", text: "Maceros con sigilo", level: 2 },
-            { type: "paragraph", text: "Flota de emboscada con [[icon+:cloaking|sigilo]]: debido a que cuentan con la mejor movilidad de las naves biológicas y las pinzas como armas G, podemos usarlas en sus versiones ancianas para tener más daño y resistencia en la corta distancia. Eficaces contra flotas de naves medianas y grandes, como, por ejemplo, las de imperio caído/despertado." },
+            { type: "paragraph", text: "Flota de emboscada con [[icon+:cloaking|sigilo]]: debido a que cuentan con la mejor movilidad de las naves biológicas y las pinzas como [[icon+:slotG|armas G]], podemos usarlas en sus versiones ancianas para tener más daño y resistencia en la corta distancia. Eficaces contra flotas de naves medianas y grandes, como, por ejemplo, las de imperio caído/despertado." },
 
             { type: "heading", text: "Problemas con los heraldos, maceros y tejedores en la misma batalla", level: 2 },
-            { type: "paragraph", text: "Hay que tener en cuenta que los tejedores de apoyo seguirán a las naves aliadas para usar sus armas de apoyo. Es por esto que usar maceros con flotas de aguijones, heraldos y tejedores puede ser contraproducente para el rendimiento de los tejedores. Como puedes tener mayor cantidad de maceros que de heraldos por flota, al usar tejedores de apoyo, estos tendrán muchas más probabilidades de elegir a un macero como objetivo de apoyo en contraparte con los heraldos del campo de batalla. Eso hace que los tejedores de apoyo, que deberían mantenerse en la seguridad de la retaguardia de los heraldos, carguen de frente junto con los maceros para apoyarles y pueden sufrir una cantidad considerable de bajas en cada batalla, haciéndolos contraproducentes." },
+            { type: "paragraph", text: "Hay que tener en cuenta que los [[icon+:weaver|tejedores]] de apoyo seguirán a las naves aliadas para usar sus armas de apoyo. Es por esto que usar [[icon+:mauler|maceros]] con flotas de aguijones, [[icon+:harbinger|heraldos]] y [[icon+:weaver|tejedores]] puede ser contraproducente para el rendimiento de los [[icon+:weaver|tejedores]]. Como puedes tener mayor cantidad de [[icon+:mauler|maceros]] que de [[icon+:harbinger|heraldos]] por flota, al usar [[icon+:weaver|tejedores]] de apoyo, estos tendrán muchas más probabilidades de elegir a un macero como objetivo de apoyo en contraparte con los [[icon+:harbinger|heraldos]] del campo de batalla. Eso hace que los [[icon+:weaver|tejedores]] de apoyo, que deberían mantenerse en la seguridad de la retaguardia de los [[icon+:harbinger|heraldos]], carguen de frente junto con los [[icon+:mauler|maceros]] para apoyarles y pueden sufrir una cantidad considerable de bajas en cada batalla, haciéndolos contraproducentes." },
             { type: "divider" },
 
             { type: "heading", text: "Defensas" },
 
             { type: "heading", text: "Combinación de plataformas de defensa con cañones de iones.", level: 2 },
-            { type: "paragraph", text: "Puedes combinar plataformas y cañones de formas distintas según la necesidad, aunque una vez construyas las defensas de una base estelar, difícilmente podrás cambiarla hasta que sean destruidas." },
+            { type: "paragraph", text: "Puedes combinar plataformas y cañones de formas distintas según la necesidad, aunque una vez construyas las defensas de una [[icon+:starbase|base estelar]], difícilmente podrás cambiarla hasta que sean destruidas." },
             {
                 type: "list", items: [
-                    "**Un [[icon+:ionCannon|cañón de iones]] con muchas plataformas de defensa:** efectiva contra flotas de imperios de IA. Se utiliza un único cañón de iones por dos motivos: el principal, es poder tener rango suficiente para atacar a naves en cualquier parte del sistema, de forma que ninguna pueda cruzar por el borde sin que la base estelar la ataque por estar fuera de rango; el segundo, tener algo de daño extra contra naves de gran tamaño como titanes, acorazados y bionaves ancianas. Por otro lado, las plataformas de defensas, ya sean de hangares o torpedos de largo alcance, serán la fuente principal de daño para cualquier tipo de naves, especialmente las de pequeño y mediano tamaño. Puede funcionar como única defensa en el sistema, dañando seriamente la flota enemiga o incluso repeliendo el ataque. No obstante, sufrirá muchisimas bajas y es recomendable usar una flota completa que reciba principalmente el daño.",
-                    "**Todos los [[icon+:ionCannon|cañones de iones]] posibles y rellenar los espacios sobrantes con plataformas de defensa:** efectiva contra flotas de imperios caídos/despertados y crisis de mitad y fin de juego. Los cañones de iones serán capaces de casi barrer al completo las naves grandes en las primeras dos salvas, mientras que estarán desprotegidas contra naves pequeñas. Por esto, recomiendo rellenar los huevos con plataformas de defensa con hangares, que proporcionan algo de defensa extra contra misiles y torpedos. No obstante, este tipo de defensas suelen usarse como apoyo a una flota completa y nunca como defensa única. Aunque gracias al daño colateral de las armas T, ahora es viable utilizar solo cañones de iones, ya que podrán acabar con flotas enteras de naves pequeñas si consiguen acertar dos o tres disparos de un arma T."
+                    "**Un [[icon+:ionCannon|cañón de iones]] con muchas plataformas de defensa:** efectiva contra flotas de imperios de IA. Se utiliza un único [[icon+:ionCannon|cañón de iones]] por dos motivos: el principal, es poder tener rango suficiente para atacar a naves en cualquier parte del sistema, de forma que ninguna pueda cruzar por el borde sin que la [[icon+:starbase|base estelar]] la ataque por estar fuera de rango; el segundo, tener algo de daño extra contra naves de gran tamaño como [[icon+:titan|titanes]], [[icon+:battleship|acorazados]] y bionaves ancianas. Por otro lado, las plataformas de defensas, ya sean de [[icon+:strikeCraft|hangares]] o [[icon+:explosiveWeapon|torpedos]] de largo alcance, serán la fuente principal de daño para cualquier tipo de naves, especialmente las de pequeño y mediano tamaño. Puede funcionar como única defensa en el sistema, dañando seriamente la flota enemiga o incluso repeliendo el ataque. No obstante, sufrirá muchisimas bajas y es recomendable usar una flota completa que reciba principalmente el daño.",
+                    "**Todos los [[icon+:ionCannon|cañones de iones]] posibles y rellenar los espacios sobrantes con plataformas de defensa:** efectiva contra flotas de imperios caídos/despertados y crisis de mitad y fin de juego. Los [[icon+:ionCannon|cañones de iones]] serán capaces de casi barrer al completo las naves grandes en las primeras dos salvas, mientras que estarán desprotegidas contra naves pequeñas. Por esto, recomiendo rellenar los huevos con plataformas de defensa con [[icon+:strikeCraft|hangares]], que proporcionan algo de defensa extra contra [[icon+:explosiveWeapon|misiles]] y [[icon+:explosiveWeapon|torpedos]]. No obstante, este tipo de defensas suelen usarse como apoyo a una flota completa y nunca como defensa única. Aunque gracias al daño colateral de las [[icon+:slotT|armas T]], ahora es viable utilizar solo [[icon+:ionCannon|cañones de iones]], ya que podrán acabar con flotas enteras de naves pequeñas si consiguen acertar dos o tres disparos de un arma T."
                 ]
             },
 
             { type: "heading", text: "Posicionamiento de la ciudadela de espacio profundo.", level: 2 },
-            { type: "paragraph", text: "Para la [[icon+:spaceCitadel|ciudadela de espacio profundo]] el posicionamiento es clave. Ya que el único diseño que tenemos para la ciudadela de nivel tres es de largo alcance, queremos posicionar nuestras ciudadelas en los bordes de los sistemas lejos de los saltos de hipervías por donde puedan entrar las posibles flotas hostiles. Así pues, necesitaremos alejar la ciudadela lo suficiente para que no esté cerca de cada entrada de hipervía, ni de la base estelar central, pero que sus hangares y arma X estén a rango para disparar." },
-            { type: "paragraph", text: "Una segunda opción, es posicionar nuestra ciudadela justo en el borde del salto. Si bien desperdiciaremos el arma X y las armas L en la gran mayoría de casos, podemos construir en la propia ciudadela plataformas de defensa de corto alcance con armas híbridas de energía y cinéticas o directamente con torpedos de corto alcance, para que puedan comenzar a atacar en cuanto la flota enemiga salte al sistema." },
+            { type: "paragraph", text: "Para la [[icon+:spaceCitadel|ciudadela de espacio profundo]] el posicionamiento es clave. Ya que el único diseño que tenemos para la ciudadela de nivel tres es de largo alcance, queremos posicionar nuestras ciudadelas en los bordes de los sistemas lejos de los saltos de hipervías por donde puedan entrar las posibles flotas hostiles. Así pues, necesitaremos alejar la ciudadela lo suficiente para que no esté cerca de cada entrada de hipervía, ni de la [[icon+:starbase|base estelar]] central, pero que sus [[icon+:strikeCraft|hangares]] y [[icon+:slotX|arma X]] estén a rango para disparar." },
+            { type: "paragraph", text: "Una segunda opción, es posicionar nuestra ciudadela justo en el borde del salto. Si bien desperdiciaremos el [[icon+:slotX|arma X]] y las armas L en la gran mayoría de casos, podemos construir en la propia ciudadela plataformas de defensa de corto alcance con armas híbridas de energía y cinéticas o directamente con [[icon+:explosiveWeapon|torpedos]] de corto alcance, para que puedan comenzar a atacar en cuanto la flota enemiga salte al sistema." },
 
             { type: "divider" },
             { type: "quote", text: "Inofensivos a primera vista, estas criaturas tejeran los hilos que nos lleven a la victoria.", cite: "Talloroble sobre los Tejedores", portrait: "img/citas/Talloroble.png", portraitAlt: "Talloroble" }
@@ -1239,11 +1239,11 @@ export const knowledgeBase = [
                     { type: "paragraph", text: "The most basic setup for the year 2200." },
                     { type: "paragraph", text: "Enemy fleets will be random, and you will not be able to learn much about them since you will not be able to effectively spy on them." },
                     { type: "paragraph", text: "You will only be able to determine how to counter their fleet once the first battle takes place (by checking the combat log and enemy components), which in the early game is often also the last battle. Therefore, the most viable approach is to prepare for everything." },
-                    { type: "paragraph", text: "If you are having trouble with amoebas or mining drones, use [[icon+:energyWeapon|energy weapons]]. If you are having trouble with energy entities, use [[icon+:kineticWeapon|kinetic weapons]]. Simply complete the first contact procedure and check their armor and shields." },
+                    { type: "paragraph", text: "If you are having trouble with amoebas or mining drones, use [[icon+:energyWeapon|energy weapons]]. If you are having trouble with energy entities, use [[icon+:kineticWeapon|kinetic weapons]]. Simply complete the first contact procedure and check their [[icon+:armor|armor]] and shields." },
                     { type: "paragraph", text: "Using the Mining Drone Laser is recommended if available until you have access to plasma and/or autocannons." },
 
                     { type: "heading", text: "About Weavers" },
-                    { type: "paragraph", text: "It is better not to use them this early. They become much more valuable when combined with Harbingers and Stingers." },
+                    { type: "paragraph", text: "It is better not to use them this early. They become much more valuable when combined with [[icon+:harbinger|Harbingers]] and Stingers." },
                     { type: "divider" },
 
                     { type: "heading", text: "Mid Game" },
@@ -1253,57 +1253,57 @@ export const knowledgeBase = [
                     { type: "paragraph", text: "However, we must be careful because they have very poor mobility compared to traditional corvettes. These Mauler will be our main combat line, but they are also a major source of close-range damage. The problem is that they have low [[icon+:speed|sublight speed]] and low [[icon+:evasion|evasion]] compared to corvettes, so they will suffer heavy casualties before reaching larger ships in the enemy rear line." },
 
                     { type: "heading", text: "Harbingers and Weavers", level: 2 },
-                    { type: "paragraph", text: "If you have obtained the long-range G weapons, you can start making fleets consisting only of [[icon+:harbinger|Harbingers]] with hangars and [Proton](tech-tree.html#tech_energy_torpedoes_1)/[Neutron Launchers](tech-tree.html#tech_energy_torpedoes_2)." },
-                    { type: "paragraph", text: "Harbingers can already benefit from Weavers by using the support weapon that increases [[icon+:speed|sublight speed]] and [[icon+:evasion|evasion]] (Evasion Darts), as well as the weapon that protects and regenerates [[icon+:armor|armor]] (Intelligent Adaptive Spore Launcher)." },
+                    { type: "paragraph", text: "If you have obtained the long-range [[icon+:slotG|G weapons]], you can start making fleets consisting only of [[icon+:harbinger|Harbingers]] with [[icon+:strikeCraft|hangars]] and [Proton](tech-tree.html#tech_energy_torpedoes_1)/[Neutron Launchers](tech-tree.html#tech_energy_torpedoes_2)." },
+                    { type: "paragraph", text: "[[icon+:harbinger|Harbingers]] can already benefit from [[icon+:weaver|Weavers]] by using the support weapon that increases [[icon+:speed|sublight speed]] and [[icon+:evasion|evasion]] ([[icon+:evasion|Evasion]] Darts), as well as the weapon that protects and regenerates [[icon+:armor|armor]] (Intelligent Adaptive Spore Launcher)." },
                     { type: "paragraph", text: "The ratio should be one of each of these support weapons per Harbinger." },
                     { type: "divider" },
 
                     { type: "heading", text: "Late Game" },
 
                     { type: "heading", text: "Harbingers and Weavers", level: 2 },
-                    { type: "paragraph", text: "The logical evolution of the Mid Game fleet design. We must ensure that we have Harbingers with hangars and Proton Launchers ready. Equip them with afterburners to reduce as much incoming damage as possible while retreating from the enemy and attacking with our strike craft and long-range torpedoes." },
-                    { type: "paragraph", text: "This configuration mimics carrier battleship fleets. In this case, we will have significantly greater firepower against large ships by using [[icon+:slotG|G weapons]], but we lose the range of [[icon+:slotX|X weapons]]. As for defense against small and medium ships, while we do not have S and M weapon slots, we will have many more hangars to fulfill that role." },
-                    { type: "paragraph", text: "The Weavers will continue to fulfill their support role by repairing damage and improving our offensive power and survivability." },
+                    { type: "paragraph", text: "The logical evolution of the Mid Game fleet design. We must ensure that we have [[icon+:harbinger|Harbingers]] with [[icon+:strikeCraft|hangars]] and Proton Launchers ready. Equip them with afterburners to reduce as much incoming damage as possible while retreating from the enemy and attacking with our strike craft and long-range torpedoes." },
+                    { type: "paragraph", text: "This configuration mimics carrier [[icon+:battleship|battleship]] fleets. In this case, we will have significantly greater firepower against large ships by using [[icon+:slotG|G weapons]], but we lose the range of [[icon+:slotX|X weapons]]. As for defense against small and medium ships, while we do not have S and M weapon slots, we will have many more [[icon+:strikeCraft|hangars]] to fulfill that role." },
+                    { type: "paragraph", text: "The [[icon+:weaver|Weavers]] will continue to fulfill their support role by repairing damage and improving our offensive power and survivability." },
 
                     { type: "heading", text: "Short-Range Stealth Mauler Only", level: 2 },
-                    { type: "paragraph", text: "With the introduction of collateral damage from [[icon+:slotT|T weapons]], cannon fodder fleets are no longer recommended. Therefore, the best use for Mauler is as stealth ambushers." },
+                    { type: "paragraph", text: "With the introduction of collateral damage from [[icon+:slotT|T weapons]], cannon fodder fleets are no longer recommended. Therefore, the best use for Mauler is as [[icon+:cloaking|stealth]] ambushers." },
                     { type: "divider" },
 
                     { type: "heading", text: "End Game" },
 
                     { type: "heading", text: "Harbingers and Titans", level: 2 },
-                    { type: "paragraph", text: "Optionally add 1 to 3 [[icon+:titan|Titans]]. The rest should be [[icon+:harbinger|Harbingers]] with hangars and long-range G weapons." },
-                    { type: "paragraph", text: "It is especially recommended in this case to split the Titans into a separate fleet of their own, since the Harbingers will not benefit as much from allied Titan auras within the same fleet, as the main source of Harbinger damage is strike craft." },
+                    { type: "paragraph", text: "Optionally add 1 to 3 [[icon+:titan|Titans]]. The rest should be [[icon+:harbinger|Harbingers]] with [[icon+:strikeCraft|hangars]] and long-range [[icon+:slotG|G weapons]]." },
+                    { type: "paragraph", text: "It is especially recommended in this case to split the [[icon+:titan|Titans]] into a separate fleet of their own, since the [[icon+:harbinger|Harbingers]] will not benefit as much from allied Titan auras within the same fleet, as the main source of Harbinger damage is strike craft." },
 
                     { type: "heading", text: "Weavers + Stingers/Harbingers", level: 2 },
                     {
                         type: "list", items: [
-                            "**Support:** [[icon+:weaver|Weavers]] will focus on supporting allied ships. We only want to use them with our Stingers and Harbingers, and using them with Mauler can create conflicts.",
+                            "**Support:** [[icon+:weaver|Weavers]] will focus on supporting allied ships. We only want to use them with our Stingers and [[icon+:harbinger|Harbingers]], and using them with Mauler can create conflicts.",
                             "**Suppressor:** [[icon+:weaver|Weavers]] stun enemy ships. With the suppression weapon that has a 90% chance to stun, this is sufficient as long as you are roughly even in terms of weapon count/enemy numbers. It is especially recommended against enemies on high difficulties, such as mid-game or end-game crises, or Fallen/Awakened Empires. It is important to note that they do not work against Leviathans."
                         ]
                     },
 
                     { type: "heading", text: "Stealth Mauler", level: 2 },
-                    { type: "paragraph", text: "[[icon+:cloaking|Stealth]] ambush fleet: since they have the best mobility among biological ships and their claws occupy G weapon slots, we can use Elder versions to gain more damage and durability at close range. They are effective against fleets of medium and large ships, such as those of Fallen or Awakened Empires." },
+                    { type: "paragraph", text: "[[icon+:cloaking|Stealth]] ambush fleet: since they have the best mobility among biological ships and their claws occupy [[icon+:slotG|G weapon]] slots, we can use Elder versions to gain more damage and durability at close range. They are effective against fleets of medium and large ships, such as those of Fallen or Awakened Empires." },
 
                     { type: "heading", text: "Problems with Harbingers, Mauler, and Weavers in the Same Battle", level: 2 },
-                    { type: "paragraph", text: "Keep in mind that Support Weavers will follow allied ships to use their support weapons. This means that using Mauler together with fleets of Stingers, Harbingers, and Weavers can be detrimental to Weaver performance. Since you can have more Mauler than Harbingers in a fleet, when using Support Weavers they will have a much higher chance of selecting a Mauler as their support target instead of one of the Harbingers on the battlefield. This causes Support Weavers, which should remain safely behind the Harbingers, to charge forward alongside the Mauler to support them, potentially suffering significant casualties in every battle and making them counterproductive." },
+                    { type: "paragraph", text: "Keep in mind that Support [[icon+:weaver|Weavers]] will follow allied ships to use their support weapons. This means that using Mauler together with fleets of Stingers, [[icon+:harbinger|Harbingers]], and [[icon+:weaver|Weavers]] can be detrimental to [[icon+:weaver|Weaver]] performance. Since you can have more Mauler than [[icon+:harbinger|Harbingers]] in a fleet, when using Support [[icon+:weaver|Weavers]] they will have a much higher chance of selecting a Mauler as their support target instead of one of the [[icon+:harbinger|Harbingers]] on the battlefield. This causes Support [[icon+:weaver|Weavers]], which should remain safely behind the [[icon+:harbinger|Harbingers]], to charge forward alongside the Mauler to support them, potentially suffering significant casualties in every battle and making them counterproductive." },
                     { type: "divider" },
 
                     { type: "heading", text: "Defenses" },
 
                     { type: "heading", text: "Combining Defense Platforms with Ion Cannons", level: 2 },
-                    { type: "paragraph", text: "You can combine platforms and Ion Cannons in different ways depending on your needs, although once you build a starbase's defenses, you will have little opportunity to change them until they are destroyed." },
+                    { type: "paragraph", text: "You can combine platforms and [[icon+:ionCannon|Ion Cannons]] in different ways depending on your needs, although once you build a [[icon+:starbase|starbase]]'s defenses, you will have little opportunity to change them until they are destroyed." },
                     {
                         type: "list", items: [
-                            "**One [[icon+:ionCannon|Ion Cannon]] with many Defense Platforms:** effective against fleets of AI empires. A single Ion Cannon is used for two reasons: the main one is to have enough range to attack ships anywhere in the system, ensuring that none can slip through the edge without being attacked by the starbase because they are out of range; the second is to provide additional damage against large ships such as Titans, Battleships, and Elder biological ships. The Defense Platforms, whether they use hangars or long-range torpedoes, will be the main source of damage against all types of ships, especially small and medium ones. This can function as the only defense in the system, seriously damaging the enemy fleet or even repelling the attack. However, it will suffer enormous casualties, so it is recommended to use a full fleet to absorb most of the damage.",
-                            "**As many [[icon+:ionCannon|Ion Cannons]] as possible, filling the remaining slots with Defense Platforms:** effective against Fallen/Awakened Empires and mid-game and end-game crises. The Ion Cannons will be capable of almost completely wiping out large ships within the first two volleys, while leaving the system vulnerable to small ships. For this reason, I recommend filling the remaining slots with hangar Defense Platforms, which provide some additional protection against missiles and torpedoes. However, this type of defense is generally used to support a full fleet and never as the sole defense. Thanks to the collateral damage from T weapons, however, it is now viable to use Ion Cannons alone, as they can destroy entire fleets of small ships if they manage to land two or three shots from a T weapon."
+                            "**One [[icon+:ionCannon|Ion Cannon]] with many Defense Platforms:** effective against fleets of AI empires. A single [[icon+:ionCannon|Ion Cannon]] is used for two reasons: the main one is to have enough range to attack ships anywhere in the system, ensuring that none can slip through the edge without being attacked by the [[icon+:starbase|starbase]] because they are out of range; the second is to provide additional damage against large ships such as [[icon+:titan|Titans]], [[icon+:battleship|Battleships]], and Elder biological ships. The Defense Platforms, whether they use [[icon+:strikeCraft|hangars]] or long-range torpedoes, will be the main source of damage against all types of ships, especially small and medium ones. This can function as the only defense in the system, seriously damaging the enemy fleet or even repelling the attack. However, it will suffer enormous casualties, so it is recommended to use a full fleet to absorb most of the damage.",
+                            "**As many [[icon+:ionCannon|Ion Cannons]] as possible, filling the remaining slots with Defense Platforms:** effective against Fallen/Awakened Empires and mid-game and end-game crises. The [[icon+:ionCannon|Ion Cannons]] will be capable of almost completely wiping out large ships within the first two volleys, while leaving the system vulnerable to small ships. For this reason, I recommend filling the remaining slots with hangar Defense Platforms, which provide some additional protection against [[icon+:explosiveWeapon|missiles]] and torpedoes. However, this type of defense is generally used to support a full fleet and never as the sole defense. Thanks to the collateral damage from [[icon+:slotT|T weapons]], however, it is now viable to use [[icon+:ionCannon|Ion Cannons]] alone, as they can destroy entire fleets of small ships if they manage to land two or three shots from a T weapon."
                         ]
                     },
 
                     { type: "heading", text: "Deep Space Citadel Positioning", level: 2 },
-                    { type: "paragraph", text: "Positioning is crucial for the [[icon+:spaceCitadel|Deep Space Citadel]]. Since the only design we have for a Level III Citadel is long-range, we want to position our Citadels at the edges of systems, away from the hyperlane jumps through which potential hostile fleets may enter. Therefore, we need to place the Citadel far enough away that it is not close to each hyperlane entrance or the central starbase, while still keeping its hangars and X weapon within range." },
-                    { type: "paragraph", text: "A second option is to position our Citadel directly at the edge of the hyperlane jump. While this will waste the X weapon and L weapons in most cases, we can build short-range Defense Platforms directly at the Citadel, using hybrid energy and kinetic weapons or simply short-range torpedoes, allowing them to begin attacking as soon as the enemy fleet jumps into the system." },
+                    { type: "paragraph", text: "Positioning is crucial for the [[icon+:spaceCitadel|Deep Space Citadel]]. Since the only design we have for a Level III Citadel is long-range, we want to position our Citadels at the edges of systems, away from the hyperlane jumps through which potential hostile fleets may enter. Therefore, we need to place the Citadel far enough away that it is not close to each hyperlane entrance or the central [[icon+:starbase|starbase]], while still keeping its [[icon+:strikeCraft|hangars]] and X weapon within range." },
+                    { type: "paragraph", text: "A second option is to position our Citadel directly at the edge of the hyperlane jump. While this will waste the X weapon and L weapons in most cases, we can build short-range Defense Platforms directly at the Citadel, using hybrid energy and [[icon+:kineticWeapon|kinetic weapons]] or simply short-range torpedoes, allowing them to begin attacking as soon as the enemy fleet jumps into the system." },
 
                     { type: "divider" },
                     { type: "quote", text: "Harmless at first glance, these creatures will weave the threads that lead us to victory.", cite: "Talloroble on the Weavers", portrait: "img/citas/Talloroble.png", portraitAlt: "Talloroble" }
@@ -1318,11 +1318,11 @@ export const knowledgeBase = [
                     { type: "paragraph", text: "2200年における最も基本的な構成。" },
                     { type: "paragraph", text: "敵艦隊はランダムであり、効果的な諜報を行えないため、敵について事前に知ることはほとんどできません。" },
                     { type: "paragraph", text: "敵艦隊への対策を判断できるのは、最初の戦闘が発生してからです（戦闘ログと敵艦船のコンポーネントを確認することで判断できます）。序盤ではこの最初の戦闘が最後の戦闘になることも多いため、基本的にはあらゆる相手に備えるのが最も現実的です。" },
-                    { type: "paragraph", text: "アメーバや採掘ドローンに苦戦する場合は、[[icon+:energyWeapon|エネルギー兵器]]を使用します。エネルギー生命体に苦戦する場合は、[[icon+:kineticWeapon|実体弾兵器]]を使用します。単純に初期接触の手続きを行い、敵の装甲とシールドを確認しましょう。" },
+                    { type: "paragraph", text: "アメーバや採掘ドローンに苦戦する場合は、[[icon+:energyWeapon|エネルギー兵器]]を使用します。エネルギー生命体に苦戦する場合は、[[icon+:kineticWeapon|実体弾兵器]]を使用します。単純に初期接触の手続きを行い、敵の[[icon+:armor|装甲]]とシールドを確認しましょう。" },
                     { type: "paragraph", text: "使用可能であれば、プラズマやオートキャノンを入手するまで採掘ドローンレーザーを使用するのがおすすめです。" },
 
                     { type: "heading", text: "ウィーバーについて" },
-                    { type: "paragraph", text: "これほど早い段階で使用するのはおすすめしません。ヘラルドやスティンガーと組み合わせることで、より大きな価値を発揮するようになります。" },
+                    { type: "paragraph", text: "これほど早い段階で使用するのはおすすめしません。[[icon+:harbinger|ヘラルド]]やスティンガーと組み合わせることで、より大きな価値を発揮するようになります。" },
                     { type: "divider" },
 
                     { type: "heading", text: "中盤" },
@@ -1333,31 +1333,31 @@ export const knowledgeBase = [
 
                     { type: "heading", text: "ヘラルドとウィーバー", level: 2 },
                     { type: "paragraph", text: "長距離G兵器を入手しているなら、この時点から格納庫と[プロトン](tech-tree.html#tech_energy_torpedoes_1)／[ニュートロン・ランチャー](tech-tree.html#tech_energy_torpedoes_2)を搭載した[[icon+:harbinger|ヘラルド]]のみの艦隊を編成できます。" },
-                    { type: "paragraph", text: "ヘラルドは、[[icon+:speed|亜光速速度]]と[[icon+:evasion|回避率]]を上昇させる支援兵器（回避ダーツ）や、[[icon+:armor|装甲]]を保護・再生する兵器（インテリジェント適応型胞子ランチャー）によって、ウィーバーの恩恵を受けられるようになります。" },
-                    { type: "paragraph", text: "これらの支援兵器は、それぞれヘラルド1隻につき1基という比率にします。" },
+                    { type: "paragraph", text: "[[icon+:harbinger|ヘラルド]]は、[[icon+:speed|亜光速速度]]と[[icon+:evasion|回避率]]を上昇させる支援兵器（回避ダーツ）や、[[icon+:armor|装甲]]を保護・再生する兵器（インテリジェント適応型胞子ランチャー）によって、[[icon+:weaver|ウィーバー]]の恩恵を受けられるようになります。" },
+                    { type: "paragraph", text: "これらの支援兵器は、それぞれ[[icon+:harbinger|ヘラルド]]1隻につき1基という比率にします。" },
                     { type: "divider" },
 
                     { type: "heading", text: "終盤" },
 
                     { type: "heading", text: "ヘラルドとウィーバー", level: 2 },
-                    { type: "paragraph", text: "中盤の艦隊設計を発展させた、論理的な最終形です。格納庫とプロトン・ランチャーを搭載したヘラルドを十分に用意します。これらにアフターバーナーを装備し、敵から離脱しながら可能な限り被ダメージを減らし、艦載機と長距離魚雷で攻撃します。" },
+                    { type: "paragraph", text: "中盤の艦隊設計を発展させた、論理的な最終形です。格納庫とプロトン・ランチャーを搭載した[[icon+:harbinger|ヘラルド]]を十分に用意します。これらにアフターバーナーを装備し、敵から離脱しながら可能な限り被ダメージを減らし、艦載機と長距離魚雷で攻撃します。" },
                     { type: "paragraph", text: "この構成は空母型戦艦艦隊を模倣したものです。この場合、[[icon+:slotG|G兵器]]を使用することで大型艦に対する火力は大幅に向上しますが、[[icon+:slotX|X兵器]]の射程を失います。小型艦・中型艦への防御については、S・M兵器スロットを持たない代わりに、より多くの格納庫によってその役割を担います。" },
-                    { type: "paragraph", text: "ウィーバーは引き続き支援役として、損傷の修復と攻撃力・生存性の向上を担当します。" },
+                    { type: "paragraph", text: "[[icon+:weaver|ウィーバー]]は引き続き支援役として、損傷の修復と攻撃力・生存性の向上を担当します。" },
 
                     { type: "heading", text: "短距離ステルスクラッシャーのみ", level: 2 },
-                    { type: "paragraph", text: "[[icon+:slotT|T兵器]]による巻き添えダメージが登場したことで、肉壁となる艦隊はもはやおすすめできません。そのため、クラッシャーの最適な使い道はステルスによる待ち伏せです。" },
+                    { type: "paragraph", text: "[[icon+:slotT|T兵器]]による巻き添えダメージが登場したことで、肉壁となる艦隊はもはやおすすめできません。そのため、クラッシャーの最適な使い道は[[icon+:cloaking|ステルス]]による待ち伏せです。" },
                     { type: "divider" },
 
                     { type: "heading", text: "ゲーム終盤" },
 
                     { type: "heading", text: "ヘラルドとタイタン", level: 2 },
                     { type: "paragraph", text: "[[icon+:titan|タイタン]]を1～3隻追加するのも選択肢です。残りはすべて格納庫と長距離G兵器を搭載した[[icon+:harbinger|ヘラルド]]にします。" },
-                    { type: "paragraph", text: "この場合、タイタンは特に別の単独艦隊へ分離することをおすすめします。同じ艦隊に入れても、ヘラルドは味方タイタンのオーラからそれほど大きな恩恵を受けられないためです。ヘラルドの主なダメージ源は艦載機だからです。" },
+                    { type: "paragraph", text: "この場合、[[icon+:titan|タイタン]]は特に別の単独艦隊へ分離することをおすすめします。同じ艦隊に入れても、[[icon+:harbinger|ヘラルド]]は味方タイタンのオーラからそれほど大きな恩恵を受けられないためです。[[icon+:harbinger|ヘラルド]]の主なダメージ源は艦載機だからです。" },
 
                     { type: "heading", text: "ウィーバー + スティンガー/ヘラルド", level: 2 },
                     {
                         type: "list", items: [
-                            "**支援:** [[icon+:weaver|ウィーバー]]は味方艦の支援に専念します。基本的にはスティンガーとヘラルドと組み合わせて使用し、クラッシャーと同時に運用すると問題が発生する可能性があります。",
+                            "**支援:** [[icon+:weaver|ウィーバー]]は味方艦の支援に専念します。基本的にはスティンガーと[[icon+:harbinger|ヘラルド]]と組み合わせて使用し、クラッシャーと同時に運用すると問題が発生する可能性があります。",
                             "**制圧:** [[icon+:weaver|ウィーバー]]は敵艦をスタンさせます。90%の確率でスタンさせる制圧兵器があれば、兵器数／敵艦数がほぼ同等である限り十分です。中盤・終盤の危機や没落・覚醒帝国など、高難易度の敵に対して特におすすめです。ただし、リヴァイアサンには効果がありません。"
                         ]
                     },
@@ -1366,23 +1366,23 @@ export const knowledgeBase = [
                     { type: "paragraph", text: "[[icon+:cloaking|ステルス]]による待ち伏せ艦隊です。生体艦船の中でも最高クラスの機動性を持ち、クランプをG兵器として使用できるため、エルダー型を採用することで近距離でのダメージと耐久力をさらに高められます。没落帝国／覚醒帝国の艦隊など、中型艦・大型艦で構成された艦隊に対して有効です。" },
 
                     { type: "heading", text: "ヘラルド、クラッシャー、ウィーバーを同じ戦闘で使用する場合の問題", level: 2 },
-                    { type: "paragraph", text: "支援ウィーバーは支援兵器を使用するために味方艦を追従することに注意してください。そのため、スティンガー、ヘラルド、ウィーバーの艦隊にクラッシャーを混ぜると、ウィーバーの性能を低下させる可能性があります。艦隊内ではヘラルドよりも多くのクラッシャーを配備できるため、支援ウィーバーは戦場のヘラルドではなくクラッシャーを支援対象として選ぶ可能性が大幅に高くなります。その結果、本来ならヘラルドの後方で安全を維持すべき支援ウィーバーが、クラッシャーとともに前進して支援することになり、各戦闘で大きな損害を受ける可能性があります。結果として、かえって逆効果になります。" },
+                    { type: "paragraph", text: "支援ウィーバーは支援兵器を使用するために味方艦を追従することに注意してください。そのため、スティンガー、[[icon+:harbinger|ヘラルド]]、[[icon+:weaver|ウィーバー]]の艦隊にクラッシャーを混ぜると、[[icon+:weaver|ウィーバー]]の性能を低下させる可能性があります。艦隊内では[[icon+:harbinger|ヘラルド]]よりも多くのクラッシャーを配備できるため、支援ウィーバーは戦場の[[icon+:harbinger|ヘラルド]]ではなくクラッシャーを支援対象として選ぶ可能性が大幅に高くなります。その結果、本来なら[[icon+:harbinger|ヘラルド]]の後方で安全を維持すべき支援ウィーバーが、クラッシャーとともに前進して支援することになり、各戦闘で大きな損害を受ける可能性があります。結果として、かえって逆効果になります。" },
                     { type: "divider" },
 
                     { type: "heading", text: "防衛" },
 
                     { type: "heading", text: "防衛プラットフォームとイオンキャノンの組み合わせ", level: 2 },
-                    { type: "paragraph", text: "必要に応じて、防衛プラットフォームとイオンキャノンはさまざまな形で組み合わせることができます。ただし、星系基地の防衛設備を建造した後は、それらが破壊されるまで変更するのは困難です。" },
+                    { type: "paragraph", text: "必要に応じて、防衛プラットフォームと[[icon+:ionCannon|イオンキャノン]]はさまざまな形で組み合わせることができます。ただし、[[icon+:starbase|星系基地]]の防衛設備を建造した後は、それらが破壊されるまで変更するのは困難です。" },
                     {
                         type: "list", items: [
-                            "**[[icon+:ionCannon|イオンキャノン]]1基＋大量の防衛プラットフォーム:** AI帝国の艦隊に対して有効です。イオンキャノンを1基だけ使用する理由は2つあります。第一の理由は、星系内のどこにいる艦船でも攻撃できるだけの射程を確保することです。これにより、射程外にいることで星系基地の攻撃を受けず、星系の端を通り抜ける艦船が存在しなくなります。第二の理由は、タイタン、戦艦、エルダー生体艦船などの大型艦に対して追加ダメージを与えることです。一方、防衛プラットフォームは、格納庫型でも長距離魚雷型でも、あらゆる種類の艦船、特に小型艦・中型艦に対する主なダメージ源となります。これは星系内で唯一の防衛手段として機能し、敵艦隊に深刻な損害を与えたり、攻撃そのものを撃退したりすることも可能です。ただし、大量の損失を被るため、主にダメージを引き受ける完全編成の艦隊を併用することをおすすめします。",
-                            "**可能な限り多くの[[icon+:ionCannon|イオンキャノン]]＋残りのスロットを防衛プラットフォームで埋める:** 没落・覚醒帝国や中盤・終盤の危機に対して有効です。イオンキャノンは最初の2回の一斉射撃で大型艦をほぼ完全に掃討できる一方、小型艦に対しては無防備になります。そのため、残りのスロットには格納庫型防衛プラットフォームを入れることをおすすめします。これにより、ミサイルや魚雷に対する防御力も多少確保できます。ただし、このタイプの防衛は通常、完全編成の艦隊を支援するために使用するものであり、単独の防衛手段として使用するものではありません。ただし、T兵器による巻き添えダメージのおかげで、現在ではイオンキャノンのみを使用することも可能です。T兵器の射撃を2～3回命中させることができれば、小型艦のみで構成された艦隊を丸ごと撃破できる可能性があります。"
+                            "**[[icon+:ionCannon|イオンキャノン]]1基＋大量の防衛プラットフォーム:** AI帝国の艦隊に対して有効です。[[icon+:ionCannon|イオンキャノン]]を1基だけ使用する理由は2つあります。第一の理由は、星系内のどこにいる艦船でも攻撃できるだけの射程を確保することです。これにより、射程外にいることで[[icon+:starbase|星系基地]]の攻撃を受けず、星系の端を通り抜ける艦船が存在しなくなります。第二の理由は、[[icon+:titan|タイタン]]、[[icon+:battleship|戦艦]]、エルダー生体艦船などの大型艦に対して追加ダメージを与えることです。一方、防衛プラットフォームは、格納庫型でも長距離魚雷型でも、あらゆる種類の艦船、特に小型艦・中型艦に対する主なダメージ源となります。これは星系内で唯一の防衛手段として機能し、敵艦隊に深刻な損害を与えたり、攻撃そのものを撃退したりすることも可能です。ただし、大量の損失を被るため、主にダメージを引き受ける完全編成の艦隊を併用することをおすすめします。",
+                            "**可能な限り多くの[[icon+:ionCannon|イオンキャノン]]＋残りのスロットを防衛プラットフォームで埋める:** 没落・覚醒帝国や中盤・終盤の危機に対して有効です。[[icon+:ionCannon|イオンキャノン]]は最初の2回の一斉射撃で大型艦をほぼ完全に掃討できる一方、小型艦に対しては無防備になります。そのため、残りのスロットには格納庫型防衛プラットフォームを入れることをおすすめします。これにより、[[icon+:explosiveWeapon|ミサイル]]や魚雷に対する防御力も多少確保できます。ただし、このタイプの防衛は通常、完全編成の艦隊を支援するために使用するものであり、単独の防衛手段として使用するものではありません。ただし、T兵器による巻き添えダメージのおかげで、現在では[[icon+:ionCannon|イオンキャノン]]のみを使用することも可能です。T兵器の射撃を2～3回命中させることができれば、小型艦のみで構成された艦隊を丸ごと撃破できる可能性があります。"
                         ]
                     },
 
                     { type: "heading", text: "深宇宙要塞の配置", level: 2 },
-                    { type: "paragraph", text: "[[icon+:spaceCitadel|深宇宙要塞]]では配置が重要です。レベルIIIの要塞で使用できる設計は長距離型のみなので、敵対艦隊が侵入する可能性のあるハイパーレーンのジャンプ地点から離れた、星系の端に要塞を配置したいところです。したがって、各ハイパーレーンの入口や中央の星系基地から十分に離しつつ、格納庫とX兵器が攻撃可能な射程内に収まる位置へ要塞を配置する必要があります。" },
-                    { type: "paragraph", text: "もう一つの選択肢は、ハイパーレーンのジャンプ地点のすぐ近くに要塞を配置することです。この場合、ほとんどの状況でX兵器とL兵器を無駄にすることになりますが、要塞そのものに短距離型の防衛プラットフォームを建造し、エネルギー兵器と実体弾兵器の混成兵装、あるいは短距離魚雷を装備させることで、敵艦隊が星系へジャンプした瞬間から攻撃を開始できます。" },
+                    { type: "paragraph", text: "[[icon+:spaceCitadel|深宇宙要塞]]では配置が重要です。レベルIIIの要塞で使用できる設計は長距離型のみなので、敵対艦隊が侵入する可能性のあるハイパーレーンのジャンプ地点から離れた、星系の端に要塞を配置したいところです。したがって、各ハイパーレーンの入口や中央の[[icon+:starbase|星系基地]]から十分に離しつつ、格納庫とX兵器が攻撃可能な射程内に収まる位置へ要塞を配置する必要があります。" },
+                    { type: "paragraph", text: "もう一つの選択肢は、ハイパーレーンのジャンプ地点のすぐ近くに要塞を配置することです。この場合、ほとんどの状況でX兵器とL兵器を無駄にすることになりますが、要塞そのものに短距離型の防衛プラットフォームを建造し、[[icon+:energyWeapon|エネルギー兵器]]と[[icon+:kineticWeapon|実体弾兵器]]の混成兵装、あるいは短距離魚雷を装備させることで、敵艦隊が星系へジャンプした瞬間から攻撃を開始できます。" },
 
                     { type: "divider" },
                     { type: "quote", text: "一見すると無害なこの生物たちは、我々を勝利へ導く糸を紡ぐだろう。", cite: "ウィーバーについて語るタロローブル", portrait: "img/citas/Talloroble.png", portraitAlt: "タロローブル" }
@@ -1396,11 +1396,11 @@ export const knowledgeBase = [
         icon: "✦",
         blocks: [
             { type: "paragraph", text: "La mecánica de crecimiento de la naves biológicas nos permite obtener flotas completas a precios de risa, a cambio de esperar un poco de tiempo. Tiempo que podemos recortar a gusto utilizando potenciadores de la mecánica de crecimiento." },
-            { type: "paragraph", text: "Siempre queremos usar la función de crecimiento, pues el ahorro en el coste de recursos es innegable. Veamos el coste de Maceros y Heraldos a modo de ejemplo." },
+            { type: "paragraph", text: "Siempre queremos usar la función de crecimiento, pues el ahorro en el coste de recursos es innegable. Veamos el coste de [[icon+:mauler|Maceros]] y [[icon+:harbinger|Heraldos]] a modo de ejemplo." },
 
             { type: "divider" },
             { type: "heading", text: "Comparación de costes entre distintas etapas de crecimiento", level: 1 },
-            { type: "paragraph", text: "Con los [[icon+:mauler|Maceros]], vemos como un Joven Macero con y sin componente cuesta 500 de [[icon+:food|comida]] y 200 de [[icon+:alloys|aleaciones]] VS 200 de comida. No solo nos ahorramos la mitad de la comida, sino que sale gratuito en aleaciones. A cambio, no puede combatir durante estos primeros meses de crecimiento. Al final, un Joven Macero por 200 de comida se convertirá en un Anciano Macero de 900 de comida y 400 de aleaciones." },
+            { type: "paragraph", text: "Con los [[icon+:mauler|Maceros]], vemos como un Joven Macero con y sin componente cuesta 500 de [[icon+:food|comida]] y 200 de [[icon+:alloys|aleaciones]] VS 200 de [[icon+:food|comida]]. No solo nos ahorramos la mitad de la [[icon+:food|comida]], sino que sale gratuito en [[icon+:alloys|aleaciones]]. A cambio, no puede combatir durante estos primeros meses de crecimiento. Al final, un Joven Macero por 200 de [[icon+:food|comida]] se convertirá en un Anciano Macero de 900 de [[icon+:food|comida]] y 400 de [[icon+:alloys|aleaciones]]." },
             {
                 type: "columns",
                 columns: [
@@ -1417,7 +1417,7 @@ export const knowledgeBase = [
             },
 
             { type: "divider" },
-            { type: "paragraph", text: "Con los [[icon+:harbinger|Heraldos]], tenemos una situación similar, pero aún más beneficiosa. Un Joven Heraldo por 900 de [[icon+:food|comida]] pasa a crecer en un Anciano Heraldo 6600 de comida y 2100 de [[icon+:alloys|aleaciones]]." },
+            { type: "paragraph", text: "Con los [[icon+:harbinger|Heraldos]], tenemos una situación similar, pero aún más beneficiosa. Un Joven Heraldo por 900 de [[icon+:food|comida]] pasa a crecer en un Anciano Heraldo 6600 de [[icon+:food|comida]] y 2100 de [[icon+:alloys|aleaciones]]." },
             {
                 type: "columns",
                 columns: [
@@ -1435,8 +1435,8 @@ export const knowledgeBase = [
 
             { type: "divider" },
             { type: "heading", text: "¿Cuánto debemos esperar para alcanzar la etapa de Anciano?", level: 1 },
-            { type: "paragraph", text: "Ahora bien, ¿merece la pena el tiempo de espera por este ahorro de recursos? La respuesta es: SÍ. Pero no solo merece la pena, sino que podemos acelerar el crecimiento de las naves para que sea aún más rápido obtener una flota de Heraldos Ancianos completa." },
-            { type: "paragraph", text: "Veamos un ejemplo de crecimiento con los Heraldos:" },
+            { type: "paragraph", text: "Ahora bien, ¿merece la pena el tiempo de espera por este ahorro de recursos? La respuesta es: SÍ. Pero no solo merece la pena, sino que podemos acelerar el crecimiento de las naves para que sea aún más rápido obtener una flota de [[icon+:harbinger|Heraldos]] Ancianos completa." },
+            { type: "paragraph", text: "Veamos un ejemplo de crecimiento con los [[icon+:harbinger|Heraldos]]:" },
             {
                 type: "columns",
                 columns: [
@@ -1447,7 +1447,7 @@ export const knowledgeBase = [
 
             { type: "divider" },
             { type: "heading", text: "Con un base estelar", level: 2 },
-            { type: "paragraph", text: "Si incluimos una [[icon+:starbase|base estelar]] con el edificio [Cámara de crecimiento](tech-tree.html#tech_growth_chamber_1) y atracamos nuestras flotas, aumentaremos en +2 la velocidad de crecimiento mensual." },
+            { type: "paragraph", text: "Si incluimos una [[icon+:starbase|base estelar]] con el edificio [Cámara de crecimiento](tech-tree.html#tech_growth_chamber_1) y atracamos nuestras flotas, aumentaremos en +2 la [[icon+:speed|velocidad]] de crecimiento mensual." },
             {
                 type: "columns",
                 columns: [
@@ -1465,7 +1465,7 @@ export const knowledgeBase = [
 
             { type: "divider" },
             { type: "heading", text: "Con un Tejedor potenciador", level: 2 },
-            { type: "paragraph", text: "Si incluimos una [[icon+:weaver|tejedor]] en cada flota con el componente de Feromonas de desarrollo exóticas, aumentaremos en +2 la velocidad de crecimiento mensual. Sumado al +2 de la Cámara de crecimiento, obtenemos un total de +4." },
+            { type: "paragraph", text: "Si incluimos una [[icon+:weaver|tejedor]] en cada flota con el componente de Feromonas de desarrollo exóticas, aumentaremos en +2 la [[icon+:speed|velocidad]] de crecimiento mensual. Sumado al +2 de la Cámara de crecimiento, obtenemos un total de +4." },
             {
                 type: "columns",
                 columns: [
@@ -1483,7 +1483,7 @@ export const knowledgeBase = [
 
             { type: "divider" },
             { type: "heading", text: "Con un gigante con aura", level: 2 },
-            { type: "paragraph", text: "Por último, podemos incluso añadir un Gigante con su aura de Feromonas de desarrollo, sumaremos un +3, en lugar del +2 del Tejedor con componente de Feromonas de desarrollo exóticas." },
+            { type: "paragraph", text: "Por último, podemos incluso añadir un Gigante con su aura de Feromonas de desarrollo, sumaremos un +3, en lugar del +2 del [[icon+:weaver|Tejedor]] con componente de Feromonas de desarrollo exóticas." },
             {
                 type: "columns",
                 columns: [
@@ -1512,11 +1512,11 @@ export const knowledgeBase = [
                 title: "About the Growth Mechanic for Biological Ships",
                 blocks: [
                     { type: "paragraph", text: "The growth mechanic for biological ships allows us to obtain entire fleets at laughably low costs, in exchange for waiting a little while. This waiting time can be reduced as much as we want by using growth speed bonuses." },
-                    { type: "paragraph", text: "We always want to use the growth function, as the resource savings are undeniable. Let's take Maulers and Harbingers as an example to compare their costs." },
+                    { type: "paragraph", text: "We always want to use the growth function, as the resource savings are undeniable. Let's take [[icon+:mauler|Maulers]] and [[icon+:harbinger|Harbingers]] as an example to compare their costs." },
 
                     { type: "divider" },
                     { type: "heading", text: "Cost comparison between different growth stages", level: 1 },
-                    { type: "paragraph", text: "With [[icon+:mauler|Maulers]], we can see that a complete Juvenile Mauler costs 500 [[icon+:food|Food]] and 200 [[icon+:alloys|Alloys]], while a componentless Juvenile Mauler costs only 200 Food. Not only do we save half the Food, but we also get the ship for free in terms of Alloys. In exchange, it cannot engage in combat during these first few months of growth. Ultimately, a Juvenile Mauler costing 200 Food will grow into an Elder Mauler costing 900 Food and 400 Alloys." },
+                    { type: "paragraph", text: "With [[icon+:mauler|Maulers]], we can see that a complete Juvenile Mauler costs 500 [[icon+:food|Food]] and 200 [[icon+:alloys|Alloys]], while a componentless Juvenile Mauler costs only 200 [[icon+:food|Food]]. Not only do we save half the [[icon+:food|Food]], but we also get the ship for free in terms of [[icon+:alloys|Alloys]]. In exchange, it cannot engage in combat during these first few months of growth. Ultimately, a Juvenile Mauler costing 200 [[icon+:food|Food]] will grow into an Elder Mauler costing 900 [[icon+:food|Food]] and 400 [[icon+:alloys|Alloys]]." },
                     {
                         type: "columns",
                         columns: [
@@ -1533,7 +1533,7 @@ export const knowledgeBase = [
                     },
 
                     { type: "divider" },
-                    { type: "paragraph", text: "With [[icon+:harbinger|Harbingers]], we have a similar situation, but it is even more beneficial. A Juvenile Harbinger costing 900 [[icon+:food|Food]] will eventually grow into an Elder Harbinger costing 6600 Food and 2100 [[icon+:alloys|Alloys]]." },
+                    { type: "paragraph", text: "With [[icon+:harbinger|Harbingers]], we have a similar situation, but it is even more beneficial. A Juvenile Harbinger costing 900 [[icon+:food|Food]] will eventually grow into an Elder Harbinger costing 6600 [[icon+:food|Food]] and 2100 [[icon+:alloys|Alloys]]." },
                     {
                         type: "columns",
                         columns: [
@@ -1551,7 +1551,7 @@ export const knowledgeBase = [
 
                     { type: "divider" },
                     { type: "heading", text: "How long do we have to wait to reach the Elder stage?", level: 1 },
-                    { type: "paragraph", text: "Now, is the waiting time worth the resource savings? The answer is: YES. Not only is it worth it, but we can also accelerate the growth of our ships to obtain a complete fleet of Elder Harbingers even faster." },
+                    { type: "paragraph", text: "Now, is the waiting time worth the resource savings? The answer is: YES. Not only is it worth it, but we can also accelerate the growth of our ships to obtain a complete fleet of Elder [[icon+:harbinger|Harbingers]] even faster." },
                     { type: "paragraph", text: "Let's look at an example of Harbinger growth:" },
                     {
                         type: "columns",
@@ -1599,7 +1599,7 @@ export const knowledgeBase = [
 
                     { type: "divider" },
                     { type: "heading", text: "With a Giant with an Aura", level: 2 },
-                    { type: "paragraph", text: "Finally, we can even add a Giant with its Development Pheromones aura, giving us +3 instead of the +2 provided by a Weaver with the Exotic Development Pheromones component." },
+                    { type: "paragraph", text: "Finally, we can even add a Giant with its Development Pheromones aura, giving us +3 instead of the +2 provided by a [[icon+:weaver|Weaver]] with the Exotic Development Pheromones component." },
                     {
                         type: "columns",
                         columns: [
@@ -1628,11 +1628,11 @@ export const knowledgeBase = [
                 title: "生体艦の成長システムについて",
                 blocks: [
                     { type: "paragraph", text: "生体艦の成長システムを利用することで、少しの時間を待つだけで、非常に低いコストで艦隊を揃えることができます。この待ち時間は、成長速度を上昇させる効果を利用することで、さらに短縮できます。" },
-                    { type: "paragraph", text: "資源コストを大幅に節約できるため、基本的には常に成長機能を利用したいところです。ここでは、モーラーとハービンジャーを例に、そのコストを比較してみましょう。" },
+                    { type: "paragraph", text: "資源コストを大幅に節約できるため、基本的には常に成長機能を利用したいところです。ここでは、[[icon+:mauler|モーラー]]と[[icon+:harbinger|ハービンジャー]]を例に、そのコストを比較してみましょう。" },
 
                     { type: "divider" },
                     { type: "heading", text: "成長段階ごとのコスト比較", level: 1 },
-                    { type: "paragraph", text: "[[icon+:mauler|モーラー]]を見てみると、コンポーネントを搭載した幼生モーラーは[[icon+:food|食料]]500と[[icon+:alloys|合金]]200を必要とするのに対し、コンポーネントなしの幼生モーラーは食料200しか必要としません。食料を半分に節約できるだけでなく、合金については完全に無料で艦を手に入れられます。その代わり、成長初期の数か月間は戦闘に参加できません。最終的には、食料200で作成した幼生モーラーが、食料900と合金400を必要とする老成モーラーへと成長します。" },
+                    { type: "paragraph", text: "[[icon+:mauler|モーラー]]を見てみると、コンポーネントを搭載した幼生モーラーは[[icon+:food|食料]]500と[[icon+:alloys|合金]]200を必要とするのに対し、コンポーネントなしの幼生モーラーは[[icon+:food|食料]]200しか必要としません。[[icon+:food|食料]]を半分に節約できるだけでなく、[[icon+:alloys|合金]]については完全に無料で艦を手に入れられます。その代わり、成長初期の数か月間は戦闘に参加できません。最終的には、[[icon+:food|食料]]200で作成した幼生モーラーが、[[icon+:food|食料]]900と[[icon+:alloys|合金]]400を必要とする老成モーラーへと成長します。" },
                     {
                         type: "columns",
                         columns: [
@@ -1649,7 +1649,7 @@ export const knowledgeBase = [
                     },
 
                     { type: "divider" },
-                    { type: "paragraph", text: "[[icon+:harbinger|ハービンジャー]]も同様の状況ですが、さらにお得です。[[icon+:food|食料]]900を必要とする幼生ハービンジャーは、最終的に食料6600と[[icon+:alloys|合金]]2100を必要とする老成ハービンジャーへと成長します。" },
+                    { type: "paragraph", text: "[[icon+:harbinger|ハービンジャー]]も同様の状況ですが、さらにお得です。[[icon+:food|食料]]900を必要とする幼生ハービンジャーは、最終的に[[icon+:food|食料]]6600と[[icon+:alloys|合金]]2100を必要とする老成ハービンジャーへと成長します。" },
                     {
                         type: "columns",
                         columns: [
@@ -1668,7 +1668,7 @@ export const knowledgeBase = [
                     { type: "divider" },
                     { type: "heading", text: "老成段階に到達するまでどれくらい待つ必要があるのか？", level: 1 },
                     { type: "paragraph", text: "では、この資源節約のために待つ価値はあるのでしょうか？答えは「YES」です。しかも、待つ価値があるだけではありません。艦船の成長速度を上昇させることで、老成ハービンジャーの艦隊をさらに早く揃えることができます。" },
-                    { type: "paragraph", text: "ハービンジャーの成長を例に見てみましょう。" },
+                    { type: "paragraph", text: "[[icon+:harbinger|ハービンジャー]]の成長を例に見てみましょう。" },
                     {
                         type: "columns",
                         columns: [
@@ -1715,7 +1715,7 @@ export const knowledgeBase = [
 
                     { type: "divider" },
                     { type: "heading", text: "オーラを持つジャイアントがいる場合", level: 2 },
-                    { type: "paragraph", text: "最後に、発育フェロモンのオーラを持つジャイアントを追加することもできます。これにより、異質な発育フェロモンのコンポーネントを搭載したウィーバーによる+2の代わりに、+3を得ることができます。" },
+                    { type: "paragraph", text: "最後に、発育フェロモンのオーラを持つジャイアントを追加することもできます。これにより、異質な発育フェロモンのコンポーネントを搭載した[[icon+:weaver|ウィーバー]]による+2の代わりに、+3を得ることができます。" },
                     {
                         type: "columns",
                         columns: [
@@ -1747,15 +1747,15 @@ export const knowledgeBase = [
         icon: "✦",
         blocks: [
             { type: "paragraph", text: "**Siguen la misma plantilla que un [[icon+:battleship|acorazado]] artillero**, excepto por su aura, que se explica en profundidad a continuación." },
-            { type: "paragraph", text: "Sobre los [[icon+:titan|titanes]] tenemos dos opciones para combinarlos con la flota de acorazados, pero antes hay que aclarar como funcionan sus auras que básicamente es su razón de ser. Tenemos dos tipos de auras, ofensivas y defensivas, dicho esto:" },
+            { type: "paragraph", text: "Sobre los [[icon+:titan|titanes]] tenemos dos opciones para combinarlos con la flota de [[icon+:battleship|acorazados]], pero antes hay que aclarar como funcionan sus auras que básicamente es su razón de ser. Tenemos dos tipos de auras, ofensivas y defensivas, dicho esto:" },
             {
                 type: "list", items: [
                     "**Defensivas**: estas auras SOLO afectan a la flota que tiene el titán. Por ejemplo, si tienes un titán con aura de regeneración que está en un sistema con otras 4 flotas, solo la flota del titán se aprovecha de la regeneración, las otras 4 flotas no.",
                     "**Ofensivas**: estas auras afectan a TODAS las flotas enemigas en el sistema que esté el titán."
                 ]
             },
-            { type: "paragraph", text: "Con esto en mente tenemos dos opciones dependiendo del número de [[icon+:titan|titanes]] que podamos tener. Si tenemos poca capacidad de titanes, recomiendo distribuir un titan con aura ofensiva en cada flota que puedas. Este titán sigue el mismo esquema que los acorazados artilleros XL pero con el aura ofensiva como extra. Por otro lado, si tenemos mucha capacidad, aconsejo concentrarlos en poca flotas, teniendo flotas con 6 titanes (cada uno con un tipo de aura defensia y ofensiva) de tal forma que tengas flotas insignia con todas las auras acompañadas de flotas sin titanes que se beneficien de las 3 ofensivas. Así aseguras la supervivencia de la flota con los 6 titanes ya que combinar todas las auras es una bonificación muy poderosa." },
-            { type: "paragraph", text: "Podemos decir que esta última opción de flotas de [[icon+:battleship|acorazados]] más 6 [[icon+:titan|titanes]] es la flota definitiva que apoyada por los portahangares las convierte en un anti-todo general, por supuesto es superior a su versión sin titanes." },
+            { type: "paragraph", text: "Con esto en mente tenemos dos opciones dependiendo del número de [[icon+:titan|titanes]] que podamos tener. Si tenemos poca capacidad de [[icon+:titan|titanes]], recomiendo distribuir un titan con aura ofensiva en cada flota que puedas. Este titán sigue el mismo esquema que los [[icon+:battleship|acorazados]] artilleros XL pero con el aura ofensiva como extra. Por otro lado, si tenemos mucha capacidad, aconsejo concentrarlos en poca flotas, teniendo flotas con 6 [[icon+:titan|titanes]] (cada uno con un tipo de aura defensia y ofensiva) de tal forma que tengas flotas insignia con todas las auras acompañadas de flotas sin [[icon+:titan|titanes]] que se beneficien de las 3 ofensivas. Así aseguras la supervivencia de la flota con los 6 [[icon+:titan|titanes]] ya que combinar todas las auras es una bonificación muy poderosa." },
+            { type: "paragraph", text: "Podemos decir que esta última opción de flotas de [[icon+:battleship|acorazados]] más 6 [[icon+:titan|titanes]] es la flota definitiva que apoyada por los portahangares las convierte en un anti-todo general, por supuesto es superior a su versión sin [[icon+:titan|titanes]]." },
 
             { type: "divider" },
             { type: "quote", text: "Cuando entra a un sistema, sabes que ese sistema es tuyo y si no es tuyo, queda devastado. La resistencia es inútil, no hay crisis o xeno que pueda huir o esconderse, se hace la voluntad del Emperador o se muere en el intento.", cite: "Alta Almirante Sidney Beauclair del Exilio del Mancomunado", portrait: "img/citas/Human_updated_version.png", portraitAlt: "Alta Almirante Sidney Beauclair" }
@@ -1765,14 +1765,14 @@ export const knowledgeBase = [
                 title: "About Titans and Their Auras",
                 blocks: [
                     { type: "paragraph", text: "**They follow the same template as an artillery [[icon+:battleship|battleship]]**, except for their aura, which is explained in detail below." },
-                    { type: "paragraph", text: "When it comes to [[icon+:titan|Titans]], we have two options for combining them with the battleship fleet, but first we need to clarify how their auras work, as this is essentially their whole purpose. We have two types of auras, offensive and defensive. With that in mind:" },
+                    { type: "paragraph", text: "When it comes to [[icon+:titan|Titans]], we have two options for combining them with the [[icon+:battleship|battleship]] fleet, but first we need to clarify how their auras work, as this is essentially their whole purpose. We have two types of auras, offensive and defensive. With that in mind:" },
                     {
                         type: "list", items: [
                             "**Defensive**: these auras ONLY affect the fleet that contains the Titan. For example, if you have a Titan with a regeneration aura in a system with 4 other fleets, only the Titan's fleet benefits from the regeneration; the other 4 fleets do not.",
                             "**Offensive**: these auras affect ALL enemy fleets in the system where the Titan is located."
                         ]
                     },
-                    { type: "paragraph", text: "With this in mind, we have two options depending on how many [[icon+:titan|Titans]] we can support. If we have a low Titan capacity, I recommend distributing one Titan with an offensive aura among each fleet you can. This Titan follows the same setup as XL artillery battleships, but with the offensive aura as an additional benefit. On the other hand, if we have a high Titan capacity, I recommend concentrating them into a few fleets, with fleets containing 6 Titans (each with a different defensive and offensive aura), creating flagship fleets with all the auras, accompanied by fleets without Titans that benefit from the 3 offensive auras. This ensures the survival of the fleet with the 6 Titans, as combining all the auras provides a very powerful bonus." },
+                    { type: "paragraph", text: "With this in mind, we have two options depending on how many [[icon+:titan|Titans]] we can support. If we have a low Titan capacity, I recommend distributing one Titan with an offensive aura among each fleet you can. This Titan follows the same setup as XL artillery [[icon+:battleship|battleships]], but with the offensive aura as an additional benefit. On the other hand, if we have a high Titan capacity, I recommend concentrating them into a few fleets, with fleets containing 6 [[icon+:titan|Titans]] (each with a different defensive and offensive aura), creating flagship fleets with all the auras, accompanied by fleets without [[icon+:titan|Titans]] that benefit from the 3 offensive auras. This ensures the survival of the fleet with the 6 [[icon+:titan|Titans]], as combining all the auras provides a very powerful bonus." },
                     { type: "paragraph", text: "We can say that this last option, with [[icon+:battleship|battleship]] fleets plus 6 [[icon+:titan|Titans]], is the ultimate fleet. Supported by carrier fleets, they become a general-purpose anti-everything force. Needless to say, they are superior to their non-Titan version." },
 
                     { type: "divider" },
@@ -1782,16 +1782,16 @@ export const knowledgeBase = [
             jp: {
                 title: "タイタンとそのオーラについて",
                 blocks: [
-                    { type: "paragraph", text: "**砲撃型[[icon+:battleship|戦艦]]と同じテンプレートを使用します**。ただし、タイタンにはオーラがあり、その詳細については以下で説明します。" },
-                    { type: "paragraph", text: "[[icon+:titan|タイタン]]を戦艦艦隊と組み合わせる方法には2つの選択肢がありますが、その前に、タイタンの存在意義ともいえるオーラがどのように機能するのかを確認しておく必要があります。オーラには攻撃型と防御型の2種類があります。これを踏まえると、" },
+                    { type: "paragraph", text: "**砲撃型[[icon+:battleship|戦艦]]と同じテンプレートを使用します**。ただし、[[icon+:titan|タイタン]]にはオーラがあり、その詳細については以下で説明します。" },
+                    { type: "paragraph", text: "[[icon+:titan|タイタン]]を戦艦艦隊と組み合わせる方法には2つの選択肢がありますが、その前に、[[icon+:titan|タイタン]]の存在意義ともいえるオーラがどのように機能するのかを確認しておく必要があります。オーラには攻撃型と防御型の2種類があります。これを踏まえると、" },
                     {
                         type: "list", items: [
-                            "**防御型**: これらのオーラは、そのタイタンが所属している艦隊にのみ影響します。例えば、再生オーラを持つタイタンが、他に4つの艦隊が存在する星系にいる場合、再生の恩恵を受けるのはタイタンが所属する艦隊だけで、他の4艦隊は恩恵を受けません。",
-                            "**攻撃型**: これらのオーラは、タイタンがいる星系内の**すべての敵艦隊**に影響します。"
+                            "**防御型**: これらのオーラは、その[[icon+:titan|タイタン]]が所属している艦隊にのみ影響します。例えば、再生オーラを持つ[[icon+:titan|タイタン]]が、他に4つの艦隊が存在する星系にいる場合、再生の恩恵を受けるのは[[icon+:titan|タイタン]]が所属する艦隊だけで、他の4艦隊は恩恵を受けません。",
+                            "**攻撃型**: これらのオーラは、[[icon+:titan|タイタン]]がいる星系内の**すべての敵艦隊**に影響します。"
                         ]
                     },
-                    { type: "paragraph", text: "これを踏まえると、保有できる[[icon+:titan|タイタン]]数に応じて2つの選択肢があります。タイタン収容上限が少ない場合は、可能な限り各艦隊に攻撃型オーラを持つタイタンを1隻ずつ配備することをおすすめします。このタイタンはXL砲撃型戦艦と同じ構成にし、追加要素として攻撃型オーラを持たせます。一方、タイタン収容上限が多い場合は、少数の艦隊に集中させることをおすすめします。各艦隊に6隻のタイタンを配備し、それぞれ異なる防御型・攻撃型オーラを持たせます。こうすることで、すべてのオーラを備えた旗艦艦隊を編成し、それとは別にタイタンを含まない艦隊を配置して、3種類の攻撃型オーラの恩恵を受けさせることができます。6隻のタイタンを擁する艦隊では、すべてのオーラを組み合わせることで非常に強力なボーナスを得られるため、その生存性を確保できます。" },
-                    { type: "paragraph", text: "この最後の選択肢、つまり[[icon+:battleship|戦艦]]艦隊に6隻の[[icon+:titan|タイタン]]を加える構成は、究極の艦隊編成と言えるでしょう。空母艦隊の支援を受けることで、あらゆる敵に対応できる万能戦力となります。言うまでもなく、タイタンなしの構成よりも強力です。" },
+                    { type: "paragraph", text: "これを踏まえると、保有できる[[icon+:titan|タイタン]]数に応じて2つの選択肢があります。タイタン収容上限が少ない場合は、可能な限り各艦隊に攻撃型オーラを持つ[[icon+:titan|タイタン]]を1隻ずつ配備することをおすすめします。この[[icon+:titan|タイタン]]はXL砲撃型戦艦と同じ構成にし、追加要素として攻撃型オーラを持たせます。一方、タイタン収容上限が多い場合は、少数の艦隊に集中させることをおすすめします。各艦隊に6隻の[[icon+:titan|タイタン]]を配備し、それぞれ異なる防御型・攻撃型オーラを持たせます。こうすることで、すべてのオーラを備えた旗艦艦隊を編成し、それとは別に[[icon+:titan|タイタン]]を含まない艦隊を配置して、3種類の攻撃型オーラの恩恵を受けさせることができます。6隻の[[icon+:titan|タイタン]]を擁する艦隊では、すべてのオーラを組み合わせることで非常に強力なボーナスを得られるため、その生存性を確保できます。" },
+                    { type: "paragraph", text: "この最後の選択肢、つまり[[icon+:battleship|戦艦]]艦隊に6隻の[[icon+:titan|タイタン]]を加える構成は、究極の艦隊編成と言えるでしょう。空母艦隊の支援を受けることで、あらゆる敵に対応できる万能戦力となります。言うまでもなく、[[icon+:titan|タイタン]]なしの構成よりも強力です。" },
 
                     { type: "divider" },
                     { type: "quote", text: "奴が星系に入った時点で、その星系がお前のものになることがわかる。もしお前のものではなかったとしても、そこには荒廃だけが残る。抵抗は無意味だ。逃げることも隠れることもできる危機も異星人も存在しない。皇帝の御心に従うか、その過程で死ぬかだ。", cite: "追放されたコモンウェルスのハイ・アドミラル、シドニー・ボークレール", portrait: "img/citas/Human_updated_version.png", portraitAlt: "ハイ・アドミラル・シドニー・ボークレール" }
@@ -2090,52 +2090,52 @@ export const knowledgeBase = [
             { type: "note", text: "Guía de flotas estándar (no mecánica ni biológica) para las primeras etapas de la partida, cuando la [[icon+:spaceFauna|fauna espacial]] es la principal amenaza." },
 
             { type: "heading", text: "Inicio de juego" },
-            { type: "note", text: "Solo corbetas" },
+            { type: "note", text: "Solo [[icon+:corvette|corbetas]]" },
             { type: "paragraph", text: "Lo más básico para el año 2200." },
             { type: "paragraph", text: "Los enemigos serán aleatorios y no podrás saber nada de ellos ya que no podrás espiarles efectivamente." },
             { type: "paragraph", text: "Solo podrás saber como contrarrestar su flota una vez que ocurra la primera batalla (viendo el log y los componentes enemigos), que en el early game suele ser también la última, así que lo más viable es prepararse contra todo." },
-            { type: "paragraph", text: "Si tienes problemas de amebas o drones mineros, usa [[icon+:energyWeapon|armas de energía]]. Si tienes problemas con entidades de energía, usa [[icon+:kineticWeapon|armas cinéticas]]. Simplemente, haz el protocolo de primer contacto y mira el blindaje y escudo." },
-            { type: "note", text: "Solo destructores" },
-            { type: "paragraph", text: "Muy caros en el early game y muy débiles contra corbetas, mejor no usarlos." },
+            { type: "paragraph", text: "Si tienes problemas de amebas o drones mineros, usa [[icon+:energyWeapon|armas de energía]]. Si tienes problemas con entidades de energía, usa [[icon+:kineticWeapon|armas cinéticas]]. Simplemente, haz el protocolo de primer contacto y mira el [[icon+:armor|blindaje]] y escudo." },
+            { type: "note", text: "Solo [[icon+:destroyer|destructores]]" },
+            { type: "paragraph", text: "Muy caros en el early game y muy débiles contra [[icon+:corvette|corbetas]], mejor no usarlos." },
             { type: "divider" },
 
             { type: "heading", text: "Mitad de juego" },
-            { type: "note", text: "Solo corbetas" },
+            { type: "note", text: "Solo [[icon+:corvette|corbetas]]" },
             { type: "paragraph", text: "En caso de una flota solo de [[icon+:corvette|corbetas]], son útiles con disruptores, muy destructivos. En cambio, te aseguras pérdidas en cada combate." },
-            { type: "note", text: "Solo cruceros" },
-            { type: "paragraph", text: "Si has centrado tu investigación militar en [[icon+:explosiveWeapon|misiles]], es posible que tengas ya los misiles de remolino de primer nivel. Aunque son menos eficaces, ya puedes empezar a montar tu flota de cruceros artilleros de misiles." },
+            { type: "note", text: "Solo [[icon+:cruiser|cruceros]]" },
+            { type: "paragraph", text: "Si has centrado tu investigación militar en [[icon+:explosiveWeapon|misiles]], es posible que tengas ya los [[icon+:explosiveWeapon|misiles]] de remolino de primer nivel. Aunque son menos eficaces, ya puedes empezar a montar tu flota de [[icon+:cruiser|cruceros]] artilleros de [[icon+:explosiveWeapon|misiles]]." },
             { type: "divider" },
 
             { type: "heading", text: "Juego tardío" },
-            { type: "note", text: "Solo cruceros" },
-            { type: "paragraph", text: "Una opción rápida de investigar y muy eficaz contra flotas de IA. Solo [[icon+:cruiser|cruceros]] artilleros de misiles son más que suficientes para hacer frente incluso a flotas superiores en [[icon+:fleetPower|potencia de flota]]. Solo necesitan dos armas, los misiles de remolino y los misiles merodeadores, así que es muy sencillo obtener el máximo daño muy pronto. Además, los cruceros con triple postquemador tienen una gran velocidad, ideal antes de tener portales o mientras construyes tu red de hiperrelés." },
-            { type: "paragraph", text: "Hay que destacar un punto negativo, y es que estos cruceros sufren mucho contra flotas de artillería que no son de misiles o contra flotas muy buffadas por la dificultad, como las de crisis de mitad de juego, los imperios caídos y despertados y la crisis de fin de juego. En el caso de las crisis de mitad de juego, lo más probable es que puedas superarlas con estas flotas aunque sufriendo algunas pérdidas. Sin embargo, contra imperios caídos/despertados y crisis de fin de juego, si no eres capaz de ganar en una sola batalla, sufrirás tantas pérdidas a pesar de ganar algunos combates iniciales, que perderás por desgaste, ya que no serás capaz de destruir las flotas enemigas al completo y simplemente huirán mientras que las tuyas sí sufrirán pérdidas batalla tras batalla." },
-            { type: "note", text: "Solo acorazados" },
-            { type: "paragraph", text: "[[icon+:battleship|Acorazados]] artilleros combinados con acorazados portahangares. Esta combinación es la definitiva, si bien es mucho más cara de construir y de investigar, pero merece la pena. Los artilleros son tu fuente principal de daño contra objetivos grandes y medianos, mientras que los portahangares son el escudo defensivo de los artilleros, además de la fuente principal de daño contra objetivos pequeños y medianos. Eficaces contra imperios caídos/despertados y crisis de mitad y fin de juego por igual. No obstante, es posible que a esta altura aún no cuentes con la artillería cinética o algún arma X necesaria para que esta combinación funcione adecuadamente." },
+            { type: "note", text: "Solo [[icon+:cruiser|cruceros]]" },
+            { type: "paragraph", text: "Una opción rápida de investigar y muy eficaz contra flotas de IA. Solo [[icon+:cruiser|cruceros]] artilleros de [[icon+:explosiveWeapon|misiles]] son más que suficientes para hacer frente incluso a flotas superiores en [[icon+:fleetPower|potencia de flota]]. Solo necesitan dos armas, los [[icon+:explosiveWeapon|misiles]] de remolino y los [[icon+:explosiveWeapon|misiles merodeadores]], así que es muy sencillo obtener el máximo daño muy pronto. Además, los [[icon+:cruiser|cruceros]] con triple postquemador tienen una gran [[icon+:speed|velocidad]], ideal antes de tener portales o mientras construyes tu red de hiperrelés." },
+            { type: "paragraph", text: "Hay que destacar un punto negativo, y es que estos [[icon+:cruiser|cruceros]] sufren mucho contra flotas de artillería que no son de [[icon+:explosiveWeapon|misiles]] o contra flotas muy buffadas por la dificultad, como las de crisis de mitad de juego, los imperios caídos y despertados y la crisis de fin de juego. En el caso de las crisis de mitad de juego, lo más probable es que puedas superarlas con estas flotas aunque sufriendo algunas pérdidas. Sin embargo, contra imperios caídos/despertados y crisis de fin de juego, si no eres capaz de ganar en una sola batalla, sufrirás tantas pérdidas a pesar de ganar algunos combates iniciales, que perderás por desgaste, ya que no serás capaz de destruir las flotas enemigas al completo y simplemente huirán mientras que las tuyas sí sufrirán pérdidas batalla tras batalla." },
+            { type: "note", text: "Solo [[icon+:battleship|acorazados]]" },
+            { type: "paragraph", text: "[[icon+:battleship|Acorazados]] artilleros combinados con [[icon+:battleship|acorazados]] portahangares. Esta combinación es la definitiva, si bien es mucho más cara de construir y de investigar, pero merece la pena. Los artilleros son tu fuente principal de daño contra objetivos grandes y medianos, mientras que los portahangares son el escudo defensivo de los artilleros, además de la fuente principal de daño contra objetivos pequeños y medianos. Eficaces contra imperios caídos/despertados y crisis de mitad y fin de juego por igual. No obstante, es posible que a esta altura aún no cuentes con la artillería [[icon+:kineticWeapon|cinética]] o algún [[icon+:slotX|arma X]] necesaria para que esta combinación funcione adecuadamente." },
             { type: "divider" },
 
             { type: "heading", text: "Final de juego" },
-            { type: "note", text: "Acorazados" },
-            { type: "paragraph", text: "De 1 a 3 [[icon+:titan|titanes]], el resto mitad de [[icon+:battleship|acorazados]] artilleros y mitad de acorazados portahangares." },
+            { type: "note", text: "[[icon+:battleship|Acorazados]]" },
+            { type: "paragraph", text: "De 1 a 3 [[icon+:titan|titanes]], el resto mitad de [[icon+:battleship|acorazados]] artilleros y mitad de [[icon+:battleship|acorazados]] portahangares." },
             {
                 type: "list", items: [
                     "El titán sirve de buffer/debuffer. Si llevas más de uno, cada uno debe llevar un aura ofensiva distinta.",
-                    "Los acorazados artilleros son la principal fuente de daño.",
-                    "Los acorazados portahangares sirven de escudo defensivo contra naves más pequeñas como corbetas, destructores, naves de ataque y fragatas, para que no alcancen a los acorazados artilleros."
+                    "Los [[icon+:battleship|acorazados]] artilleros son la principal fuente de daño.",
+                    "Los [[icon+:battleship|acorazados]] portahangares sirven de escudo defensivo contra naves más pequeñas como [[icon+:corvette|corbetas]], [[icon+:destroyer|destructores]], naves de ataque y fragatas, para que no alcancen a los [[icon+:battleship|acorazados]] artilleros."
                 ]
             },
-            { type: "note", text: "Cruceros" },
-            { type: "paragraph", text: "Solo [[icon+:cruiser|cruceros]] artilleros de misiles." },
+            { type: "note", text: "[[icon+:cruiser|Cruceros]]" },
+            { type: "paragraph", text: "Solo [[icon+:cruiser|cruceros]] artilleros de [[icon+:explosiveWeapon|misiles]]." },
             { type: "paragraph", text: "Meta contra flotas de imperios de la IA. Menos eficaz contra imperios caídos, despertados y crisis de mitad y final de juego." },
-            { type: "paragraph", text: "Gracias al [[icon+:combatComputer|ordenador de combate]] de artillería, estos cruceros tratarán de alejarse continuamente de los enemigos mientras lanzan una saturación de misiles imposible de detener por [[icon+:pointDefense|defensa de punto]] normal." },
-            { type: "paragraph", text: "Solo pueden ser superados por naves con mayor rango de ataque, por ejemplo, la flota mixta de acorazados, las naves de imperio caído o las de crisis." },
-            { type: "paragraph", text: "Su extrema [[icon+:speed|velocidad]] con triple postquemador hace que sean más rápidas que cualquier otra nave del juego, excepto las corbetas." },
-            { type: "note", text: "Corbetas" },
+            { type: "paragraph", text: "Gracias al [[icon+:combatComputer|ordenador de combate]] de artillería, estos [[icon+:cruiser|cruceros]] tratarán de alejarse continuamente de los enemigos mientras lanzan una saturación de [[icon+:explosiveWeapon|misiles]] imposible de detener por [[icon+:pointDefense|defensa de punto]] normal." },
+            { type: "paragraph", text: "Solo pueden ser superados por naves con mayor rango de ataque, por ejemplo, la flota mixta de [[icon+:battleship|acorazados]], las naves de imperio caído o las de crisis." },
+            { type: "paragraph", text: "Su extrema [[icon+:speed|velocidad]] con triple postquemador hace que sean más rápidas que cualquier otra nave del juego, excepto las [[icon+:corvette|corbetas]]." },
+            { type: "note", text: "[[icon+:corvette|Corbetas]]" },
             { type: "paragraph", text: "El enjambre de [[icon+:corvette|corbetas]] con disruptores tiene dos usos principales en los que destaca por encima de todas las demás." },
             {
                 type: "list", items: [
-                    "**Carne de cañón:** en grandes combates de flotas, los acorazados portahangares no son suficientes para proteger a los acorazados artilleros. Por tanto, se suman grandes cantidades de corbetas como muro desechable.",
-                    "**Flota defensiva pírrica:** en caso de necesidad, esta flota puede ganar en 1vs1 a cualquier otra flota del juego que no sea especializada contra ella (como cruceros de disruptores), aunque sufriendo en muchos casos una victoria pírrica, siendo suficiente para expulsar invasores. Además, al ser una flota de corbetas, tiene una mucho mayor velocidad para llegar a cualquier rincón de tu imperio."
+                    "**Carne de cañón:** en grandes combates de flotas, los [[icon+:battleship|acorazados]] portahangares no son suficientes para proteger a los [[icon+:battleship|acorazados]] artilleros. Por tanto, se suman grandes cantidades de [[icon+:corvette|corbetas]] como muro desechable.",
+                    "**Flota defensiva pírrica:** en caso de necesidad, esta flota puede ganar en 1vs1 a cualquier otra flota del juego que no sea especializada contra ella (como [[icon+:cruiser|cruceros]] de disruptores), aunque sufriendo en muchos casos una victoria pírrica, siendo suficiente para expulsar invasores. Además, al ser una flota de [[icon+:corvette|corbetas]], tiene una mucho mayor [[icon+:speed|velocidad]] para llegar a cualquier rincón de tu imperio."
                 ]
             },
 
@@ -2780,7 +2780,7 @@ export const knowledgeBase = [
                 type: "links", items: [
                     { label: "📖Stellaris Wiki oficial", url: "https://stellaris.paradoxwikis.com/", description: "Wiki de referencia con todas las mecánicas, tecnologías y componentes del juego." },
                     { label: "💻Foro oficial de Paradox", url: "https://forum.paradoxplaza.com/forum/forums/stellaris.900/", description: "Anuncios oficiales, notas de parche y discusión con desarrolladores." },
-                    { label: "🔬Árbol de tecnología de Codex Ignis", url: "tech-tree.html", description: "El árbol de tecnología de esta web: todas las tecnologías leídas de los archivos del juego, con sus prerrequisitos, costes y desbloqueos, y enlaces al simulador de planetas." },
+                    { label: "🔬Árbol de [[icon+:technology|tecnología]] de Codex Ignis", url: "tech-tree.html", description: "El árbol de [[icon+:technology|tecnología]] de esta web: todas las tecnologías leídas de los archivos del juego, con sus prerrequisitos, costes y desbloqueos, y enlaces al simulador de planetas." },
                     { label: "🌌Álbum oficial", url: "https://imgur.com/a/stellaris-wallpapers-Ao8zhxE", description: "Álbum de fondos de pantalla oficiales de Stellaris." },
                     { label: "🖥️Stellaris Assets", url: "https://tuttu.github.io/StellarisAssets/", description: "Repositorio de recursos y assets para Stellaris." },
                     { label: "📰Xenonion", url: "https://xenonion.com/", description: "Tu noticiero galáctico de confianza." },
@@ -2803,7 +2803,7 @@ export const knowledgeBase = [
                     { type: "paragraph", text: "A collection of external pages I use or recommend for looking up information about Stellaris." },
                     {
                         type: "links", items: [
-                            { label: "📖Official Stellaris Wiki", url: "https://stellaris.paradoxwikis.com/", description: "Reference wiki containing all the game's mechanics, technologies, and components." },
+                            { label: "📖Official Stellaris Wiki", url: "https://stellaris.paradoxwikis.com/", description: "Reference wiki containing all the game's mechanics, [[icon+:technology|technologies]], and components." },
                             { label: "💻Official Paradox Forum", url: "https://forum.paradoxplaza.com/forum/forums/stellaris.900/", description: "Official announcements, patch notes, and discussions with developers." },
                             { label: "🔬Codex Ignis Tech Tree", url: "tech-tree.html", description: "This site's technology tree: every technology read from the game files, with its prerequisites, costs and unlocks, and links to the planet simulator." },
                             { label: "🌌Official Album", url: "https://imgur.com/a/stellaris-wallpapers-Ao8zhxE", description: "Album of official Stellaris wallpapers." },
@@ -2829,9 +2829,9 @@ export const knowledgeBase = [
                     { type: "paragraph", text: "Stellarisの情報を調べる際に利用または推奨している外部ページをまとめています。" },
                     {
                         type: "links", items: [
-                            { label: "📖Stellaris公式Wiki", url: "https://stellaris.paradoxwikis.com/", description: "Stellarisのゲームシステム、テクノロジー、コンポーネントなどを網羅した情報Wiki。" },
+                            { label: "📖Stellaris公式Wiki", url: "https://stellaris.paradoxwikis.com/", description: "Stellarisのゲームシステム、[[icon+:technology|テクノロジー]]、コンポーネントなどを網羅した情報Wiki。" },
                             { label: "💻Paradox公式フォーラム", url: "https://forum.paradoxplaza.com/forum/forums/stellaris.900/", description: "公式発表、パッチノート、開発者との議論などを確認できます。" },
-                            { label: "🔬Codex Ignisのテクノロジーツリー", url: "tech-tree.html", description: "このサイトのテクノロジーツリー。ゲームファイルから読み込んだすべてのテクノロジーを、前提条件・コスト・解禁要素、惑星シミュレーターへのリンクとともに確認できます。" },
+                            { label: "🔬Codex Ignisのテクノロジーツリー", url: "tech-tree.html", description: "このサイトのテクノロジーツリー。ゲームファイルから読み込んだすべての[[icon+:technology|テクノロジー]]を、前提条件・コスト・解禁要素、惑星シミュレーターへのリンクとともに確認できます。" },
                             { label: "🌌公式アルバム", url: "https://imgur.com/a/stellaris-wallpapers-Ao8zhxE", description: "Stellaris公式壁紙のアルバム。" },
                             { label: "🖥️Stellaris Assets", url: "https://tuttu.github.io/StellarisAssets/", description: "Stellaris向けのリソースやアセットをまとめたリポジトリ。" },
                             { label: "📰Xenonion", url: "https://xenonion.com/", description: "信頼と実績の銀河ニュースチャンネル。" },
@@ -2872,7 +2872,7 @@ export const knowledgeBase = [
             {
                 type: "list", items: [
                     "**[[icon+:battleship|Acorazado]] (Artillería):** Ratio: todo · Módulos: X-LLL-L.",
-                    "**Armamento:** 1 [[icon+:kineticWeapon|gigacañón]], 4 artillería cinética.",
+                    "**Armamento:** 1 [[icon+:kineticWeapon|gigacañón]], 4 artillería [[icon+:kineticWeapon|cinética]].",
                     "**[[icon+:combatComputer|Ordenador]]:** artillería · **Accesorio:** 1 control de fuego auxiliar, 1 potenciador de reactor.",
                     "**Defensas:** 5 [[icon+:shield|escudos]] + 1 [[icon+:armor|blindaje]]."
                 ]
@@ -2892,12 +2892,12 @@ export const knowledgeBase = [
             {
                 type: "list", items: [
                     "**[[icon+:battleship|Acorazado]] (Anti flotas NO Cetana):** Ratio: todo · Módulos: X-SSPPHH-MM.",
-                    "**Armamento:** 1 [[icon+:energyWeapon|emisor de arcos]], 2 [[icon+:explosiveWeapon|misiles merodeadores]], 2 [[icon+:flak|antiaéreos]], 2 [[icon+:strikeCraft|hangares]], 2 misiles de remolino.",
-                    "**[[icon+:combatComputer|Ordenador]]:** portahangares · **Accesorio:** 3 endurecedor de escudos.",
+                    "**Armamento:** 1 [[icon+:energyWeapon|emisor de arcos]], 2 [[icon+:explosiveWeapon|misiles merodeadores]], 2 [[icon+:flak|antiaéreos]], 2 [[icon+:strikeCraft|hangares]], 2 [[icon+:explosiveWeapon|misiles]] de remolino.",
+                    "**[[icon+:combatComputer|Ordenador]]:** portahangares · **Accesorio:** 3 endurecedor de [[icon+:shield|escudos]].",
                     "**Defensas:** 5 [[icon+:shield|escudos]] + 1 [[icon+:armor|blindaje]] imbuido de cristales.",
                     "**[[icon+:cruiser|Crucero]] (Anti Cetana):** Ratio: todo · Módulos: GSS-GSS-SS.",
                     "**Armamento:** 3 [[icon+:explosiveWeapon|torpedos devastadores]].",
-                    "**[[icon+:combatComputer|Ordenador]]:** torpedo · **Accesorio:** 3 endurecedor de escudos.",
+                    "**[[icon+:combatComputer|Ordenador]]:** torpedo · **Accesorio:** 3 endurecedor de [[icon+:shield|escudos]].",
                     "**Defensas:** 5 [[icon+:shield|escudos]] + 3 [[icon+:armor|blindajes]]."
                 ]
             },
@@ -2910,8 +2910,8 @@ export const knowledgeBase = [
             {
                 type: "list", items: [
                     "[[icon+:battleship|Acorazados]], [[icon+:cruiser|cruceros]], [[icon+:destroyer|destructores]] y [[icon+:corvette|corbetas]].",
-                    "Vanguardia: 30 corbetas.",
-                    "Nidos: 1 acorazado, 8 cruceros, 10 destructores, y 35 corbetas."
+                    "Vanguardia: 30 [[icon+:corvette|corbetas]].",
+                    "Nidos: 1 [[icon+:battleship|acorazado]], 8 [[icon+:cruiser|cruceros]], 10 [[icon+:destroyer|destructores]], y 35 [[icon+:corvette|corbetas]]."
                 ]
             },
             { type: "paragraph", text: "**Defensas:** [[icon+:armor|blindaje]]." },
@@ -2923,9 +2923,9 @@ export const knowledgeBase = [
             {
                 type: "list", items: [
                     "[[icon+:battleship|Acorazados]], [[icon+:cruiser|cruceros]] y [[icon+:destroyer|destructores]].",
-                    "Iniciales: 8 acorazados, 12 cruceros y 20 destructores.",
-                    "Refuerzos: 5 acorazados, 8 cruceros y 15 destructores.",
-                    "Portal: 20 acorazados, 30 cruceros y 45 destructores."
+                    "Iniciales: 8 [[icon+:battleship|acorazados]], 12 [[icon+:cruiser|cruceros]] y 20 [[icon+:destroyer|destructores]].",
+                    "Refuerzos: 5 [[icon+:battleship|acorazados]], 8 [[icon+:cruiser|cruceros]] y 15 [[icon+:destroyer|destructores]].",
+                    "Portal: 20 [[icon+:battleship|acorazados]], 30 [[icon+:cruiser|cruceros]] y 45 [[icon+:destroyer|destructores]]."
                 ]
             },
             { type: "paragraph", text: "**Defensas:** [[icon+:shield|escudos]]." },
@@ -2937,8 +2937,8 @@ export const knowledgeBase = [
             {
                 type: "list", items: [
                     "[[icon+:battleship|Acorazados]] y [[icon+:cruiser|cruceros]].",
-                    "Arietes: 10 acorazados y 20 cruceros.",
-                    "Hub: 25 acorazados y 50 cruceros."
+                    "Arietes: 10 [[icon+:battleship|acorazados]] y 20 [[icon+:cruiser|cruceros]].",
+                    "Hub: 25 [[icon+:battleship|acorazados]] y 50 [[icon+:cruiser|cruceros]]."
                 ]
             },
             { type: "paragraph", text: "**Defensas:** compensados [[icon+:shield|escudos]] y [[icon+:armor|blindajes]] (poco [[icon+:hull|casco]])." },
@@ -2949,19 +2949,19 @@ export const knowledgeBase = [
             { type: "paragraph", text: "**Flotas:**" },
             {
                 type: "list", items: [
-                    "[[icon+:battleship|Acorazados]] y [[icon+:cruiser|cruceros]] (Defensores y heraldos).",
-                    "Flotas iniciales: 3 defensores y 18 heraldos.",
-                    "Flotas defensivas: 1 defensor y 6 heraldos.",
-                    "Convoyes: 1 defensor y 6 heraldos.",
-                    "Flotas en sistemas demandados: 18 heraldos."
+                    "[[icon+:battleship|Acorazados]] y [[icon+:cruiser|cruceros]] (Defensores y [[icon+:harbinger|heraldos]]).",
+                    "Flotas iniciales: 3 defensores y 18 [[icon+:harbinger|heraldos]].",
+                    "Flotas defensivas: 1 defensor y 6 [[icon+:harbinger|heraldos]].",
+                    "Convoyes: 1 defensor y 6 [[icon+:harbinger|heraldos]].",
+                    "Flotas en sistemas demandados: 18 [[icon+:harbinger|heraldos]]."
                 ]
             },
             { type: "paragraph", text: "**Defensas:**" },
             {
                 type: "list", items: [
-                    "Cetana: [[icon+:armor|blindaje]] de pulsos con 100% endurecimiento de blindaje, extra [[icon+:shield|escudos]] y regeneración de [[icon+:hull|casco]] y blindaje.",
-                    "Defensores: mitad [[icon+:armor|blindaje]] de pulsos con 25% endurecimiento de escudos y mitad [[icon+:shield|escudos]] de materia oscura y regeneración de [[icon+:hull|casco]] y blindaje.",
-                    "Heraldos: [[icon+:armor|blindaje]] de pulsos con un poco de regeneración de [[icon+:hull|casco]] y blindaje."
+                    "Cetana: [[icon+:armor|blindaje]] de pulsos con 100% endurecimiento de [[icon+:armor|blindaje]], extra [[icon+:shield|escudos]] y regeneración de [[icon+:hull|casco]] y [[icon+:armor|blindaje]].",
+                    "Defensores: mitad [[icon+:armor|blindaje]] de pulsos con 25% endurecimiento de [[icon+:shield|escudos]] y mitad [[icon+:shield|escudos]] de materia oscura y regeneración de [[icon+:hull|casco]] y [[icon+:armor|blindaje]].",
+                    "[[icon+:harbinger|Heraldos]]: [[icon+:armor|blindaje]] de pulsos con un poco de regeneración de [[icon+:hull|casco]] y [[icon+:armor|blindaje]]."
                 ]
             },
             { type: "paragraph", text: "**Armas:**" },
@@ -2969,7 +2969,7 @@ export const knowledgeBase = [
                 type: "list", items: [
                     "Cetana: [[icon+:slotT|armas T]] de energía, muchos [[icon+:strikeCraft|hangares]], [[icon+:energyWeapon|armas de energía]] y [[icon+:pointDefense|defensa de punto]] y [[icon+:flak|antiaéreos]].",
                     "Defensores: [[icon+:slotX|armas X]] de energía, muchos [[icon+:strikeCraft|hangares]] y [[icon+:energyWeapon|armas de energía]].",
-                    "Heraldos: un [[icon+:slotX|arma X]] de energía y [[icon+:flak|antiaéreos]].",
+                    "[[icon+:harbinger|Heraldos]]: un [[icon+:slotX|arma X]] de energía y [[icon+:flak|antiaéreos]].",
                     "Bases estelares: [[icon+:slotX|arma X]] de energía, [[icon+:energyWeapon|armas de energía]] y [[icon+:pointDefense|defensa de punto]]."
                 ]
             },
@@ -3005,16 +3005,16 @@ export const knowledgeBase = [
             {
                 type: "list", items: [
                     "(visto) Permitir pactos a nivel de federaciones.",
-                    "**(añadido)** Base estelar megaacorazada (megaestructura).",
+                    "**(añadido)** [[icon+:starbase|Base estelar]] megaacorazada (megaestructura).",
                     "Granja hidropónica gigante (megaestructura).",
                     "Marcar las partidas guardadas que han alcanzado el año de victoria y si has ganado o perdido.",
-                    "Que la potencia de crisis muestre la potencia de flota de la crisis en el menú de nueva partida.",
+                    "Que la potencia de crisis muestre la [[icon+:fleetPower|potencia de flota]] de la crisis en el menú de nueva partida.",
                     "Potencia de crisis dinámica, que se recalcule antes de aparecer según el poder del mejor imperio de la partida.",
                     "Poder cambiar el tipo de federación con una penalización al nivel y a la cohesión.",
                     "Poder comprar las sucursales de megacorporación para quitarlas de tus planetas.",
                     "Casus belli para disolver una federación.",
                     "Poder hacer tus propias plantillas de planetas que se vayan construyendo solas con los recursos que asignes a los sectores (un nuevo menú de Diseño Planetario, igual que el de las naves).",
-                    "Nuevos líderes para naves de construcción (ingenieros/arquitectos), con sus propios rasgos, que puedas asignar a los planetas para ayudar con la velocidad de construcción.",
+                    "Nuevos líderes para naves de construcción (ingenieros/arquitectos), con sus propios rasgos, que puedas asignar a los planetas para ayudar con la [[icon+:speed|velocidad]] de construcción.",
                     "Nueva crisis: un megaimperio caído en el centro de la galaxia.",
                     "Nueva ley en la federación o en la comunidad galáctica para un depósito de recursos que \"rescate\" a los miembros en déficit de ese recurso; usar el depósito te obliga a dar favores al resto de miembros, y puedes decidir si usarlo o no.",
                     "Anillos orbitales y estaciones en pestañas separadas dentro del breviario.",
