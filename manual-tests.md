@@ -158,6 +158,11 @@ las de las tareas que se cierren desde ahora.
 ## Sitio
 - **T5901** *Privacidad: responsable y base legal*: abre `privacy.html` en es/en/jp: tras «Estado actual» sale «Responsable del tratamiento y base legal» con Ignis (Ignis Stellaris) y el consentimiento; al final, los contactos son correo, YouTube, Twitch y Discord; la fecha dice 24 de diciembre de 2026. Revisa el texto (borrador, no asesoramiento legal)
   - RESPUESTA:
+- **T5910** *Menú de la cabecera*: abre el inicio y estrecha poco a poco la ventana del navegador (o usa el modo
+  responsive de las herramientas de desarrollo): mientras caben, los cinco enlaces van en una línea; cuando no caben
+  (por ejemplo a 800 px y en el móvil) van en dos líneas centradas, tres arriba y dos abajo, nunca uno solo en una línea.
+  Prueba también en japonés.
+  - RESPUESTA:
 
 ## Documentación
 - **T6002** *README en inglés*: abre `README.md`: está en inglés, es corto y solo trae estructura de archivos, cómo abrir y probar el sitio, pruebas, variables de entorno y claves de `localStorage`; revisa que no falte ninguna clave que uses

@@ -93,6 +93,20 @@ async def run(t):
                 await mpg.wait_for_timeout(100)
                 m = await mpg.evaluate(mobile_js)
                 check("mobile %dpx (%s): %s%s has no horizontal overflow and no tiny controls" % (width, lang, page_name, " " + setup if setup else ""), m["sw"] <= m["w"] and not m["over"] and not m["small"], m)
+    # T5910: header links that do not fit one line are shared out evenly between the lines (five links: 3 + 2), centred
+    nav_js = """()=>{const rows={};for(const a of document.querySelectorAll('.primary-nav a')){const r=a.getBoundingClientRect();const k=Math.round(r.top);(rows[k]=rows[k]||[]).push([r.left,r.right])}
+        const nav=document.querySelector('.primary-nav').getBoundingClientRect();const lines=Object.keys(rows).sort((a,b)=>a-b).map(k=>rows[k]);
+        return {counts:lines.map(l=>l.length),offCentre:Math.max(...lines.map(l=>Math.abs((l[0][0]+l[l.length-1][1])/2-(nav.left+nav.right)/2)))}}"""
+    for width in (320, 375, 700, 800, 900, 1280):
+        await mpg.set_viewport_size({"width": width, "height": 700})
+        for lang in ("es", "jp"):
+            await mpg.goto("file://" + ROOT + "/index.html")
+            await mpg.wait_for_timeout(200)
+            await mpg.click(".lang-btn[data-lang=" + lang + "]")
+            await mpg.wait_for_timeout(100)
+            n = await mpg.evaluate(nav_js)
+            check("header %dpx (%s): links on balanced, centred lines (T5910)" % (width, lang),
+                  sum(n["counts"]) == 5 and max(n["counts"]) - min(n["counts"]) <= 1 and (len(n["counts"]) == 1 or n["offCentre"] <= 12), n)
     # P22.12: the ≤ 700 px bingo rules win over the base rules (smaller cells: 88 / 46 px minimum)
     for width in (320, 375):
         await mpg.set_viewport_size({"width": width, "height": 700})

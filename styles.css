@@ -166,14 +166,19 @@ a {
     font-size: 1.2rem;
 }
 
+/* T5910: when the links do not fit one line they take as many lines as needed, with the links shared out
+   evenly and centred (five links: three and two), never one alone on the last line (owner, 2026-12-24). */
 .primary-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .35rem 1.1rem;
+    display: block;
+    margin: -.175rem 0;
+    text-align: center;
+    text-wrap: balance;
 }
 
 /* Long translated names (T5011) wrap between links, never inside one. */
 .primary-nav a {
+    display: inline-block;
+    margin: .175rem .55rem;
     white-space: nowrap;
 }
 
@@ -853,11 +858,13 @@ h1 {
         row-gap: .4rem;
     }
 
-    /* Four project links (T4201) do not fit one 320 px line: they wrap. */
+    /* The project links (T4201) do not fit one 320 px line: they wrap, balanced (T5910). */
     .primary-nav {
-        flex-wrap: wrap;
-        column-gap: .9rem;
-        row-gap: .2rem;
+        margin: -.1rem 0;
+    }
+
+    .primary-nav a {
+        margin: .1rem .45rem;
     }
 
     .workspace {
