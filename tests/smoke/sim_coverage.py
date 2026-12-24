@@ -3,7 +3,7 @@ generated data files are up to date, and jobs entered by hand."""
 import json, os, subprocess, sys
 from smoke.common import check, ROOT
 
-DATA = os.path.join(ROOT, "data", "generated", "stellaris-pc-4.6.0")
+DATA = os.path.join(ROOT, "data", "generated", "stellaris-pc-4.6.2")
 
 
 def items(name):

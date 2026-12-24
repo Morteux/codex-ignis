@@ -56,12 +56,15 @@ const STACKING_RULES = {
     popOutput: rule("add", null, "modifierStackPopOutput", "pops")
   }
 };
+// T6202: 4.6.2 (the current data set, the stamp of new saves) keeps the same engine rules.
+STACKING_RULES["stellaris-pc-4.6.2"] = STACKING_RULES["stellaris-pc-4.6.0"];
 STACKING_RULES["stellaris-pc-4.5.2"] = STACKING_RULES["stellaris-pc-4.6.0"];
 
 /** Orden en que computeTotals() aplica los pasos (claves i18n de la lista del panel). */
 const CALCULATION_ORDER = {
   "stellaris-pc-4.6.0": ["modifierOrder1", "modifierOrder2", "modifierOrder3", "modifierOrder4", "modifierOrder4a", "modifierOrder4b", "modifierOrder5", "modifierOrder6", "modifierOrder7"]
 };
+CALCULATION_ORDER["stellaris-pc-4.6.2"] = CALCULATION_ORDER["stellaris-pc-4.6.0"];
 
 export function getStackingRules(rulesetId) {
   return STACKING_RULES[rulesetId] || STACKING_RULES[CURRENT_RULESET_ID];

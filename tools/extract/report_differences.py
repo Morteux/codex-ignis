@@ -34,8 +34,10 @@ GAME_ID_ALIASES = {
     # T1402: the simulator's Logistics Drone id lacks the game's "s"; matched by id so its outputs and its building jobs are compared.
     "jobs": {"logistic_drone": "logistics_drone"},
     "edicts": {"darkMatterUnraveling": "dark_matter_unravelling"},
+    # T6202: 4.6.2 adds a second "Magma Conduit" (district_melting_exotic_gases) and a gestalt Mutual Aid logistics option.
+    "districts": {"magmaConduit": "district_melting"},
     "policies": {"balancedProduction": "drone_policy_balanced", "extractionFocus": "drone_policy_worker", "manufacturingFocus": "drone_policy_thinker",
-                 "cooperative": "diplo_stance_cooperative", "expansionist": "diplo_stance_expansionist", "isolationist": "diplo_stance_isolationist",
+                 "mutualAid": "trade_policy_mutual_aid", "cooperative": "diplo_stance_cooperative", "expansionist": "diplo_stance_expansionist", "isolationist": "diplo_stance_isolationist",
                  "belligerent": "diplo_stance_belligerent", "supremacist": "diplo_stance_supremacist"},
 }
 # Data sets the simulator has no data for (listed in the summary only).

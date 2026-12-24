@@ -17,7 +17,7 @@ Game values that only apply under a condition (nomadic costs, gestalt jobs, trig
 | astral_rifts | — | 32 | — | — | — | no simulator data |
 | [authorities](authorities.md) | 8 | 80 | 8 | 0 | 0 | 72 |
 | bombardment_stances | — | 13 | — | — | — | no simulator data |
-| [buildings](buildings.md) | 514 | 515 | 514 | 7 | 0 | 1 |
+| [buildings](buildings.md) | 515 | 515 | 515 | 7 | 0 | 0 |
 | casus_belli | — | 47 | — | — | — | no simulator data |
 | [civics](civics.md) | 236 | 292 | 233 | 0 | 3 | 59 |
 | councilors | — | 189 | — | — | — | no simulator data |
@@ -27,7 +27,7 @@ Game values that only apply under a condition (nomadic costs, gestalt jobs, trig
 | decisions | — | 128 | — | — | — | no simulator data |
 | [deposits](deposits.md) | 72 | 592 | 68 | 0 | 4 | 524 |
 | [designations](designations.md) | 68 | 101 | 68 | 2 | 0 | 33 |
-| [districts](districts.md) | 21 | 148 | 13 | 2 | 8 | 135 |
+| [districts](districts.md) | 21 | 148 | 14 | 3 | 7 | 134 |
 | dlc | — | 37 | — | — | — | the simulator has no DLC data yet (T3502) |
 | economic_categories | — | 284 | — | — | — | not modelled (the simulator applies modifiers by job and resource) |
 | [edicts](edicts.md) | 31 | 183 | 31 | 1 | 0 | 152 |
@@ -47,7 +47,7 @@ Game values that only apply under a condition (nomadic costs, gestalt jobs, trig
 | patrons | — | 14 | — | — | — | no simulator data |
 | [planet_classes](planet_classes.md) | 21 | 69 | 18 | 0 | 3 | 51 |
 | [planet_modifiers](planet_modifiers.md) | 142 | 70 | 131 | 0 | 11 | 41 |
-| [policies](policies.md) | 19 | 233 | 18 | 0 | 1 | 215 |
+| [policies](policies.md) | 19 | 233 | 19 | 0 | 0 | 214 |
 | relics | — | 68 | — | — | — | no simulator data |
 | resources | — | 27 | — | — | — | no simulator data |
 | ruler_titles | — | 145 | — | — | — | no simulator data |

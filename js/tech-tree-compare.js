@@ -69,9 +69,9 @@ export function createCompare(container, shown, shownData, getLang) {
     return cache.get(version.id);
   };
   const others = TECH_VERSIONS.filter((version) => version.id !== shown.id);
-  // default: from the version just older than the shown one (the list is newest first) to the shown one
+  // default: from the version just older than the shown one (the list is oldest first, T6202) to the shown one
   const shownIndex = TECH_VERSIONS.indexOf(shown);
-  const older = TECH_VERSIONS.slice(shownIndex + 1)[0] || others[0] || shown;
+  const older = TECH_VERSIONS[shownIndex - 1] || others[0] || shown;
 
   const intro = el("p", "tech-compare-intro");
   const controls = el("div", "tech-compare-controls");

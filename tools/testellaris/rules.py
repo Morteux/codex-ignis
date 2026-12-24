@@ -20,7 +20,11 @@ GESTALT = "ethic_gestalt_consciousness"
 ETHIC_POINTS = 3
 # 4.6.0 (Willpower): the Absolute ethics are reached during a game, never picked by a new empire
 ABSOLUTE_PREFIX = "ethic_absolute_"
-DISPLAY_KEYS = ("text", "show_at_empire_creation")  # tooltip texts and display flags, not conditions
+# tooltip texts and display flags, not conditions (T6202: 4.6.2 adds show_if_met and the show_*trigger* flags)
+DISPLAY_KEYS = ("text", "show_at_empire_creation", "show_if_met", "show_if_trigger_false", "show_trigger_if_true")
+# Game-time conditions, never met by an empire being created (T6202: 4.6.2 lets the egalitarian authorities
+# take Shared Burden / Worker Cooperative with an active tenet, `country_trigger = { has_active_tenet = ... }`)
+GAME_TIME_KEYS = ("country_trigger",)
 
 
 class Rules:
@@ -77,21 +81,43 @@ def read(item, fields=("potential", "possible")):
             block = parse(text)
         except Exception:  # noqa: BLE001 — an unreadable condition makes the item unusable
             return None
-        for k, _, v in block.entries:
-            if k in LIST_KEYS and isinstance(v, Block):
-                if not _clause(rules, k, v):
-                    return None
-            elif k == "is_nomadic" and isinstance(v, bool):
-                if rules.nomadic not in (None, v):
-                    return None
-                rules.nomadic = v
-            elif k == "always" and v is True:
-                continue
-            elif k == "OR" and isinstance(v, Block) and _corporate_pattern(v):
-                rules.need["authority"].append({"auth_corporate"})
-            else:
-                return None
+        if not _entries(rules, block):
+            return None
     return rules
+
+
+def _creation_branch(block):
+    """`OR = { AND = {...} AND = {...} }` where every branch but one needs a game-time condition
+    (GAME_TIME_KEYS): the one branch an empire being created can meet, or None."""
+    branches = [v for k, _, v in block.entries if k not in DISPLAY_KEYS]
+    if not branches or not all(isinstance(v, Block) for v in branches) or any(k != "AND" for k, _, v in block.entries if k not in DISPLAY_KEYS):
+        return None
+    left = [v for v in branches if not any(k in GAME_TIME_KEYS for k, _, _ in v.entries)]
+    return left[0] if len(left) == 1 else None
+
+
+def _entries(rules, block):
+    """Adds the top-level conditions of `block` to `rules`; False if one is not understood."""
+    for k, _, v in block.entries:
+        if k in DISPLAY_KEYS:
+            continue
+        if k in LIST_KEYS and isinstance(v, Block):
+            if not _clause(rules, k, v):
+                return False
+        elif k == "is_nomadic" and isinstance(v, bool):
+            if rules.nomadic not in (None, v):
+                return False
+            rules.nomadic = v
+        elif k == "always" and v is True:
+            continue
+        elif k == "OR" and isinstance(v, Block) and _corporate_pattern(v):
+            rules.need["authority"].append({"auth_corporate"})
+        elif k == "OR" and isinstance(v, Block) and _creation_branch(v) is not None:
+            if not _entries(rules, _creation_branch(v)):
+                return False
+        else:
+            return False
+    return True
 
 
 def ethic_combinations(ethics):

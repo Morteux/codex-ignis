@@ -27,6 +27,14 @@ export const TECH_VERSIONS = [
     // T2526: built from data/generated/stellaris-pc-4.6.0/ (683 technologies). T1403: a fresh build of that
     // extractor output (tests/smoke/tech_tree.py), so verified against the game files as 4.5.4 in T1406.
     verification: "game-data-verified",
+  },
+  {
+    id: "stellaris-pc-4.6.2",
+    label: "Stellaris PC 4.6.2",
+    file: "./tech-data/stellaris-pc-4.6.2.js",
+    // T6202: built from data/generated/stellaris-pc-4.6.2/ (683 technologies, one changed from 4.6.0:
+    // reports/stellaris-pc-4.6.2/versions.md). A fresh build of that extractor output, as 4.6.0 in T1403.
+    verification: "game-data-verified",
     isCurrent: true,
   },
 ];

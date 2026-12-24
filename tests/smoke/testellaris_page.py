@@ -2,7 +2,8 @@
 import json, os
 from smoke.common import check, ROOT
 
-RULESET = "stellaris-pc-4.6.0"  # the default game version of the page (T4110)
+RULESET = "stellaris-pc-4.6.2"  # the default game version of the page (T4110; T6202: 4.6.2)
+PREV_RULESET = "stellaris-pc-4.6.0"
 OLD_RULESET = "stellaris-pc-4.5.4"
 PAGE = "file://" + ROOT + "/testellaris.html"
 
@@ -42,7 +43,7 @@ async def run(t):
         start:!document.querySelector('#tq-start-btn').disabled})""")
     dlc_names = sorted({d for q in bank for d in q["dlc"]})
     names = [b[0] for b in start["boxes"]]
-    check("testellaris: start screen with the shell, 3 DLC groups and 27 gameplay DLCs (4.6.0, with Willpower: T2529), all checked by default",
+    check("testellaris: start screen with the shell, 3 DLC groups and 27 gameplay DLCs (4.6.2, with Willpower: T2529), all checked by default",
           start["title"] == "Testellaris · Codex Ignis" and start["current"] == "testellaris.html" and start["groups"] == ["Expansions", "Story packs", "Species packs"]
           and len(names) == 27 and all(b[1] for b in start["boxes"]) and set(dlc_names) <= set(names), {k: start[k] for k in ("title", "current", "groups")} | {"n": len(names), "missing": sorted(set(dlc_names) - set(names))})
     check("testellaris: with every DLC the whole bank is available (count per tier), no warning, Start enabled",
@@ -128,7 +129,7 @@ async def icon_checks(pg, bank):
           and [(i["c"], i["next"][:2]) for i in jp] == [("worker", "階層"), ("popUpkeep", "維持")] and jp[0]["title"] == "労働者階層", (es, jp))
 
 
-# T4110: the game version of the questions, 4.6.0 by default; each version has its bank and its hall of fame board
+# T4110: the game version of the questions, the newest (4.6.2, T6202) by default; each version has its bank and its hall of fame board
 VERSION_JS = """()=>{const s=document.querySelector('#tq-version');return {options:[...s.options].map(o=>[o.value,o.textContent]),value:s.value,
   label:document.querySelector('label[for=tq-version]').textContent,available:document.querySelector('#tq-available').textContent,
   top:[...document.querySelectorAll('#tq-top-list .tq-top-name')].map(n=>n.textContent)}}"""
@@ -148,8 +149,8 @@ async def version_checks(pg, bank):
     await wait_count(pg, len(bank))
     await pg.wait_for_function("()=>document.querySelectorAll('#tq-top-list .tq-top-name').length>0", timeout=10000)
     v = await pg.evaluate(VERSION_JS)
-    check("testellaris version (T4110): a Game version choice with 4.6.0 (latest, the default) and 4.5.4; the 4.6.0 bank and its own top 10 are shown",
-          v["options"] == [[RULESET, "Stellaris 4.6.0 (latest)"], [OLD_RULESET, "Stellaris 4.5.4"]] and v["value"] == RULESET and v["label"] == "Game version"
+    check("testellaris version (T4110): a Game version choice with 4.6.2 (latest, the default), 4.6.0 and 4.5.4; the 4.6.2 bank and its own top 10 are shown",
+          v["options"] == [[RULESET, "Stellaris 4.6.2 (latest)"], [PREV_RULESET, "Stellaris 4.6.0"], [OLD_RULESET, "Stellaris 4.5.4"]] and v["value"] == RULESET and v["label"] == "Game version"
           and ("%d (per tier" % len(bank)) in v["available"] and v["top"] == ["New"], v)
     await pg.select_option("#tq-version", OLD_RULESET)
     await wait_count(pg, len(old))
@@ -164,7 +165,7 @@ async def version_checks(pg, bank):
     check("testellaris version (T4110): the version choice is remembered in localStorage", v["value"] == OLD_RULESET, v["value"])
     await pg.click(".lang-btn[data-lang=jp]")
     jp = await pg.evaluate(VERSION_JS)
-    check("testellaris version (T4110): the choice follows the language (jp)", jp["label"] == "ゲームのバージョン" and jp["options"][0][1] == "Stellaris 4.6.0（最新）", jp)
+    check("testellaris version (T4110): the choice follows the language (jp)", jp["label"] == "ゲームのバージョン" and jp["options"][0][1] == "Stellaris 4.6.2（最新）", jp)
     await pg.click(".lang-btn[data-lang=en]")
     await pg.select_option("#tq-version", RULESET)
     await wait_count(pg, len(bank))
@@ -578,9 +579,9 @@ def source_parts_en(q):
         detail.append("File: %s · key: %s" % (src["file"], src["key"]))
     if src.get("kind") == "wiki":
         text = "Taken from the Stellaris Wiki (%s), article “%s”" % (src.get("version", "4.5.2"), src["article"])
-        text += ", and checked against the game files of Stellaris 4.6.0." if src.get("file") else "."
+        text += ", and checked against the game files of Stellaris 4.6.2." if src.get("file") else "."
     else:
-        text = "Taken from the game files of Stellaris 4.6.0."
+        text = "Taken from the game files of Stellaris 4.6.2."
     return text, " · ".join(detail)
 
 
@@ -603,11 +604,11 @@ SOURCE_JS = """async()=>{const m=await import('./js/testellaris.js');const w={so
 
 async def game_checks(pg, by_id):
     texts = await pg.evaluate(SOURCE_JS)
-    check("testellaris page (T4503): the source is a sentence (game files of Stellaris 4.6.0, the version chosen, or the Stellaris Wiki 4.5.2 and its article) and then the section, file and key, in every language",
+    check("testellaris page (T4503): the source is a sentence (game files of Stellaris 4.6.2, the version chosen, or the Stellaris Wiki 4.5.2 and its article) and then the section, file and key, in every language",
           texts[:6] == ["Taken from the Stellaris Wiki (4.5.2), article “Ambition”. Section: Galactic Nemesis", "Sacada de la wiki de Stellaris (4.5.2), artículo «Ambition». Sección: Galactic Nemesis",
-                        "Stellaris Wiki（4.5.2）の記事「Ambition」より。 節：Galactic Nemesis", "Taken from the game files of Stellaris 4.6.0. File: common/x.txt · key: k",
-                        "Sacada de los archivos del juego de Stellaris 4.6.0. Archivo: common/x.txt · clave: k", "Stellaris 4.6.0のゲームファイルより。 ファイル：common/x.txt・キー：k"]
-          and texts[6] == {"text": "Taken from the Stellaris Wiki (4.5.2), article “Astral threads”, and checked against the game files of Stellaris 4.6.0.",
+                        "Stellaris Wiki（4.5.2）の記事「Ambition」より。 節：Galactic Nemesis", "Taken from the game files of Stellaris 4.6.2. File: common/x.txt · key: k",
+                        "Sacada de los archivos del juego de Stellaris 4.6.2. Archivo: common/x.txt · clave: k", "Stellaris 4.6.2のゲームファイルより。 ファイル：common/x.txt・キー：k"]
+          and texts[6] == {"text": "Taken from the Stellaris Wiki (4.5.2), article “Astral threads”, and checked against the game files of Stellaris 4.6.2.",
                            "detail": "Section: Astral actions · File: common/technology/00_phys_tech.txt · key: tech_wormhole_stabilization"}, texts)
     check("testellaris page (T5202): a question of the 4.6 copy of the wiki names that copy in every language, the others keep 4.5.2",
           texts[7:10] == ["Taken from the Stellaris Wiki (4.6), article “Space warfare”. Section: Damage",

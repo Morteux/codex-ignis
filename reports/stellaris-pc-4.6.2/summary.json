@@ -43,13 +43,13 @@
       "note": "no simulator data"
     },
     "buildings": {
-      "simulator": 514,
+      "simulator": 515,
       "game": 515,
-      "matched": 514,
+      "matched": 515,
       "differing": 7,
       "differences": 12,
       "simulator_only": 0,
-      "game_only": 1
+      "game_only": 0
     },
     "casus_belli": {
       "game": 47,
@@ -105,11 +105,11 @@
     "districts": {
       "simulator": 21,
       "game": 148,
-      "matched": 13,
-      "differing": 2,
-      "differences": 3,
-      "simulator_only": 8,
-      "game_only": 135
+      "matched": 14,
+      "differing": 3,
+      "differences": 5,
+      "simulator_only": 7,
+      "game_only": 134
     },
     "dlc": {
       "game": 37,
@@ -220,11 +220,11 @@
     "policies": {
       "simulator": 19,
       "game": 233,
-      "matched": 18,
+      "matched": 19,
       "differing": 0,
       "differences": 0,
-      "simulator_only": 1,
-      "game_only": 215
+      "simulator_only": 0,
+      "game_only": 214
     },
     "relics": {
       "game": 68,

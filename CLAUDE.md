@@ -45,7 +45,7 @@ differs or is specific to Codex Ignis.
 ## 5. Game data and sources
 
 - **Game data:** always the newest installed version (owner, 2026-12-24): Stellaris 4.6.2 (`stellaris-pc-4.6.2`,
-  extracted in T6201; the site switches to it in T6202), installed in
+  extracted in T6201; the whole site uses it since T6202, final data in `data/final/stellaris-pc-4.6.2/`), installed in
   `D:/Program Files (x86)/Steam/steamapps/common/Stellaris`: read it with the extractor (section 25 in
   `tasks-archive.md`), never modify it. 4.6.0 and 4.5.4 (`data/generated/stellaris-pc-4.6.0/`, `…-4.5.4/`, their
   tech trees and Testellaris banks) stay as previous versions. `reports/stellaris-pc-4.6.2/versions.md` lists what
@@ -53,8 +53,9 @@ differs or is specific to Codex Ignis.
   4.5.2 wiki (T2523).
 - **Sources:** the game files win over the wiki, without asking. The wiki is only a source of Testellaris questions
   (sections 44 and 52), checked against the game files.
-- **Until T6202 is done** the site still uses 4.6.0: rebuild it with the saved 4.6.0 names (`build_game_names.py`
-  without `--game-folder`; `rebuild_simulator.py` passes it, so run its steps one by one).
+- **Rebuild** with `python tools/extract/rebuild_simulator.py` (names from the installed game, `--game-folder`). The
+  4.6.2 Testellaris bank carries the 4.6.0 hand and wiki questions whose data did not change (`carried()` in
+  `generate_questions.py`); the dropped ones wait for a hand review.
 
 ## 6. Site texts
 

@@ -26,7 +26,7 @@ import {
  * (data/testellaris/<rulesetId>/questions.json) and its own hall of fame board. The newest is the
  * default; the player's choice is remembered.
  */
-export const RULESETS = ["stellaris-pc-4.6.0", "stellaris-pc-4.5.4"];
+export const RULESETS = ["stellaris-pc-4.6.2", "stellaris-pc-4.6.0", "stellaris-pc-4.5.4"];
 export const DEFAULT_RULESET = RULESETS[0];
 const VERSION_STORAGE_KEY = "testellaris-version";
 const bankUrl = (rulesetId) => `data/testellaris/${rulesetId}/questions.json`;

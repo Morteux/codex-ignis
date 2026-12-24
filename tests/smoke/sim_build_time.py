@@ -21,7 +21,7 @@ async def run(t):
     panel = await panel_text()
     check("build time: breakdown lists the districts, the capital tier with no game time and the notes",
           "City District ×2" in panel and "960 d" in panel and "No time in the game data" in panel and "Reassembled Ship Shelter" in panel
-          and "Build Queue Capacity" in panel and "The Infrastructure Build Speed" in panel and "stellaris-pc-4.6.0" in panel, panel)
+          and "Build Queue Capacity" in panel and "The Infrastructure Build Speed" in panel and "stellaris-pc-4.6.2" in panel, panel)
 
     await pg.evaluate("()=>document.querySelector('#planet-capital-upgrade').click()"); await pg.wait_for_timeout(200)
     check("build time: upgrading the capital to Planetary Administration adds its 480 days", await total() == 1440, await total())

@@ -25,6 +25,11 @@ las de las tareas que se cierren desde ahora.
   Galáctica, megaestructuras, situaciones, enclaves, crisis, paragones, reliquias…, todas con la fuente «wiki de
   Stellaris (4.6)». Comprueba que se entienden en es/en/jp y que la respuesta correcta te parece correcta.
   - RESPUESTA:
+- **T6202** *banco de 4.6.2*: abre Testellaris en el despliegue de pruebas sin haber elegido versión antes (o en una
+  ventana privada): «Versión del juego» debería mostrar «Stellaris 4.6.2 (la más reciente)», con 4.6.0 y 4.5.4 debajo.
+  Juega una partida: las fuentes de las preguntas sacadas del juego dicen «Stellaris 4.6.2», y la tabla de récords
+  de 4.6.2 empieza vacía (las de 4.6.0 y 4.5.4 siguen en su versión).
+  - RESPUESTA:
 
 ## Bingo
 
@@ -41,6 +46,10 @@ las de las tareas que se cierren desde ahora.
   el juego base siempre está incluido. Pulsa «Ninguno»: el árbol atenúa las tecnologías de DLC y el botón dice
   «0 de 18». Marca dos DLC que tengas: sus tecnologías vuelven a verse y el botón dice «2 de 18». Recarga la página:
   la elección sigue igual. «Quitar filtros» no la cambia; «Todos» la deshace. Pruébalo también en el móvil.
+  - RESPUESTA:
+- **T6202** *versión 4.6.2*: abre `tech-tree.html` en una ventana privada: el selector de versión muestra
+  «Stellaris PC 4.6.2 · actual» elegida, con 4.6.0 y 4.5.4 en la lista, y la línea de versión de datos dice 4.6.2.
+  En «Comparar versiones» viene puesto de 4.6.0 a 4.6.2; al comparar, no hay tecnologías nuevas ni quitadas.
   - RESPUESTA:
 
 ## Wiki

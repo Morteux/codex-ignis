@@ -753,7 +753,11 @@ MODULES_460 = ("q_leaders", "q_traditions", "q_relics", "q_species", "q_ships", 
 # they were checked against did not change, T4110); the others run TEMPLATES and MODULES only.
 RULESETS = {
     "stellaris-pc-4.6.0": (TEMPLATES, MODULES + MODULES_460, "stellaris-pc-4.5.4"),
+    "stellaris-pc-4.6.2": (TEMPLATES, MODULES + MODULES_460, "stellaris-pc-4.6.0"),
 }
+# Rulesets that carry the hand-written and wiki questions of the older bank (carried(), T6202) instead of
+# copying its wiki questions only (wiki_copies)
+CARRY = {"stellaris-pc-4.6.2"}
 # Rulesets whose other copied wiki questions were checked by hand (T4408): {ruleset: checked list}
 WIKI_CHECKED = {"stellaris-pc-4.6.0": wiki_checked_460}
 # Rulesets with wiki questions of their own, from a newer copy of the wiki (T5202): {ruleset: module with QUESTIONS}
@@ -831,6 +835,81 @@ def wiki_copies(d, from_ruleset, checked=None):
     return out
 
 
+# Data sets of the game's internal bookkeeping: their names ("Empire", "Pops"...) are common words, not items
+INTERNAL_SETS = ("economic_categories", "script_values", "scripted_triggers")
+
+
+def changed_names(old, d):
+    """English names (at least 4 letters, lowercase) of the items that changed or were removed from the
+    data `old` to `d`, before and after, and their ids (T6202)."""
+    names = set()
+    for name in old.manifest["sets"]:
+        if name in INTERNAL_SETS or not os.path.exists(f"{old.folder}/{name}.json") or not os.path.exists(f"{d.folder}/{name}.json"):
+            continue
+        a = {x.get("id"): x for x in old.items(name) if isinstance(x, dict)}
+        b = {x.get("id"): x for x in d.items(name) if isinstance(x, dict)}
+        strip = lambda x: {k: v for k, v in x.items() if k not in IGNORED_FIELDS + ("rulesetId", "source", "line")}
+        for key, x in a.items():
+            if key not in b or strip(x) != strip(b[key]):
+                names.update(v for v in (old.loc["en"].get(name, {}).get(key), d.loc["en"].get(name, {}).get(key), key) if v)
+    return {n.strip().lower() for n in names if len(n.strip()) >= 4}
+
+
+def carried(d, from_ruleset):
+    """The hand-written and wiki questions of the bank of `from_ruleset` that still hold on the newer data `d`
+    (T6202, a minor version: 4.6.0 → 4.6.2). A question that cites a data item (file and key) is carried when
+    that item and its es/en/jp names did not change (as wiki_copies); one that cites none, when its English
+    text, answers and explanation name nothing that changed or was removed (changed_names). Returns
+    (carried, dropped ids); the dropped ones are reviewed by hand before they come back."""
+    path = qb.bank_path(from_ruleset)
+    old_dir = f"{qb.ROOT}/data/generated/{from_ruleset}"
+    if not os.path.exists(path) or not os.path.isdir(old_dir):
+        return [], []
+    old = Data(old_dir)
+    kept = [q for q in qb.load(path)["questions"] if q["id"].split(".")[1] in ("hand", qb.WIKI_TEMPLATE)]
+    keyed = {q["id"] for q in wiki_copies_of(old, d, [q for q in kept if q["source"].get("key")])}
+    names = changed_names(old, d)
+    dlcs = {x["name"] for x in d.items("dlc")}
+
+    def mentions(q):
+        texts = [q["text"]["en"], q.get("explanation", {}).get("en", "")] + list(q["answers"]["en"])
+        words = " ".join(t for t in texts if isinstance(t, str)).lower()
+        return any(re.search(r"(?<!\w)" + re.escape(n) + r"(?!\w)", words) for n in names)
+
+    out, dropped = [], []
+    for q in kept:
+        ok = q["id"] in keyed if q["source"].get("key") else not mentions(q)
+        (out if ok and set(q["dlc"]) <= dlcs else dropped).append(q if ok else q["id"])
+    return [json.loads(json.dumps(q)) for q in out if isinstance(q, dict)], [x if isinstance(x, str) else x["id"] for x in dropped]
+
+
+def wiki_copies_of(old, d, questions):
+    """The `questions` (citing a file and key) whose item and es/en/jp names are the same in `old` and `d`."""
+    cited = {(q["source"]["file"], q["source"]["key"]) for q in questions}
+
+    def index(data):
+        out = {}
+        for name in old.manifest["sets"]:
+            if not os.path.exists(f"{data.folder}/{name}.json"):
+                continue
+            for x in data.items(name):
+                if (x.get("file"), x.get("id")) in cited:
+                    out.setdefault((x["file"], x["id"]), (name, x))
+        return out
+
+    before, after = index(old), index(d)
+    strip = lambda x: {k: v for k, v in x.items() if k not in IGNORED_FIELDS}
+    out = []
+    for q in questions:
+        key = (q["source"]["file"], q["source"]["key"])
+        if key not in before or key not in after or strip(before[key][1]) != strip(after[key][1]):
+            continue
+        a, b = before[key][0], after[key][0]
+        if all(old.loc[lang].get(a, {}).get(key[1]) == d.loc[lang].get(b, {}).get(key[1]) for lang in LOC_FILES):
+            out.append(q)
+    return out
+
+
 # ---------------------------------------------------------------- bank
 
 def capped(questions, cap, caps=None):
@@ -903,7 +982,12 @@ def generate(data_dir, existing=None, cap=CAP):
     questions = capped(b.out, cap, caps)
     kept = (["hand"],) if wiki_from else (["hand"], [qb.WIKI_TEMPLATE])
     hand = [q for q in (existing or {}).get("questions", []) if q.get("id", "").split(".")[1:2] in kept]
-    if wiki_from:  # the wiki questions of this bank are the copies of the older one, made again each run
+    if d.ruleset in CARRY:  # hand and wiki questions carried from the older bank, made again each run (T6202)
+        older = {q["id"] for q in qb.load(qb.bank_path(wiki_from))["questions"]}
+        hand = [q for q in hand if q["id"] not in older]  # written for this bank itself
+        own = {q["id"] for q in hand}
+        hand += [q for q in carried(d, wiki_from)[0] if q["id"] not in own]
+    elif wiki_from:  # the wiki questions of this bank are the copies of the older one, made again each run
         own = {q["id"] for q in hand}
         hand += [q for q in wiki_copies(d, wiki_from, WIKI_CHECKED.get(d.ruleset)) if q["id"] not in own]
     if d.ruleset in WIKI_OWN:  # written from the newer copy of the wiki, made again each run (T5202)

@@ -15,6 +15,7 @@ STEPS = [
     PY + [TOOLS + "build_game_names.py", "--game-folder"],
     PY + [TOOLS + "build_tech_data.py", "--data", "data/generated/stellaris-pc-4.5.4", "--out", "js/tech-data/stellaris-pc-4.5.4.js"],
     PY + [TOOLS + "build_tech_data.py", "--data", "data/generated/stellaris-pc-4.6.0", "--out", "js/tech-data/stellaris-pc-4.6.0.js"],
+    PY + [TOOLS + "build_tech_data.py", "--data", "data/generated/stellaris-pc-4.6.2", "--out", "js/tech-data/stellaris-pc-4.6.2.js"],
     ["node", "tools/build-tech-links.mjs"],
     PY + [TOOLS + "build_build_times.py"],
     PY + [TOOLS + "report_differences.py"],

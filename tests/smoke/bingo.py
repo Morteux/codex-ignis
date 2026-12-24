@@ -95,8 +95,8 @@ async def run(t):
         const keys=['originGreatMosaic','originGoldenGeneration','originLostMakers'];
         return {game:g.BINGO_GAME_VERSION,order:o.ORIGIN_ORDER_VERSION,origins:items.filter(i=>keys.includes(i.i18nKey)).map(i=>i.origin),
           names:['es','en','jp'].map(l=>keys.map(k=>t(l,k))),dlc:g.DLC_BINGO.filter(d=>d.dlc==='Willpower').map(d=>d.img)}}""")
-    check("bingo (T2529): game cells and origin order generated from stellaris-pc-4.6.0, Willpower origins and DLC have their cells",
-          v460["game"] == v460["order"] == "stellaris-pc-4.6.0" and v460["origins"] == ["origin_great_mosaic", "origin_golden_generation", "origin_lost_makers"]
+    check("bingo (T2529): game cells and origin order generated from stellaris-pc-4.6.2 (T6202), Willpower origins and DLC have their cells",
+          v460["game"] == v460["order"] == "stellaris-pc-4.6.2" and v460["origins"] == ["origin_great_mosaic", "origin_golden_generation", "origin_lost_makers"]
           and v460["names"][1] == ["Great Mosaic", "Golden Generation", "Lost Makers"] and v460["names"][0][0] == "Gran mosaico"
           and v460["dlc"] == ["dlc/willpower_big.png"], v460)
     await bingo.click("#bingo-grid .bingo-card >> nth=1")

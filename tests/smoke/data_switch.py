@@ -1,9 +1,9 @@
-"""Simulator data switched to the 4.6.0 game files (T2523): the collections are tagged with 4.6.0 and the values
-changed in T2523 equal the extractor output of data/generated/stellaris-pc-4.6.0/."""
+"""Simulator data switched to the 4.6.0 game files (T2523; T6202: checked again on 4.6.2): the collections are tagged with 4.6.2 and the values
+changed in T2523 equal the extractor output of data/generated/stellaris-pc-4.6.2/."""
 import json, os, subprocess, sys
 from smoke.common import check, ROOT
 
-RULESET = "stellaris-pc-4.6.0"
+RULESET = "stellaris-pc-4.6.2"
 SWITCHED = ["buildings", "capitalBuildings", "districts", "jobs", "ethics", "edicts", "branchOffices", "jobSwaps", "bodyTypeRules"]
 
 
@@ -38,8 +38,8 @@ async def run(t):
 
     script = "import {DATA_COLLECTIONS as c} from './js/data-version.js'; console.log(JSON.stringify(c));"
     collections = json.loads(subprocess.run(["node", "--input-type=module", "-e", script], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
-    wrong = [c for c in SWITCHED if collections[c].get("rulesetId") != RULESET or not any(s.startswith("game files 4.6.0") for s in collections[c]["sources"])]
-    check("data switch (T2523): the switched collections are tagged stellaris-pc-4.6.0 with their game folders as sources", not wrong, wrong)
+    wrong = [c for c in SWITCHED if collections[c].get("rulesetId") != RULESET or not any(s.startswith("game files 4.6.2") for s in collections[c]["sources"])]
+    check("data switch (T2523): the switched collections are tagged stellaris-pc-4.6.2 with their game folders as sources", not wrong, wrong)
 
     dpairs = {"residentialArcology": "district_arcology_housing", "unspecializedArcology": "district_arcology_urban_1", "habitationDistrict": "district_hab_housing",
               "researchDistrict": "district_hab_science", "unspecializedNexus": "district_nexus_1", "neuralGate": "district_cosmogenesis_world_science"}
@@ -50,7 +50,7 @@ async def run(t):
         gup = flat(g["resources"]["upkeep"]) or {k: v for e in g["resources"]["upkeep"] if e.get("trigger", "").startswith("NOT") for k, v in e.items() if k != "trigger"}
         if d["cost"] != gcost or d["upkeep"] != {k: -v for k, v in gup.items()} or d["time"] != g["base_buildtime"] or d["housing"] != g["planet_modifier"]["planet_housing_add"]:
             dbad.append((sid, d["cost"], gcost, d["upkeep"], gup, d["time"], g["base_buildtime"], d["housing"]))
-    check("data switch (T2523): special district cost, upkeep, build time and housing equal the 4.6.0 game files", not dbad, dbad)
+    check("data switch (T2523): special district cost, upkeep, build time and housing equal the 4.6.2 game files", not dbad, dbad)
     cluster = districts["unspecializedCluster"]["housing"] == gd["district_hive_1"]["planet_modifier"]["planet_housing_add"] + 600
     check("data switch (T2523): the Unspecialized Cluster keeps 1200 + 600 on a Hive World (triggered modifier of district_hive_1)",
           cluster and any(x.get("modifier", {}).get("planet_housing_add") == 600 for x in gd["district_hive_1"]["triggered_planet_modifier"]), districts["unspecializedCluster"]["housing"])
@@ -58,13 +58,13 @@ async def run(t):
     icons = {e["id"]: (e.get("icon") or {}).get("asset") for e in ge.values()}
     ebad = [k for k, v in m["empire-data.js"]["ETHIC_ICONS"].items() if not k.startswith("fanatic") and k != "gestaltConsciousness"
             and v != icons.get("ethic_" + "".join("_" + c.lower() if c.isupper() else c for c in k))]
-    check("data switch (T2523): the moderate ethic icons are the ones of the 4.6.0 game files", not ebad, ebad)
+    check("data switch (T2523): the moderate ethic icons are the ones of the 4.6.2 game files", not ebad, ebad)
 
     # T2530: effects of designations, policies, authorities, planet modifiers and planetary features compared with the
-    # 4.6.0 modifiers (report_differences.py) and switched; collections tagged and the save stamp moved to 4.6.0.
+    # 4.6.2 modifiers (report_differences.py) and switched; collections tagged and the save stamp moved to 4.6.2.
     switched_effects = ["designations", "authorities", "policies", "planetModifiers", "planetaryFeatures"]
-    wrong = [c for c in switched_effects if collections.get(c, {}).get("rulesetId") != RULESET or not any(s.startswith("game files 4.6.0") for s in collections[c]["sources"])]
-    check("data switch (T2530): designations, authorities, policies, planet modifiers and planetary features are tagged stellaris-pc-4.6.0", not wrong, wrong)
+    wrong = [c for c in switched_effects if collections.get(c, {}).get("rulesetId") != RULESET or not any(s.startswith("game files 4.6.2") for s in collections[c]["sources"])]
+    check("data switch (T2530): designations, authorities, policies, planet modifiers and planetary features are tagged stellaris-pc-4.6.2", not wrong, wrong)
     data_dir = os.path.join(ROOT, "data", "generated", RULESET)
     sets = {}
     for f in os.listdir(data_dir):
@@ -84,7 +84,7 @@ async def run(t):
                     left[s.id] = diffs
     # documented in DECISIONS_TO_REVIEW.md (T2530): not switched
     known = {"tranquilWorld": ["modifiers.job_efficiency:synapse_drone"], "nanotechWorld": ["modifiers.planet_jobs_worker_produces_mult"]}
-    check("data switch (T2530): no modelled effect differs from the 4.6.0 game modifiers (except the two documented ones)", left == known, left)
+    check("data switch (T2530): no modelled effect differs from the 4.6.2 game modifiers (except the two documented ones)", left == known, left)
     des = {x["id"]: x["jobEfficiency"] for x in m["designation-data.js"]["DESIGNATIONS"]}
     check("data switch (T2530): switched values, e.g. Nest World +15 % traders, Resort World +15 % entertainers, Tech-World +15 % Experiment Engineers",
           des["nestWorld"].get("trader") == 0.15 and des["resortWorld"] == {"entertainer": 0.15} and des["techWorld"].get("experiment_engineer") == 0.15,
@@ -92,9 +92,9 @@ async def run(t):
     script = ("import {CURRENT_RULESET_ID as c, checkRuleset, stampRuleset} from './js/data-version.js';"
               "console.log(JSON.stringify([c, stampRuleset({}).rulesetId, checkRuleset({rulesetId:'stellaris-pc-4.5.2'}).status]));")
     stamp = json.loads(subprocess.run(["node", "--input-type=module", "-e", script], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
-    check("data switch (T2530): saved planets are stamped stellaris-pc-4.6.0 and files saved with 4.5.2 still import", stamp == [RULESET, RULESET, "ok"], stamp)
+    check("data switch (T2530): saved planets are stamped stellaris-pc-4.6.2 and files saved with 4.5.2 still import", stamp == [RULESET, RULESET, "ok"], stamp)
 
-    # T1402: final review against the 4.6.0 game files.
+    # T1402: final review against the 4.6.2 game files.
     zones = {z["id"]: z for z in sets["zones"]["items"]}
     options = {o["id"]: o for d in m["planet-data.js"]["DISTRICTS"].values() for o in d["specializationOptions"]}
     zbad = []
@@ -105,7 +105,7 @@ async def run(t):
         want = {base_res: next(v for k, v in pm.items() if k.endswith(base_res + "_produces_add")), res: next(v for k, v in pm.items() if k.endswith(res + "_produces_add"))}
         if options[oid]["jobCategoryFlat"] != {cat: want}:
             zbad.append((oid, options[oid]["jobCategoryFlat"], want))
-    check("final review (T1402): the strategic specializations change their jobs as the planet modifier of their 4.6.0 zone (+0.75)", not zbad, zbad)
+    check("final review (T1402): the strategic specializations change their jobs as the planet modifier of their 4.6.2 zone (+0.75)", not zbad, zbad)
     sim_job = {"coordinator": "synapse_drone", "technician_drone": "technician"}
     def game_jobs(g):
         jobs = {sim_job.get(k, k): v for k, v in (g.get("jobs") or {}).items()}
@@ -117,10 +117,10 @@ async def run(t):
         return jobs
     seg = {sid: (districts[sid].get("jobs"), game_jobs(gd[gid]), districts[sid].get("technologyJobs")) for sid, gid in
            (("citySegment", "district_rw_city"), ("hiveSegment", "district_rw_hive"), ("nexusSegment", "district_rw_nexus"), ("residentialArcology", "district_arcology_housing"))}
-    check("final review (T1402): ring world segment and Residential Arcology jobs equal the 4.6.0 districts (no Logistics Drones, 1 Enforcer / Coordinator / Tech-Drone)",
+    check("final review (T1402): ring world segment and Residential Arcology jobs equal the 4.6.2 districts (no Logistics Drones, 1 Enforcer / Coordinator / Tech-Drone)",
           all(s == g and not tj for s, g, tj in seg.values()), seg)
     # T1402: civic icons are the game textures, designation names the game ones, and the trade designations include
-    # the Logistics Drone (4.6.0 trader job group); only the two documented T2530 effects differ.
+    # the Logistics Drone (4.6.2 trader job group); only the two documented T2530 effects differ.
     civ_left, des_left = {}, {}
     for set_name, out in (("civics", civ_left), ("designations", des_left)):
         pairs, _ = rd.match(set_name, items[set_name], rd.game_items(set_name, sets[set_name], sets))
@@ -129,28 +129,28 @@ async def run(t):
                 diffs = [d[0] for d in rd.compare(set_name, s, g)]
                 if diffs:
                     out[s.id] = diffs
-    check("final review (T1402): civics (names, icons) and designations (names, effects) equal the 4.6.0 game files, but for the two T2530 ones",
+    check("final review (T1402): civics (names, icons) and designations (names, effects) equal the 4.6.2 game files, but for the two T2530 ones",
           civ_left == {} and des_left == known, (civ_left, des_left))
-    # T1407: the edict effects equal the 4.6.0 edict modifiers (only the English spelling "Unraveling" differs).
+    # T1407: the edict effects equal the 4.6.2 edict modifiers (only the English spelling "Unraveling" differs).
     pairs, _ = rd.match("edicts", items["edicts"], rd.game_items("edicts", sets["edicts"], sets))
     edicts_left = {s.id: [d[0] for d in rd.compare("edicts", s, g)] for s, g, _how in pairs if g and rd.compare("edicts", s, g)}
-    check("edicts (T1407): every edict effect, cost and upkeep equals the 4.6.0 game files (Thought Pre-Emption +5 stability, "
+    check("edicts (T1407): every edict effect, cost and upkeep equals the 4.6.2 game files (Thought Pre-Emption +5 stability, "
           "Veneration of Saints on Bureaucrats, Experiment Engineers in the research edicts)",
           edicts_left == {"darkMatterUnraveling": ["name"]} and all(s.values.get("modifiers") for s, g, _how in pairs), edicts_left)
 
-    # T1403 / T1407: after the final review every simulator collection is verified against the 4.6.0 game files, but
+    # T1403 / T1407: after the final review every simulator collection is verified against the 4.6.2 game files, but
     # the stacking rules (engine behaviour, not in the game files).
     st = json.loads(subprocess.run(["node", "--input-type=module", "-e",
         "import * as v from './js/data-version.js'; console.log(JSON.stringify(Object.fromEntries(Object.entries(v.DATA_COLLECTIONS).map(([k,c])=>[k,[c.verification,c.rulesetId]]))))"],
         cwd=ROOT, capture_output=True, text=True, check=True).stdout)
     odd = {k: v for k, v in st.items() if v != ["game-data-verified", RULESET]}
-    check("verification (T1403, T1407): every collection is game-data-verified on 4.6.0 but the stacking rules (unverified)",
+    check("verification (T1403, T1407): every collection is game-data-verified on 4.6.2 but the stacking rules (unverified)",
           odd == {"stackingRules": ["unverified", "stellaris-pc-4.5.2"]}, odd)
 
     # T1405: the final data delivery (data/final/<rulesetId>/) is a fresh build of the current data files.
     deliver = subprocess.run(["node", os.path.join(ROOT, "tools", "extract", "deliver_final_data.mjs"), "--check"], cwd=ROOT, capture_output=True, text=True)
     with open(os.path.join(ROOT, "data", "final", RULESET, "manifest.json"), encoding="utf-8") as fh:
         fm = json.load(fh)
-    check("final data (T1405): data/final/stellaris-pc-4.6.0/ is up to date (manifest hashes, collections, simulator data) and names the 4.6.0 game version",
-          deliver.returncode == 0 and fm["gameVersion"].startswith("Corona Borealis v4.6.0") and fm["collections"]["buildings"]["verification"] == "game-data-verified"
+    check("final data (T1405): data/final/stellaris-pc-4.6.2/ is up to date (manifest hashes, collections, simulator data) and names the 4.6.2 game version",
+          deliver.returncode == 0 and fm["gameVersion"].startswith("Corona Borealis v4.6.2") and fm["collections"]["buildings"]["verification"] == "game-data-verified"
           and "js/planet-data.js" in fm["files"], deliver.stdout + deliver.stderr)
