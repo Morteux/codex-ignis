@@ -1,6 +1,6 @@
 # Codex Ignis — tareas pendientes
 
-> Progreso: **245 / 291 tareas (84%)**
+> Progreso: **246 / 291 tareas (85%)**
 
 Leyenda: `[ ]` pendiente · `[x]` hecha · ❓ espera tu decisión. Reglas: `~/.claude/CLAUDE.md` §7. Diseño: el DDW (`docs/DDW.md`, `CLAUDE.md` §1). Secciones terminadas: `tasks-archive.md`. Pruebas manuales: `manual-tests.md`. El orden de las secciones es una propuesta.
 
@@ -138,7 +138,7 @@ Pasadas de `DECISIONS_TO_REVIEW.md` al migrar al flujo global. Cuando el dueño 
   - Respuesta: no entiendo. Yo como creador de la web? El servicio de Vercel que usa? O quien? (dueño, 2026-12-24)
   - Pregunta: el responsable del tratamiento es quien decide para qué se guardan los datos: tú, como dueña de la web (nombre o alias y el contacto que ya está); Vercel y MongoDB solo son encargados que alojan los datos. Base legal propuesta: el consentimiento (quien envía su nombre al salón de la fama lo hace porque quiere). ¿Pongo tu nombre o un alias, y el consentimiento como base legal?
   - Respuesta: responsable: el alias «Ignis» (Ignis Stellaris), con su canal de YouTube (https://www.youtube.com/@IgnisStellaris) y demás enlaces del canal además del contacto; base legal: el consentimiento (dueño, 2026-12-24)
-- [ ] **T5902** Filtro de palabras del salón de la fama (T4302): dejar definitiva la lista provisional de `api/_lib/blocked-words.js`
+- [x] **T5902** Filtro de palabras del salón de la fama (T4302): dejar definitiva la lista provisional de `api/_lib/blocked-words.js`
   - Nota: falso positivo conocido: los nombres que contienen «disputa».
   - Pregunta: el dueño revisa la lista y dice qué palabras quitar o añadir.
   - Respuesta: ACEPTADO (dueño, 2026-12-24)

@@ -1,9 +1,10 @@
 /**
  * Word filter of the hall of fame names (TESTELLARIS_GDD.md §7.3), server side only.
  *
- * PROPOSAL (T4302): a first list of insults and slurs in es/en/jp written by Claude, to be
- * reviewed by the owner (DECISIONS_TO_REVIEW.md). Both lists are compared in folded form (see
- * `fold`: accents, spaces, look-alike characters and the kana form removed).
+ * Final list of insults and slurs in es/en/jp (T4302, accepted as is by the owner, 2026-12-24,
+ * T5902), including its known false positive: names containing "disputa" (it contains "puta").
+ * Both lists are compared in folded form (see `fold`: accents, spaces, look-alike characters and
+ * the kana form removed).
  *
  * - BLOCKED_ANYWHERE: rejected wherever they appear in the name.
  * - BLOCKED_ALONE: rejected only as a whole word of the name, or as the whole name, because they
