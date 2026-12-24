@@ -588,6 +588,7 @@ export function requirementContext() {
     originId: state.originId || null,
     nomadic: !!state.nomadic, // T5612
     civicIds: state.civicIds || [],
+    traditionIds: state.traditionIds || [], // T5614
     designationId: sim.selectedDesignationId,
     celestialTypeId: state.celestialTypeId,
     speciesType: state.speciesType,

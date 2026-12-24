@@ -25,10 +25,13 @@
  *  - upkeep: base monthly upkeep { resource: amount } as on the wiki (before
  *    empire size and edict cost modifiers). Shown only: edict upkeep is paid by
  *    the empire, never by this planet.
- *  - requires: same rules as buildings (js/building-requirements.js). Rules of
- *    type "tradition" are always met (like tradition-gated policy options;
- *    owner decision 2026-11-19); technologies and "Communications with another empire" are not
- *    listed because every technology is assumed researched.
+ *  - requires: same rules as buildings (js/building-requirements.js). A rule of
+ *    type "tradition" is met when its tree is marked in the Empire tab (T5614;
+ *    trees from the 4.6.2 edicts: Databank Uplinks → Discovery, Workplace
+ *    Motivators and Judgment Corps → Domination, Synchronicity finished →
+ *    Synchronicity; Nanite Augmentations is tr_nanotech_5 → Nanotech);
+ *    technologies and "Communications with another empire" are not listed
+ *    because every technology is assumed researched.
  *  - effects (applied by planet-sim.js through the modifier list):
  *      jobEfficiency { jobId: fraction }      job efficiency (step 3 pool)
  *      stratumEfficiency { stratum: fraction } efficiency of a whole stratum
@@ -68,7 +71,8 @@ const USES_CONSUMER_GOODS = { type: "usesConsumerGoods" };
 const ethic = (...ids) => ({ type: "ethic", ids });
 const civic = (...keys) => ({ type: "civic", keys });
 const authority = (...ids) => ({ type: "authority", ids });
-const tradition = (i18nKey) => ({ type: "tradition", i18nKey });
+// T5614: met when the tradition tree (js/tradition-data.js) is marked; the i18n key names the tradition on the card.
+const tradition = (i18nKey, tree) => ({ type: "tradition", ids: [tree], i18nKey });
 
 const unity = (amount) => ({ unity: amount });
 const ORGANIC_UPKEEP_25 = { food: 0.25, minerals: 0.25, alloys: 0.25 };
@@ -87,15 +91,15 @@ export const EDICTS = [
     effects: { jobEfficiency: { metallurgist: 0.1 }, jobFlat: { metallurgist: { trade: -1 } } } },
   { id: "industrialSubsidies", i18nKey: "edictIndustrialSubsidies", kind: "unity", upkeep: unity(30), requires: [USES_CONSUMER_GOODS],
     effects: { jobEfficiency: { artisan: 0.1 }, jobFlat: { artisan: { trade: -1 } } } },
-  { id: "researchSubsidies", i18nKey: "edictResearchSubsidies", kind: "unity", upkeep: unity(30), requires: [tradition("traditionDatabankUplinks")],
+  { id: "researchSubsidies", i18nKey: "edictResearchSubsidies", kind: "unity", upkeep: unity(30), requires: [tradition("traditionDatabankUplinks", "discovery")],
     effects: { jobEfficiency: each(RESEARCHER_GROUP, 0.1), jobFlat: each(RESEARCHERS, { trade: -1 }) } },
   { id: "synapticReinforcement", i18nKey: "edictSynapticReinforcement", kind: "unity", upkeep: unity(10), requires: [authority("hiveMind")],
     effects: { civilianFlat: { trade: 1 } } },
-  { id: "industrialMaintenance", i18nKey: "edictIndustrialMaintenance", kind: "unity", upkeep: unity(10), requires: [tradition("traditionSynchronicityFinished"), authority("machineIntelligence")],
+  { id: "industrialMaintenance", i18nKey: "edictIndustrialMaintenance", kind: "unity", upkeep: unity(10), requires: [tradition("traditionSynchronicityFinished", "synchronicity"), authority("machineIntelligence")],
     effects: { civilianFlat: { trade: 1 } } },
-  { id: "extendedShifts", i18nKey: "edictExtendedShifts", kind: "unity", upkeep: unity(10), requires: [tradition("traditionWorkplaceMotivators")],
+  { id: "extendedShifts", i18nKey: "edictExtendedShifts", kind: "unity", upkeep: unity(10), requires: [tradition("traditionWorkplaceMotivators", "domination")],
     effects: { stratumEfficiency: { worker: 0.1 } }, info: ["edictInfoWorkerHappiness15", "edictInfoSlaves"] },
-  { id: "enhancedSurveillance", i18nKey: "edictEnhancedSurveillance", kind: "unity", upkeep: unity(20), requires: [tradition("traditionPublicTrustOfficers"), NOT_GESTALT],
+  { id: "enhancedSurveillance", i18nKey: "edictEnhancedSurveillance", kind: "unity", upkeep: unity(20), requires: [tradition("traditionPublicTrustOfficers", "domination"), NOT_GESTALT],
     effects: { conditions: { stability: 5, happiness: -10 } }, info: ["edictInfoEncryption", "edictInfoAuthoritarianAttraction"] },
   { id: "trackingImplants", i18nKey: "edictTrackingImplants", kind: "unity", upkeep: unity(30), requires: [NOT_GESTALT],
     effects: { conditions: { crime: -10, happiness: -10 } }, info: ["edictInfoEncryption", "edictInfoAuthoritarianAttraction"] },
@@ -149,9 +153,9 @@ export const EDICTS = [
   { id: "darkMatterUnraveling", i18nKey: "edictDarkMatterUnraveling", kind: "darkMatter", upkeep: { dark_matter: 4 }, requires: [civic("civicDarkConsortium", "civicCorporateDarkConsortium")],
     effects: { resourceMult: { energy: 0.1 } } },
   // Nanite edicts (base cost 2500 nanites; cannot be cancelled for 15 years)
-  { id: "coordinatedNanocomplexes", i18nKey: "edictCoordinatedNanocomplexes", kind: "nanite", upkeep: { nanites: 5 }, requires: [tradition("traditionNaniteAugmentations")],
+  { id: "coordinatedNanocomplexes", i18nKey: "edictCoordinatedNanocomplexes", kind: "nanite", upkeep: { nanites: 5 }, requires: [tradition("traditionNaniteAugmentations", "nanotech")],
     effects: { resourceMult: { alloys: 0.15 } } },
-  { id: "nanoconnectedGenerators", i18nKey: "edictNanoconnectedGenerators", kind: "nanite", upkeep: { nanites: 5 }, requires: [tradition("traditionNaniteAugmentations")],
+  { id: "nanoconnectedGenerators", i18nKey: "edictNanoconnectedGenerators", kind: "nanite", upkeep: { nanites: 5 }, requires: [tradition("traditionNaniteAugmentations", "nanotech")],
     effects: { resourceMult: { energy: 0.25 } } }
 ];
 
@@ -182,7 +186,7 @@ export function edictUnmetRules(edict, ctx) {
   return unmetRequirements(edict, ctx);
 }
 
-/** Tradition requirements of an edict (always treated as met, shown as a note on the card). */
+/** Tradition requirements of an edict (shown as a note on the card; met when the tree is marked, T5614). */
 export function edictTraditionRules(edict) {
   return (edict.requires || []).filter((rule) => rule.type === "tradition");
 }

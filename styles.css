@@ -2358,6 +2358,40 @@ h1 {
     cursor: pointer;
 }
 
+/* T5614: completed tradition trees (Empire tab) */
+.empire-traditions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: .4rem;
+}
+
+.empire-tradition-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .2rem .4rem;
+    padding: .35rem .5rem;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    font-size: .8rem;
+    cursor: pointer;
+}
+
+.empire-tradition-card.is-selected {
+    border-color: var(--accent);
+    background: var(--accent-tint);
+}
+
+.empire-tradition-card.is-locked {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.empire-tradition-card .empire-authority-lock {
+    flex-basis: 100%;
+    font-size: .72rem;
+}
+
 .empire-civics-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));

@@ -205,7 +205,8 @@ async function saveCurrentPlanet({ asNew = false } = {}) {
       speciesType: state.speciesType,
       policyIds: state.policyIds || {},
       edictIds: state.edictIds || [],
-      livingStandardId: state.livingStandardId || null
+      livingStandardId: state.livingStandardId || null,
+      traditionIds: state.traditionIds || [] // T5614
     }
   };
 

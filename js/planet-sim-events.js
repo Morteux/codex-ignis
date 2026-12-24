@@ -5,7 +5,8 @@
 
 import { t } from "./i18n.js";
 import { getLang, onLanguageChange } from "./page-shell.js";
-import { onPlanetStateChange, onEmpireSwitched, onPoliciesReset, onEdictsRemoved } from "./planet-state.js";
+import { onPlanetStateChange, onEmpireSwitched, onPoliciesReset, onEdictsRemoved, onTraditionsRemoved } from "./planet-state.js";
+import { getTraditionTree } from "./tradition-rules.js";
 import { getEdict } from "./edict-data.js";
 import { getPolicyGroup, getPolicyOption } from "./policy-data.js";
 import { refresh } from "./planet-sim.js";
@@ -53,6 +54,12 @@ onEdictsRemoved(({ removed }) => {
   showNotice(t(getLang(), "planetSimEdictsRemovedNotice")(names.join(", ")));
 });
 
+// T5614: tradition trees unmarked because the empire changed.
+onTraditionsRemoved(({ removed }) => {
+  const names = removed.map((id) => { const tree = getTraditionTree(id); return tree ? t(getLang(), tree.i18nKey) : id; });
+  showNotice(t(getLang(), "planetSimTraditionsRemovedNotice")(names.join(", ")));
+});
+
 // Reacciona a lo que otros módulos escriben en el estado compartido: tipo de
 // cuerpo celeste (filtra las designaciones), éticas/autoridad (bonos) y
 // principios (requisitos de edificios).
@@ -60,7 +67,7 @@ onEdictsRemoved(({ removed }) => {
 // bucle con las propias escrituras de este módulo (tamaño/población).
 let lastRelevantKey = "";
 onPlanetStateChange((state) => {
-  const key = `${state.celestialTypeId}|${(state.ethicIds || []).join(",")}|${state.authorityId}|${state.originId}|${(state.civicIds || []).join(",")}|${state.speciesType}|${JSON.stringify(state.policyIds || {})}|${(state.edictIds || []).join(",")}|${state.livingStandardId}|${!!state.nomadic}`; // T5613: nomadic empire
+  const key = `${state.celestialTypeId}|${(state.ethicIds || []).join(",")}|${state.authorityId}|${state.originId}|${(state.civicIds || []).join(",")}|${state.speciesType}|${JSON.stringify(state.policyIds || {})}|${(state.edictIds || []).join(",")}|${state.livingStandardId}|${!!state.nomadic}|${(state.traditionIds || []).join(",")}`; // T5613: nomadic empire; T5614: traditions
   if (key === lastRelevantKey) return;
   lastRelevantKey = key;
   renderDesignationSelect();

@@ -50,7 +50,7 @@ ARCHETYPES = {"MACHINE": ["machine"], "LITHOID": ["lithoid"], "INFERNAL": ["infe
 TRAITS = {"trait_machine_unit": ["machine"], "trait_mechanical": [], "trait_lithoid": ["lithoid"], "trait_infernal": ["infernal"]}
 # key → value the simulator always has.
 ALWAYS = {
-    "exists": True, "is_country_type": None, "is_ai": False, "is_sapient": True, "host_has_dlc": True, "has_technology": True,
+    "exists": True, "is_country_type": None, "is_ai": False, "is_sapient": True, "host_has_dlc": True,
     "is_primitive": False, "days_passed": False, "is_same_value": True, "carrier_is_type": None, "is_being_purged": False,
     "is_being_assimilated": False, "has_owner": True, "is_terraforming": False, "num_uncleared_blockers": True, "is_hostile": False,
     "has_branch_office": True,
@@ -66,12 +66,17 @@ ARTIFICIAL = [*RINGWORLDS, "habitat", "synapticLathe"]
 EDICTS = {"thought_enforcement": "thoughtEnforcement", "thought_enforcement_gestalt": "thoughtPreEmption"}
 # Unmodelled things with an official name: key of the condition → data set.
 NAMED = {
-    "has_origin": "origins", "has_tradition": "traditions", "has_active_tradition": "traditions", "has_ascension_perk": "ascension_perks",
+    "has_origin": "origins", "has_ascension_perk": "ascension_perks",
     "has_trait": "species_traits", "has_valid_civic": "civics", "has_civic": "civics", "has_edict": "edicts", "has_deposit": "deposits",
     "has_building": "buildings", "has_active_building": "buildings", "has_authority": "authorities", "has_zone": "zones", "zone": "zones",
     "has_modifier": "static_modifiers", "has_policy_flag": "policies", "has_designation": "designations", "has_ethic": "ethics",
     "is_planet_class": "planet_classes", "has_district": "districts",
 }
+
+
+def tree_id(category):
+    """Simulator id of a tradition tree (T5614): the game id without its "tradition_" prefix."""
+    return category[len("tradition_"):] if category.startswith("tradition_") else category
 
 
 def load(data_dir, name):
@@ -133,6 +138,10 @@ class Translator:
         self.values = {t["id"]: t["value"] for t in load(data_dir, "script_values")["items"]}
         self.names = load(data_dir, "localisation/english")["sets"]
         self.ids = game_ids
+        # T5614: a tradition is met when the user marks its whole tree (js/tradition-data.js, id without "tradition_").
+        self.tradition_tree = {t["id"]: tree_id(t["category"]) for t in load(data_dir, "traditions")["items"] if t.get("category")}
+        self.techs = {t["id"]: t for t in load(data_dir, "technologies")["items"]}
+        self._tech_path = set()
         self.unknown = {}
         self.swap_rules = {}  # scripted trigger → rule of the job swap it is the condition of (build_sim_jobs.py)
         self._cache = {}
@@ -296,12 +305,34 @@ class Translator:
             return combine("and", [{"type": "capitalTier", "min": n}, neg({"type": "capitalTier", "min": n + 1})])
         if name == "has_deposit" and self.known("deposits", v):
             return {"type": "blocker", "ids": [self.known("deposits", v)]}  # T5611: a deposit the user places on the planet
+        if name in ("has_tradition", "has_active_tradition"):
+            tree = self.tradition_tree.get(v)
+            node = {"type": "tradition", "ids": [tree]} if tree else self.unmodelled("traditions", v)
+            return neg(node) if value is False else node
+        if name == "has_technology":
+            node = self.technology(v)
+            return neg(node) if value is False else node
         if name in NAMED:
             return self.unmodelled(NAMED[name], v)
         self.unknown.setdefault(name, 0)
         self.unknown[name] += 1
         node = self.unmodelled()
         return neg(node) if value is False else node
+
+    def technology(self, gid):
+        """T5614 (owner, 2026-12-24, T5607): every technology counts as researched, but the repeatable ones and the ones only an
+        event gives (unmodelled: shown, never met in what the game gives); a technology whose `potential` the empire may not meet
+        is researched when its potential holds."""
+        tech = self.techs.get(gid)
+        if not tech or tech["flags"].get("repeatable") or tech["flags"].get("event") or tech.get("levels"):
+            return self.unmodelled("technologies", gid)
+        if not tech.get("potential") or gid in self._tech_path:
+            return True
+        self._tech_path.add(gid)
+        try:
+            return self.block(parse(tech["potential"]))
+        finally:
+            self._tech_path.discard(gid)
 
     # -- results
     def as_effect(self, node):

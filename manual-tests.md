@@ -127,6 +127,14 @@ las de las tareas que se cierren desde ahora.
   despliegue de prueba, abre la dirección antigua `/planet-sim` y `/ship-designer`: te lleva a `/architect` y
   `/shipyard`, y los planetas e imperios guardados siguen en la biblioteca.
   - RESPUESTA:
+- **T5614** *tradiciones y tecnologías*: en Architect, pestaña Imperio, elige tres éticas y una autoridad. Debajo de
+  «Principios» sale «Tradiciones» con una casilla por árbol y «Árboles completados: 0 / 7». «Logística» sale apagada
+  (es para imperios gestalt) con el motivo. Ve a la pestaña Edictos: «Subsidios de investigación» sale apagado. Vuelve,
+  marca «Descubrimiento»: el contador dice 1 / 7 y el edicto ya se puede activar. Marca «Sintéticos»: los otros árboles
+  de ascensión salen apagados («solo una senda de ascensión»). Con 7 marcados, el resto sale apagado. En la pestaña
+  Planeta, con «Descubrimiento» marcado, los físicos dan +2 de comodidades en su tarjeta. Guarda el imperio y recarga:
+  las casillas siguen marcadas. Cambia a Consciencia gestalt: «Sintéticos» se desmarca con un aviso.
+  - RESPUESTA:
 
 ## Documentación
 - **T6002** *README en inglés*: abre `README.md`: está en inglés, es corto y solo trae estructura de archivos, cómo abrir y probar el sitio, pruebas, variables de entorno y claves de `localStorage`; revisa que no falte ninguna clave que uses
@@ -155,6 +163,7 @@ las de las tareas que se cierren desde ahora.
 | 2026-12-24 | T5804: `architect.html` y `shipyard.html` sustituyen a las páginas antiguas, `vercel.json` redirige de forma permanente `/planet-sim(.html)` y `/ship-designer(.html)`, y la cabecera de todas las páginas enlaza Architect (`tests/smoke/site.py`, `localisation.py`, `legal.py`) | OK |
 | 2026-12-24 | T6201: datos de 4.6.2 (v4.6.2, 9281) extraídos en `data/generated/stellaris-pc-4.6.2/` con los 9 conjuntos de combate; diferencias con 4.6.0 en `reports/stellaris-pc-4.6.2/versions.md` (`tests/extract/test_compare_versions.py`, `test_combat.py`, `test_extract_all.py`, área `extractor`) | OK |
 | 2026-12-24 | T6203: las 121 preguntas de 4.6.0 que `carried()` no copia están todas en la lista revisada (119 iguales, 2 reescritas, ninguna quitada) y en el banco 4.6.2 tal como dice la lista; banco válido, al día, sin duplicados ni ambigüedades y equilibrado (`tests/testellaris/test_bank_462.py`) | OK |
+| 2026-12-24 | T5614: árboles de tradiciones de 4.6.2 (sin el de prueba): como mucho 7, uno solo de ascensión, con las condiciones del juego (Armonía no gestalt, Logística gestalt, Modularidad y Nanotecnología se excluyen); un árbol que deja de valer se desmarca con aviso; las condiciones de tradición de trabajos y edificios son reglas reales (físicos +2 comodidades con Descubrimiento) y los edictos que piden una tradición solo con su árbol; las tecnologías de evento y repetibles no cuentan como investigadas; se guardan con el imperio (`tests/smoke/sim_traditions.py`, `sim_edicts.py`, `i18n.py`, `localisation.py`) | OK |
 
 ## Pendiente de entrega
 

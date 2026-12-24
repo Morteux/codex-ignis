@@ -9,6 +9,7 @@
  * Formato de cada perfil (ver PLANET_SIM_GDD.md §8): { schemaVersion,
  * rulesetId, id, name, ethicIds, authorityId, originId, nomadic, civicIds, speciesType,
  * policyIds, edictIds, livingStandardId }. T5609: `nomadic` (optional, false when missing) = nomadic empire.
+ * T5614: `traditionIds` (optional, none when missing) = completed tradition trees (js/tradition-rules.js).
  *
  * Decisiones (documentadas, no son reglas del juego):
  *  - El nombre se recorta, no puede estar vacío (máx. 60 caracteres) y es
@@ -24,6 +25,7 @@ import { SCHEMA_VERSION, CURRENT_RULESET_ID, stampRuleset, checkRuleset } from "
 import { resolvePolicies } from "./policy-data.js";
 import { resolveEdicts } from "./edict-data.js";
 import { resolveLivingStandard } from "./living-standard-data.js";
+import { resolveTraditions } from "./tradition-rules.js";
 
 const STORAGE_KEY = "codex-ignis-empires";
 export const MAX_EMPIRE_NAME_LENGTH = 60;
@@ -67,7 +69,10 @@ function newId() {
 }
 
 /** Configuración canónica (ordenada) de un perfil o de la pestaña Imperio, para guardar y comparar. */
-function normalizeConfig(config) {
+function normalizeConfig(raw) {
+  // T5614: completed tradition trees (optional; older profiles: none), before the edicts and policies that may need them.
+  const traditionIds = resolveTraditions(raw.traditionIds, { ...raw, traditionIds: [] }).traditionIds;
+  const config = { ...raw, traditionIds };
   return {
     ethicIds: [...(config.ethicIds || [])].sort(),
     authorityId: config.authorityId || null,
@@ -82,7 +87,8 @@ function normalizeConfig(config) {
     // Edictos (P18): campo opcional; lo que falte o no sea válido se descarta (en orden de catálogo).
     edictIds: resolveEdicts(config.edictIds, config).edictIds,
     // Living standard (P20): optional field; missing or unavailable → the empire's default.
-    livingStandardId: resolveLivingStandard(config.livingStandardId, config).livingStandardId
+    livingStandardId: resolveLivingStandard(config.livingStandardId, config).livingStandardId,
+    traditionIds
   };
 }
 
@@ -208,6 +214,7 @@ export function sanitizeEmpireConfig(raw) {
       ? Object.fromEntries(Object.entries(raw.policyIds).filter(([, value]) => typeof value === "string"))
       : {},
     edictIds: strings(raw.edictIds) || [],
+    traditionIds: strings(raw.traditionIds) || [],
     livingStandardId: typeof raw.livingStandardId === "string" ? raw.livingStandardId : null
   });
 }

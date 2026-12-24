@@ -176,7 +176,8 @@ def tech_targets():
 
 
 ITEM_FILES = ["js/game-job-data.js", "js/game-building-data.js", "js/overlord-holding-data.js", "js/origin-data.js",  # T5609: unnamed origins
-              "js/planetary-features-data.js"]  # T5611: origin deposits
+              "js/planetary-features-data.js",  # T5611: origin deposits
+              "js/tradition-data.js"]  # T5614: tradition trees
 ITEM_KEY = re.compile(r'gn:([\w]+/[\w.\-]+)')
 
 

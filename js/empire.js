@@ -26,11 +26,12 @@ import "./i18n-empire-names.js";
 import { getLang, onLanguageChange } from "./page-shell.js";
 import { STELLARIS_ASSETS_BASE as IMAGE_BASE } from "./asset-config.js";
 import { PRINCIPLE_BINGO } from "./bingo-items.js";
-import { updatePlanetState, emitEmpireSwitched, emitPoliciesReset, emitEdictsRemoved } from "./planet-state.js";
+import { updatePlanetState, emitEmpireSwitched, emitPoliciesReset, emitEdictsRemoved, emitTraditionsRemoved } from "./planet-state.js";
 import { resolveEdicts } from "./edict-data.js";
 import { renderEdictsList } from "./edicts-ui.js";
 import { LIVING_STANDARDS, getLivingStandard, livingStandardAvailable, livingStandardUnmetRules, livingStandardDefault, resolveLivingStandard } from "./living-standard-data.js";
 import { resolvePolicies, getPolicyOption, applicablePolicyGroups, policyAvailable, policyUnmetRules, policyDefaults, isGestaltContext } from "./policy-data.js";
+import { TRADITION_TREES, MAX_TRADITION_TREES, getTraditionTree, traditionTreeBlock, resolveTraditions } from "./tradition-rules.js";
 import { getEmpire, createEmpire, updateEmpireConfig, renameEmpire, deleteEmpire, onEmpiresChange, configsEqual } from "./empire-profiles.js";
 import { confirmChoice } from "./confirm-dialog.js";
 import { createInfoPanel, syncInfoButtons, addInfoLine } from "./info-panels.js";
@@ -70,6 +71,8 @@ const policiesListEl = document.querySelector("#empire-policies-list");
 const edictsListEl = document.querySelector("#empire-edicts-list");
 const edictsCountEl = document.querySelector("#empire-edicts-count");
 const livingStandardListEl = document.querySelector("#empire-living-standard-list");
+const traditionsLabelEl = document.querySelector("#empire-traditions-label");
+const traditionsListEl = document.querySelector("#empire-traditions-list");
 const profileNameEl = document.querySelector("#empire-profile-name");
 const profileSaveNewBtn = document.querySelector("#empire-profile-save-new");
 const profileSaveBtn = document.querySelector("#empire-profile-save");
@@ -98,6 +101,8 @@ let lastGestalt = false;
 let selectedEdicts = [];
 // Living standard (P20): always available for the empire (syncLivingStandard replaces it with the default otherwise).
 let selectedLivingStandard = "decentConditions";
+// T5614: completed tradition trees (js/tradition-rules.js), always valid for the empire (syncTraditions normalises them).
+let selectedTraditions = [];
 
 function currentEthicIds() {
   if (gestaltActive) return [GESTALT_CONSCIOUSNESS.id];
@@ -113,8 +118,30 @@ function pointsUsed() {
   return total;
 }
 
-function policyContext() {
-  return { ethicIds: currentEthicIds(), authorityId: selectedAuthorityId, originId: selectedOriginId, civicIds: [...selectedCivics], speciesType: selectedSpeciesType };
+/** Empire part of the requirement context (js/building-requirements.js); `traditions: false` leaves the trees out. */
+function policyContext({ traditions = true } = {}) {
+  return { ethicIds: currentEthicIds(), authorityId: selectedAuthorityId, originId: selectedOriginId, nomadic: selectedNomadic, civicIds: [...selectedCivics], speciesType: selectedSpeciesType,
+    traditionIds: traditions ? [...selectedTraditions] : [] };
+}
+
+/** T5614: trees the empire can no longer have (ethics, authority, civics, origin changed) are unmarked with a notice. */
+function syncTraditions() {
+  const { traditionIds, removed } = resolveTraditions(selectedTraditions, policyContext({ traditions: false }));
+  selectedTraditions = traditionIds;
+  if (removed.length) emitTraditionsRemoved({ removed });
+}
+
+function toggleTradition(treeId) {
+  const tree = getTraditionTree(treeId);
+  if (!tree) return false;
+  if (selectedTraditions.includes(treeId)) {
+    selectedTraditions = selectedTraditions.filter((id) => id !== treeId);
+  } else {
+    if (traditionTreeBlock(tree, policyContext({ traditions: false }), [...selectedTraditions, treeId])) return false;
+    selectedTraditions = resolveTraditions([...selectedTraditions, treeId], policyContext({ traditions: false })).traditionIds;
+  }
+  refresh();
+  return true;
 }
 
 /**
@@ -522,6 +549,14 @@ function describePolicyRule(rule) {
     case "notAuthority": return t(currentLang, "requirementNotAuthority") + names(authorityNames(rule.ids));
     case "civic": return t(currentLang, "requirementCivic") + names(rule.keys.map((key) => t(currentLang, key)));
     case "notCivic": return t(currentLang, "requirementNotCivic") + names(rule.keys.map((key) => t(currentLang, key)));
+    case "tradition": return t(currentLang, "jobSwapRuleTradition") + traditionNames(rule.ids || []); // T5614
+    case "notOrigin": return rule.i18nKey ? t(currentLang, rule.i18nKey) : t(currentLang, "requirementNotOrigin") + names(rule.ids.map((id) => t(currentLang, ORIGINS.find((origin) => origin.id === id)?.i18nKey || id)));
+    case "origin": return rule.i18nKey ? t(currentLang, rule.i18nKey) : t(currentLang, "requirementOrigin") + names(rule.ids.map((id) => t(currentLang, ORIGINS.find((origin) => origin.id === id)?.i18nKey || id)));
+    case "nomadic": return t(currentLang, "empireOriginRequiresNomadic");
+    case "notNomadic": return t(currentLang, "empireOriginRequiresSettled");
+    case "species": return names(rule.ids.map((id) => t(currentLang, SPECIES_TYPES.find((type) => type.id === id)?.i18nKey || id)));
+    case "not": return t(currentLang, "requirementNotAll") + describePolicyRule(rule.rule);
+    case "all": return rule.rules.map(describePolicyRule).filter(Boolean).join(" + ");
     case "anyOf": return t(currentLang, "requirementAnyOf") + rule.rules.map((inner) => {
       if (inner.type === "authority") return names(authorityNames(inner.ids));
       if (inner.type === "civic") return names(inner.keys.map((key) => t(currentLang, key)));
@@ -529,6 +564,53 @@ function describePolicyRule(rule) {
     }).join(" / ");
     default: return "";
   }
+}
+
+const traditionNames = (ids) => ids.map((id) => { const tree = getTraditionTree(id); return tree ? t(currentLang, tree.i18nKey) : id; }).join(", ");
+
+/** T5614: why a tradition tree cannot be marked now, as text. */
+function traditionLockText(block) {
+  if (block.reason === "limit") return t(currentLang, "empireTraditionsLimitReached")(MAX_TRADITION_TREES);
+  if (block.reason === "ascension") return t(currentLang, "empireTraditionsOneAscension")(traditionNames([block.other]));
+  return block.rules.map(describePolicyRule).filter(Boolean).join("; ") || t(currentLang, "empireTraditionsUnavailable");
+}
+
+/** T5614: panel "Traditions": one box per tree the game offers; trees the empire cannot take are shown locked with the reason. */
+function renderTraditionsList() {
+  if (traditionsLabelEl) traditionsLabelEl.textContent = t(currentLang, "empireTraditionsCount")(selectedTraditions.length, MAX_TRADITION_TREES);
+  if (!traditionsListEl) return;
+  traditionsListEl.replaceChildren();
+  const ctx = policyContext({ traditions: false });
+  TRADITION_TREES.forEach((tree) => {
+    const isSelected = selectedTraditions.includes(tree.id);
+    const block = traditionTreeBlock(tree, ctx, isSelected ? selectedTraditions : [...selectedTraditions, tree.id]);
+    const card = document.createElement("label");
+    card.className = "empire-tradition-card";
+    card.dataset.tradition = tree.id;
+    card.classList.toggle("is-selected", isSelected);
+    card.classList.toggle("is-locked", !isSelected && !!block);
+    const box = document.createElement("input");
+    box.type = "checkbox";
+    box.checked = isSelected;
+    box.disabled = !isSelected && !!block;
+    box.addEventListener("change", () => { if (!toggleTradition(tree.id)) refresh(); });
+    const name = document.createElement("span");
+    name.textContent = t(currentLang, tree.i18nKey);
+    card.append(box, name);
+    if (tree.ascension) {
+      const badge = document.createElement("span");
+      badge.className = "library-badge";
+      badge.textContent = t(currentLang, "empireTraditionsAscensionBadge");
+      card.append(badge);
+    }
+    if (block && !isSelected) {
+      const lock = document.createElement("em");
+      lock.className = "empire-authority-lock";
+      lock.textContent = traditionLockText(block);
+      card.append(lock);
+    }
+    traditionsListEl.append(card);
+  });
 }
 
 const percentText = (fraction) => `${Math.round(Math.abs(fraction) * 10000) / 100}%`;
@@ -763,11 +845,11 @@ function publishSelection() {
   const civicIds = [...selectedCivics];
   const modified = isModified();
   const policyKey = Object.entries(selectedPolicies).sort().map(([group, option]) => `${group}:${option}`).join(",");
-  const key = `${ethicIds.join(",")}|${selectedAuthorityId}|${selectedOriginId}|${selectedNomadic}|${[...civicIds].sort().join(",")}|${selectedSpeciesType}|${selectedEmpireId}|${modified}|${policyKey}|${selectedEdicts.join(",")}|${selectedLivingStandard}`;
+  const key = `${ethicIds.join(",")}|${selectedAuthorityId}|${selectedOriginId}|${selectedNomadic}|${[...civicIds].sort().join(",")}|${selectedSpeciesType}|${selectedEmpireId}|${modified}|${policyKey}|${selectedEdicts.join(",")}|${selectedLivingStandard}|${selectedTraditions.join(",")}`;
   if (key === lastPublishedKey) return;
   lastPublishedKey = key;
   storeLastEmpire(selectedEmpireId);
-  updatePlanetState({ ethicIds, authorityId: selectedAuthorityId, originId: selectedOriginId, nomadic: selectedNomadic, civicIds, speciesType: selectedSpeciesType, policyIds: { ...selectedPolicies }, edictIds: [...selectedEdicts], livingStandardId: selectedLivingStandard, empireId: selectedEmpireId, empireModified: modified });
+  updatePlanetState({ ethicIds, authorityId: selectedAuthorityId, originId: selectedOriginId, nomadic: selectedNomadic, civicIds, speciesType: selectedSpeciesType, policyIds: { ...selectedPolicies }, edictIds: [...selectedEdicts], livingStandardId: selectedLivingStandard, traditionIds: [...selectedTraditions], empireId: selectedEmpireId, empireModified: modified });
 }
 
 /** P17.5: paneles "i" de la pestaña Imperio (efectos aplicados/informativos, límites de principios, políticas y conversión de comercio). */
@@ -805,6 +887,7 @@ function renderEmpireInfo() {
 }
 
 function refresh() {
+  syncTraditions();
   syncPolicies();
   syncEdicts();
   syncLivingStandard();
@@ -816,6 +899,7 @@ function refresh() {
   renderOriginList();
   renderSpeciesSelect();
   renderCivicsList();
+  renderTraditionsList();
   renderLivingStandardList();
   renderPoliciesList();
   renderEdicts();
@@ -827,7 +911,7 @@ function refresh() {
 
 /** Configuración actual de la pestaña Imperio, con la misma forma que un perfil guardado. */
 function currentConfig() {
-  return { ethicIds: currentEthicIds(), authorityId: selectedAuthorityId, originId: selectedOriginId, nomadic: selectedNomadic, civicIds: [...selectedCivics], speciesType: selectedSpeciesType, policyIds: { ...selectedPolicies }, edictIds: [...selectedEdicts], livingStandardId: selectedLivingStandard };
+  return { ethicIds: currentEthicIds(), authorityId: selectedAuthorityId, originId: selectedOriginId, nomadic: selectedNomadic, civicIds: [...selectedCivics], speciesType: selectedSpeciesType, policyIds: { ...selectedPolicies }, edictIds: [...selectedEdicts], livingStandardId: selectedLivingStandard, traditionIds: [...selectedTraditions] };
 }
 
 /** ¿Hay un imperio guardado seleccionado y la pestaña ya no coincide con lo guardado? (sin imperio seleccionado no hay "cambios sin guardar": es un borrador) */
@@ -869,6 +953,8 @@ function applyConfig(config) {
   });
   pruneUnavailableCivics();
   selectedSpeciesType = SPECIES_TYPES.some((type) => type.id === config.speciesType) ? config.speciesType : "organic";
+  // T5614: completed tradition trees of the profile; unknown or no longer valid ones are dropped without notice (older profiles: none).
+  selectedTraditions = resolveTraditions(config.traditionIds, policyContext({ traditions: false })).traditionIds;
   // Políticas del perfil (P16.4/P16.5): lo que falte (perfiles antiguos) o ya no sea válido se sustituye por el valor por defecto, sin aviso.
   const appliedContext = policyContext();
   selectedPolicies = resolvePolicies(config.policyIds, appliedContext).policyIds;

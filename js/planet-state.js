@@ -19,6 +19,7 @@ const state = {
   nomadic: false, // T5609: nomadic empire (a nomadic origin needs it, a settled one forbids it)
   civicIds: [],
   policyIds: {}, // políticas del imperio { grupo: idOpcion } (js/policy-data.js, P16); solo los grupos que aplican al tipo de imperio
+  traditionIds: [], // T5614: completed tradition trees of the empire (js/tradition-rules.js)
   edictIds: [], // edictos activos del imperio (js/edict-data.js, P18)
   livingStandardId: "decentConditions", // P20: living standard of the empire (js/living-standard-data.js)
   speciesType: "organic",
@@ -94,4 +95,15 @@ export function onEdictsRemoved(fn) {
 
 export function emitEdictsRemoved(detail) {
   edictRemovedListeners.forEach((fn) => fn(detail));
+}
+
+/** T5614: tradition trees unmarked because the empire can no longer have them (detail.removed: [tree ids]); js/planet-sim-events.js shows it. */
+const traditionRemovedListeners = new Set();
+
+export function onTraditionsRemoved(fn) {
+  traditionRemovedListeners.add(fn);
+}
+
+export function emitTraditionsRemoved(detail) {
+  traditionRemovedListeners.forEach((fn) => fn(detail));
 }

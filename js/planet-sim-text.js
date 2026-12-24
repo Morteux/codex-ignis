@@ -17,6 +17,12 @@ import { getDesignation } from "./designation-data.js";
 import { primaryOption, secondaryOption, branchBuildingName, districtDisplayName } from "./planet-sim-rules.js";
 import { anyBuilding } from "./planet-sim-state.js";
 import { getPlanetState } from "./planet-state.js";
+import { getTraditionTree } from "./tradition-rules.js";
+
+/** T5614: official names of tradition trees (js/tradition-data.js). */
+export function traditionTreeNames(ids) {
+  return ids.map((id) => { const tree = getTraditionTree(id); return tree ? t(getLang(), tree.i18nKey) : id; }).join(", ");
+}
 
 /** Reconstruye las opciones del desplegable de designación (agrupadas por categoría y filtradas por el tipo de cuerpo celeste elegido), conservando la selección si sigue siendo válida. */
 /** Texto corto de una regla de requisito incumplida ("Requiere ética: Espiritualista"...), para el desplegable de designaciones. */
@@ -34,7 +40,7 @@ export function requirementOptionLabel(name, item, ctx) {
 
 /** T5602: rule types read from the Empire tab (ethics, authority, civics, origin, species type, gestalt). */
 const EMPIRE_RULE_TYPES = new Set(["ethic", "notEthic", "ethicExact", "authority", "notAuthority", "civic", "notCivic", "origin", "notOrigin",
-  "gestalt", "notGestalt", "usesConsumerGoods", "usesPriestJobs", "species", "notSpecies", "nomadic", "notNomadic"]);
+  "gestalt", "notGestalt", "usesConsumerGoods", "usesPriestJobs", "species", "notSpecies", "nomadic", "notNomadic", "tradition"]);
 
 /** T5602: does this rule depend only on the empire (also a combination of empire rules)? */
 export function isEmpireRule(rule) {
@@ -92,7 +98,7 @@ export function describeSwapRule(rule) {
     case "ethicExact": return describeUnmetRule({ ...rule, type: "ethic" });
     case "unmodelled": return t(getLang(), "requirementUnmodelled") + t(getLang(), rule.i18nKey || "reqOtherCondition");
     case "notAuthority": return t(getLang(), "jobSwapRuleNotAuthority") + names(rule.ids.map((id) => t(getLang(), AUTHORITIES.find((a) => a.id === id).i18nKey)));
-    case "tradition": return t(getLang(), "jobSwapRuleTradition");
+    case "tradition": return t(getLang(), "jobSwapRuleTradition") + traditionTreeNames(rule.ids || []); // T5614
     case "federation": return t(getLang(), "jobSwapRuleFederation");
     default: return describeUnmetRule(rule);
   }
@@ -124,7 +130,7 @@ export function describeUnmetRule(rule) {
     case "notAll": return t(getLang(), "requirementNotAll") + rule.rules.map(ruleSubjects).join(" + ");
     case "notBlocker": return t(getLang(), "requirementNotBlocker") + rule.ids.map((id) => t(getLang(), BLOCKERS.find((blocker) => blocker.id === id).i18nKey)).join(", ");
     case "blocker": return t(getLang(), "requirementBlocker") + rule.ids.map((id) => t(getLang(), BLOCKERS.find((blocker) => blocker.id === id).i18nKey)).join(", ");
-    case "building": case "zone": case "designation": case "planetModifier": case "species": case "ethicExact": case "anyOf": case "all": case "not": case "unmodelled": return describeSwapRule(rule);
+    case "building": case "zone": case "designation": case "planetModifier": case "species": case "ethicExact": case "anyOf": case "all": case "not": case "unmodelled": case "tradition": return describeSwapRule(rule);
     default: return "";
   }
 }

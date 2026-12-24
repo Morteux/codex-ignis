@@ -1,6 +1,6 @@
 # Codex Ignis — tareas pendientes
 
-> Progreso: **242 / 290 tareas (83%)**
+> Progreso: **243 / 290 tareas (84%)**
 
 Leyenda: `[ ]` pendiente · `[x]` hecha · ❓ espera tu decisión. Reglas: `~/.claude/CLAUDE.md` §7. Diseño: el DDW (`docs/DDW.md`, `CLAUDE.md` §1). Secciones terminadas: `tasks-archive.md`. Pruebas manuales: `manual-tests.md`. El orden de las secciones es una propuesta.
 
@@ -109,8 +109,8 @@ Feedback de dos revisores sobre los artículos de la wiki de `js/content.js` (pr
 - [ ] **T5603** Plantillas de planeta: planetas preparados para un objetivo (mundo de investigación, forja de aleaciones, comercio, comida, etc.) que el usuario carga en Architect y adapta, como guía visual para especializar mundos. Plantillas hechas en Architect con los datos de 4.6.0 y guardadas como la biblioteca de planetas (`js/planet-library.js`); sustituye la idea del «asesor» (D10)
   - ❓ Bloqueada: el dueño decide la lista de plantillas y comprueba que cada una es óptima antes de publicarla.
   - Respuesta: _pendiente_
-- [ ] **T5614** Architect: modelar tecnologías y tradiciones como decidió T5607 (GDD §10.2), con los datos de la última versión: todas las tecnologías investigadas salvo las que piden algo especial y las repetibles; casillas de árboles de tradiciones completados (máx. 7, con sus restricciones de ética, autoridad y exclusiones); los edictos, políticas y demás requisitos de tradición dependen de esas casillas; con pruebas
-  - Nota: hacerla después de la sección 62 (datos de 4.6.2).
+- [x] **T5614** Architect: modelar tecnologías y tradiciones como decidió T5607 (GDD §10.2), con los datos de la última versión: todas las tecnologías investigadas salvo las que piden algo especial y las repetibles; casillas de árboles de tradiciones completados (máx. 7, con sus restricciones de ética, autoridad y exclusiones); los edictos, políticas y demás requisitos de tradición dependen de esas casillas; con pruebas
+  - Nota: hecho (2026-12-24): 30 árboles de 4.6.2 en `js/tradition-data.js` (`build_tradition_data.py`), reglas en `js/tradition-rules.js` (máx. 7 por `@max_tradition_trees`; una sola senda de ascensión porque cada ventaja de senda prohíbe las otras; las ventajas de ascensión no se modelan y no bloquean); `has_tradition` y `has_technology` son reglas en el extractor (las tecnologías de evento y repetibles no cuentan; las que tienen `potential` cuentan si se cumple). Falta pasarlo al DDW.
 - [ ] **T5615** Architect, importar partida guardada, fase 1 (T5608, GDD §10.3): cargar un `.sav` de la versión de datos actual y rellenar la pestaña Imperio (éticas, autoridad, principios, origen, especie, tecnologías y tradiciones de T5614…); un lector por versión de datos (el de 4.6.2 primero) que se conserva al añadir versiones nuevas; lo que no se pueda leer se dice al usuario; con pruebas
   - Nota: hacerla después de T5614.
 - [ ] **T5616** Architect, importar partida guardada, fase 2 (T5608): elegir un planeta del imperio importado y rellenar cuerpo celeste, tamaño, distritos, edificios, zonas, designación y población con el mismo lector de versión; con pruebas

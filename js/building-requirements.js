@@ -35,13 +35,15 @@
  *                                            planet modifier
  *   { type: "edict", ids }                  one of those edicts is active (ctx.edictIds, only in swapContext)
  *   { type: "empireCapital" }                T5107: this planet is the capital of the empire
+ *   { type: "tradition", ids, i18nKey? }     T5614: one of those tradition trees is completed (ctx.traditionIds,
+ *                                            js/tradition-data.js); i18nKey names the tradition for the card
  *   { type: "all", rules } / { type: "not", rule }   T5101: groups; { type: "swap", id }: conditions of a job swap met
  *   { type: "origin", ids, i18nKey } / { type: "notOrigin", ids, i18nKey }   P10.6: the empire origin is (not) one of
  *                                            those (ctx.originId; only Wilderness is modelled, see ORIGINS)
  *
  * Simplificaciones deliberadas (documentadas, no inventadas):
- *  - Los requisitos de tecnología, población y tradiciones se ignoran: este
- *    simulador asume toda la investigación desbloqueada.
+ *  - T5614: every technology counts as researched but the repeatable ones and the ones only an event gives
+ *    (tools/extract/sim_conditions.py turns them into rules when it builds the data). Population requirements are ignored.
  *  - Los requisitos de origen (Moradores del vacío, Grilletes rotos...), de
  *    federación ("A Union of Faith") y de capital especial (Command Center)
  *    no se aplican: no se modelan aquí. P10.6: el origen Wilderness sí
@@ -93,7 +95,8 @@ function ruleMet(rule, ctx) {
     case "deposit": return (ctx.depositSpecializations || []).includes(rule.specialization); // P10.8: a strategic deposit of this specialization can exist on the body
     case "districtBuildable": return (ctx.districtCaps || {})[rule.district] !== 0; // P10.4: habitat district cap (orbital deposits) not 0
     case "federation": return false; // las federaciones no se modelan: lo que exige una federación no está disponible (P16)
-    case "tradition": return true; // las tradiciones no se modelan: los edictos que exigen una se tratan como desbloqueados (P18, decisión de Morteux 2026-11-19)
+    // T5614: one of those tradition trees is marked as completed in the Empire tab (js/tradition-rules.js)
+    case "tradition": return (rule.ids || []).some((id) => (ctx.traditionIds || []).includes(id));
     case "notFederation": return true; // sin federaciones, lo que se bloquea POR una federación siempre está disponible (P16)
     case "ethicExact": return rule.ids.some((id) => (ctx.ethicIds || []).includes(id));
     case "species": return rule.ids.includes(ctx.speciesType);
@@ -155,6 +158,7 @@ export function requirementContextKey(ctx) {
     ctx.speciesType,
     ctx.capitalTierNumber,
     ctx.empireCapital,
+    (ctx.traditionIds || []).join(","), // T5614
     (ctx.zoneIds || []).join(","),
     JSON.stringify(ctx.districtCaps || {})
   ].join("|");
