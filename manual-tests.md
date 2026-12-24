@@ -143,6 +143,10 @@ las de las tareas que se cierren desde ahora.
   las casillas siguen marcadas. Cambia a Consciencia gestalt: «Sintéticos» se desmarca con un aviso.
   - RESPUESTA:
 
+## Sitio
+- **T5901** *Privacidad: responsable y base legal*: abre `privacy.html` en es/en/jp: tras «Estado actual» sale «Responsable del tratamiento y base legal» con Ignis (Ignis Stellaris) y el consentimiento; al final, los contactos son correo, YouTube, Twitch y Discord; la fecha dice 24 de diciembre de 2026. Revisa el texto (borrador, no asesoramiento legal)
+  - RESPUESTA:
+
 ## Documentación
 - **T6002** *README en inglés*: abre `README.md`: está en inglés, es corto y solo trae estructura de archivos, cómo abrir y probar el sitio, pruebas, variables de entorno y claves de `localStorage`; revisa que no falte ninguna clave que uses
   - RESPUESTA:

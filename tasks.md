@@ -1,6 +1,6 @@
 # Codex Ignis — tareas pendientes
 
-> Progreso: **244 / 291 tareas (84%)**
+> Progreso: **245 / 291 tareas (84%)**
 
 Leyenda: `[ ]` pendiente · `[x]` hecha · ❓ espera tu decisión. Reglas: `~/.claude/CLAUDE.md` §7. Diseño: el DDW (`docs/DDW.md`, `CLAUDE.md` §1). Secciones terminadas: `tasks-archive.md`. Pruebas manuales: `manual-tests.md`. El orden de las secciones es una propuesta.
 
@@ -132,7 +132,7 @@ Feedback de dos revisores sobre los artículos de la wiki de `js/content.js` (pr
 
 ## 59 · Decisiones pendientes del dueño (dueño, 2026-12-10)
 Pasadas de `DECISIONS_TO_REVIEW.md` al migrar al flujo global. Cuando el dueño responde, la respuesta va al GDD de la herramienta y se hace el cambio. Las menciones antiguas a `DECISIONS_TO_REVIEW.md` en el código y los documentos se refieren a su texto completo: `git show cea40c6:DECISIONS_TO_REVIEW.md`.
-- [ ] **T5901** Página de privacidad (T4304): añadir el responsable del tratamiento y la base legal (el contacto ya está puesto)
+- [x] **T5901** Página de privacidad (T4304): añadir el responsable del tratamiento y la base legal (el contacto ya está puesto)
   - Nota: sus textos son borradores, no asesoramiento legal.
   - Pregunta: ¿quién es el responsable del tratamiento y cuál es la base legal?
   - Respuesta: no entiendo. Yo como creador de la web? El servicio de Vercel que usa? O quien? (dueño, 2026-12-24)

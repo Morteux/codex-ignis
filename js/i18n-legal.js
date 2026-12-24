@@ -19,8 +19,12 @@ export const strings = {
         privacyMetaDescription: "Política de privacidad del Codex Ignis.",
         privacyHeading: "Privacidad",
         lastUpdatedNotice: "Última actualización: 6 de septiembre de 2026.",
-        privacyLastUpdatedNotice: "Última actualización: 18 de diciembre de 2026.",
+        privacyLastUpdatedNotice: "Última actualización: 24 de diciembre de 2026.",
         privacyCurrentStateText: "Codex Ignis es una web estática de consulta. En su estado actual no incorpora anuncios, analítica, cuentas de usuario ni tecnologías de seguimiento propias. El único formulario que envía datos a un servidor es el del nombre en el salón de la fama de Testellaris, descrito más abajo.",
+        // T5901: controller and legal basis (owner, 2026-12-24)
+        privacyControllerHeading: "Responsable del tratamiento y base legal",
+        privacyControllerText: "El responsable del tratamiento de los datos es Ignis (Ignis Stellaris), que creó Codex Ignis y decide para qué se guardan. Vercel y MongoDB Atlas solo alojan los datos por su cuenta. Sus contactos están al final de esta página.",
+        privacyLegalBasisText: "La base legal es tu consentimiento: el nombre y la partida solo se guardan cuando tú decides enviarlos al salón de la fama. Puedes retirar el consentimiento en cualquier momento pidiendo que se borre tu entrada.",
         privacyHofHeading: "Salón de la fama de Testellaris",
         privacyHofIntroText: "El juego Testellaris tiene un top 10 compartido por todos los jugadores, sin cuentas de usuario. Consultarlo no guarda ningún dato en la base de datos. Tu puntuación solo se envía cuando, al terminar una partida que entra en el top 10, escribes un nombre y lo guardas.",
         privacyHofEntryText: "De cada entrada se guardan: el nombre que escribas, la puntuación, la fecha, el nivel alcanzado, las preguntas respondidas, las respuestas correctas (en total y por nivel), los DLC marcados y la versión del juego. El nombre, la puntuación y los datos de la partida son públicos para quien visite la página, así que no uses como nombre ningún dato personal. La entrada se conserva mientras siga en el top 10 y se borra cuando sale de él.",
@@ -36,7 +40,7 @@ export const strings = {
         privacyThirdPartyContentText: "Este sitio utiliza contenido del videojuego Stellaris, publicado por Paradox Interactive, incluidos archivos propios del juego. Al tratarse de un aviso legal, se mantiene en su idioma e ortografía originales:",
         privacyParadoxNotice: "Use is made of content from Stellaris, published by Paradox Interactive, including their game files. The copyright to such content is held by Paradox Interactive AB or its subsidiary Paradox Development Studio. The following notice applies to such material. Copyright © 2014 Paradox Interactive AB.",
         privacyContactHeading: "Contacto",
-        privacyContactText: "Para consultas sobre esta política o sobre tus datos, puedes escribir a Ignis por correo electrónico o a través de su canal de YouTube:",
+        privacyContactText: "Para consultas sobre esta política o sobre tus datos, puedes escribir a Ignis por correo electrónico o a través de sus canales:",
 
         // cookies.html
         cookiesPageTitle: "Cookies · Codex Ignis",
@@ -67,8 +71,11 @@ export const strings = {
         privacyMetaDescription: "Codex Ignis privacy policy.",
         privacyHeading: "Privacy",
         lastUpdatedNotice: "Last updated: September 6, 2026.",
-        privacyLastUpdatedNotice: "Last updated: December 18, 2026.",
+        privacyLastUpdatedNotice: "Last updated: December 24, 2026.",
         privacyCurrentStateText: "Codex Ignis is a static reference website. In its current state it does not include ads, analytics, user accounts, or its own tracking technologies. The only form that sends data to a server is the name field of the Testellaris hall of fame, described below.",
+        privacyControllerHeading: "Data controller and legal basis",
+        privacyControllerText: "The data controller is Ignis (Ignis Stellaris), who created Codex Ignis and decides what the data is kept for. Vercel and MongoDB Atlas only host the data on its behalf. The contacts are given at the end of this page.",
+        privacyLegalBasisText: "The legal basis is your consent: the name and the game are stored only when you choose to send them to the hall of fame. You can withdraw your consent at any time by asking for your entry to be deleted.",
         privacyHofHeading: "Testellaris hall of fame",
         privacyHofIntroText: "The Testellaris game has a top 10 shared by all players, without user accounts. Viewing it stores nothing in the database. Your score is sent only when, after a game that enters the top 10, you type a name and save it.",
         privacyHofEntryText: "Each entry stores: the name you type, the score, the date, the tier reached, the questions answered, the correct answers (in total and per tier), the DLCs checked and the game version. The name, the score and the game details are public to anyone visiting the page, so do not use any personal data as your name. The entry is kept while it stays in the top 10 and is deleted when it drops out.",
@@ -84,7 +91,7 @@ export const strings = {
         privacyThirdPartyContentText: "This site uses content from the video game Stellaris, published by Paradox Interactive, including their game files. As a legal notice, it is kept in its original wording:",
         privacyParadoxNotice: "Use is made of content from Stellaris, published by Paradox Interactive, including their game files. The copyright to such content is held by Paradox Interactive AB or its subsidiary Paradox Development Studio. The following notice applies to such material. Copyright © 2014 Paradox Interactive AB.",
         privacyContactHeading: "Contact",
-        privacyContactText: "For questions about this policy or your data, you can reach Ignis by email or through the YouTube channel:",
+        privacyContactText: "For questions about this policy or your data, you can reach Ignis by email or through the channels:",
 
         // cookies.html
         cookiesPageTitle: "Cookies · Codex Ignis",
@@ -115,8 +122,11 @@ export const strings = {
         privacyMetaDescription: "Codex Ignisのプライバシーポリシー。",
         privacyHeading: "プライバシー",
         lastUpdatedNotice: "最終更新日:2026年9月6日。",
-        privacyLastUpdatedNotice: "最終更新日:2026年12月18日。",
+        privacyLastUpdatedNotice: "最終更新日:2026年12月24日。",
         privacyCurrentStateText: "Codex Ignisは静的な参考用ウェブサイトです。現時点では、広告、アクセス解析、ユーザーアカウント、独自のトラッキング技術は導入していません。サーバーにデータを送信する入力欄は、下記のTestellaris殿堂入りランキングの名前欄のみです。",
+        privacyControllerHeading: "データ管理者と法的根拠",
+        privacyControllerText: "データの管理者は、Codex Ignisを制作し、データの利用目的を決定するIgnis（Ignis Stellaris）です。VercelとMongoDB Atlasは、管理者に代わってデータを保管するだけです。連絡先は本ページ末尾に記載しています。",
+        privacyLegalBasisText: "法的根拠はご本人の同意です。名前とゲームの記録は、殿堂入りランキングへの送信を選んだ場合にのみ保存されます。エントリーの削除を依頼することで、いつでも同意を撤回できます。",
         privacyHofHeading: "Testellarisの殿堂入りランキング",
         privacyHofIntroText: "ゲーム「Testellaris」には、全プレイヤー共通のトップ10があります。ユーザーアカウントはありません。ランキングを閲覧しても、データベースには何も保存されません。スコアが送信されるのは、トップ10に入るゲームの終了後に、名前を入力して保存した場合のみです。",
         privacyHofEntryText: "各エントリーには、入力した名前、スコア、日付、到達したレベル、回答した問題数、正解数（合計とレベル別）、選択したDLC、ゲームのバージョンが保存されます。名前、スコア、ゲームの詳細はページを訪れた誰にでも公開されるため、名前に個人情報を使わないでください。エントリーはトップ10に残っている間のみ保存され、圏外になると削除されます。",
@@ -132,7 +142,7 @@ export const strings = {
         privacyThirdPartyContentText: "本サイトでは、Paradox Interactiveが発売したビデオゲーム『Stellaris』のコンテンツ（ゲームファイルを含む）を使用しています。法的な通知文のため、原文のまま掲載します:",
         privacyParadoxNotice: "Use is made of content from Stellaris, published by Paradox Interactive, including their game files. The copyright to such content is held by Paradox Interactive AB or its subsidiary Paradox Development Studio. The following notice applies to such material. Copyright © 2014 Paradox Interactive AB.",
         privacyContactHeading: "お問い合わせ",
-        privacyContactText: "本ポリシーやご自身のデータに関するご質問は、メールまたはYouTubeチャンネルからIgnisまでお問い合わせください。",
+        privacyContactText: "本ポリシーやご自身のデータに関するご質問は、メールまたは各チャンネルからIgnisまでお問い合わせください。",
 
         // cookies.html
         cookiesPageTitle: "クッキー · Codex Ignis",
