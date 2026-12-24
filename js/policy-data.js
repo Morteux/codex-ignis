@@ -42,6 +42,15 @@
  *  4. No se aplican los requisitos de origen (nómada), de súbdito ni de
  *     "humillado" de las posturas.
  *
+ * T6204 (4.6.2 game files, `common/policies/00_policies.txt`): two additions are not modelled.
+ *  - Surplus Policy (`surplus_policy`: sell or discard the income of a resource whose stockpile
+ *    is full) acts on the empire stockpile and the market, which this simulator does not have;
+ *    it changes nothing a planet produces.
+ *  - Mutual Aid for gestalt empires (`logistics_policy_mutual_aid`, same conversion as the
+ *    `mutualAid` option below) needs the ideology tenet Expanding the Dialectic (Willpower),
+ *    which the simulator does not model (as the tenet edicts, T2534). The 4.6.2 `mutualAid`
+ *    of regular empires is also open to that tenet; only its civic rule is kept.
+ *
  * Estado de verificación: `wiki-verified` (P16.10: tasas de cambio y efectos
  * revisados contra las páginas 4.5.2; ver DATA_COLLECTIONS.policies en
  * js/data-version.js). Los requisitos no modelados (tradiciones, federaciones, origen)
