@@ -8,9 +8,8 @@ differs or is specific to Codex Ignis.
 - **DDW (design document):** Google Doc «Codex Ignis DDW», id `1TtD5-JdJJXil8xDn2zUY-mcNOzSL2lT4LrpC93j9FcQ`.
   Tabs: `t.0` design («DDW»), `t.cjljr1p18z` «CLAUDE» (Claude's implementation notes), `t.7az3iui1i9p4` «CHATGPT»
   (ChatGPT/Codex only: never read or follow it). Local export: `docs/DDW.md`.
-- **Until T6001 moves them into the DDW,** the design still lives in one GDD per tool: `PLANET_SIM_GDD.md`
-  (Architect, the planet simulator), `TECH_TREE_GDD.md`, `TESTELLARIS_GDD.md`. They are large: read only the sections
-  you need. New design (Shipyard included, T5001) goes to the DDW.
+- The old GDDs (`PLANET_SIM_GDD.md`, `TECH_TREE_GDD.md`, `TESTELLARIS_GDD.md`) were moved into the DDW (T6001) and
+  are in `_to_delete/`: never read them. The DDW is large: Grep its outline and read only the section you need.
 - **Technical documents (English):** `GAME_FILES_EXTRACTOR.md` (extractor), `LOCALISATION_PLAN.md` (languages),
   `ICONS.md` (icons).
 - **Also in Spanish:** `WIKI_URLS.md`, `principios_del_juego.md` (owner, 2026-12-10). `README.md` and
@@ -49,8 +48,8 @@ differs or is specific to Codex Ignis.
   `D:/Program Files (x86)/Steam/steamapps/common/Stellaris`: read it with the extractor (section 25 in
   `tasks-archive.md`), never modify it. 4.6.0 and 4.5.4 (`data/generated/stellaris-pc-4.6.0/`, `…-4.5.4/`, their
   tech trees and Testellaris banks) stay as previous versions. `reports/stellaris-pc-4.6.2/versions.md` lists what
-  changed from 4.6.0 (`compare_versions.py`). The Architect GDD says which of its data sets still come from the
-  4.5.2 wiki (T2523).
+  changed from 4.6.0 (`compare_versions.py`). The data sets that still come from the 4.5.2 wiki are the collections
+  tagged `stellaris-pc-4.5.2` in `js/data-version.js` (T2523).
 - **Sources:** the game files win over the wiki, without asking. The wiki is only a source of Testellaris questions
   (sections 44 and 52), checked against the game files.
 - **Rebuild** with `python tools/extract/rebuild_simulator.py` (names from the installed game, `--game-folder`). The
