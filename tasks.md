@@ -176,8 +176,8 @@ Pasadas de `DECISIONS_TO_REVIEW.md` al migrar al flujo global. Cuando el dueño 
   - Nota: sus textos son borradores, no asesoramiento legal.
   - Pregunta: ¿quién es el responsable del tratamiento y cuál es la base legal?
   - Respuesta: no entiendo. Yo como creador de la web? El servicio de Vercel que usa? O quien? (dueño, 2026-12-24)
-  - ❓ Bloqueada: el responsable del tratamiento es quien decide para qué se guardan los datos: tú, como dueña de la web (nombre o alias y el contacto que ya está); Vercel y MongoDB solo son encargados que alojan los datos. Base legal propuesta: el consentimiento (quien envía su nombre al salón de la fama lo hace porque quiere). ¿Pongo tu nombre o un alias, y el consentimiento como base legal?
-  - Respuesta: _pendiente_
+  - Pregunta: el responsable del tratamiento es quien decide para qué se guardan los datos: tú, como dueña de la web (nombre o alias y el contacto que ya está); Vercel y MongoDB solo son encargados que alojan los datos. Base legal propuesta: el consentimiento (quien envía su nombre al salón de la fama lo hace porque quiere). ¿Pongo tu nombre o un alias, y el consentimiento como base legal?
+  - Respuesta: responsable: el alias «Ignis» (Ignis Stellaris), con su canal de YouTube (https://www.youtube.com/@IgnisStellaris) y demás enlaces del canal además del contacto; base legal: el consentimiento (dueño, 2026-12-24)
 - [ ] **T5902** Filtro de palabras del salón de la fama (T4302): dejar definitiva la lista provisional de `api/_lib/blocked-words.js`
   - Modelo: sonnet
   - Nota: falso positivo conocido: los nombres que contienen «disputa».
@@ -222,20 +222,20 @@ Pasadas de `DECISIONS_TO_REVIEW.md` al migrar al flujo global. Cuando el dueño 
   - Nota: el icono del juego solo mide 48 px y se ve borroso; el logotipo es nítido pero muy ancho.
   - Pregunta: ¿icono, logotipo u otra imagen?
   - Respuesta: No se como son los logotipos que dices. Muestrame uno a ver (dueño, 2026-12-24)
-  - ❓ Bloqueada: ejemplo enviado en el hilo (icono de 48 px y logotipo de Anniversary Portraits). Las casillas sin icono son 6 paquetes de retratos (Arachnoid, Horizon Signal, Anniversary Portraits, Rick the Cube, Stargazer, Vipra). ¿Icono del juego, logotipo u otra imagen?
-  - Respuesta: _pendiente_
+  - Pregunta: ejemplo enviado en el hilo (icono de 48 px y logotipo de Anniversary Portraits). Las casillas sin icono son 6 paquetes de retratos (Arachnoid, Horizon Signal, Anniversary Portraits, Rick the Cube, Stargazer, Vipra). ¿Icono del juego, logotipo u otra imagen?
+  - Respuesta: dejar el icono del juego y mostrar las imágenes del bingo de DLC un poco más pequeñas para que no se vean tan pixeladas (dueño, 2026-12-24)
 - [ ] **T5913** Bingo de autoridades (T2406): casilla genérica «Alineamiento dictatorial» y nombre «Sin gobernante»
   - Nota: «Sin gobernante» es un nombre nuestro para la vacante (el juego no tiene texto para ella).
   - Pregunta: ¿se mantiene la casilla genérica junto a sus cuatro versiones de gobernante? ¿Se queda el nombre «Sin gobernante»?
   - Respuesta: No se cual dices. Pero ya que estamos, reorganizalos tambien por autoridad. Por ejemplo, en una linea sale democracia primero y luego sus autoridades avanzadas y así. Y de paso me indicas cuales son esas que dices que no las veo en el bingo (dueño, 2026-12-24)
-  - ❓ Bloqueada: la casilla es la autoridad cibernética «Alineamiento dictatorial» (dictatorial colectivista): hay una casilla genérica y cuatro según la clase del gobernante (funcionario, comandante, científico y vacante, que llamamos «Sin gobernante» porque el juego no le da nombre). ¿Se quedan las cinco o solo las cuatro? ¿Vale «Sin gobernante»? La reorganización por autoridad va en T5918.
-  - Respuesta: _pendiente_
+  - Pregunta: la casilla es la autoridad cibernética «Alineamiento dictatorial» (dictatorial colectivista): hay una casilla genérica y cuatro según la clase del gobernante (funcionario, comandante, científico y vacante, que llamamos «Sin gobernante» porque el juego no le da nombre). ¿Se quedan las cinco o solo las cuatro? ¿Vale «Sin gobernante»? La reorganización por autoridad va en T5918.
+  - Respuesta: se queda la casilla genérica y el nombre «Sin gobernante»; el dueño lo revisa luego en la web (dueño, 2026-12-24)
 - [ ] **T5914** Edificios ideológicos en español (T2531): arreglar «Ciudadela del Ideología», que viene así del texto del juego
   - Nota: arreglarlo necesita un nombre escrito a mano.
   - Pregunta: ¿se arregla? Si es así, ¿con qué nombre?
   - Respuesta: No se que edificio es, pasame más informacion para discernirlo. (dueño, 2026-12-24)
-  - ❓ Bloqueada: es la «Ciudadela de la Ideología» (Citadel of Ideology), edificio de gobierno del DLC Willpower (`25_forceofwill_buildings.txt`), del grupo de los edificios ideológicos (Instituto, Sanctum, Nexo…); el texto español del juego dice «Ciudadela del Ideología». ¿La llamamos «Ciudadela de la Ideología»?
-  - Respuesta: _pendiente_
+  - Pregunta: es la «Ciudadela de la Ideología» (Citadel of Ideology), edificio de gobierno del DLC Willpower (`25_forceofwill_buildings.txt`), del grupo de los edificios ideológicos (Instituto, Sanctum, Nexo…); el texto español del juego dice «Ciudadela del Ideología». ¿La llamamos «Ciudadela de la Ideología»?
+  - Respuesta: sí, corregirlo a «Ciudadela de la Ideología» (dueño, 2026-12-24)
 - [ ] **T5915** 21 imágenes sin usar (T2307): moverlas a `_to_delete/` si el dueño lo pide
   - Modelo: sonnet
   - Nota: en `img/`: `discord.png`, `twitch icon.png`, `youtube icon.png`, `Wallpaper banner.png`, `we want you.jpg`, `naves/Crucero portahangares con defensas de corto alcance.png`; en `img/ui/`: `blocker_frame_red`, `building_slot_bg`, `building_slot_used_bg`, `Colony_type_automated`, `Diplomacy_opinion`, `Diplomacy_restore_community`, `Faction_support`, `Focus_core`, `Focus_development`, `Job_clerk`, `Menu_icon_leaders`, `Menu_icon_technology`, `Menu_icon_traditions`, `No`, `Yes` (`.png`).
@@ -244,14 +244,14 @@ Pasadas de `DECISIONS_TO_REVIEW.md` al migrar al flujo global. Cuando el dueño 
 - [ ] **T5916** Artículos solo en español (T2207): traducción humana al inglés y al japonés de `diseño-flotas-fauna-espacial`, `flotas-contra-crisis` y el oculto `lista-de-deseos-ignis`
   - Pregunta: el dueño da las traducciones humanas (o dice quién las hace).
   - Respuesta: Yo lo hago todo en español y tu en inglés y japonés cuando te diga (dueño, 2026-12-24)
-  - ❓ Bloqueada: esperando a que el dueño escriba los textos en español y pida la traducción al inglés y al japonés.
-  - Respuesta: _pendiente_
+  - Pregunta: esperando a que el dueño escriba los textos en español y pida la traducción al inglés y al japonés.
+  - Respuesta: hacerlo ya: traducir al inglés y al japonés los tres artículos (con los nombres oficiales del juego) (dueño, 2026-12-24)
 - [ ] **T5917** Revisión nativa de los borradores: textos de la interfaz en jp, pt, fr, de, ko, pl, ru y zh, preguntas de Testellaris en jp y textos del simulador en es
   - Nota: los nombres del juego ya son los oficiales.
   - Pregunta: el dueño organiza la revisión nativa y da las correcciones.
   - Respuesta: Usa los nombres oficiales del juego segun sus traducciones y eso lo doy por bueno porque no tengo revisores nativos para cada idioma. Pero las traducciones se tienen que hacer al final del lanzamiento cuando ya esté todo hecho y cerrado y decidido. (dueño, 2026-12-24)
-  - ❓ Bloqueada: aplazada al final del lanzamiento, cuando todo esté cerrado; entonces se usan los nombres oficiales del juego de cada idioma y se dan por buenos.
-  - Respuesta: _pendiente_
+  - Pregunta: aplazada al final del lanzamiento, cuando todo esté cerrado; entonces se usan los nombres oficiales del juego de cada idioma y se dan por buenos.
+  - Respuesta: hacerlo ya: revisar los borradores de los ocho idiomas con los nombres oficiales del juego de cada idioma, que se dan por buenos (no hay revisores nativos) (dueño, 2026-12-24)
 - [ ] **T5918** Bingo de autoridades: ordenar las casillas por autoridad base, una fila cada una (democrática y después sus autoridades avanzadas, oligárquica y las suyas…) (dueño, 2026-12-24, respuesta a T5913)
 
 ## 60 · Flujo global: DDW, README y créditos (dueño, 2026-12-10)
