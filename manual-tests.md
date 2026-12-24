@@ -74,6 +74,9 @@ las de las tareas que se cierren desde ahora.
   juego. Abre `#tech_dark_matter_power_core`: sale cerrado y dice que los Imperios caídos te dan «Raza más joven
   entrometida». Con la versión 4.6.0 dice que solo la 4.6.2 lo explica. Pruébalo también en el móvil.
   - RESPUESTA:
+- **T5914** *Ciudadela de la Ideología*: abre el árbol en español y busca la tecnología que desbloquea el edificio de
+  Willpower «Citadel of Ideology»: el desbloqueo dice «Ciudadela de la Ideología» (antes «Ciudadela del Ideología»).
+  - RESPUESTA:
 
 ## Wiki
 

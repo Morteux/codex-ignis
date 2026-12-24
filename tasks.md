@@ -1,6 +1,6 @@
 # Codex Ignis — tareas pendientes
 
-> Progreso: **255 / 294 tareas (87%)**
+> Progreso: **256 / 294 tareas (87%)**
 
 Leyenda: `[ ]` pendiente · `[x]` hecha · ❓ espera tu decisión. Reglas: `~/.claude/CLAUDE.md` §7. Diseño: el DDW (`docs/DDW.md`, `CLAUDE.md` §1). Secciones terminadas: `tasks-archive.md`. Pruebas manuales: `manual-tests.md`. El orden de las secciones es una propuesta.
 
@@ -185,7 +185,7 @@ Pasadas de `DECISIONS_TO_REVIEW.md` al migrar al flujo global. Cuando el dueño 
   - Respuesta: No se cual dices. Pero ya que estamos, reorganizalos tambien por autoridad. Por ejemplo, en una linea sale democracia primero y luego sus autoridades avanzadas y así. Y de paso me indicas cuales son esas que dices que no las veo en el bingo (dueño, 2026-12-24)
   - Pregunta: la casilla es la autoridad cibernética «Alineamiento dictatorial» (dictatorial colectivista): hay una casilla genérica y cuatro según la clase del gobernante (funcionario, comandante, científico y vacante, que llamamos «Sin gobernante» porque el juego no le da nombre). ¿Se quedan las cinco o solo las cuatro? ¿Vale «Sin gobernante»? La reorganización por autoridad va en T5918.
   - Respuesta: se queda la casilla genérica y el nombre «Sin gobernante»; el dueño lo revisa luego en la web (dueño, 2026-12-24)
-- [ ] **T5914** Edificios ideológicos en español (T2531): arreglar «Ciudadela del Ideología», que viene así del texto del juego
+- [x] **T5914** Edificios ideológicos en español (T2531): arreglar «Ciudadela del Ideología», que viene así del texto del juego
   - Nota: arreglarlo necesita un nombre escrito a mano.
   - Pregunta: ¿se arregla? Si es así, ¿con qué nombre?
   - Respuesta: No se que edificio es, pasame más informacion para discernirlo. (dueño, 2026-12-24)

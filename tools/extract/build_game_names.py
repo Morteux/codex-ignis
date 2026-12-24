@@ -202,7 +202,14 @@ def item_targets(data_dir):
     return {k: k for k in sorted(out)}
 
 
+# Hand-written fixes of a wrong game string: {game localisation folder: {"<set>/<id>": name}}. T5914: the Spanish
+# text of the game says "Ciudadela del Ideología" (owner, 2026-12-24: "Ciudadela de la Ideología").
+NAME_FIXES = {"spanish": {"buildings/building_ideological_citadel": "Ciudadela de la Ideología"}}
+
+
 def official(loc_sets, folder, lang_folder, target):
+    if isinstance(target, str) and target in NAME_FIXES.get(lang_folder, {}):
+        return NAME_FIXES[lang_folder][target]
     if isinstance(target, list):  # a key grouping several items: every name, joined (T1504)
         parts = [official(loc_sets, folder, lang_folder, t) for t in target]
         return GROUP_SEPARATOR.join(parts) if all(parts) else None

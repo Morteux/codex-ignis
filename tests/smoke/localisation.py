@@ -38,9 +38,9 @@ async def run(t):
       for(const [k,v] of Object.entries({...names,...technologies,...unlocks})) if(typeof v==='string'&&re.test(v)) o.raw.push(l+':'+k);if(['es','en','jp'].includes(l))o[l]=[technologies.tech_cultural_envoys,unlocks['building/building_ideological_citadel']]}
       console.log(JSON.stringify(o))""")
     tech = open(os.path.join(ROOT, "js", "tech-data", "stellaris-pc-4.6.2.js"), encoding="utf-8").read()
-    check("game names (T2531): no game name keeps raw scripted localisation; Cultural Envoys and Citadel of Ideology in es/en/jp, and the 4.6.0 tech tree names hold no [Get...] code",
+    check("game names (T2531, T5914): no game name keeps raw scripted localisation; Cultural Envoys and Citadel of Ideology in es/en/jp (es fixed by hand), and the 4.6.0 tech tree names hold no [Get...] code",
           scripted.get("raw") == [] and scripted.get("en") == ["Cultural Envoys", "Citadel of Ideology"]
-          and scripted.get("es") == ["Enviados culturales", "Ciudadela del Ideología"] and scripted.get("jp", [None])[0] == "文化使節"
+          and scripted.get("es") == ["Enviados culturales", "Ciudadela de la Ideología"] and scripted.get("jp", [None])[0] == "文化使節"
           and "[GetCulturalEnvoyNamePlural]" not in tech and "ideology.GetEthicNoun" not in tech, scripted)
 
     # T1506: the P13.8 data texts are written in es and jp ("Ix Belèn" is the same name in Spanish)
