@@ -55,6 +55,21 @@ async def run(t):
     check("build time: Functional Architecture +15% Infrastructure Build Speed, listed and applied",
           "Functional Architecture: Infrastructure Build Speed +15%" in panel and abs(await total() - before / 1.15) <= 4, (before, await total(), panel[-500:]))
     await pg.evaluate("async()=>{const m=await import('./js/planet-state.js');m.updatePlanetState({civicIds:[]})}")
+    await pg.wait_for_timeout(200)
+
+    # T5903: one item at a time with no bonus (owner, 2026-12-24); Megacity Architects' Urban Expansion Framework +1.
+    queue = lambda: pg.evaluate("()=>{const d=document.querySelector('#planet-build-time').dataset;return [Number(d.capacity),Number(d.parallelDays),Number(d.totalDays)]}")
+    cap, par, tot = await queue()
+    check("build time: base Build Queue Capacity 1, parallel time = sequential total", cap == 1 and par == tot, (cap, par, tot))
+    lanes = await pg.evaluate("async()=>{const m=await import('./js/planet-sim-build-time.js');return [m.parallelDays([480,480,600],1),m.parallelDays([480,480,600],2),m.parallelDays([360,360,360,360],5)]}")
+    check("build time: parallelDays spreads the jobs over the queue slots (longest first)", lanes == [1560, 960, 360], lanes)
+    await pg.evaluate("async()=>{const m=await import('./js/planet-state.js');m.updatePlanetState({civicIds:['civicMegacityArchitects']})}")
+    await pg.wait_for_timeout(200)
+    cap, par, tot = await queue()
+    panel = await panel_text()
+    check("build time: Megacity Architects = capacity 2, parallel time shorter and the sequential total in the note",
+          cap == 2 and par < tot and f"one after another it would be {tot} d" in panel, (cap, par, tot, panel[-400:]))
+    await pg.evaluate("async()=>{const m=await import('./js/planet-state.js');m.updatePlanetState({civicIds:[]})}")
 
     # Spanish and Japanese texts.
     for lang, want in (("es", " a)"), ("jp", "年）")):

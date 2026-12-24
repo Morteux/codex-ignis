@@ -275,7 +275,7 @@ export const strings = {
     buildTimeLineBuilding: (name, count, steps) => `${name} ×${count}${steps > 1 ? ` (mit ${steps - 1} ${steps === 2 ? "früheren Stufe" : "früheren Stufen"})` : ""}`,
     buildTimeLineCount: (name, count) => `${name} ×${count}`,
     buildTimeMissingHeading: "Ohne Zeitangabe in den Spieldaten (nicht addiert):",
-    buildTimeQueueNote: "Alles wird nacheinander gebaut. Das Spiel baut Gebäude, Distrikte und Spezialisierungen jedes Planeten in einer Warteschlange, deren Grundkapazität nicht in den Spieldateien steht; die durch paralleles Bauen gesparte Zeit wird daher nicht berechnet.",
+    buildTimeQueueNote: (capacity, days) => `Der Planet baut ${capacity} Gebäude oder Distrikte gleichzeitig (Baureihenkapazität: 1 als Basis plus die der Staatsprinzipien, des Ursprungs und der Bestimmung). ${capacity === 1 ? "Die Summe ist alles nacheinander." : `Die Summe verteilt die Warteschlange auf ${capacity} Plätze; nacheinander wären es ${days} T.`}`,
     buildTimeSpeedNote: "Die Infrastruktur-Baugeschwindigkeit der Staatsformen, der Herkunft und der Ausrichtung ist eingerechnet (Grundzeit ÷ (1 + Geschwindigkeit)). Technologien, Traditionen, Edikte, Gouverneur und Planetenmodifikatoren nicht.",
     buildTimeSpeedHeading: "Vom aktuellen Reich und der Ausrichtung:",
     buildTimeSpeedInfrastructure: "Baugeschwindigkeit (Infrastruktur)",

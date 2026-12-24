@@ -145,13 +145,23 @@ def zone_times(sim, zones, problems):
     return out
 
 
+# T5903: planet modifiers a civic puts on its planets (hand-kept link, values read from static_modifiers.json):
+# Megacity Architects / Industries start with the Urban Expansion Framework on the capital and enact it elsewhere
+# with a decision (events/game_start.txt, common/decisions/16_forceofwill_decisions.txt).
+CIVIC_PLANET_MODIFIERS = {
+    "civic_megacity_architects": "urban_expansion_frame",
+    "civic_megacity_architects_corporate": "urban_expansion_frame",
+}
+
 SPEED_KEY = re.compile(r"^planet_(building_build_speed_mult|district_[a-z_]+_build_speed_mult|building_capacity_add)$")
 
 
 def speed_sources(sim, sets, problems):
     """Civics, origins and designations of the simulator whose game modifier changes the build speed or the
-    Build Queue Capacity: {set: {simulator key: {game, modifiers}}}. Listed by the simulator, not applied."""
+    Build Queue Capacity: {set: {simulator key: {game, modifiers}}} (a civic also with the planet modifier of
+    CIVIC_PLANET_MODIFIERS, in `planetModifier`)."""
     sims = rd.sim_items(sim)
+    static = {m["id"]: m for m in sets["static_modifiers"]["items"]}
     out = {}
     for set_name in ("civics", "origins", "designations"):
         pairs, _ = rd.match(set_name, sims[set_name], sets[set_name]["items"])
@@ -160,10 +170,18 @@ def speed_sources(sim, sets, problems):
             if not g:
                 continue
             mods = {**(g.get("modifier") or {}), **(g.get("planet_modifier") or {})}
+            planet_modifier = CIVIC_PLANET_MODIFIERS.get(g["id"]) if set_name == "civics" else None
+            if planet_modifier:
+                if planet_modifier in static:
+                    for k, v in (static[planet_modifier].get("modifier") or {}).items():
+                        mods[k] = mods.get(k, 0) + v
+                else:
+                    problems.append(f"civic {g['id']}: static modifier {planet_modifier} not in static_modifiers.json")
+                    planet_modifier = None
             mods = {k: rd.num(v) for k, v in mods.items() if SPEED_KEY.match(k)}
             if mods:
                 key = s.key if set_name == "civics" else s.id  # the planet state keeps civics by i18n key
-                found[key] = {"game": g["id"], "modifiers": mods}
+                found[key] = {"game": g["id"], "modifiers": mods, **({"planetModifier": planet_modifier} if planet_modifier else {})}
         out[set_name] = found
     return out
 
@@ -184,7 +202,7 @@ def write(ruleset, buildings, districts, zones, speeds):
         " * - DISTRICT_BUILD_TIMES: simulator district → { game, days } | { byAuthority } | { sets } (secondary sets 1–3).",
         " * - SPECIALIZATION_BUILD_TIMES: specialization id → { game: [zone ids], days } (null = no zone found).",
         " * - BUILD_SPEED_SOURCES: civics (by i18n key), origins and designations of the simulator whose game modifier",
-        " *   changes the build speed or the Build Queue Capacity: { game, modifiers }. Listed, not applied (GDD §6.2).",
+        " *   changes the build speed or the Build Queue Capacity: { game, modifiers, planetModifier? }.",
         " */",
         "",
         f"export const BUILD_TIME_RULESET = {json.dumps(ruleset)};",
@@ -218,7 +236,7 @@ def main():
     b = building_times(sim, buildings, problems)
     d = district_times(districts, problems)
     z = zone_times(sim, zones, problems)
-    s = speed_sources(sim, {n: load(data_dir, n) for n in ("civics", "origins", "designations")}, problems)
+    s = speed_sources(sim, {n: load(data_dir, n) for n in ("civics", "origins", "designations", "static_modifiers")}, problems)
     for line in problems:
         print("note:", line)
     print(f"buildings {sum(1 for v in b.values() if v)}/{len(b)}, districts {len(d)}, specializations {sum(1 for v in z.values() if v)}/{len(z)}, speed sources {json.dumps(s)}")

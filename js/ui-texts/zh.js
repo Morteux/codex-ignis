@@ -275,7 +275,7 @@ export const strings = {
     buildTimeLineBuilding: (name, count, steps) => `${name} ×${count}${steps > 1 ? `（含之前的 ${steps - 1} 个等级）` : ""}`,
     buildTimeLineCount: (name, count) => `${name} ×${count}`,
     buildTimeMissingHeading: "游戏数据中没有时间（未计入）：",
-    buildTimeQueueNote: "按所有项目依次建造计算。游戏在每颗行星上用一个队列建造建筑、区划和特化，其基础队列上限不在游戏文件中，因此不计算并行建造节省的时间。",
+    buildTimeQueueNote: (capacity, days) => `该行星同时建造 ${capacity} 个建筑或区划（建造队列上限：基础 1，加上国家理念、起源和行星规划的加成）。${capacity === 1 ? "合计为依次建造全部项目。" : `合计按 ${capacity} 个队列位分配；依次建造需 ${days} 天。`}`,
     buildTimeSpeedNote: "已应用国策、起源和定位的基础设施建造速度（基础时间 ÷ (1 + 速度)）。科技、传统、法令、总督和行星修正未应用。",
     buildTimeSpeedHeading: "来自当前帝国和定位：",
     buildTimeSpeedInfrastructure: "基础设施建造速度",

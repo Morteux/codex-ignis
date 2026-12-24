@@ -1,6 +1,6 @@
 # Codex Ignis — tareas pendientes
 
-> Progreso: **246 / 291 tareas (85%)**
+> Progreso: **247 / 292 tareas (85%)**
 
 Leyenda: `[ ]` pendiente · `[x]` hecha · ❓ espera tu decisión. Reglas: `~/.claude/CLAUDE.md` §7. Diseño: el DDW (`docs/DDW.md`, `CLAUDE.md` §1). Secciones terminadas: `tasks-archive.md`. Pruebas manuales: `manual-tests.md`. El orden de las secciones es una propuesta.
 
@@ -142,7 +142,7 @@ Pasadas de `DECISIONS_TO_REVIEW.md` al migrar al flujo global. Cuando el dueño 
   - Nota: falso positivo conocido: los nombres que contienen «disputa».
   - Pregunta: el dueño revisa la lista y dice qué palabras quitar o añadir.
   - Respuesta: ACEPTADO (dueño, 2026-12-24)
-- [ ] **T5903** Architect, cola de construcción (T2601): mostrar el tiempo de construcción en paralelo según cuántos edificios y distritos construye un planeta a la vez
+- [x] **T5903** Architect, cola de construcción (T2601): mostrar el tiempo de construcción en paralelo según cuántos edificios y distritos construye un planeta a la vez
   - Nota: no está en los archivos del juego; sin ese dato, Architect solo da el total de construirlos uno tras otro.
   - Pregunta: ¿cuántos edificios y distritos construye un planeta a la vez sin bonificaciones? (comprobar en el juego)
   - Respuesta: Se contruye de 1 en 1. Excepciones: Natura construye de 5 en 5. Hay algunas Arcas de Nomads que puede costruir de más de 1 en 1. Un nuevo principio del ultimo DLC Willpower amplia también a 2 edificios en paralelo. (dueño, 2026-12-24)
@@ -207,6 +207,7 @@ Pasadas de `DECISIONS_TO_REVIEW.md` al migrar al flujo global. Cuando el dueño 
   - Pregunta: aplazada al final del lanzamiento, cuando todo esté cerrado; entonces se usan los nombres oficiales del juego de cada idioma y se dan por buenos.
   - Respuesta: hacerlo ya: revisar los borradores de los ocho idiomas con los nombres oficiales del juego de cada idioma, que se dan por buenos (no hay revisores nativos) (dueño, 2026-12-24)
 - [ ] **T5918** Bingo de autoridades: ordenar las casillas por autoridad base, una fila cada una (democrática y después sus autoridades avanzadas, oligárquica y las suyas…) (dueño, 2026-12-24, respuesta a T5913)
+- [ ] **T5919** Architect, cola de construcción de los imperios nómadas: sumar la capacidad de la cola (`planet_building_capacity_add`) de los edificios y módulos de la nave arca (`00_arkship_colony_buildings.txt` +2/+3, `00_arkship_spinal_modules.txt` +4, `00_arkship_utility_modules.txt` +1) (encontrado en T5903)
 
 ## 60 · Flujo global: DDW, README y créditos (dueño, 2026-12-10)
 - [ ] **T6004** Completar `CREDITS.md`: licencia de los iconos de StellarisAssets, licencia o permiso de los dos proyectos de inspiración del árbol, y autor y licencia de las imágenes de `img/` y de las páginas de la wiki de Stellaris usadas como fuente

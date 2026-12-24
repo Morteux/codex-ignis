@@ -275,7 +275,7 @@ export const strings = {
     buildTimeLineBuilding: (name, count, steps) => `${name} ×${count}${steps > 1 ? ` (com ${steps - 1} ${steps === 2 ? "nível anterior" : "níveis anteriores"})` : ""}`,
     buildTimeLineCount: (name, count) => `${name} ×${count}`,
     buildTimeMissingHeading: "Sem tempo nos dados do jogo (não somados):",
-    buildTimeQueueNote: "Tudo construído em sequência. O jogo constrói os edifícios, distritos e especializações de cada planeta em uma fila cuja Capacidade da Fila de Construção base não está nos arquivos do jogo, então o tempo poupado com construção em paralelo não é calculado.",
+    buildTimeQueueNote: (capacity, days) => `O planeta constrói ${capacity} ${capacity === 1 ? "edifício ou distrito" : "edifícios ou distritos"} ao mesmo tempo (Capacidade da Fila de Construção: 1 de base mais a dos civismos, da origem e da designação). ${capacity === 1 ? "O total é tudo em sequência." : `O total divide a fila em ${capacity} vagas; em sequência seriam ${days} d.`}`,
     buildTimeSpeedNote: "A velocidade de construção de infraestrutura dos princípios, da origem e da designação já está aplicada (tempo base ÷ (1 + velocidade)). Tecnologias, tradições, éditos, governador e modificadores do planeta não são aplicados.",
     buildTimeSpeedHeading: "Do império e da designação atuais:",
     buildTimeSpeedInfrastructure: "Velocidade de Construção de Infraestrutura",

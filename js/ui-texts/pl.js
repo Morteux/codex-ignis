@@ -275,7 +275,7 @@ export const strings = {
     buildTimeLineBuilding: (name, count, steps) => `${name} ×${count}${steps > 1 ? ` (z wcześniejszymi poziomami: ${steps - 1})` : ""}`,
     buildTimeLineCount: (name, count) => `${name} ×${count}`,
     buildTimeMissingHeading: "Brak czasu w danych gry (niedodane):",
-    buildTimeQueueNote: "Wszystko budowane po kolei. Gra buduje budynki, dzielnice i specjalizacje każdej planety w jednej kolejce, której bazowej pojemności nie ma w plikach gry, więc czas oszczędzony dzięki budowie równoległej nie jest liczony.",
+    buildTimeQueueNote: (capacity, days) => `Planeta buduje jednocześnie ${capacity} budynków lub dzielnic (pojemność kolejki budowy: 1 bazowo plus ta z cywików, pochodzenia i przeznaczenia). ${capacity === 1 ? "Suma to wszystko po kolei." : `Suma rozkłada kolejkę na ${capacity} miejsc; po kolei byłoby to ${days} d.`}`,
     buildTimeSpeedNote: "Szybkość budowy infrastruktury z ustrojów, pochodzenia i przeznaczenia jest uwzględniona (czas bazowy ÷ (1 + szybkość)). Technologie, tradycje, edykty, gubernator i modyfikatory planety nie są.",
     buildTimeSpeedHeading: "Z obecnego imperium i przeznaczenia:",
     buildTimeSpeedInfrastructure: "Szybkość budowy infrastruktury",

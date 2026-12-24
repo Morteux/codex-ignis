@@ -8,7 +8,7 @@
  * - DISTRICT_BUILD_TIMES: simulator district → { game, days } | { byAuthority } | { sets } (secondary sets 1–3).
  * - SPECIALIZATION_BUILD_TIMES: specialization id → { game: [zone ids], days } (null = no zone found).
  * - BUILD_SPEED_SOURCES: civics (by i18n key), origins and designations of the simulator whose game modifier
- *   changes the build speed or the Build Queue Capacity: { game, modifiers }. Listed, not applied (GDD §6.2).
+ *   changes the build speed or the Build Queue Capacity: { game, modifiers, planetModifier? }.
  */
 
 export const BUILD_TIME_RULESET = "stellaris-pc-4.6.2";
@@ -569,7 +569,7 @@ export const SPECIALIZATION_BUILD_TIMES = {
 };
 
 export const BUILD_SPEED_SOURCES = {
-  "civics": {"civicFunctionalArchitecture": {"game": "civic_functional_architecture", "modifiers": {"planet_building_build_speed_mult": 0.15}}, "civicMachineBuilder": {"game": "civic_machine_builder", "modifiers": {"planet_building_build_speed_mult": 0.15}}},
+  "civics": {"civicFunctionalArchitecture": {"game": "civic_functional_architecture", "modifiers": {"planet_building_build_speed_mult": 0.15}}, "civicMachineBuilder": {"game": "civic_machine_builder", "modifiers": {"planet_building_build_speed_mult": 0.15}}, "civicMegacityArchitects": {"game": "civic_megacity_architects", "modifiers": {"planet_building_capacity_add": 1}, "planetModifier": "urban_expansion_frame"}, "civicMegacityArchitectsCorporate": {"game": "civic_megacity_architects_corporate", "modifiers": {"planet_building_capacity_add": 1}, "planetModifier": "urban_expansion_frame"}},
   "origins": {"wilderness": {"game": "origin_wilderness", "modifiers": {"planet_building_capacity_add": 5}}, "subterranean": {"game": "origin_subterranean", "modifiers": {"planet_building_build_speed_mult": -0.1}}},
   "designations": {"weaverWorld": {"game": "col_wilderness_nest", "modifiers": {"planet_district_craglands_build_speed_mult": 0.25}}, "hiveWorld": {"game": "col_hiv", "modifiers": {"planet_district_mining_build_speed_mult": 0.25, "planet_district_farming_build_speed_mult": 0.25, "planet_district_generator_build_speed_mult": 0.25}}, "photosynthesisWorld": {"game": "col_wilderness_generator", "modifiers": {"planet_district_photosynthesis_fields_build_speed_mult": 0.25}}, "lithicWorld": {"game": "col_wilderness_mining", "modifiers": {"planet_district_hollow_mountains_build_speed_mult": 0.25}}, "pollinatingWorld": {"game": "col_wilderness_farming", "modifiers": {"planet_district_orchard_forests_build_speed_mult": 0.25}}}
 };

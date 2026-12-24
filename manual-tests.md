@@ -142,6 +142,11 @@ las de las tareas que se cierren desde ahora.
   Planeta, con «Descubrimiento» marcado, los físicos dan +2 de comodidades en su tarjeta. Guarda el imperio y recarga:
   las casillas siguen marcadas. Cambia a Consciencia gestalt: «Sintéticos» se desmarca con un aviso.
   - RESPUESTA:
+- **T5903** *Tiempo de construcción en paralelo*: abre Architect, pestaña Planeta, y despliega el tiempo de construcción
+  del resumen: la nota dice que el planeta construye 1 edificio o distrito a la vez. Elige el principio «Arquitectos de
+  megaciudades» (Willpower): la nota dice 2 a la vez, el total baja y la nota da el tiempo uno detrás de otro. Con el
+  origen Natura dice 6 a la vez. Las arcas de Nomads que construyen más de uno a la vez aún no se cuentan (T5919).
+  - RESPUESTA:
 
 ## Sitio
 - **T5901** *Privacidad: responsable y base legal*: abre `privacy.html` en es/en/jp: tras «Estado actual» sale «Responsable del tratamiento y base legal» con Ignis (Ignis Stellaris) y el consentimiento; al final, los contactos son correo, YouTube, Twitch y Discord; la fecha dice 24 de diciembre de 2026. Revisa el texto (borrador, no asesoramiento legal)

@@ -275,7 +275,7 @@ export const strings = {
     buildTimeLineBuilding: (name, count, steps) => `${name} ×${count}${steps > 1 ? ` (이전 등급 ${steps - 1}개 포함)` : ""}`,
     buildTimeLineCount: (name, count) => `${name} ×${count}`,
     buildTimeMissingHeading: "게임 데이터에 시간이 없음 (합산 제외):",
-    buildTimeQueueNote: "모든 것을 차례로 짓는다고 가정합니다. 게임은 각 행성의 건물, 지구, 특성화를 하나의 대기열에서 건설하지만 기본 건설 대기열 한도가 게임 파일에 없어, 병렬 건설로 절약되는 시간은 계산하지 않습니다.",
+    buildTimeQueueNote: (capacity, days) => `이 행성은 건물이나 지구를 동시에 ${capacity}개 건설합니다(건설 대기열 한도: 기본 1에 국가 이념, 기원, 지정의 보너스를 더함). ${capacity === 1 ? "합계는 모두 차례로 지은 경우입니다." : `합계는 대기열을 ${capacity}칸에 나눈 경우이며, 차례로 지으면 ${days}일입니다.`}`,
     buildTimeSpeedNote: "국가 이념, 기원, 지정의 기반 시설 건설 속도는 적용됩니다(기본 시간 ÷ (1 + 속도)). 기술, 전통, 칙령, 총독, 행성 보정은 적용되지 않습니다.",
     buildTimeSpeedHeading: "현재 제국과 지정에서:",
     buildTimeSpeedInfrastructure: "기반 시설 건설 속도",

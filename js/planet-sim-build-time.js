@@ -4,10 +4,11 @@
  * Adds the game build time (`base_buildtime`, days, js/build-time-data.js generated from the 4.6.0 extractor data)
  * of everything the planet has: the capital (every upgrade from its first tier), the active buildings (with the
  * earlier tiers of an upgraded building), every district copy and every chosen specialization (zone). The total is
- * sequential (one item after another): the game builds the items of a planet in one queue whose Build Queue
- * Capacity base value is not in the game files. The Infrastructure Build Speed of the current civics, origin and
- * designation is applied (T5117); their other build modifiers are only listed. Items with no game time are left
- * out and listed.
+ * sequential (one item after another). T5903: the game builds the items of a planet in one queue that builds
+ * BASE_BUILD_QUEUE_CAPACITY items at a time, plus the Build Queue Capacity (`planet_building_capacity_add`) of the
+ * current civics, origin and designation; the parallel time spreads the items over that many queues. The
+ * Infrastructure Build Speed of those sources is applied (T5117); their district build speeds are only listed.
+ * Items with no game time are left out and listed.
  */
 
 import { t } from "./i18n.js";
@@ -22,6 +23,23 @@ import { unlockedKeys, inactiveReason, currentCapitalSet, currentCapital, bodyRu
 import { builtMap, buildingsById, districtState, sim } from "./planet-sim-state.js";
 
 export { DAYS_PER_YEAR };
+
+/** T5903: items a planet builds at a time with no bonus: one (owner, 2026-12-24; not in the game files). */
+export const BASE_BUILD_QUEUE_CAPACITY = 1;
+
+/**
+ * T5903: days to build `jobs` (durations in days) with `capacity` items at a time: each next item (longest first)
+ * starts in the queue that ends first. An upgrade chain is one job, since each tier waits for the previous one.
+ */
+export function parallelDays(jobs, capacity) {
+  const lanes = new Array(Math.max(1, Math.floor(capacity) || 1)).fill(0);
+  [...jobs].sort((a, b) => b - a).forEach((days) => {
+    let min = 0;
+    for (let i = 1; i < lanes.length; i += 1) if (lanes[i] < lanes[min]) min = i;
+    lanes[min] += days;
+  });
+  return Math.max(...lanes);
+}
 
 /** Days → whole years and remaining days (360-day game years). */
 export function splitYears(days) {
@@ -76,8 +94,9 @@ export function districtGameId(group) {
 }
 
 /**
- * Build time of the planet: { totalDays, lines: [{ kind, id|district, count, days, i18nKey?, missing? }], missing:
- * [{ kind, id }], speedSources: [{ kind, key, modifiers }] }. `lines` days are already multiplied by `count`.
+ * Build time of the planet: { totalDays, parallelDays, capacity, lines: [{ kind, id|district, count, days, perCopy,
+ * i18nKey? }], missing: [{ kind, id }], speedSources: [{ kind, key, modifiers }] }. `lines` days are already
+ * multiplied by `count`; `totalDays` is one item after another and `parallelDays` with `capacity` items at a time.
  */
 export function computeBuildTime() {
   const state = getPlanetState();
@@ -95,7 +114,7 @@ export function computeBuildTime() {
     const days = BUILDING_BUILD_TIMES[entry.id]?.days;
     if (days != null) { capitalDays += days; capitalSteps += 1; } else missing.push({ kind: "capital", id: entry.id, i18nKey: entry.i18nKey });
   });
-  if (capitalSteps) lines.push({ kind: "capital", id: capital.id, i18nKey: capital.i18nKey, count: 1, days: capitalDays, steps: capitalSteps });
+  if (capitalSteps) lines.push({ kind: "capital", id: capital.id, i18nKey: capital.i18nKey, count: 1, days: capitalDays, perCopy: capitalDays, steps: capitalSteps });
 
   // Active buildings (the ones the economy counts), grouped by id; an upgraded building adds its earlier tiers.
   const unlocked = unlockedKeys();
@@ -113,7 +132,7 @@ export function computeBuildTime() {
       return;
     }
     const perCopy = times.steps.reduce((sum, [, d]) => sum + d, 0);
-    lines.push({ kind: "building", id, i18nKey: building?.i18nKey, count, days: perCopy * count, steps: times.steps.length });
+    lines.push({ kind: "building", id, i18nKey: building?.i18nKey, count, days: perCopy * count, perCopy, steps: times.steps.length });
   });
 
   // Districts: every copy of the primary group and of the three secondary groups.
@@ -121,7 +140,7 @@ export function computeBuildTime() {
     if (!key || count <= 0) return;
     const entry = districtEntry(key, options);
     if (entry?.days == null) { missing.push({ kind: "district", id: key }); return; }
-    lines.push({ kind: "district", district: group, count, days: entry.days * count });
+    lines.push({ kind: "district", district: group, count, days: entry.days * count, perCopy: entry.days });
   };
   addDistricts("urban", primaryDistrictKey(rules), districtState.urban.count, { authorityId: state.authorityId });
   RESOURCE_DISTRICT_ORDER.forEach((cat) => {
@@ -139,7 +158,7 @@ export function computeBuildTime() {
     const times = SPECIALIZATION_BUILD_TIMES[option.id];
     if (times?.days == null) { missing.push({ kind: "specialization", id: option.id, i18nKey: option.i18nKey }); return; }
     const found = lines.find((line) => line.kind === "specialization" && line.id === option.id);
-    if (found) { found.count += 1; found.days += times.days; } else lines.push({ kind: "specialization", id: option.id, i18nKey: option.i18nKey, count: 1, days: times.days });
+    if (found) { found.count += 1; found.days += times.days; } else lines.push({ kind: "specialization", id: option.id, i18nKey: option.i18nKey, count: 1, days: times.days, perCopy: times.days });
   });
 
   // Build speed and Build Queue Capacity of the current civics, origin and designation.
@@ -152,9 +171,14 @@ export function computeBuildTime() {
 
   // T5117: Infrastructure Build Speed of those sources (Functional Architecture +15 %...): base time ÷ (1 + speed).
   const speed = speedSources.reduce((sum, source) => sum + (source.modifiers.planet_building_build_speed_mult || 0), 0);
-  lines.forEach((line) => { line.days = Math.round(line.days / Math.max(0.01, 1 + speed)); });
+  const factor = Math.max(0.01, 1 + speed);
+  const jobs = lines.flatMap((line) => new Array(line.count).fill(line.perCopy / factor));
+  lines.forEach((line) => { line.days = Math.round(line.days / factor); });
   const totalDays = lines.reduce((sum, line) => sum + line.days, 0);
-  return { totalDays, lines, missing, speedSources };
+  // T5903: Build Queue Capacity = base + the sources' planet_building_capacity_add.
+  const capacity = BASE_BUILD_QUEUE_CAPACITY + speedSources.reduce((sum, source) => sum + (source.modifiers.planet_building_capacity_add || 0), 0);
+  const parallel = capacity > 1 ? Math.round(parallelDays(jobs, capacity)) : totalDays;
+  return { totalDays, parallelDays: Math.min(parallel, totalDays), capacity, lines, missing, speedSources };
 }
 
 // ── Fixed planet summary: total and breakdown ────────────────────────────────────────────────
@@ -203,16 +227,18 @@ export function renderBuildTime() {
   if (!details) return;
   const lang = getLang();
   const result = computeBuildTime();
-  const exact = splitYears(result.totalDays);
+  const exact = splitYears(result.parallelDays);
   const label = t(lang, "buildTimeLabel");
   const exactText = `${label}: ${t(lang, "buildTimeYears")(exact.years, exact.days)}`;
   details.querySelector("#planet-build-time-icon").src = `${STELLARIS_ASSETS_BASE}${BUILD_TIME_ICON}`;
-  const years = (result.totalDays / DAYS_PER_YEAR).toFixed(1).replace(/\.0$/, "");
-  details.querySelector("#planet-build-time-total").textContent = t(lang, "buildTimeCompact")(result.totalDays, lang === "es" ? years.replace(".", ",") : years);
+  const years = (result.parallelDays / DAYS_PER_YEAR).toFixed(1).replace(/\.0$/, "");
+  details.querySelector("#planet-build-time-total").textContent = t(lang, "buildTimeCompact")(result.parallelDays, lang === "es" ? years.replace(".", ",") : years);
   const summary = details.querySelector("#planet-build-time-summary");
   summary.title = exactText;
   summary.setAttribute("aria-label", exactText);
   details.dataset.totalDays = String(result.totalDays);
+  details.dataset.parallelDays = String(result.parallelDays);
+  details.dataset.capacity = String(result.capacity);
 
   const panel = details.querySelector("#planet-build-time-panel");
   panel.replaceChildren();
@@ -242,7 +268,7 @@ export function renderBuildTime() {
     const names = result.missing.map((item) => (item.i18nKey ? t(lang, item.i18nKey) : item.id)).join(", ");
     panel.append(paragraph("planet-build-time-missing", `${t(lang, "buildTimeMissingHeading")} ${names}`));
   }
-  panel.append(paragraph("planet-build-time-note", t(lang, "buildTimeQueueNote")));
+  panel.append(paragraph("planet-build-time-note", t(lang, "buildTimeQueueNote")(result.capacity, result.totalDays)));
   panel.append(paragraph("planet-build-time-note", t(lang, "buildTimeSpeedNote")));
   if (result.speedSources.length) {
     const list = document.createElement("ul");
