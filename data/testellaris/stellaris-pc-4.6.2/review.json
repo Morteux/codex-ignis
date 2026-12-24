@@ -1,25 +1,25 @@
 {
  "rulesetId": "stellaris-pc-4.6.2",
- "count": 5918,
+ "count": 5978,
  "tiers": {
-  "1": 694,
-  "2": 861,
-  "3": 1278,
-  "4": 1964,
-  "5": 1121
+  "1": 704,
+  "2": 871,
+  "3": 1288,
+  "4": 1974,
+  "5": 1141
  },
  "baseGameTiers": {
-  "1": 597,
-  "2": 603,
-  "3": 655,
-  "4": 1027,
-  "5": 522
+  "1": 608,
+  "2": 607,
+  "3": 661,
+  "4": 1011,
+  "5": 527
  },
  "topics": {
   "origins": {
-   "total": 173,
+   "total": 174,
    "tiers": [
-    27,
+    28,
     95,
     35,
     4,
@@ -49,50 +49,50 @@
   "government": {
    "total": 339,
    "tiers": [
-    7,
+    9,
     56,
-    56,
-    165,
+    59,
+    160,
     55
    ]
   },
   "leaders": {
-   "total": 264,
+   "total": 279,
    "tiers": [
-    26,
+    27,
     25,
-    17,
-    157,
-    39
+    19,
+    165,
+    43
    ]
   },
   "technology": {
-   "total": 927,
+   "total": 925,
    "tiers": [
     74,
     93,
     146,
-    375,
+    373,
     239
    ]
   },
   "planets": {
-   "total": 399,
+   "total": 403,
    "tiers": [
     93,
     48,
     96,
-    129,
-    33
+    132,
+    34
    ]
   },
   "economy": {
    "total": 489,
    "tiers": [
-    77,
-    118,
+    78,
+    119,
     136,
-    99,
+    97,
     59
    ]
   },
@@ -107,32 +107,32 @@
    ]
   },
   "traditions": {
-   "total": 482,
+   "total": 491,
    "tiers": [
-    93,
-    76,
+    94,
+    81,
     134,
-    131,
-    48
+    133,
+    49
    ]
   },
   "shroud": {
-   "total": 199,
+   "total": 202,
    "tiers": [
     3,
     9,
     15,
-    64,
-    108
+    66,
+    109
    ]
   },
   "subjects": {
-   "total": 145,
+   "total": 141,
    "tiers": [
     15,
     12,
     35,
-    65,
+    61,
     18
    ]
   },
@@ -157,33 +157,33 @@
    ]
   },
   "ships": {
-   "total": 255,
+   "total": 256,
    "tiers": [
-    2,
+    3,
     23,
     74,
-    106,
-    50
+    105,
+    51
    ]
   },
   "megastructures": {
-   "total": 89,
+   "total": 91,
    "tiers": [
     3,
-    6,
+    7,
     26,
-    39,
+    40,
     15
    ]
   },
   "crises": {
-   "total": 209,
+   "total": 249,
    "tiers": [
-    5,
-    10,
-    15,
-    104,
-    75
+    8,
+    11,
+    18,
+    130,
+    82
    ]
   },
   "fallen_empires": {
@@ -197,43 +197,43 @@
    ]
   },
   "events": {
-   "total": 273,
+   "total": 257,
    "tiers": [
     3,
     5,
     28,
-    129,
+    113,
     108
    ]
   },
   "astral": {
-   "total": 68,
+   "total": 67,
    "tiers": [
     2,
     17,
     7,
-    34,
-    8
+    32,
+    9
    ]
   },
   "artifacts": {
-   "total": 133,
+   "total": 128,
    "tiers": [
-    15,
+    13,
     21,
     34,
-    48,
+    45,
     15
    ]
   },
   "combat": {
-   "total": 568,
+   "total": 581,
    "tiers": [
-    105,
-    116,
-    123,
-    114,
-    110
+    107,
+    118,
+    125,
+    117,
+    114
    ]
   }
  },
@@ -254,7 +254,7 @@
   "best_tracking": 17,
   "blocker_districts": 15,
   "blocker_time": 15,
-  "branch_office": 33,
+  "branch_office": 34,
   "branch_office_criminal": 11,
   "branch_office_job": 25,
   "branch_office_requirement": 4,
@@ -273,10 +273,10 @@
   "civic_authority": 21,
   "civic_combo": 40,
   "civic_corporate_version": 20,
-  "civic_council": 23,
+  "civic_council": 21,
   "civic_dlc": 40,
   "civic_ethic_required": 1,
-  "civic_gov": 22,
+  "civic_gov": 21,
   "civic_group": 45,
   "civic_incompatible": 25,
   "civic_kind": 12,
@@ -289,9 +289,9 @@
   "component_upgrade": 52,
   "computer_raises": 15,
   "content_feature": 26,
-  "content_modifier": 52,
+  "content_modifier": 43,
   "council_civic": 12,
-  "council_class": 22,
+  "council_class": 21,
   "counter_armor": 21,
   "counter_shields": 22,
   "decision_cost": 20,
@@ -321,7 +321,7 @@
   "ethic_raises": 5,
   "event_choice": 25,
   "event_dlc": 25,
-  "event_option": 92,
+  "event_option": 83,
   "faction_ship": 26,
   "faction_toughest": 12,
   "fastest_hull": 4,
@@ -336,7 +336,7 @@
   "gov_authority": 19,
   "gov_civic": 15,
   "gov_ethic": 10,
-  "gov_title": 39,
+  "gov_title": 38,
   "guardian_hull": 4,
   "guardian_is": 12,
   "guardian_toughest": 11,
@@ -352,11 +352,11 @@
   "is_action": 8,
   "is_decision": 33,
   "is_mega": 18,
-  "is_perk": 16,
-  "is_relic": 15,
+  "is_perk": 15,
+  "is_relic": 12,
   "is_rift": 15,
   "is_species_trait": 20,
-  "is_tree": 15,
+  "is_tree": 12,
   "job_base_output": 11,
   "job_base_upkeep": 7,
   "job_most_output": 20,
@@ -366,7 +366,7 @@
   "level_currency": 10,
   "living_civic": 2,
   "living_power": 40,
-  "living_power_most": 22,
+  "living_power_most": 20,
   "living_upkeep_most": 20,
   "longest_range": 14,
   "mega_amount": 20,
@@ -376,7 +376,7 @@
   "mega_upkeep": 6,
   "menace_amount": 10,
   "menace_level": 25,
-  "menace_path": 52,
+  "menace_path": 42,
   "menace_raises": 10,
   "modifier_amount": 25,
   "modifier_raises": 30,
@@ -384,7 +384,7 @@
   "objective_path": 33,
   "option_civic": 3,
   "option_ethic": 12,
-  "option_event": 91,
+  "option_event": 82,
   "option_policy": 32,
   "origin_authority": 5,
   "origin_combo": 1,
@@ -408,7 +408,7 @@
   "policy_option": 32,
   "policy_raises": 6,
   "preset_option": 20,
-  "preset_term": 22,
+  "preset_term": 20,
   "relic_amount": 24,
   "relic_effect": 20,
   "relic_rift": 7,
@@ -434,10 +434,10 @@
   "tech_highest_cost": 20,
   "tech_highest_tier": 32,
   "tech_limited_levels": 5,
-  "tech_not_needed": 35,
+  "tech_not_needed": 34,
   "tech_prerequisite": 120,
   "tech_rare": 34,
-  "tech_same_area": 58,
+  "tech_same_area": 57,
   "tech_starting": 13,
   "tech_tier": 200,
   "tech_two_prerequisites": 21,
@@ -450,10 +450,10 @@
   "tradition_amount": 15,
   "tradition_in": 20,
   "tradition_raises": 13,
-  "trait_class": 42,
-  "trait_destiny": 22,
+  "trait_class": 40,
+  "trait_destiny": 20,
   "trait_negative": 10,
-  "trait_opposite": 22,
+  "trait_opposite": 20,
   "trait_raises": 26,
   "trait_technology": 3,
   "tree_dlc": 12,
@@ -461,100 +461,100 @@
   "tree_raises": 12,
   "weapon_accuracy": 14,
   "weapon_damage": 12,
-  "weapon_kind": 94,
+  "weapon_kind": 93,
   "weapon_penetration": 10,
   "weapon_range": 30,
   "weapon_tracking": 14,
   "weapon_vs": 29,
-  "wiki": 1014,
+  "wiki": 1135,
   "world_climate": 9,
   "zone_job": 25
  },
  "correctPosition": [
-  1438,
-  1527,
-  1485,
-  1468
+  1461,
+  1532,
+  1494,
+  1491
  ],
- "dlcQuestions": 2514,
+ "dlcQuestions": 2564,
  "categories": {
   "engineering": {
-   "total": 1559,
+   "total": 1564,
    "tiers": [
-    162,
-    200,
+    163,
+    201,
     282,
-    589,
+    592,
     326
    ]
   },
   "physics": {
-   "total": 1412,
+   "total": 1419,
    "tiers": [
-    162,
+    163,
     217,
-    313,
-    459,
-    261
+    314,
+    461,
+    264
    ]
   },
   "society": {
-   "total": 1480,
+   "total": 1500,
    "tiers": [
-    208,
-    244,
-    325,
-    458,
-    245
+    211,
+    246,
+    331,
+    461,
+    251
    ]
   },
   "unity": {
-   "total": 1467,
+   "total": 1495,
    "tiers": [
-    162,
-    200,
-    358,
-    458,
-    289
+    167,
+    207,
+    361,
+    460,
+    300
    ]
   }
  },
  "categoryTolerance": 0.2,
  "categoryBalance": [],
  "wiki": {
-  "count": 1014,
+  "count": 1135,
   "tiers": {
-   "1": 162,
-   "2": 142,
-   "3": 153,
-   "4": 357,
-   "5": 200
+   "1": 178,
+   "2": 152,
+   "3": 163,
+   "4": 422,
+   "5": 220
   },
   "topics": {
-   "artifacts": 6,
-   "astral": 17,
-   "combat": 95,
-   "crises": 63,
-   "economy": 6,
-   "events": 75,
+   "artifacts": 8,
+   "astral": 18,
+   "combat": 108,
+   "crises": 113,
+   "economy": 7,
+   "events": 77,
    "fallen_empires": 3,
-   "government": 23,
-   "leaders": 138,
-   "megastructures": 11,
-   "origins": 60,
-   "planets": 88,
-   "ships": 17,
-   "shroud": 61,
+   "government": 28,
+   "leaders": 159,
+   "megastructures": 13,
+   "origins": 61,
+   "planets": 92,
+   "ships": 19,
+   "shroud": 64,
    "species": 6,
-   "subjects": 3,
+   "subjects": 4,
    "technology": 33,
-   "traditions": 309
+   "traditions": 322
   },
-  "dlcQuestions": 519,
-  "checkedAgainstData": 332,
+  "dlcQuestions": 606,
+  "checkedAgainstData": 355,
   "copies": {
-   "4.5.2": 832,
-   "4.6": 182
+   "4.5.2": 934,
+   "4.6": 201
   }
  },
  "duplicates": [],

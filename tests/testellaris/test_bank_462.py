@@ -51,10 +51,32 @@ class Bank462Test(BankCase):
         bank = {q["id"]: q for q in self.bank["questions"]}
         for q in self.carried:
             self.assertEqual(bank.get(q["id"]), old[q["id"]], q["id"])
-        for qid in self.dropped:
+        checked = gq.CARRY_CHECKED[RULESET]
+        for qid in set(self.dropped) - set(checked.HOLDS) - set(checked.REWRITES):  # T6203: checked by hand
             self.assertNotIn(qid, bank)
         # Defender of the Galaxy (ascension perk) changed its `possible` in 4.6.2: the questions naming it wait
         self.assertIn("crises.wiki.amblevel_defender_of_the_galaxy_1", self.dropped)
+
+    def test_checked_questions(self):
+        """T6203: every question carried() drops is in the hand-checked list (HOLDS, REWRITES or DROPPED);
+        with the list, HOLDS are in the bank as they were, REWRITES with their new fields, DROPPED not at all."""
+        checked = gq.CARRY_CHECKED[RULESET]
+        listed = set(checked.HOLDS) | set(checked.REWRITES) | set(checked.DROPPED)
+        self.assertEqual(listed, set(self.dropped))
+        self.assertEqual(len(listed), len(checked.HOLDS) + len(checked.REWRITES) + len(checked.DROPPED))
+        old = {q["id"]: q for q in qb.load(qb.bank_path(PREVIOUS))["questions"]}
+        bank = {q["id"]: q for q in self.bank["questions"]}
+        for qid in checked.HOLDS:
+            self.assertEqual(bank.get(qid), old[qid], qid)
+        for qid, fields in checked.REWRITES.items():
+            self.assertEqual(bank.get(qid), gq.rewritten(old[qid], fields), qid)
+        for qid in checked.DROPPED:
+            self.assertNotIn(qid, bank)
+        q = bank["leaders.wiki.council_class_chief_hibernation_officer"]  # officials and scientists in 4.6.2
+        self.assertEqual(q["answers"]["en"][q["correct"]], "Official or Scientist")
+        carried, dropped = gq.carried(self.d, PREVIOUS, checked)
+        self.assertEqual(dropped, [])
+        self.assertEqual(len(carried), len(self.carried) + len(listed))
 
     def test_changed_names_skip_bookkeeping_sets(self):
         names = gq.changed_names(gq.Data(f"{ROOT}/data/generated/{PREVIOUS}"), self.d)

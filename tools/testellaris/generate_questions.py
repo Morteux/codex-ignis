@@ -22,6 +22,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(HERE), "extract"))
 import question_bank as qb  # noqa: E402
 import rules  # noqa: E402
 import wiki_checked_460  # noqa: E402
+import wiki_checked_462  # noqa: E402
 import wiki_46  # noqa: E402
 from pdx.parser import Block, parse  # noqa: E402
 
@@ -760,6 +761,8 @@ RULESETS = {
 CARRY = {"stellaris-pc-4.6.2"}
 # Rulesets whose other copied wiki questions were checked by hand (T4408): {ruleset: checked list}
 WIKI_CHECKED = {"stellaris-pc-4.6.0": wiki_checked_460}
+# Rulesets of CARRY whose questions that carried() does not carry were checked by hand (T6203)
+CARRY_CHECKED = {"stellaris-pc-4.6.2": wiki_checked_462}
 # Rulesets with wiki questions of their own, from a newer copy of the wiki (T5202): {ruleset: module with QUESTIONS}
 WIKI_OWN = {"stellaris-pc-4.6.0": wiki_46}
 # Fields of a data item that do not change what a question about it says
@@ -769,9 +772,10 @@ IGNORED_FIELDS = ("icon", "game_order")
 def rewritten(q, fields):
     """A copy of the question `q` with the `fields` of a hand-checked rewrite (WIKI_CHECKED, T4408):
     "text", "explanation" and "dlc" replace the field, "answers" maps an answer index to its new
-    texts, "text_replace" replaces a part of the question text and "source" adds the file and key."""
+    texts, "correct" sets the index of the right answer, "text_replace" replaces a part of the question
+    text and "source" adds the file and key."""
     q = json.loads(json.dumps(q))
-    for name in ("text", "explanation", "dlc"):
+    for name in ("text", "explanation", "dlc", "correct"):
         if name in fields:
             q[name] = json.loads(json.dumps(fields[name]))
     for i, texts in fields.get("answers", {}).items():
@@ -855,18 +859,25 @@ def changed_names(old, d):
     return {n.strip().lower() for n in names if len(n.strip()) >= 4}
 
 
-def carried(d, from_ruleset):
+def carried(d, from_ruleset, checked=None):
     """The hand-written and wiki questions of the bank of `from_ruleset` that still hold on the newer data `d`
     (T6202, a minor version: 4.6.0 → 4.6.2). A question that cites a data item (file and key) is carried when
     that item and its es/en/jp names did not change (as wiki_copies); one that cites none, when its English
-    text, answers and explanation name nothing that changed or was removed (changed_names). Returns
-    (carried, dropped ids); the dropped ones are reviewed by hand before they come back."""
+    text, answers and explanation name nothing that changed or was removed (changed_names). The questions of
+    the hand-checked list `checked` (T6203) are carried too: its HOLDS as they are, its REWRITES with their
+    new fields. Returns (carried, dropped ids); the dropped ones are reviewed by hand before they come back."""
     path = qb.bank_path(from_ruleset)
     old_dir = f"{qb.ROOT}/data/generated/{from_ruleset}"
     if not os.path.exists(path) or not os.path.isdir(old_dir):
         return [], []
     old = Data(old_dir)
     kept = [q for q in qb.load(path)["questions"] if q["id"].split(".")[1] in ("hand", qb.WIKI_TEMPLATE)]
+    holds = set(checked.HOLDS) if checked else set()
+    rewrites = checked.REWRITES if checked else {}
+    unknown = (holds | set(rewrites) | set(checked.DROPPED if checked else ())) - {q["id"] for q in kept}
+    if unknown:
+        raise ValueError(f"checked questions not in the {from_ruleset} bank: {sorted(unknown)}")
+    kept = [rewritten(q, rewrites[q["id"]]) if q["id"] in rewrites else q for q in kept]
     keyed = {q["id"] for q in wiki_copies_of(old, d, [q for q in kept if q["source"].get("key")])}
     names = changed_names(old, d)
     dlcs = {x["name"] for x in d.items("dlc")}
@@ -878,7 +889,12 @@ def carried(d, from_ruleset):
 
     out, dropped = [], []
     for q in kept:
-        ok = q["id"] in keyed if q["source"].get("key") else not mentions(q)
+        if q["id"] in holds or q["id"] in rewrites:
+            ok = True
+        elif checked and q["id"] in checked.DROPPED:
+            ok = False
+        else:
+            ok = q["id"] in keyed if q["source"].get("key") else not mentions(q)
         (out if ok and set(q["dlc"]) <= dlcs else dropped).append(q if ok else q["id"])
     return [json.loads(json.dumps(q)) for q in out if isinstance(q, dict)], [x if isinstance(x, str) else x["id"] for x in dropped]
 
@@ -986,7 +1002,7 @@ def generate(data_dir, existing=None, cap=CAP):
         older = {q["id"] for q in qb.load(qb.bank_path(wiki_from))["questions"]}
         hand = [q for q in hand if q["id"] not in older]  # written for this bank itself
         own = {q["id"] for q in hand}
-        hand += [q for q in carried(d, wiki_from)[0] if q["id"] not in own]
+        hand += [q for q in carried(d, wiki_from, CARRY_CHECKED.get(d.ruleset))[0] if q["id"] not in own]
     elif wiki_from:  # the wiki questions of this bank are the copies of the older one, made again each run
         own = {q["id"] for q in hand}
         hand += [q for q in wiki_copies(d, wiki_from, WIKI_CHECKED.get(d.ruleset)) if q["id"] not in own]
