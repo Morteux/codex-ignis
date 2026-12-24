@@ -1,6 +1,6 @@
 # Codex Ignis — tareas pendientes
 
-> Progreso: **253 / 294 tareas (86%)**
+> Progreso: **254 / 294 tareas (86%)**
 
 Leyenda: `[ ]` pendiente · `[x]` hecha · ❓ espera tu decisión. Reglas: `~/.claude/CLAUDE.md` §7. Diseño: el DDW (`docs/DDW.md`, `CLAUDE.md` §1). Secciones terminadas: `tasks-archive.md`. Pruebas manuales: `manual-tests.md`. El orden de las secciones es una propuesta.
 
@@ -173,7 +173,7 @@ Pasadas de `DECISIONS_TO_REVIEW.md` al migrar al flujo global. Cuando el dueño 
   - Nota: se entendió por concepto, así que una línea que nombra tres tipos de arma muestra tres iconos.
   - Pregunta: ¿es por concepto (como ahora) o un solo icono por línea?
   - Respuesta: Puedes poner tantos iconos como se necesario sin límite siempre que tengan sentido. Si un arma siempre muestra su icono al ser nombrada, debe mostrarlo siempre en cualquier articulo de la wiki salvo excepciones explícitas. (dueño, 2026-12-24)
-- [ ] **T5912** Casilla provisional del bingo de DLC (T4602): elegir la imagen definitiva
+- [x] **T5912** Casilla provisional del bingo de DLC (T4602): elegir la imagen definitiva
   - Nota: el icono del juego solo mide 48 px y se ve borroso; el logotipo es nítido pero muy ancho.
   - Pregunta: ¿icono, logotipo u otra imagen?
   - Respuesta: No se como son los logotipos que dices. Muestrame uno a ver (dueño, 2026-12-24)

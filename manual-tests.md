@@ -50,6 +50,10 @@ las de las tareas que se cierren desde ahora.
   Architect, pestaña Imperio, salen también por separado; con una corporación, la Clínica corporativa de la pestaña
   Sucursales acepta «Tinas de lubricación de lujo» igual que «Lujo mutagénico».
   - RESPUESTA:
+- **T5912** *imágenes del bingo de DLC*: abre el bingo de DLC: los iconos se ven más pequeños (80 px como mucho),
+  centrados en su casilla y menos pixelados; los 6 paquetes de retratos siguen con el icono del juego. Descarga el PNG:
+  los iconos también salen más pequeños.
+  - RESPUESTA:
 
 ## Árbol de tecnologías
 

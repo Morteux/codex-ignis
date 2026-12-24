@@ -1054,6 +1054,14 @@ h1 {
     transition: filter .15s ease;
 }
 
+/* T5912: the DLC icons of the game are 50 px: at most 80 px, centred, so they look less pixelated. */
+.bingo-grid--dlc .bingo-card img,
+.bingo-grid--dlc .bingo-card-slot {
+    display: block;
+    width: min(100%, 80px);
+    margin-inline: auto;
+}
+
 /* Por defecto (principios) el nombre no se muestra como texto: solo aparece
    en el tooltip nativo (atributo "title" del botón, ver js/bingo.js) al
    pasar el ratón por encima. Este span se mantiene oculto visualmente -en

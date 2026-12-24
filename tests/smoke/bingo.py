@@ -255,13 +255,16 @@ async def run(t):
     check("bingo (T4602): the 6 DLC cells without a DLC icon show the Stellaris icon as placeholder",
           len(placeholders) == 6 and sorted(c["id"] for c in placeholders) == without_icon and all(c["path"].endswith("/interface/exe_icon.png") for c in placeholders)
           and "exe_icon.png" in tree_dlc, placeholders[:6])
+    dlc_sizes = await bingo.evaluate("()=>[...document.querySelectorAll('#bingo-grid .bingo-card img')].map(i=>{const r=i.getBoundingClientRect(),c=i.closest('.bingo-card').getBoundingClientRect();return [Math.round(r.width),Math.round(Math.abs((r.left+r.right)-(c.left+c.right))/2)]})")
+    check("bingo (T5912): the DLC icons are at most 80 px wide and centred in their cell",
+          dlc_sizes and all(w <= 80 and off <= 2 for w, off in dlc_sizes), dlc_sizes[:6])
     await bingo.click("#bingo-grid .bingo-card >> nth=0")
     await bingo.click("#bingo-grid .bingo-card[data-placeholder] >> nth=0")
     await bingo.evaluate("()=>{window.smokeIcons=[];const p=CanvasRenderingContext2D.prototype;window.smokeDrawImage=p.drawImage;p.drawImage=function(i,...a){if(i instanceof HTMLImageElement&&i.naturalWidth)window.smokeIcons.push(i.src.split('/').pop());return window.smokeDrawImage.call(this,i,...a)}}")
     got = await download_png(bingo, "PNG download of the DLC bingo (8 columns)")
     drawn = await bingo.evaluate("()=>{CanvasRenderingContext2D.prototype.drawImage=window.smokeDrawImage;return window.smokeIcons}")
     if got:
-        check("bingo: PNG download of the DLC bingo (8 columns)", got[0][:8] == PNG_SIGNATURE and png_width(got[0]) == (24 * 2 + 8 * 150) * 2 and got[1] == "bingo-dlc-stellaris.png" and not got[2], (got[1], png_width(got[0])))
+        check("bingo: PNG download of the DLC bingo (8 columns)", got[0][:8] == PNG_SIGNATURE and png_width(got[0]) == (24 * 2 + 8 * 100) * 2 and got[1] == "bingo-dlc-stellaris.png" and not got[2], (got[1], png_width(got[0])))
         check("bingo (T4602): the DLC PNG draws every icon, the 6 placeholders included", len(drawn) == len(dlcs) and drawn.count("exe_icon.png") == 6, (len(drawn), drawn.count("exe_icon.png")))
     # P24.1: a "shape" bingo with an item without image (test-only entry added to BINGOS)
     await bingo.evaluate("async()=>{const m=await import('./js/bingo-data.js');m.BINGOS.push({id:'smokeShape',titleKey:'bingoTypeOrigins',fileSlug:'smoke',iconSize:70,showNames:false,layout:{type:'shape',rows:3,columns:3,cells:{originDefault:[1,1],originRemnants:[2,2],originTree:[3,3]}},items:[{img:'origins/GFX_origin_remnants.png',i18nKey:'originRemnants'},{img:null,i18nKey:'originTree'},{img:'origins/GFX_origin_scion.png',i18nKey:'originScion'}]})}")

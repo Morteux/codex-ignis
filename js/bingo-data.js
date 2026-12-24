@@ -246,6 +246,8 @@ export const BINGOS = [
     fileSlug: "dlc",
     iconSize: 90,
     showNames: true,
+    // T5912: the game icons are 50 px; shown at 80 px at most (styles.css) so they look less pixelated (owner, 2026-12-24).
+    png: { cellImage: 80, names: true },
     layout: { type: "grid", columns: 8 },
     placeholder: "interface/exe_icon.png",
     items: DLC_BINGO
