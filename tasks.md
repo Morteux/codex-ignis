@@ -1,6 +1,6 @@
 # Codex Ignis — tareas pendientes
 
-> Progreso: **237 / 282 tareas (84%)**
+> Progreso: **237 / 283 tareas (83%)**
 
 Leyenda: `[ ]` pendiente · `[x]` hecha · ❓ espera tu decisión. Reglas: `~/.claude/CLAUDE.md` §7. Diseño de cada herramienta: su GDD (`PLANET_SIM_GDD.md`, `TECH_TREE_GDD.md`, `TESTELLARIS_GDD.md`). Secciones terminadas: `tasks-archive.md`. Pruebas manuales: `manual-tests.md`. El orden de las secciones es una propuesta.
 
@@ -174,25 +174,27 @@ Aplica las reglas de idioma del flujo global (`~/.claude/CLAUDE.md` §2): los ar
 Pasadas de `DECISIONS_TO_REVIEW.md` al migrar al flujo global. Cuando el dueño responde, la respuesta va al GDD de la herramienta y se hace el cambio. Las menciones antiguas a `DECISIONS_TO_REVIEW.md` en el código y los documentos se refieren a su texto completo: `git show cea40c6:DECISIONS_TO_REVIEW.md`.
 - [ ] **T5901** Página de privacidad (T4304): añadir el responsable del tratamiento y la base legal (el contacto ya está puesto)
   - Nota: sus textos son borradores, no asesoramiento legal.
-  - ❓ Bloqueada: ¿quién es el responsable del tratamiento y cuál es la base legal?
+  - Pregunta: ¿quién es el responsable del tratamiento y cuál es la base legal?
+  - Respuesta: no entiendo. Yo como creador de la web? El servicio de Vercel que usa? O quien? (dueño, 2026-12-24)
+  - ❓ Bloqueada: el responsable del tratamiento es quien decide para qué se guardan los datos: tú, como dueña de la web (nombre o alias y el contacto que ya está); Vercel y MongoDB solo son encargados que alojan los datos. Base legal propuesta: el consentimiento (quien envía su nombre al salón de la fama lo hace porque quiere). ¿Pongo tu nombre o un alias, y el consentimiento como base legal?
   - Respuesta: _pendiente_
 - [ ] **T5902** Filtro de palabras del salón de la fama (T4302): dejar definitiva la lista provisional de `api/_lib/blocked-words.js`
   - Modelo: sonnet
   - Nota: falso positivo conocido: los nombres que contienen «disputa».
-  - ❓ Bloqueada: el dueño revisa la lista y dice qué palabras quitar o añadir.
-  - Respuesta: _pendiente_
+  - Pregunta: el dueño revisa la lista y dice qué palabras quitar o añadir.
+  - Respuesta: ACEPTADO (dueño, 2026-12-24)
 - [ ] **T5903** Architect, cola de construcción (T2601): mostrar el tiempo de construcción en paralelo según cuántos edificios y distritos construye un planeta a la vez
   - Nota: no está en los archivos del juego; sin ese dato, Architect solo da el total de construirlos uno tras otro.
-  - ❓ Bloqueada: ¿cuántos edificios y distritos construye un planeta a la vez sin bonificaciones? (comprobar en el juego)
-  - Respuesta: _pendiente_
+  - Pregunta: ¿cuántos edificios y distritos construye un planeta a la vez sin bonificaciones? (comprobar en el juego)
+  - Respuesta: Se contruye de 1 en 1. Excepciones: Natura construye de 5 en 5. Hay algunas Arcas de Nomads que puede costruir de más de 1 en 1. Un nuevo principio del ultimo DLC Willpower amplia también a 2 edificios en paralelo. (dueño, 2026-12-24)
 - [ ] **T5904** Architect, mano de obra automatizada y velocidad de construcción (T5117): confirmar o corregir cómo las combina el motor
   - Nota: los archivos no lo dicen. Architect entiende que los empleos automatizados no reciben la eficiencia de empleo de los pops y que +15 % de velocidad de construcción divide el tiempo entre 1,15.
-  - ❓ Bloqueada: ¿es lo que muestra el juego?
-  - Respuesta: _pendiente_
+  - Pregunta: ¿es lo que muestra el juego?
+  - Respuesta: Correcto. los empleos automatizados no reciben la eficiencia de empleo de los pops. +15 % de velocidad de construcción divide el tiempo entre 1,15 (dueño, 2026-12-24)
 - [ ] **T5905** Guía de crecimiento de naves biológicas (T2533): corregir el aura del Gigante y comprobar los costes totales de naves
   - Nota: la guía da +3 de crecimiento por el aura del Gigante; en los archivos de 4.6.0 el aura que pueden montar las naves biológicas da +2 (la de +3 es solo de las arcanaves). Los costes totales dependen de los diseños de las capturas.
-  - ❓ Bloqueada: ¿se corrige la guía a +2? ¿Los costes de los diseños de las capturas son correctos?
-  - Respuesta: _pendiente_
+  - Pregunta: ¿se corrige la guía a +2? ¿Los costes de los diseños de las capturas son correctos?
+  - Respuesta: Se deja como está y lo corrijo yo a mano. Pero apunta lo de las arcanaves si no está mencionado. (dueño, 2026-12-24). Lectura de Claude: la guía no se toca; solo comprobar si menciona las arcanaves (Nomads) y, si no, añadir una tarea para que el dueño lo escriba.
 - [ ] **T5906** Orden del bingo de orígenes (T2402): ajustarlo al de la pantalla de creación de imperio si no coincide
   - Nota: ahora sigue el orden de los archivos del juego.
   - ❓ Bloqueada: ¿es el orden de la pantalla de creación de imperio? (comprobar en el juego)
@@ -203,51 +205,62 @@ Pasadas de `DECISIONS_TO_REVIEW.md` al migrar al flujo global. Cuando el dueño 
   - Respuesta: _pendiente_
 - [ ] **T5908** Testellaris 4.5.4 (T4408): decidir si el banco 4.5.4 deja de hacer las 17 preguntas de la wiki que se quitaron del banco 4.6.0 (`DROPPED` en `tools/testellaris/wiki_checked_460.py`)
   - Nota: se quitaron porque los archivos ni las confirman ni las contradicen.
-  - ❓ Bloqueada: ¿se quitan también del banco 4.5.4?
-  - Respuesta: _pendiente_
+  - Pregunta: ¿se quitan también del banco 4.5.4?
+  - Respuesta: Si, aunque de normal, no quiero que hagas mantenimiento ni tengas en cuenta preguntas o datos antiguos. Centrate siempre en la última versión disponible siempre que sea posible (dueño, 2026-12-24)
 - [ ] **T5909** Principios que comparten casilla (T1504): separar o no las 11 casillas que juntan varios nombres (Pescadores / Máquinas marinas…)
   - Nota: algunos son principios distintos en el juego. Cambia el bingo y la lista de principios de Architect.
-  - ❓ Bloqueada: ¿se separan?
-  - Respuesta: _pendiente_
+  - Pregunta: ¿se separan?
+  - Respuesta: Si es posible separalos por tipo. Según autoridad, especie, etc. Así quizás queda más claro incluso cuando tienen el mismo icono o nombre. (dueño, 2026-12-24)
 - [ ] **T5910** Menú de la cabecera (T5011): con cinco enlaces ocupa dos líneas entre unos 700 y 900 px de ancho
-  - ❓ Bloqueada: ¿se deja así o se cambia? Si se cambia, ¿cómo?
-  - Respuesta: _pendiente_
+  - Pregunta: ¿se deja así o se cambia? Si se cambia, ¿cómo?
+  - Respuesta: A partir de ese ancho, dividelo en las lineas que hagan falta pero repartiendo los enlaces entre sus lineas. Por ejemplo, ahora por debajo del ancho necesario, haces dos lineas con 3 enlaces centrados en cada linea (dueño, 2026-12-24)
 - [ ] **T5911** Iconos de la wiki (T4803): regla «como mucho una vez por línea»
   - Nota: se entendió por concepto, así que una línea que nombra tres tipos de arma muestra tres iconos.
-  - ❓ Bloqueada: ¿es por concepto (como ahora) o un solo icono por línea?
-  - Respuesta: _pendiente_
+  - Pregunta: ¿es por concepto (como ahora) o un solo icono por línea?
+  - Respuesta: Puedes poner tantos iconos como se necesario sin límite siempre que tengan sentido. Si un arma siempre muestra su icono al ser nombrada, debe mostrarlo siempre en cualquier articulo de la wiki salvo excepciones explícitas. (dueño, 2026-12-24)
 - [ ] **T5912** Casilla provisional del bingo de DLC (T4602): elegir la imagen definitiva
   - Nota: el icono del juego solo mide 48 px y se ve borroso; el logotipo es nítido pero muy ancho.
-  - ❓ Bloqueada: ¿icono, logotipo u otra imagen?
+  - Pregunta: ¿icono, logotipo u otra imagen?
+  - Respuesta: No se como son los logotipos que dices. Muestrame uno a ver (dueño, 2026-12-24)
+  - ❓ Bloqueada: ejemplo enviado en el hilo (icono de 48 px y logotipo de Anniversary Portraits). Las casillas sin icono son 6 paquetes de retratos (Arachnoid, Horizon Signal, Anniversary Portraits, Rick the Cube, Stargazer, Vipra). ¿Icono del juego, logotipo u otra imagen?
   - Respuesta: _pendiente_
 - [ ] **T5913** Bingo de autoridades (T2406): casilla genérica «Alineamiento dictatorial» y nombre «Sin gobernante»
   - Nota: «Sin gobernante» es un nombre nuestro para la vacante (el juego no tiene texto para ella).
-  - ❓ Bloqueada: ¿se mantiene la casilla genérica junto a sus cuatro versiones de gobernante? ¿Se queda el nombre «Sin gobernante»?
+  - Pregunta: ¿se mantiene la casilla genérica junto a sus cuatro versiones de gobernante? ¿Se queda el nombre «Sin gobernante»?
+  - Respuesta: No se cual dices. Pero ya que estamos, reorganizalos tambien por autoridad. Por ejemplo, en una linea sale democracia primero y luego sus autoridades avanzadas y así. Y de paso me indicas cuales son esas que dices que no las veo en el bingo (dueño, 2026-12-24)
+  - ❓ Bloqueada: la casilla es la autoridad cibernética «Alineamiento dictatorial» (dictatorial colectivista): hay una casilla genérica y cuatro según la clase del gobernante (funcionario, comandante, científico y vacante, que llamamos «Sin gobernante» porque el juego no le da nombre). ¿Se quedan las cinco o solo las cuatro? ¿Vale «Sin gobernante»? La reorganización por autoridad va en T5918.
   - Respuesta: _pendiente_
 - [ ] **T5914** Edificios ideológicos en español (T2531): arreglar «Ciudadela del Ideología», que viene así del texto del juego
   - Nota: arreglarlo necesita un nombre escrito a mano.
-  - ❓ Bloqueada: ¿se arregla? Si es así, ¿con qué nombre?
+  - Pregunta: ¿se arregla? Si es así, ¿con qué nombre?
+  - Respuesta: No se que edificio es, pasame más informacion para discernirlo. (dueño, 2026-12-24)
+  - ❓ Bloqueada: es la «Ciudadela de la Ideología» (Citadel of Ideology), edificio de gobierno del DLC Willpower (`25_forceofwill_buildings.txt`), del grupo de los edificios ideológicos (Instituto, Sanctum, Nexo…); el texto español del juego dice «Ciudadela del Ideología». ¿La llamamos «Ciudadela de la Ideología»?
   - Respuesta: _pendiente_
 - [ ] **T5915** 21 imágenes sin usar (T2307): moverlas a `_to_delete/` si el dueño lo pide
   - Modelo: sonnet
   - Nota: en `img/`: `discord.png`, `twitch icon.png`, `youtube icon.png`, `Wallpaper banner.png`, `we want you.jpg`, `naves/Crucero portahangares con defensas de corto alcance.png`; en `img/ui/`: `blocker_frame_red`, `building_slot_bg`, `building_slot_used_bg`, `Colony_type_automated`, `Diplomacy_opinion`, `Diplomacy_restore_community`, `Faction_support`, `Focus_core`, `Focus_development`, `Job_clerk`, `Menu_icon_leaders`, `Menu_icon_technology`, `Menu_icon_traditions`, `No`, `Yes` (`.png`).
-  - ❓ Bloqueada: ¿se borran?
-  - Respuesta: _pendiente_
+  - Pregunta: ¿se borran?
+  - Respuesta: Dejalos en una carpeta que indique que no se usa pero que igual sirve más adelante. (dueño, 2026-12-24). Carpeta propuesta: `img/_unused/`, con un README de una línea que diga que no se usan.
 - [ ] **T5916** Artículos solo en español (T2207): traducción humana al inglés y al japonés de `diseño-flotas-fauna-espacial`, `flotas-contra-crisis` y el oculto `lista-de-deseos-ignis`
-  - ❓ Bloqueada: el dueño da las traducciones humanas (o dice quién las hace).
+  - Pregunta: el dueño da las traducciones humanas (o dice quién las hace).
+  - Respuesta: Yo lo hago todo en español y tu en inglés y japonés cuando te diga (dueño, 2026-12-24)
+  - ❓ Bloqueada: esperando a que el dueño escriba los textos en español y pida la traducción al inglés y al japonés.
   - Respuesta: _pendiente_
 - [ ] **T5917** Revisión nativa de los borradores: textos de la interfaz en jp, pt, fr, de, ko, pl, ru y zh, preguntas de Testellaris en jp y textos del simulador en es
   - Nota: los nombres del juego ya son los oficiales.
-  - ❓ Bloqueada: el dueño organiza la revisión nativa y da las correcciones.
+  - Pregunta: el dueño organiza la revisión nativa y da las correcciones.
+  - Respuesta: Usa los nombres oficiales del juego segun sus traducciones y eso lo doy por bueno porque no tengo revisores nativos para cada idioma. Pero las traducciones se tienen que hacer al final del lanzamiento cuando ya esté todo hecho y cerrado y decidido. (dueño, 2026-12-24)
+  - ❓ Bloqueada: aplazada al final del lanzamiento, cuando todo esté cerrado; entonces se usan los nombres oficiales del juego de cada idioma y se dan por buenos.
   - Respuesta: _pendiente_
+- [ ] **T5918** Bingo de autoridades: ordenar las casillas por autoridad base, una fila cada una (democrática y después sus autoridades avanzadas, oligárquica y las suyas…) (dueño, 2026-12-24, respuesta a T5913)
 
 ## 60 · Flujo global: DDW, README y créditos (dueño, 2026-12-10)
 - [ ] **T6001** Convertir los GDD (`PLANET_SIM_GDD.md`, `TECH_TREE_GDD.md`, `TESTELLARIS_GDD.md`) al DDW, el Google Doc «Codex Ignis DDW», con los pasos de `~/.claude/CLAUDE.md` §6 («Turning any source into the design document»): primero el índice de cada pestaña y qué parte de cada GDD va en cada sección, para que el dueño lo apruebe; después escribirlo (diseño, en español → pestaña «DDW»; notas técnicas, en inglés → pestaña «Claude»), pedir la exportación `docs/DDW.md`, mover los GDD a `_to_delete/` y cambiar sus referencias (código, pruebas, `README.md`, `CLAUDE.md`, `tasks.md`)
   - Nota: sustituye a T5801 y T5802 (traducir los GDD) y al cambio de nombre de `PLANET_SIM_GDD.md` de T5804 (dueño, 2026-12-10).
   - Pregunta: faltaban las pestañas «Claude» y «ChatGPT» y sus ids.
-  - Respuesta: el dueño cambió el DDW por un Google Doc nuevo con las pestañas de diseño, «CLAUDE» y «CHATGPT»; sus ids están en `CLAUDE.md` §1 (dueño, 2026-12-10).
-  - ❓ Bloqueada: la tarea consiste en escribir el documento de diseño y el dueño tiene que aprobar antes el índice de cada pestaña, así que no puede hacerse en el bucle `auto-tasks` (`~/.claude/CLAUDE.md` §6). ¿Abres una sesión interactiva para proponerte el índice de las pestañas «DDW» y «CLAUDE» y qué parte de cada GDD va en cada sección?
-  - Respuesta: _pendiente_
+  - Respuesta: el dueño cambió el DDW por un Google Doc nuevo con las pestañas de diseño, «CLAUDE» y «CHATGPT»; sus ids están en `CLAUDE.md` §1 (dueño, 2026-12-10). (dueño, 2026-12-24)
+  - Pregunta: la tarea consiste en escribir el documento de diseño y el dueño tiene que aprobar antes el índice de cada pestaña, así que no puede hacerse en el bucle `auto-tasks` (`~/.claude/CLAUDE.md` §6). ¿Abres una sesión interactiva para proponerte el índice de las pestañas «DDW» y «CLAUDE» y qué parte de cada GDD va en cada sección?
+  - Respuesta: Vale, lo hacemos ahora en una sesion interactiva y lo dejamos apuntado para hacerlo.
 - [x] **T6002** Traducir `README.md` al inglés y quitar lo que repite el DDW: se queda como guía técnica (estructura de archivos, cómo abrir y probar el sitio, pruebas, variables de entorno, claves de `localStorage`)
   - Modelo: sonnet
 - [x] **T6003** Crear `CREDITS.md` con autor, título, fuente y licencia de cada recurso de terceros: la fuente Orbitron de `fonts/`, los iconos del juego de StellarisAssets, el contenido y las marcas de Stellaris y los proyectos de inspiración del árbol de tecnologías (hoy en la sección «Créditos» de `README.md`); lo que no se sepa, como tarea con `❓ Bloqueada`
