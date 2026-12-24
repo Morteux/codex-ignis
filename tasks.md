@@ -179,7 +179,6 @@ Pasadas de `DECISIONS_TO_REVIEW.md` al migrar al flujo global. Cuando el dueño 
   - Pregunta: el responsable del tratamiento es quien decide para qué se guardan los datos: tú, como dueña de la web (nombre o alias y el contacto que ya está); Vercel y MongoDB solo son encargados que alojan los datos. Base legal propuesta: el consentimiento (quien envía su nombre al salón de la fama lo hace porque quiere). ¿Pongo tu nombre o un alias, y el consentimiento como base legal?
   - Respuesta: responsable: el alias «Ignis» (Ignis Stellaris), con su canal de YouTube (https://www.youtube.com/@IgnisStellaris) y demás enlaces del canal además del contacto; base legal: el consentimiento (dueño, 2026-12-24)
 - [ ] **T5902** Filtro de palabras del salón de la fama (T4302): dejar definitiva la lista provisional de `api/_lib/blocked-words.js`
-  - Modelo: sonnet
   - Nota: falso positivo conocido: los nombres que contienen «disputa».
   - Pregunta: el dueño revisa la lista y dice qué palabras quitar o añadir.
   - Respuesta: ACEPTADO (dueño, 2026-12-24)
@@ -237,7 +236,6 @@ Pasadas de `DECISIONS_TO_REVIEW.md` al migrar al flujo global. Cuando el dueño 
   - Pregunta: es la «Ciudadela de la Ideología» (Citadel of Ideology), edificio de gobierno del DLC Willpower (`25_forceofwill_buildings.txt`), del grupo de los edificios ideológicos (Instituto, Sanctum, Nexo…); el texto español del juego dice «Ciudadela del Ideología». ¿La llamamos «Ciudadela de la Ideología»?
   - Respuesta: sí, corregirlo a «Ciudadela de la Ideología» (dueño, 2026-12-24)
 - [ ] **T5915** 21 imágenes sin usar (T2307): moverlas a `_to_delete/` si el dueño lo pide
-  - Modelo: sonnet
   - Nota: en `img/`: `discord.png`, `twitch icon.png`, `youtube icon.png`, `Wallpaper banner.png`, `we want you.jpg`, `naves/Crucero portahangares con defensas de corto alcance.png`; en `img/ui/`: `blocker_frame_red`, `building_slot_bg`, `building_slot_used_bg`, `Colony_type_automated`, `Diplomacy_opinion`, `Diplomacy_restore_community`, `Faction_support`, `Focus_core`, `Focus_development`, `Job_clerk`, `Menu_icon_leaders`, `Menu_icon_technology`, `Menu_icon_traditions`, `No`, `Yes` (`.png`).
   - Pregunta: ¿se borran?
   - Respuesta: Dejalos en una carpeta que indique que no se usa pero que igual sirve más adelante. (dueño, 2026-12-24). Carpeta propuesta: `img/_unused/`, con un README de una línea que diga que no se usan.
@@ -258,9 +256,11 @@ Pasadas de `DECISIONS_TO_REVIEW.md` al migrar al flujo global. Cuando el dueño 
 - [ ] **T6001** Convertir los GDD (`PLANET_SIM_GDD.md`, `TECH_TREE_GDD.md`, `TESTELLARIS_GDD.md`) al DDW, el Google Doc «Codex Ignis DDW», con los pasos de `~/.claude/CLAUDE.md` §6 («Turning any source into the design document»): primero el índice de cada pestaña y qué parte de cada GDD va en cada sección, para que el dueño lo apruebe; después escribirlo (diseño, en español → pestaña «DDW»; notas técnicas, en inglés → pestaña «Claude»), pedir la exportación `docs/DDW.md`, mover los GDD a `_to_delete/` y cambiar sus referencias (código, pruebas, `README.md`, `CLAUDE.md`, `tasks.md`)
   - Nota: sustituye a T5801 y T5802 (traducir los GDD) y al cambio de nombre de `PLANET_SIM_GDD.md` de T5804 (dueño, 2026-12-10).
   - Pregunta: faltaban las pestañas «Claude» y «ChatGPT» y sus ids.
-  - Respuesta: el dueño cambió el DDW por un Google Doc nuevo con las pestañas de diseño, «CLAUDE» y «CHATGPT»; sus ids están en `CLAUDE.md` §1 (dueño, 2026-12-10). (dueño, 2026-12-24)
+  - Respuesta: el dueño cambió el DDW por un Google Doc nuevo con las pestañas de diseño, «CLAUDE» y «CHATGPT»; sus ids están en `CLAUDE.md` §1 (dueño, 2026-12-10).
   - Pregunta: la tarea consiste en escribir el documento de diseño y el dueño tiene que aprobar antes el índice de cada pestaña, así que no puede hacerse en el bucle `auto-tasks` (`~/.claude/CLAUDE.md` §6). ¿Abres una sesión interactiva para proponerte el índice de las pestañas «DDW» y «CLAUDE» y qué parte de cada GDD va en cada sección?
-  - Respuesta: Vale, lo hacemos ahora en una sesion interactiva y lo dejamos apuntado para hacerlo.
+  - Respuesta: Vale, lo hacemos ahora en una sesion interactiva y lo dejamos apuntado para hacerlo. Se hace ya (dueño, 2026-12-24).
+  - ❓ Bloqueada: en curso en una sesión interactiva con Claude (no la hace el bucle).
+  - Respuesta: _pendiente_
 - [x] **T6002** Traducir `README.md` al inglés y quitar lo que repite el DDW: se queda como guía técnica (estructura de archivos, cómo abrir y probar el sitio, pruebas, variables de entorno, claves de `localStorage`)
   - Modelo: sonnet
 - [x] **T6003** Crear `CREDITS.md` con autor, título, fuente y licencia de cada recurso de terceros: la fuente Orbitron de `fonts/`, los iconos del juego de StellarisAssets, el contenido y las marcas de Stellaris y los proyectos de inspiración del árbol de tecnologías (hoy en la sección «Créditos» de `README.md`); lo que no se sepa, como tarea con `❓ Bloqueada`
