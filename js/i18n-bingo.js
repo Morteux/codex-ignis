@@ -100,7 +100,7 @@ export const strings = {
         authorityShroudMachineCorporeal: "Red psiónica",
         authorityShroudMachineTranscendent: "Ordenador central trascendente",
         // Ruler class of the "Dictatorial Alignment" variants (T2406): game leader class names;
-        // the vacant one has no game string (draft, see DECISIONS_TO_REVIEW.md, T2406)
+        // the vacant one has no game string: "Sin gobernante" kept, with the generic cell (owner, 2026-12-24, T5913)
         authorityRulerOfficial: "Oficial",
         authorityRulerCommander: "Comandante",
         authorityRulerScientist: "Científico",

@@ -1,6 +1,6 @@
 # Codex Ignis — tareas pendientes
 
-> Progreso: **254 / 294 tareas (86%)**
+> Progreso: **255 / 294 tareas (87%)**
 
 Leyenda: `[ ]` pendiente · `[x]` hecha · ❓ espera tu decisión. Reglas: `~/.claude/CLAUDE.md` §7. Diseño: el DDW (`docs/DDW.md`, `CLAUDE.md` §1). Secciones terminadas: `tasks-archive.md`. Pruebas manuales: `manual-tests.md`. El orden de las secciones es una propuesta.
 
@@ -179,7 +179,7 @@ Pasadas de `DECISIONS_TO_REVIEW.md` al migrar al flujo global. Cuando el dueño 
   - Respuesta: No se como son los logotipos que dices. Muestrame uno a ver (dueño, 2026-12-24)
   - Pregunta: ejemplo enviado en el hilo (icono de 48 px y logotipo de Anniversary Portraits). Las casillas sin icono son 6 paquetes de retratos (Arachnoid, Horizon Signal, Anniversary Portraits, Rick the Cube, Stargazer, Vipra). ¿Icono del juego, logotipo u otra imagen?
   - Respuesta: dejar el icono del juego y mostrar las imágenes del bingo de DLC un poco más pequeñas para que no se vean tan pixeladas (dueño, 2026-12-24)
-- [ ] **T5913** Bingo de autoridades (T2406): casilla genérica «Alineamiento dictatorial» y nombre «Sin gobernante»
+- [x] **T5913** Bingo de autoridades (T2406): casilla genérica «Alineamiento dictatorial» y nombre «Sin gobernante»
   - Nota: «Sin gobernante» es un nombre nuestro para la vacante (el juego no tiene texto para ella).
   - Pregunta: ¿se mantiene la casilla genérica junto a sus cuatro versiones de gobernante? ¿Se queda el nombre «Sin gobernante»?
   - Respuesta: No se cual dices. Pero ya que estamos, reorganizalos tambien por autoridad. Por ejemplo, en una linea sale democracia primero y luego sus autoridades avanzadas y así. Y de paso me indicas cuales son esas que dices que no las veo en el bingo (dueño, 2026-12-24)
