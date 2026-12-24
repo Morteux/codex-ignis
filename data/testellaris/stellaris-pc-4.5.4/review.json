@@ -1,19 +1,19 @@
 {
  "rulesetId": "stellaris-pc-4.5.4",
- "count": 3534,
+ "count": 3517,
  "tiers": {
   "1": 396,
   "2": 630,
-  "3": 760,
-  "4": 1109,
-  "5": 639
+  "3": 759,
+  "4": 1098,
+  "5": 634
  },
  "baseGameTiers": {
   "1": 352,
   "2": 429,
   "3": 453,
-  "4": 695,
-  "5": 382
+  "4": 689,
+  "5": 377
  },
  "topics": {
   "origins": {
@@ -57,42 +57,42 @@
    ]
   },
   "leaders": {
-   "total": 157,
+   "total": 153,
    "tiers": [
     3,
     4,
     3,
-    106,
-    41
+    103,
+    40
    ]
   },
   "technology": {
-   "total": 854,
+   "total": 852,
    "tiers": [
     73,
     94,
     145,
-    303,
+    301,
     239
    ]
   },
   "planets": {
-   "total": 367,
+   "total": 364,
    "tiers": [
     55,
     48,
     95,
     132,
-    37
+    34
    ]
   },
   "economy": {
-   "total": 462,
+   "total": 460,
    "tiers": [
     64,
     119,
-    137,
-    95,
+    136,
+    94,
     47
    ]
   },
@@ -107,23 +107,23 @@
    ]
   },
   "traditions": {
-   "total": 323,
+   "total": 322,
    "tiers": [
     65,
     61,
     70,
-    101,
+    100,
     26
    ]
   },
   "shroud": {
-   "total": 86,
+   "total": 82,
    "tiers": [
     3,
     0,
     8,
-    39,
-    36
+    36,
+    35
    ]
   },
   "subjects": {
@@ -177,12 +177,12 @@
    ]
   },
   "crises": {
-   "total": 99,
+   "total": 98,
    "tiers": [
     8,
     8,
     5,
-    50,
+    49,
     28
    ]
   },
@@ -352,91 +352,108 @@
   "tech_unlocks": 42,
   "tech_unlocks_building": 33,
   "tech_weight": 20,
-  "wiki": 951,
+  "wiki": 934,
   "world_climate": 9,
   "zone_job": 25
  },
  "correctPosition": [
-  874,
-  893,
-  873,
-  894
+  871,
+  886,
+  872,
+  888
  ],
- "dlcQuestions": 1223,
+ "dlcQuestions": 1217,
  "categories": {
   "engineering": {
-   "total": 928,
+   "total": 927,
    "tiers": [
     88,
     164,
     153,
-    332,
+    331,
     191
    ]
   },
   "physics": {
-   "total": 857,
+   "total": 848,
    "tiers": [
     96,
     134,
     220,
-    262,
-    145
+    257,
+    141
    ]
   },
   "society": {
-   "total": 922,
+   "total": 917,
    "tiers": [
     115,
     187,
-    207,
-    259,
-    154
+    206,
+    256,
+    153
    ]
   },
   "unity": {
-   "total": 827,
+   "total": 825,
    "tiers": [
     97,
     145,
     180,
-    256,
+    254,
     149
    ]
   }
  },
  "categoryTolerance": 0.2,
- "categoryBalance": [],
+ "categoryBalance": [
+  {
+   "category": "engineering",
+   "tier": 4,
+   "count": 331,
+   "average": 274.5,
+   "side": "above",
+   "add": 0
+  },
+  {
+   "category": "engineering",
+   "tier": 5,
+   "count": 191,
+   "average": 158.5,
+   "side": "above",
+   "add": 0
+  }
+ ],
  "wiki": {
-  "count": 951,
+  "count": 934,
   "tiers": {
    "1": 156,
    "2": 110,
-   "3": 104,
-   "4": 386,
-   "5": 195
+   "3": 103,
+   "4": 375,
+   "5": 190
   },
   "topics": {
    "artifacts": 4,
    "astral": 18,
-   "crises": 99,
-   "economy": 8,
+   "crises": 98,
+   "economy": 6,
    "events": 59,
    "government": 4,
-   "leaders": 157,
+   "leaders": 153,
    "origins": 61,
-   "planets": 93,
+   "planets": 90,
    "ships": 19,
-   "shroud": 66,
+   "shroud": 62,
    "species": 3,
    "subjects": 4,
-   "technology": 33,
-   "traditions": 323
+   "technology": 31,
+   "traditions": 322
   },
-  "dlcQuestions": 554,
+  "dlcQuestions": 548,
   "checkedAgainstData": 282,
   "copies": {
-   "4.5.2": 951
+   "4.5.2": 934
   }
  },
  "duplicates": [],

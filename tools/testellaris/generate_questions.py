@@ -763,6 +763,9 @@ CARRY = {"stellaris-pc-4.6.2"}
 WIKI_CHECKED = {"stellaris-pc-4.6.0": wiki_checked_460}
 # Rulesets of CARRY whose questions that carried() does not carry were checked by hand (T6203)
 CARRY_CHECKED = {"stellaris-pc-4.6.2": wiki_checked_462}
+# Questions taken out of an older bank because a newer one dropped them (T5908: the 4.6.0 DROPPED ones, which
+# the files neither confirm nor contradict, leave the 4.5.4 bank too, owner, 2026-12-24): {ruleset: ids}
+RETIRED = {"stellaris-pc-4.5.4": set(wiki_checked_460.DROPPED)}
 # Rulesets with wiki questions of their own, from a newer copy of the wiki (T5202): {ruleset: module with QUESTIONS}
 WIKI_OWN = {"stellaris-pc-4.6.0": wiki_46}
 # Fields of a data item that do not change what a question about it says
@@ -997,7 +1000,8 @@ def generate(data_dir, existing=None, cap=CAP):
         caps.update(module.CAPS)
     questions = capped(b.out, cap, caps)
     kept = (["hand"],) if wiki_from else (["hand"], [qb.WIKI_TEMPLATE])
-    hand = [q for q in (existing or {}).get("questions", []) if q.get("id", "").split(".")[1:2] in kept]
+    retired = RETIRED.get(d.ruleset, set())
+    hand = [q for q in (existing or {}).get("questions", []) if q.get("id", "").split(".")[1:2] in kept and q["id"] not in retired]
     if d.ruleset in CARRY:  # hand and wiki questions carried from the older bank, made again each run (T6202)
         older = {q["id"] for q in qb.load(qb.bank_path(wiki_from))["questions"]}
         hand = [q for q in hand if q["id"] not in older]  # written for this bank itself

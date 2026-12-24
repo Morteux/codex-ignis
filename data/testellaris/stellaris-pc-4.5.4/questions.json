@@ -2,7 +2,7 @@
  "rulesetId": "stellaris-pc-4.5.4",
  "gameVersion": "Cygnus v4.5.4 (1b4f)",
  "generator": "tools/testellaris/generate_questions.py",
- "count": 3534,
+ "count": 3517,
  "questions": [
   {
    "id": "artifacts.archaeotech.tech_archaeo_mass_accelerator",
@@ -19557,51 +19557,6 @@
     "es": "También hay que vencer a los gigantes de clase IV de otros y completar la situación de los dolores del crecimiento.",
     "en": "Other empires' Class IV Behemoths must also fall and the Growing Pains situation must be finished.",
     "jp": "他国のクラスIVベヒモスも倒し、成長痛の状況を完了する必要があります。"
-   }
-  },
-  {
-   "id": "crises.wiki.behemoth_opinion",
-   "tier": 4,
-   "topic": "crises",
-   "category": "unity",
-   "dlc": [
-    "BioGenesis"
-   ],
-   "source": {
-    "kind": "wiki",
-    "article": "Ambition",
-    "section": "Behemoth Fury"
-   },
-   "text": {
-    "es": "¿Cuándo empieza Furia de gigante a penalizar la opinión de los demás imperios?",
-    "en": "When does Behemoth Fury start causing opinion penalties with other empires?",
-    "jp": "「ベヒモスの怒り」で他国からの評価が下がり始めるのはいつ？"
-   },
-   "answers": {
-    "es": [
-     "En cuanto se elige la ventaja",
-     "Solo al llegar al último nivel",
-     "Al construir el primer huevo",
-     "Nunca, siempre la mejora"
-    ],
-    "en": [
-     "As soon as the perk is picked",
-     "Only on reaching the final level",
-     "When the first egg is built",
-     "Never, it always improves opinion"
-    ],
-    "jp": [
-     "パークを取った直後",
-     "最終段階に達してから",
-     "最初の卵を建造した時",
-     "下がることはなく常に上がる"
-    ]
-   },
-   "correct": 1,
-   "explanation": {
-    "es": "Antes del último nivel no hay penalización; después, la caída de opinión es enorme.",
-    "en": "There is no penalty before the final level; after it, the opinion drop is huge.",
-    "jp": "最終段階までは罰則がなく、到達後は評価が激しく落ちます。"
    }
   },
   {
@@ -40352,49 +40307,6 @@
    }
   },
   {
-   "id": "economy.wiki.market_partial_sale",
-   "tier": 4,
-   "topic": "economy",
-   "category": "engineering",
-   "dlc": [],
-   "source": {
-    "kind": "wiki",
-    "article": "Resources",
-    "section": "Automated trading"
-   },
-   "text": {
-    "es": "Según la wiki, ¿qué pasa si una venta mensual automática pide más recurso del que tienes almacenado?",
-    "en": "According to the wiki, what happens if a monthly sell order asks for more than you have stored?",
-    "jp": "ウィキによると、毎月の自動売却で備蓄より多い量を指定するとどうなる？"
-   },
-   "answers": {
-    "es": [
-     "Se vende lo que haya",
-     "Se vende a crédito",
-     "La orden se borra y cobra una multa",
-     "No se vende nada ese mes"
-    ],
-    "en": [
-     "Whatever is available is sold",
-     "It is sold on credit",
-     "The order is deleted with a fine",
-     "Nothing is sold that month"
-    ],
-    "jp": [
-     "ある分だけ売れる",
-     "信用取引で売れる",
-     "注文が消えて罰金を取られる",
-     "その月は何も売れない"
-    ]
-   },
-   "correct": 3,
-   "explanation": {
-    "es": "El juego no completa ventas parciales: ignora la orden entera.",
-    "en": "There are no partial sales: the whole order is skipped.",
-    "jp": "部分的な売却はなく、注文全体が無視されます。"
-   }
-  },
-  {
    "id": "economy.wiki.resettle_last",
    "tier": 4,
    "topic": "economy",
@@ -40435,51 +40347,6 @@
     "es": "La reubicación es instantánea y cuesta energía y unidad.",
     "en": "Resettlement is instant and costs energy and unity.",
     "jp": "再定住は即時で、エネルギーとユニティがかかります。"
-   }
-  },
-  {
-   "id": "economy.wiki.slave_market",
-   "tier": 3,
-   "topic": "economy",
-   "category": "society",
-   "dlc": [
-    "Megacorp"
-   ],
-   "source": {
-    "kind": "wiki",
-    "article": "Resources",
-    "section": "Slave market"
-   },
-   "text": {
-    "es": "¿Qué le pasa a un pop comprado en el mercado de esclavos por un imperio con la esclavitud prohibida?",
-    "en": "What happens to a pop bought on the slave market by an empire that outlaws slavery?",
-    "jp": "奴隷制を禁じた帝国が奴隷市場で人口を買うとどうなる？"
-   },
-   "answers": {
-    "es": [
-     "No se permite la compra",
-     "Sigue siendo esclavo",
-     "Se convierte en refugiado de otro imperio",
-     "Queda libre, y su precio es el doble"
-    ],
-    "en": [
-     "The purchase is not allowed",
-     "It stays enslaved",
-     "It becomes a refugee elsewhere",
-     "It is set free, at double the price"
-    ],
-    "jp": [
-     "購入できない",
-     "奴隷のまま",
-     "他国への難民になる",
-     "解放されるが、価格は2倍になる"
-    ]
-   },
-   "correct": 3,
-   "explanation": {
-    "es": "El mercado de esclavos se abre al fundarse el mercado galáctico.",
-    "en": "The slave market opens once the galactic market is founded.",
-    "jp": "奴隷市場は銀河市場の設立で利用できるようになります。"
    }
   },
   {
@@ -59095,49 +58962,6 @@
    }
   },
   {
-   "id": "leaders.wiki.leader_cap_free",
-   "tier": 4,
-   "topic": "leaders",
-   "category": "society",
-   "dlc": [],
-   "source": {
-    "kind": "wiki",
-    "article": "Leaders",
-    "section": "Leader capacity"
-   },
-   "text": {
-    "es": "¿Qué líderes no cuentan para el límite de su clase?",
-    "en": "Which leaders do not count towards the leader capacity?",
-    "jp": "指導者上限に数えられないのはどれ？"
-   },
-   "answers": {
-    "es": [
-     "Los gobernantes de edad avanzada",
-     "Los paragones de leyenda",
-     "Los comandantes sin flota",
-     "Todos los líderes robóticos"
-    ],
-    "en": [
-     "Rulers of advanced age",
-     "Legendary Paragons",
-     "Commanders without a fleet",
-     "Every robotic leader"
-    ],
-    "jp": [
-     "高齢の支配者",
-     "伝説のパラゴン",
-     "艦隊を持たない司令官",
-     "すべてのロボット指導者"
-    ]
-   },
-   "correct": 1,
-   "explanation": {
-    "es": "Tampoco cuentan los líderes con el rasgo ansioso por debajo del nivel 4.",
-    "en": "Leaders with the Eager trait below level 4 do not count either.",
-    "jp": "レベル4未満の熱心な特性を持つ指導者も対象外です。"
-   }
-  },
-  {
    "id": "leaders.wiki.leader_classes",
    "tier": 1,
    "topic": "leaders",
@@ -59310,49 +59134,6 @@
    }
   },
   {
-   "id": "leaders.wiki.leader_negative_max",
-   "tier": 4,
-   "topic": "leaders",
-   "category": "society",
-   "dlc": [],
-   "source": {
-    "kind": "wiki",
-    "article": "Leaders",
-    "section": "Negative traits"
-   },
-   "text": {
-    "es": "De base, ¿cuántos rasgos negativos como máximo puede acumular un líder?",
-    "en": "By default, how many negative traits can a leader accumulate at most?",
-    "jp": "基本状態で指導者が持てる負の特性は最大いくつ？"
-   },
-   "answers": {
-    "es": [
-     "1",
-     "2",
-     "4",
-     "6"
-    ],
-    "en": [
-     "1",
-     "2",
-     "4",
-     "6"
-    ],
-    "jp": [
-     "1",
-     "2",
-     "4",
-     "6"
-    ]
-   },
-   "correct": 2,
-   "explanation": {
-    "es": "Algunas cívicas, tradiciones y rasgos de especie suben o bajan ese tope.",
-    "en": "Some civics, traditions and species traits raise or lower the cap.",
-    "jp": "一部の国是、伝統、種族特性で上限が増減します。"
-   }
-  },
-  {
    "id": "leaders.wiki.leader_pool_refresh",
    "tier": 2,
    "topic": "leaders",
@@ -59522,92 +59303,6 @@
     "es": "Cuesta 2 de unidad por nivel.",
     "en": "It costs 2 unity per level.",
     "jp": "レベルごとに2です。"
-   }
-  },
-  {
-   "id": "leaders.wiki.minister_penalty_defense",
-   "tier": 5,
-   "topic": "leaders",
-   "category": "society",
-   "dlc": [],
-   "source": {
-    "kind": "wiki",
-    "article": "Council",
-    "section": "Minister positions"
-   },
-   "text": {
-    "es": "¿Qué penalización sufre un imperio sin Ministro de Defensa?",
-    "en": "What penalty does an empire without a Minister of Defense suffer?",
-    "jp": "国防大臣がいない帝国が受けるペナルティは？"
-   },
-   "answers": {
-    "es": [
-     "−25 % de producción de unidad",
-     "−25 % de capacidad naval",
-     "−25 % de velocidad de investigación",
-     "−25 % de peso diplomático"
-    ],
-    "en": [
-     "−25% unity output",
-     "−25% naval capacity",
-     "−25% research speed",
-     "−25% diplomatic weight"
-    ],
-    "jp": [
-     "統合力産出−25%",
-     "宇宙軍許容量−25%",
-     "研究速度−25%",
-     "外交的影響力−25%"
-    ]
-   },
-   "correct": 1,
-   "explanation": {
-    "es": "Falta de defensa: −25 % de capacidad naval.",
-    "en": "Without one: −25% naval capacity.",
-    "jp": "宇宙軍許容量が25%下がります。"
-   }
-  },
-  {
-   "id": "leaders.wiki.minister_penalty_state",
-   "tier": 4,
-   "topic": "leaders",
-   "category": "society",
-   "dlc": [],
-   "source": {
-    "kind": "wiki",
-    "article": "Council",
-    "section": "Minister positions"
-   },
-   "text": {
-    "es": "¿Qué pierde un imperio que se queda sin Secretario de Estado?",
-    "en": "What does an empire lose without a Minister of State?",
-    "jp": "国務大臣がいない帝国で下がるのは？"
-   },
-   "answers": {
-    "es": [
-     "Capacidad naval",
-     "Peso diplomático",
-     "Estabilidad",
-     "Velocidad de investigación"
-    ],
-    "en": [
-     "Naval capacity",
-     "Diplomatic weight",
-     "Stability",
-     "Research speed"
-    ],
-    "jp": [
-     "宇宙軍許容量",
-     "外交的影響力",
-     "安定度",
-     "研究速度"
-    ]
-   },
-   "correct": 1,
-   "explanation": {
-    "es": "Sin él, −25 % de peso diplomático.",
-    "en": "Without one, −25% diplomatic weight.",
-    "jp": "外交的影響力が25%下がります。"
    }
   },
   {
@@ -81150,49 +80845,6 @@
    }
   },
   {
-   "id": "planets.wiki.belt_chance",
-   "tier": 5,
-   "topic": "planets",
-   "category": "physics",
-   "dlc": [],
-   "source": {
-    "kind": "wiki",
-    "article": "Celestial object",
-    "section": "Asteroid belts"
-   },
-   "text": {
-    "es": "¿Qué probabilidad tiene un sistema de una sola estrella de tener un cinturón de asteroides?",
-    "en": "What chance does a single-star system have of one asteroid belt?",
-    "jp": "単独の恒星系に小惑星帯が1つある確率は？"
-   },
-   "answers": {
-    "es": [
-     "30%",
-     "2%",
-     "50%",
-     "10%"
-    ],
-    "en": [
-     "30%",
-     "2%",
-     "50%",
-     "10%"
-    ],
-    "jp": [
-     "30%",
-     "2%",
-     "50%",
-     "10%"
-    ]
-   },
-   "correct": 0,
-   "explanation": {
-    "es": "30 % de uno, 10 % de dos y 2 % de cuatro.",
-    "en": "30% for one, 10% for two and 2% for four.",
-    "jp": "1本30%、2本10%、4本2%です。"
-   }
-  },
-  {
    "id": "planets.wiki.blackhole_disengage",
    "tier": 4,
    "topic": "planets",
@@ -84328,49 +83980,6 @@
    }
   },
   {
-   "id": "planets.wiki.system_objects",
-   "tier": 5,
-   "topic": "planets",
-   "category": "physics",
-   "dlc": [],
-   "source": {
-    "kind": "wiki",
-    "article": "Celestial object",
-    "section": "Celestial object"
-   },
-   "text": {
-    "es": "¿Cuántos cuerpos celestes puede tener un sistema inicial?",
-    "en": "How many celestial objects can a starting system have?",
-    "jp": "初期星系の天体の数は？"
-   },
-   "answers": {
-    "es": [
-     "4-10",
-     "2-15",
-     "1-4",
-     "10-25"
-    ],
-    "en": [
-     "4-10",
-     "2-15",
-     "1-4",
-     "10-25"
-    ],
-    "jp": [
-     "4-10",
-     "2-15",
-     "1-4",
-     "10-25"
-    ]
-   },
-   "correct": 1,
-   "explanation": {
-    "es": "Un sistema inicial tiene entre 2 y 15.",
-    "en": "A starting system has between 2 and 15.",
-    "jp": "初期星系には2～15個あります。"
-   }
-  },
-  {
    "id": "planets.wiki.terraform_candidate",
    "tier": 4,
    "topic": "planets",
@@ -84681,49 +84290,6 @@
     "es": "El bombardeo armagedón deja un mundo tumba.",
     "en": "Armageddon bombardment leaves a tomb world.",
     "jp": "終末爆撃は死の惑星を残します。"
-   }
-  },
-  {
-   "id": "planets.wiki.tomb_events",
-   "tier": 5,
-   "topic": "planets",
-   "category": "physics",
-   "dlc": [],
-   "source": {
-    "kind": "wiki",
-    "article": "Celestial object",
-    "section": "Special habitable planets"
-   },
-   "text": {
-    "es": "¿Cuándo puede surgir uno de los ocho eventos únicos tras colonizar un mundo tumba?",
-    "en": "When can one of the eight unique events fire after colonizing a tomb world?",
-    "jp": "死の惑星に入植した後、固有イベントが起きうる時期は？"
-   },
-   "answers": {
-    "es": [
-     "A los 10 años",
-     "A los 2 o 3 años",
-     "A los 25 años",
-     "Al mes"
-    ],
-    "en": [
-     "10 years later",
-     "2 or 3 years later",
-     "25 years later",
-     "One month later"
-    ],
-    "jp": [
-     "10年後",
-     "2～3年後",
-     "25年後",
-     "1か月後"
-    ]
-   },
-   "correct": 1,
-   "explanation": {
-    "es": "Los eventos aparecen dos o tres años después.",
-    "en": "The events come two or three years later.",
-    "jp": "イベントは2～3年後に起こります。"
    }
   },
   {
@@ -98127,49 +97693,6 @@
    }
   },
   {
-   "id": "shroud.wiki.reckoning_corvettes",
-   "tier": 5,
-   "topic": "shroud",
-   "category": "physics",
-   "dlc": [],
-   "source": {
-    "kind": "wiki",
-    "article": "The Shroud",
-    "section": "The Reckoning"
-   },
-   "text": {
-    "es": "Según la wiki, ¿qué suele rendir mejor contra las versiones más fuertes del ajuste de cuentas?",
-    "en": "According to the wiki, what tends to work better against the stronger versions of the Reckoning?",
-    "jp": "ウィキによると、強い段階の清算の存在により有効なのは？"
-   },
-   "answers": {
-    "es": [
-     "Unos pocos colosos con escudos reforzados",
-     "Masas de corbetas con cañones automáticos",
-     "Acorazados con armadura máxima",
-     "Ejércitos de asalto desde el planeta"
-    ],
-    "en": [
-     "A few colossi with reinforced shields",
-     "Swarms of corvettes with autocannons",
-     "Battleships stacked with armour",
-     "Assault armies from the ground"
-    ],
-    "jp": [
-     "シールドを強化した少数のコロッサス",
-     "オートキャノンを積んだコルベットの大群",
-     "装甲を積んだ戦艦",
-     "地上からの強襲軍"
-    ]
-   },
-   "correct": 1,
-   "explanation": {
-    "es": "Cada disparo suyo destruye de sobra una corbeta, y el daño de los cañones automáticos contra escudos compensa en combates largos.",
-    "en": "Each of its shots vastly overkills a corvette, and autocannon damage against shields pays off in a long fight.",
-    "jp": "敵の一撃はコルベットには過剰威力で、長期戦ではシールドに強いオートキャノンが勝ります。"
-   }
-  },
-  {
    "id": "shroud.wiki.reckoning_exile",
    "tier": 5,
    "topic": "shroud",
@@ -98568,141 +98091,6 @@
     "es": "Cada llamada da +100; tras varias, algunas dan más.",
     "en": "A calling gives +100; later ones can give more.",
     "jp": "基本+100で、回数を重ねると増えることがあります。"
-   }
-  },
-  {
-   "id": "shroud.wiki.sots_contact_major",
-   "tier": 4,
-   "topic": "shroud",
-   "category": "physics",
-   "dlc": [
-    "Shadows of the Shroud"
-   ],
-   "source": {
-    "kind": "wiki",
-    "article": "The Shroud",
-    "section": "Shadows of the Shroud mechanics"
-   },
-   "text": {
-    "es": "Con Shadows of the Shroud, ¿qué hace falta para encontrar a un patrón mayor del Velo?",
-    "en": "With Shadows of the Shroud, what does encountering a major patron require?",
-    "jp": "Shadows of the Shroudで主要な守護者と出会う条件は？"
-   },
-   "answers": {
-    "es": [
-     "Tener sintonía positiva con él",
-     "Poseer un mundo velado",
-     "Haber terminado todas las tradiciones",
-     "600 de sintonía con dos patrones"
-    ],
-    "en": [
-     "Having positive Attunement with it",
-     "Owning a shrouded world",
-     "Having finished every tradition tree",
-     "600 Attunement with two patrons"
-    ],
-    "jp": [
-     "その守護者との同調がプラスであること",
-     "シュラウドの惑星の保有",
-     "すべての伝統を完成させること",
-     "2体の守護者との同調600"
-    ]
-   },
-   "correct": 0,
-   "explanation": {
-    "es": "Basta con sintonía positiva para recibir el proyecto especial.",
-    "en": "Positive Attunement is enough to get the special project.",
-    "jp": "同調がプラスなら特別計画が出ます。"
-   }
-  },
-  {
-   "id": "shroud.wiki.sots_contact_minor",
-   "tier": 4,
-   "topic": "shroud",
-   "category": "physics",
-   "dlc": [
-    "Shadows of the Shroud"
-   ],
-   "source": {
-    "kind": "wiki",
-    "article": "The Shroud",
-    "section": "Shadows of the Shroud mechanics"
-   },
-   "text": {
-    "es": "Para encontrar un patrón menor, ¿cuánta sintonía hay que tener a la vez con dos patrones mayores?",
-    "en": "To meet a minor patron, how much Attunement must you hold with two major patrons at once?",
-    "jp": "小守護者に出会うには主要な守護者2体と同時にどれだけの同調が必要？"
-   },
-   "answers": {
-    "es": [
-     "600",
-     "300",
-     "800",
-     "1000"
-    ],
-    "en": [
-     "600",
-     "300",
-     "800",
-     "1000"
-    ],
-    "jp": [
-     "600",
-     "300",
-     "800",
-     "1000"
-    ]
-   },
-   "correct": 0,
-   "explanation": {
-    "es": "Hacen falta 600 con dos patrones mayores.",
-    "en": "It takes 600 with two major patrons.",
-    "jp": "2体それぞれ600が必要です。"
-   }
-  },
-  {
-   "id": "shroud.wiki.sots_envoys",
-   "tier": 4,
-   "topic": "shroud",
-   "category": "physics",
-   "dlc": [
-    "Shadows of the Shroud"
-   ],
-   "source": {
-    "kind": "wiki",
-    "article": "The Shroud",
-    "section": "Attunement"
-   },
-   "text": {
-    "es": "¿Cuántos enviados como máximo se pueden asignar a un patrón mayor?",
-    "en": "How many envoys at most can be assigned to a major patron?",
-    "jp": "主要な守護者に派遣できる使節は最大何人？"
-   },
-   "answers": {
-    "es": [
-     "1",
-     "5",
-     "2",
-     "3"
-    ],
-    "en": [
-     "1",
-     "5",
-     "2",
-     "3"
-    ],
-    "jp": [
-     "1",
-     "5",
-     "2",
-     "3"
-    ]
-   },
-   "correct": 3,
-   "explanation": {
-    "es": "Hasta 3, cada uno con +0,5 al mes.",
-    "en": "Up to 3, each adding +0.5 a month.",
-    "jp": "最大3人で、1人につき毎月+0.5です。"
    }
   },
   {
@@ -139915,49 +139303,6 @@
    }
   },
   {
-   "id": "technology.wiki.golden_card",
-   "tier": 4,
-   "topic": "technology",
-   "category": "physics",
-   "dlc": [],
-   "source": {
-    "kind": "wiki",
-    "article": "Technology",
-    "section": "Research alternatives"
-   },
-   "text": {
-    "es": "¿Cómo se distingue una opción de investigación permanente en las cartas?",
-    "en": "How is a permanent research alternative marked among the cards?",
-    "jp": "常設の研究選択肢はカードでどう区別される？"
-   },
-   "answers": {
-    "es": [
-     "Con un candado",
-     "Con un borde rojo",
-     "En blanco y negro",
-     "Con un borde dorado"
-    ],
-    "en": [
-     "With a padlock",
-     "With a red border",
-     "In black and white",
-     "With a golden border"
-    ],
-    "jp": [
-     "錠のアイコン",
-     "赤い枠",
-     "白黒表示",
-     "金色の枠"
-    ]
-   },
-   "correct": 3,
-   "explanation": {
-    "es": "Las permanentes aparecen debajo con borde dorado.",
-    "en": "They appear below with a golden border.",
-    "jp": "金色の枠で下に表示されます。"
-   }
-  },
-  {
    "id": "technology.wiki.research_cost_growth",
    "tier": 1,
    "topic": "technology",
@@ -140299,49 +139644,6 @@
     "es": "El mismo tamaño del imperio encarece también las tradiciones.",
     "en": "Empire size also makes traditions dearer.",
     "jp": "帝国の規模は伝統の費用も上げます。"
-   }
-  },
-  {
-   "id": "technology.wiki.tech_repeat_weight",
-   "tier": 4,
-   "topic": "technology",
-   "category": "physics",
-   "dlc": [],
-   "source": {
-    "kind": "wiki",
-    "article": "Technology",
-    "section": "Technology cards"
-   },
-   "text": {
-    "es": "¿Qué le pasa al peso de una tecnología que salió en la mano anterior?",
-    "en": "What happens to the weight of a technology that appeared in the previous hand?",
-    "jp": "直前の手札に出た技術の出現しやすさはどうなる？"
-   },
-   "answers": {
-    "es": [
-     "Se duplica",
-     "Queda en cero hasta investigar otras 6",
-     "No cambia",
-     "Se reduce a la mitad en el siguiente robo"
-    ],
-    "en": [
-     "It is doubled",
-     "It drops to zero until 6 others are researched",
-     "It stays the same",
-     "It is halved for the next draw"
-    ],
-    "jp": [
-     "2倍になる",
-     "別の6件を研究するまで0になる",
-     "変わらない",
-     "次の抽選だけ半分になる"
-    ]
-   },
-   "correct": 3,
-   "explanation": {
-    "es": "Sirve para dar más variedad; al robo siguiente vuelve a la normalidad.",
-    "en": "This adds variety, and the weight resets after that draw.",
-    "jp": "選択肢に変化をつけるためで、その後は元に戻ります。"
    }
   },
   {
@@ -141144,51 +140446,6 @@
     "es": "Arqueoingenieros es de nivel 0: pide 0 ventajas elegidas antes.",
     "en": "Archaeo-Engineers is a tier 0 perk: it needs 0 perks taken first.",
     "jp": "「考古学技術者」はティア0で、先に0個のパークが必要です。"
-   }
-  },
-  {
-   "id": "traditions.wiki.ap_rank_arcology_project",
-   "tier": 4,
-   "topic": "traditions",
-   "category": "unity",
-   "dlc": [
-    "Megacorp"
-   ],
-   "source": {
-    "kind": "wiki",
-    "article": "Ascension perks",
-    "section": "List of ascension perks"
-   },
-   "text": {
-    "es": "¿Cuántas otras ventajas de ascensión hay que haber elegido antes de poder tomar Proyecto arcológico?",
-    "en": "How many other ascension perks must an empire have taken before it can pick Arcology Project?",
-    "jp": "アセンションパーク「アーコロジー計画」を取るには、先に何個のパークが必要？"
-   },
-   "answers": {
-    "es": [
-     "0",
-     "1",
-     "3",
-     "2"
-    ],
-    "en": [
-     "0",
-     "1",
-     "3",
-     "2"
-    ],
-    "jp": [
-     "0",
-     "1",
-     "3",
-     "2"
-    ]
-   },
-   "correct": 3,
-   "explanation": {
-    "es": "Proyecto arcológico es de nivel 2: pide 2 ventajas elegidas antes.",
-    "en": "Arcology Project is a tier 2 perk: it needs 2 perks taken first.",
-    "jp": "「アーコロジー計画」はティア2で、先に2個のパークが必要です。"
    }
   },
   {

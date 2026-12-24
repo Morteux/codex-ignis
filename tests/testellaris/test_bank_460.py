@@ -56,7 +56,8 @@ class Bank460Test(BankCase):
         self.assertEqual(set(wiki), unchanged | set(checked.HOLDS) | set(checked.REWRITES))
         old = {q["id"] for q in qb.load(qb.bank_path("stellaris-pc-4.5.4"))["questions"]
                if q["id"].split(".")[1] == qb.WIKI_TEMPLATE}
-        self.assertEqual(old, unchanged | set(every), "every 4.5.4 wiki question has a verdict")
+        self.assertEqual(old, unchanged | set(checked.HOLDS) | set(checked.REWRITES), "every 4.5.4 wiki question has a verdict")
+        self.assertFalse(old & set(checked.DROPPED), "T5908: the dropped questions leave the 4.5.4 bank too")
         for qid, q in wiki.items():
             if qid in unchanged:
                 self.assertTrue(q["source"].get("file") and q["source"].get("key"), qid)

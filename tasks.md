@@ -1,6 +1,6 @@
 # Codex Ignis — tareas pendientes
 
-> Progreso: **249 / 293 tareas (85%)**
+> Progreso: **250 / 293 tareas (85%)**
 
 Leyenda: `[ ]` pendiente · `[x]` hecha · ❓ espera tu decisión. Reglas: `~/.claude/CLAUDE.md` §7. Diseño: el DDW (`docs/DDW.md`, `CLAUDE.md` §1). Secciones terminadas: `tasks-archive.md`. Pruebas manuales: `manual-tests.md`. El orden de las secciones es una propuesta.
 
@@ -158,7 +158,7 @@ Pasadas de `DECISIONS_TO_REVIEW.md` al migrar al flujo global. Cuando el dueño 
   - Nota: las preguntas del Velo y psiónicas están marcadas como juego base, y el DLC de algunos modificadores, puestos del consejo y paragones se dedujo. Una etiqueta equivocada muestra la pregunta a jugadores sin ese DLC.
   - ❓ Bloqueada: el dueño comprueba en el juego el DLC de esas preguntas.
   - Respuesta: _pendiente_
-- [ ] **T5908** Testellaris 4.5.4 (T4408): decidir si el banco 4.5.4 deja de hacer las 17 preguntas de la wiki que se quitaron del banco 4.6.0 (`DROPPED` en `tools/testellaris/wiki_checked_460.py`)
+- [x] **T5908** Testellaris 4.5.4 (T4408): decidir si el banco 4.5.4 deja de hacer las 17 preguntas de la wiki que se quitaron del banco 4.6.0 (`DROPPED` en `tools/testellaris/wiki_checked_460.py`)
   - Nota: se quitaron porque los archivos ni las confirman ni las contradicen.
   - Pregunta: ¿se quitan también del banco 4.5.4?
   - Respuesta: Si, aunque de normal, no quiero que hagas mantenimiento ni tengas en cuenta preguntas o datos antiguos. Centrate siempre en la última versión disponible siempre que sea posible (dueño, 2026-12-24)
