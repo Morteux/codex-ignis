@@ -1,6 +1,6 @@
 # Codex Ignis — tareas pendientes
 
-> Progreso: **247 / 292 tareas (85%)**
+> Progreso: **248 / 292 tareas (85%)**
 
 Leyenda: `[ ]` pendiente · `[x]` hecha · ❓ espera tu decisión. Reglas: `~/.claude/CLAUDE.md` §7. Diseño: el DDW (`docs/DDW.md`, `CLAUDE.md` §1). Secciones terminadas: `tasks-archive.md`. Pruebas manuales: `manual-tests.md`. El orden de las secciones es una propuesta.
 
@@ -146,7 +146,7 @@ Pasadas de `DECISIONS_TO_REVIEW.md` al migrar al flujo global. Cuando el dueño 
   - Nota: no está en los archivos del juego; sin ese dato, Architect solo da el total de construirlos uno tras otro.
   - Pregunta: ¿cuántos edificios y distritos construye un planeta a la vez sin bonificaciones? (comprobar en el juego)
   - Respuesta: Se contruye de 1 en 1. Excepciones: Natura construye de 5 en 5. Hay algunas Arcas de Nomads que puede costruir de más de 1 en 1. Un nuevo principio del ultimo DLC Willpower amplia también a 2 edificios en paralelo. (dueño, 2026-12-24)
-- [ ] **T5904** Architect, mano de obra automatizada y velocidad de construcción (T5117): confirmar o corregir cómo las combina el motor
+- [x] **T5904** Architect, mano de obra automatizada y velocidad de construcción (T5117): confirmar o corregir cómo las combina el motor
   - Nota: los archivos no lo dicen. Architect entiende que los empleos automatizados no reciben la eficiencia de empleo de los pops y que +15 % de velocidad de construcción divide el tiempo entre 1,15.
   - Pregunta: ¿es lo que muestra el juego?
   - Respuesta: Correcto. los empleos automatizados no reciben la eficiencia de empleo de los pops. +15 % de velocidad de construcción divide el tiempo entre 1,15 (dueño, 2026-12-24)

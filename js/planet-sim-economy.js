@@ -670,7 +670,8 @@ function computeWithCrime(knownCrime) {
       ...modifierValues("jobEfficiency", { job: "all" }),
       ...modifierValues("stratumEfficiency", { stratum: JOBS[jobId]?.stratum })
     ]);
-    // The automated part of a job has no pops: their efficiency does not reach it, only the one of the automated workforce.
+    // The automated part of a job has no pops: their efficiency does not reach it, only the one of the automated workforce
+    // (confirmed in the game, owner, 2026-12-24, T5904).
     const automated = automatedShare(jobId);
     const outputFactor = efficiencyFactor * (1 - automated) + (1 + automationBonus) * automated;
     const upkeepFactor = stackFactor(stacking.jobUpkeep, [...jobValues("jobUpkeep", jobId), ...modifierValues("jobUpkeep", { job: "all" })]);

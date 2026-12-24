@@ -169,7 +169,8 @@ export function computeBuildTime() {
     speedSources.push({ kind: "designation", key: sim.selectedDesignationId, modifiers: BUILD_SPEED_SOURCES.designations[sim.selectedDesignationId].modifiers });
   }
 
-  // T5117: Infrastructure Build Speed of those sources (Functional Architecture +15 %...): base time ÷ (1 + speed).
+  // T5117: Infrastructure Build Speed of those sources (Functional Architecture +15 %...): base time ÷ (1 + speed)
+  // (confirmed in the game, owner, 2026-12-24, T5904).
   const speed = speedSources.reduce((sum, source) => sum + (source.modifiers.planet_building_build_speed_mult || 0), 0);
   const factor = Math.max(0.01, 1 + speed);
   const jobs = lines.flatMap((line) => new Array(line.count).fill(line.perCopy / factor));
