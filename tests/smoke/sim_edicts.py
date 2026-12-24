@@ -23,6 +23,7 @@ async def run(t):
     check("edict change marks the empire modified", await pg.evaluate("()=>document.querySelector('#planet-summary-empire').classList.contains('is-modified')"))
     await pg.reload(); await pg.wait_for_timeout(500)
     await tab("edicts")
+    await pg.wait_for_selector(".edict-card[data-edict-id=capacitySubsidies]", state="attached")
     check("saved edicts restored on reload", await pressed("industrialSubsidies") == "true" and await pressed("capacitySubsidies") == "false")
     await tab("empire")
     await ethic("Gestalt Consciousness")
