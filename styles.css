@@ -4305,6 +4305,40 @@ body.has-tech-card .tech-areas {
     font-size: .7rem;
 }
 
+/* T5701: spoiler of why a dangerous technology is dangerous */
+.tech-card-danger-toggle {
+    min-height: 44px;
+    padding: .4rem .8rem;
+    color: var(--danger);
+    background: transparent;
+    border: 1px solid var(--danger);
+    border-radius: 4px;
+    font: .7rem var(--mono);
+    cursor: pointer;
+    text-align: left;
+}
+
+.tech-card-danger-toggle:hover,
+.tech-card-danger-toggle:focus-visible {
+    color: var(--focus);
+    border-color: var(--focus);
+}
+
+.tech-card-danger-panel {
+    margin-top: .5rem;
+}
+
+.tech-card-danger-reason p {
+    margin: 0;
+}
+
+.tech-card-danger-reason .tech-card-danger-sources {
+    margin-top: .25rem;
+    color: var(--muted);
+    font-size: .66rem;
+    overflow-wrap: anywhere;
+}
+
 .tech-card-section {
     margin-top: .8rem;
     padding-top: .6rem;

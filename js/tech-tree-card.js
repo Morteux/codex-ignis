@@ -8,13 +8,15 @@
  * simulator where T3007 linked them, with the jobs they give), effects, draw weight (information
  * only), repeatable levels, DLC and the data version. T2608: building / district unlocks show the game type icon
  * and their build time (4.5.4 data), effect lines the icon of their concept (ICONS.md), word as tooltip and alt. Game names and script texts stay in English
- * (GDD §4.3); the labels are translated.
+ * (GDD §4.3); the labels are translated. T5701: dangerous technologies get a spoiler button (closed by default) that shows
+ * why they are dangerous (js/tech-danger-data.js), with the game files that say it.
  */
 import { t, htmlLangCode } from "./i18n.js";
 import { createTechIconSlot } from "./tech-tree-icons.js";
 import { KIND_KEYS, gameNameSpan } from "./tech-tree-layout.js";
 import { areaName, byLocalName } from "./tech-tree-names.js";
 import { buildTimePill, effectIcon, unlockTypeIcon } from "./tech-tree-concepts.js";
+import { TECH_DANGERS, techDangerReasons } from "./tech-danger-data.js";
 
 export { areaName };
 
@@ -70,6 +72,7 @@ export function createDetailCard(container, data, getLang, { onSelect, onClose }
     dependents.get(id).push(tech.id);
   }));
   let current = null;
+  let dangerOpen = false;
 
   function techButton(id, from, lang) {
     const tech = byId.get(id);
@@ -130,6 +133,46 @@ export function createDetailCard(container, data, getLang, { onSelect, onClose }
       item.append(jobs);
     }
     return item;
+  }
+
+  /** Sentence of a danger reason with its official game names in place of the {placeholders}. */
+  function dangerText(reason, lang) {
+    return t(lang, reason.text).replace(/\{(\w+)\}/g, (all, name) => (reason.names[name] ? t(lang, reason.names[name]) : all));
+  }
+
+  /** T5701: spoiler button and the reasons of a dangerous technology (or why there are none). */
+  function dangerSection(tech, lang) {
+    const reasons = techDangerReasons(data.rulesetId, tech.id);
+    const panel = el("div", "tech-card-danger-panel");
+    panel.id = "tech-card-danger-panel";
+    if (reasons === null) {
+      panel.append(el("p", "tech-card-empty", t(lang, "techTreeDangerOtherVersion").replace("{version}", Object.keys(TECH_DANGERS).join(", "))));
+    } else if (!reasons.length) {
+      panel.append(el("p", "tech-card-empty", t(lang, "techTreeDangerUnknown")));
+    } else {
+      panel.append(list(reasons.map((reason) => {
+        const item = el("div", "tech-card-danger-reason");
+        item.dataset.reason = reason.id;
+        const sources = el("p", "tech-card-danger-sources", t(lang, "techTreeDangerSources") + ": ");
+        reason.sources.forEach((source, index) => sources.append(index ? "; " : "", el("code", "", source)));
+        item.append(el("p", "", dangerText(reason, lang)), sources);
+        return item;
+      }), "tech-card-danger-list"));
+    }
+    const toggle = el("button", "tech-card-danger-toggle");
+    toggle.type = "button";
+    toggle.setAttribute("aria-controls", panel.id);
+    const sync = () => {
+      toggle.setAttribute("aria-expanded", String(dangerOpen));
+      toggle.textContent = t(lang, dangerOpen ? "techTreeDangerHide" : "techTreeDangerShow");
+      panel.hidden = !dangerOpen;
+    };
+    toggle.addEventListener("click", () => {
+      dangerOpen = !dangerOpen;
+      sync();
+    });
+    sync();
+    return section("techTreeDanger", "danger", toggle, panel);
   }
 
   function render() {
@@ -208,6 +251,7 @@ export function createDetailCard(container, data, getLang, { onSelect, onClose }
         return item;
       }))));
     }
+    if (tech.flags.includes("dangerous")) blocks.push(dangerSection(tech, lang));
     const leadsTo = (dependents.get(tech.id) || []).slice().sort((a, b) => byLocalName(lang)(byId.get(a).name, byId.get(b).name));
     blocks.push(section("techTreeLeadsTo", "leadsTo", leadsTo.length
       ? list(leadsTo.map((id) => techButton(id, tech, lang)), "tech-card-techs")
@@ -235,6 +279,7 @@ export function createDetailCard(container, data, getLang, { onSelect, onClose }
 
   return {
     show(id) {
+      if ((id || null) !== current) dangerOpen = false;
       current = id || null;
       render();
       if (current) container.scrollTop = 0;

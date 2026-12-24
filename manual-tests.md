@@ -56,6 +56,13 @@ las de las tareas que se cierren desde ahora.
   «Stellaris PC 4.6.2 · actual» elegida, con 4.6.0 y 4.5.4 en la lista, y la línea de versión de datos dice 4.6.2.
   En «Comparar versiones» viene puesto de 4.6.0 a 4.6.2; al comparar, no hay tecnologías nuevas ni quitadas.
   - RESPUESTA:
+- **T5701** *por qué es peligrosa*: abre `tech-tree.html#tech_synthetic_workers` (Trabajadores sintéticos). En la
+  ficha, bajo «Por qué es peligrosa», hay un botón «Mostrar por qué es peligrosa (spoiler)», cerrado. Púlsalo (o llega
+  con Tab y pulsa Intro): salen tres motivos (alzamiento de las máquinas, Contingencia y el encargo de un Imperio caído)
+  con los archivos del juego que lo dicen. Cambia a inglés y a japonés: sigue abierto, con los nombres oficiales del
+  juego. Abre `#tech_dark_matter_power_core`: sale cerrado y dice que los Imperios caídos te dan «Raza más joven
+  entrometida». Con la versión 4.6.0 dice que solo la 4.6.2 lo explica. Pruébalo también en el móvil.
+  - RESPUESTA:
 
 ## Wiki
 

@@ -14,7 +14,7 @@ python tools/extract/build_game_names.py [--data DIR] [--simulator FILE] [--game
    Every language has the same keys; a name the game lacks in a language takes the official
    English one and its key is listed in `fallback`.
 
-Resources and technology areas and fields are not extractor data sets: --game-folder reads their names
+Resources, technology areas and fields and the names in the dangerous technology reasons (T5701) are not extractor data sets: --game-folder reads their names
 from the game folder (--game, default the installed game) into
 data/localisation/game-folder-names.json, with the game version read; later runs use that file.
 --check only prints the keys whose official English name differs from the hand-written one, and
@@ -103,7 +103,9 @@ def read_game_folder(game_arg):
     fields = sorted({f["id"] for data in tech_data_files() for f in data["fields"]})
     groups = {"resources": RESOURCE_KEYS, "techAreas": TECH_AREA_KEYS, "techFields": {fid: fid for fid in fields},
               "civicVariants": {key: key for key in CIVIC_VARIANT_KEYS},
-              "modifiers": {t.split("/", 1)[1]: "mod_" + t.split("/", 1)[1] for t in item_targets(rd.newest_data_dir()) if t.startswith("modifiers/")}}
+              "modifiers": {t.split("/", 1)[1]: "mod_" + t.split("/", 1)[1] for t in item_targets(rd.newest_data_dir()) if t.startswith("modifiers/")},
+              # T5701: names of the dangerous technology reasons (js/tech-danger-data.js), by localisation key
+              "dangerNames": {t.split("/", 1)[1]: t.split("/", 1)[1] for t in item_targets(rd.newest_data_dir()) if t.startswith("dangerNames/")}}
     names = {lang: {group: {item: clean(loc.get(key, lang)) for item, key in keys.items()} for group, keys in groups.items()}
              for lang in loc.languages()}
     value = {"gameVersion": game.version, "rulesetId": game.ruleset_id, "keys": groups, "names": names}
@@ -177,7 +179,8 @@ def tech_targets():
 
 ITEM_FILES = ["js/game-job-data.js", "js/game-building-data.js", "js/overlord-holding-data.js", "js/origin-data.js",  # T5609: unnamed origins
               "js/planetary-features-data.js",  # T5611: origin deposits
-              "js/tradition-data.js"]  # T5614: tradition trees
+              "js/tradition-data.js",  # T5614: tradition trees
+              "js/tech-danger-data.js"]  # T5701: names in the reasons of the dangerous technologies
 ITEM_KEY = re.compile(r'gn:([\w]+/[\w.\-]+)')
 
 
@@ -204,7 +207,7 @@ def official(loc_sets, folder, lang_folder, target):
         parts = [official(loc_sets, folder, lang_folder, t) for t in target]
         return GROUP_SEPARATOR.join(parts) if all(parts) else None
     set_name, gid = target.split("/", 1)
-    if set_name in ("resources", "techAreas", "techFields", "civicVariants", "modifiers"):
+    if set_name in ("resources", "techAreas", "techFields", "civicVariants", "modifiers", "dangerNames"):
         return clean(folder["names"].get(lang_folder, {}).get(set_name, {}).get(gid))
     text = (loc_sets.get(set_name) or {}).get(gid)
     if isinstance(text, str):  # "Overlord [foundry.GetName]"

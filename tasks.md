@@ -1,6 +1,6 @@
 # Codex Ignis — tareas pendientes
 
-> Progreso: **243 / 290 tareas (84%)**
+> Progreso: **244 / 291 tareas (84%)**
 
 Leyenda: `[ ]` pendiente · `[x]` hecha · ❓ espera tu decisión. Reglas: `~/.claude/CLAUDE.md` §7. Diseño: el DDW (`docs/DDW.md`, `CLAUDE.md` §1). Secciones terminadas: `tasks-archive.md`. Pruebas manuales: `manual-tests.md`. El orden de las secciones es una propuesta.
 
@@ -120,11 +120,15 @@ Feedback de dos revisores sobre los artículos de la wiki de `js/content.js` (pr
   - Respuesta: _pendiente_
 
 ## 57 · Árbol de tecnologías: por qué las tecnologías peligrosas son peligrosas (dueño, 2026-12-06)
-- [ ] **T5701** En la ficha de cada tecnología peligrosa de `tech-tree.html` (T3201), un botón de spoiler (cerrado por defecto, usable con teclado y en móvil) que muestra por qué es peligrosa: qué puede desencadenar (p. ej. una crisis o una cadena de eventos) y en qué condiciones, sacado de los archivos del juego (eventos, desencadenantes de crisis, comprobaciones de `is_dangerous`) de cada versión de datos; textos en es/en/jp (`js/i18n-tech-tree.js`) y nombres oficiales del juego. Con prueba
+- [x] **T5701** En la ficha de cada tecnología peligrosa de `tech-tree.html` (T3201), un botón de spoiler (cerrado por defecto, usable con teclado y en móvil) que muestra por qué es peligrosa: qué puede desencadenar (p. ej. una crisis o una cadena de eventos) y en qué condiciones, sacado de los archivos del juego (eventos, desencadenantes de crisis, comprobaciones de `is_dangerous`) de cada versión de datos; textos en es/en/jp (`js/i18n-tech-tree.js`) y nombres oficiales del juego. Con prueba
   - Si los archivos del juego no dicen el porqué de alguna tecnología, añadir una tarea con `❓ Bloqueada` para el dueño en vez de inventarlo.
   - Nota (2026-12-24): lo extraído de 4.6.0 no basta. `events.json` solo guarda el `trigger` de cada evento (no `immediate` ni los efectos) y no hay `on_actions`: de las 52 tecnologías peligrosas solo salen 3 eventos (`fallen_empires_tasks.20` y `machine_age.3120` con Trabajadores sintéticos, `astral_rift.3060` que solo las ofrece) y los activadores de `scripted_triggers.json` (`is_valid_target_fe_stop_ai`, `just_researched_fe_tech`…); lo que desencadena las crisis (Invasores extradimensionales, Contingencia, levantamiento de las máquinas) está en bloques que el extractor no lee. Los datos de 4.5.4 no tienen eventos. El juego instalado ya es 4.6.2 (como en T5201), y los archivos crudos de 4.6.0 y 4.5.4 ya no están.
   - Pregunta: para explicar el peligro hay que leer de nuevo los archivos del juego (eventos completos y `common/on_actions`), y el juego instalado es 4.6.2. ¿Los leo de 4.6.2 y los muestro en las fichas de 4.6.0 y 4.5.4 diciendo que vienen de 4.6.2, los muestro solo en una futura versión de datos 4.6.2, o esperamos a tener los archivos de 4.6.0?
   - Respuesta: siempre los de la última versión disponible (dueño, 2026-12-24): leer 4.6.2 y mostrarlo en la versión de datos 4.6.2 (sección 62). Hacerla después de la sección 62.
+  - Hecho (2026-12-24): `js/tech-danger-data.js` con 50 de las 52 tecnologías peligrosas de 4.6.2 (alzamiento de las máquinas, Contingencia, encargo y opinión de los Imperios caídos, inicio temprano de la crisis, Portales-L y tesis de Cosmogénesis), con los archivos del juego que lo dicen; 4.6.0 y 4.5.4 remiten a 4.6.2.
+- [ ] **T5702** Explicar por qué son peligrosas Teoría omega (`tech_akx_worm_3`) y Campañas existenciales (`tech_existential_campaigns`) en el spoiler de T5701
+  - ❓ Bloqueada: en los archivos de 4.6.2 solo tienen `is_dangerous = yes`: `tech_akx_worm_3` solo desbloquea un edificio y la automatización de la cadena del gusano, y `tech_existential_campaigns` el casus belli «Expulsión existencial»; no encontré ningún evento ni crisis que desencadenen. ¿Pongo eso como motivo, escribes tú el porqué, o se queda el aviso «los archivos del juego no dicen qué desencadena»?
+  - Respuesta: _pendiente_
 
 ## 59 · Decisiones pendientes del dueño (dueño, 2026-12-10)
 Pasadas de `DECISIONS_TO_REVIEW.md` al migrar al flujo global. Cuando el dueño responde, la respuesta va al GDD de la herramienta y se hace el cambio. Las menciones antiguas a `DECISIONS_TO_REVIEW.md` en el código y los documentos se refieren a su texto completo: `git show cea40c6:DECISIONS_TO_REVIEW.md`.

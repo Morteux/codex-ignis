@@ -22,7 +22,7 @@ redirects (`planet-sim.html` → `architect.html`, `ship-designer.html` → `shi
 | `index.html`, `js/app.js`, `js/content.js` | Wiki. Articles are blocks in `js/content.js` (format explained in its header). `js/wiki-icons.js` handles the `[[icon:…]]` tokens. |
 | `bingo.html`, `js/bingo*.js` | Bingo engine; each bingo is an entry of `BINGOS` in `js/bingo-data.js`. `js/bingo-origin-order.js`, `js/bingo-game-items.js` and `js/i18n-bingo-game.js` are generated. |
 | `architect.html`, `js/planet-sim*.js` and the data modules | Architect (planet simulator). Module names keep the old `planet-sim` prefix. Many `js/*-data.js` files are generated from the game files. |
-| `tech-tree.html`, `js/tech-tree*.js`, `js/tech-data/<rulesetId>.js`, `js/tech-versions.js`, `js/tech-unlock-links.js` | Tech tree. Data files are generated, never edited by hand. |
+| `tech-tree.html`, `js/tech-tree*.js`, `js/tech-data/<rulesetId>.js`, `js/tech-versions.js`, `js/tech-unlock-links.js`, `js/tech-danger-data.js` | Tech tree. Data files are generated, never edited by hand, except `js/tech-danger-data.js`: why each dangerous technology is dangerous, read by hand from the newest game files (T5701), with official names from `js/game-names/` (`gn:dangerNames/<key>`). |
 | `testellaris.html`, `js/testellaris*.js`, `data/testellaris/<rulesetId>/questions.json` | Testellaris quiz and its question banks. |
 | `api/hall-of-fame.js`, `api/_lib/` | Testellaris hall of fame, the only server code (Vercel function, MongoDB Atlas). |
 | `shipyard.html`, `js/ship-designer.js` | Shipyard placeholder page. |

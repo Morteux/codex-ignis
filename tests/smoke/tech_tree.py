@@ -188,6 +188,7 @@ async def run(t):
     await pg.close()
     await page_checks(t)
     await deeplink_checks(t)
+    await danger_checks(t)
     await version_checks(t)
     await i18n_checks(t)
     await link_checks(t)
@@ -929,6 +930,102 @@ async def deeplink_checks(t):
     check("wiki → tech tree: following the link opens the tree with that technology selected and its card open",
           pg.url.endswith("tech-tree.html#tech_lasers_2") and landed["selected"] == landed["card"] == "tech_lasers_2", (pg.url, landed))
     check("tech tree deep link: no page errors", not errors, errors[:3])
+    await pg.close()
+
+
+async def danger_checks(t):
+    """T5701: spoiler of why each dangerous technology is dangerous (js/tech-danger-data.js), with official names in every language."""
+    data = node_json("""import {TECH_DANGERS as D} from './js/tech-danger-data.js'; import {TECH_DATA as d} from './js/tech-data/stellaris-pc-4.6.2.js';
+      import {strings as S} from './js/i18n-tech-tree.js'; import fs from 'node:fs';
+      const v=D['stellaris-pc-4.6.2'];const dangerous=d.technologies.filter(x=>x.flags.includes('dangerous')).map(x=>x.id);
+      const ui={};for(const c of ['de','fr','ko','pl','pt','ru','zh'])ui[c]=(await import('./js/ui-texts/'+c+'.js')).strings;
+      const texts={es:S.es,en:S.en,jp:S.jp,...ui};const bad=[];
+      for(const [id,r] of Object.entries(v.reasons)){for(const [lang,tx] of Object.entries(texts)){const s=tx[r.text];if(!s){bad.push(lang+' no '+r.text);continue}
+        const ph=[...s.matchAll(/\\{(\\w+)\\}/g)].map(m=>m[1]);if(ph.some(x=>!r.names[x])||Object.keys(r.names).some(x=>!ph.includes(x)))bad.push(lang+' placeholders '+r.text)}
+        if(!r.sources.length)bad.push('no sources '+id)}
+      const keys=[...new Set(Object.values(v.reasons).flatMap(r=>Object.values(r.names)))].map(k=>k.slice(3));
+      for(const c of ['es','en','jp','de','fr','ko','pl','pt','ru','zh']){const it=(await import('./js/game-names/'+c+'.js')).items;keys.forEach(k=>{if(!it[k])bad.push(c+' no name '+k)})}
+      const labels=['techTreeDanger','techTreeDangerShow','techTreeDangerHide','techTreeDangerSources','techTreeDangerUnknown','techTreeDangerOtherVersion'];
+      for(const [lang,tx] of Object.entries(texts))labels.forEach(k=>{if(!tx[k])bad.push(lang+' no '+k)});
+      const covered=Object.keys(v.techs).concat(v.unexplained);
+      console.log(JSON.stringify({bad,dangerous:dangerous.length,missing:dangerous.filter(x=>!covered.includes(x)),extra:covered.filter(x=>!dangerous.includes(x)),
+        unknownReason:Object.values(v.techs).flat().filter(x=>!v.reasons[x]),unexplained:v.unexplained}))""")
+    check("tech tree dangers (T5701): every dangerous technology of 4.6.2 has its reasons or is listed as unexplained, each reason has game file sources, "
+          "its texts in the 10 languages with the same official-name placeholders, and the names in every js/game-names file",
+          not data.get("bad") and data.get("dangerous") == 52 and data.get("missing") == [] and data.get("extra") == [] and data.get("unknownReason") == []
+          and data.get("unexplained") == ["tech_akx_worm_3", "tech_existential_campaigns"], data)
+
+    pg = await t.ctx.new_page()
+    errors = []
+    pg.on("pageerror", lambda e: errors.append(str(e)))
+    await pg.set_viewport_size({"width": 1280, "height": 900})
+    url = "file://" + ROOT + "/tech-tree.html"
+    await pg.goto("file://" + ROOT + "/index.html")
+    await pg.evaluate("()=>localStorage.setItem('codex-ignis-lang','en')")
+    state_js = """()=>{const c=document.getElementById('tech-card');const s=c.querySelector('[data-section=danger]');const b=s?.querySelector('.tech-card-danger-toggle');
+      const p=s?.querySelector('.tech-card-danger-panel');
+      return {card:c.dataset.techId,section:!!s,expanded:b?.getAttribute('aria-expanded')||null,controls:b?.getAttribute('aria-controls')||null,label:b?.textContent||null,
+        tag:b?.tagName||null,hidden:p?p.hidden:null,shown:p?!!p.offsetParent:null,reasons:[...(s?.querySelectorAll('[data-reason]')||[])].map(r=>r.dataset.reason),
+        text:p?.textContent||'',empty:p?.querySelector('.tech-card-empty')?.textContent||null}}"""
+    await pg.goto(url + "#tech_synthetic_workers")
+    await wait_for_tree(pg, "stellaris-pc-4.6.2", selected="tech_synthetic_workers")
+    closed = await pg.evaluate(state_js)
+    await pg.focus("#tech-card .tech-card-danger-toggle")
+    await pg.keyboard.press("Enter")
+    opened = await pg.evaluate(state_js)
+    check("tech tree dangers (T5701): a dangerous technology's card has a spoiler button, closed by default, that opens with the keyboard (Enter) and shows its reasons with official names",
+          closed["section"] and closed["tag"] == "BUTTON" and closed["expanded"] == "false" and closed["hidden"] is True and closed["controls"] == "tech-card-danger-panel"
+          and opened["expanded"] == "true" and opened["shown"] and opened["reasons"] == ["machineUprising", "contingencySynths", "fallenEmpireRobotTask"]
+          and "Machine Uprising" in opened["text"] and "Contingency" in opened["text"] and "Fallen Empire" in opened["text"] and "{" not in opened["text"]
+          and "events/synthetic_dawn_events.txt" in opened["text"] and "Hide" in opened["label"], (closed, opened))
+    await pg.click(".lang-btn[data-lang=es]")
+    await pg.wait_for_timeout(400)
+    es = await pg.evaluate(state_js)
+    await pg.click(".lang-btn[data-lang=jp]")
+    await pg.wait_for_timeout(400)
+    jp = await pg.evaluate(state_js)
+    await pg.click(".lang-btn[data-lang=en]")
+    await pg.wait_for_timeout(400)
+    check("tech tree dangers (T5701): the open spoiler stays open on a language change and uses the official names of that language (es, jp)",
+          es["expanded"] == "true" and "Alzamiento de las máquinas" in es["text"] and "Imperio caído" in es["text"] and "{" not in es["text"]
+          and jp["expanded"] == "true" and "機械の反乱" in jp["text"] and "{" not in jp["text"], (es["text"][:200], jp["text"][:200]))
+    await pg.click(".tech-card-danger-toggle")
+    reclosed = await pg.evaluate(state_js)
+    await pg.evaluate("()=>{location.hash='#tech_dark_matter_power_core'}")
+    await pg.wait_for_timeout(300)
+    fe = await pg.evaluate(state_js)
+    await pg.click(".tech-card-danger-toggle")
+    fe_open = await pg.evaluate(state_js)
+    await pg.evaluate("()=>{location.hash='#tech_akx_worm_3'}")
+    await pg.wait_for_timeout(300)
+    await pg.click(".tech-card-danger-toggle")
+    unknown = await pg.evaluate(state_js)
+    await pg.evaluate("()=>{location.hash='#tech_lasers_2'}")
+    await pg.wait_for_timeout(300)
+    plain = await pg.evaluate(state_js)
+    check("tech tree dangers (T5701): clicking closes it again; another technology opens closed (Fallen Empire opinion); an unexplained one says the files do not tell; a normal one has no spoiler",
+          reclosed["expanded"] == "false" and reclosed["hidden"] is True and fe["card"] == "tech_dark_matter_power_core" and fe["expanded"] == "false"
+          and fe_open["reasons"] == ["fallenEmpireOpinion"] and "Meddlesome Younger Race" in fe_open["text"]
+          and unknown["card"] == "tech_akx_worm_3" and unknown["reasons"] == [] and "do not say" in (unknown["empty"] or "") and not plain["section"],
+          (reclosed, fe, fe_open["text"][:200], unknown, plain["section"]))
+    await pg.goto(url + "?version=stellaris-pc-4.6.0#tech_synthetic_workers")
+    await wait_for_tree(pg, "stellaris-pc-4.6.0", selected="tech_synthetic_workers")
+    await pg.click(".tech-card-danger-toggle")
+    old = await pg.evaluate(state_js)
+    check("tech tree dangers (T5701): an older data version (4.6.0) has no reasons and points to the version that has them",
+          old["reasons"] == [] and "stellaris-pc-4.6.2" in (old["empty"] or ""), old)
+    mpg = await t.ctx.new_page()
+    mpg.on("pageerror", lambda e: errors.append(str(e)))
+    await mpg.set_viewport_size({"width": 375, "height": 800})
+    await mpg.goto(url + "#tech_jump_drive_1")
+    await wait_for_tree(mpg, "stellaris-pc-4.6.2", selected="tech_jump_drive_1")
+    box = await mpg.evaluate("()=>{const b=document.querySelector('#tech-card .tech-card-danger-toggle');b.scrollIntoView({block:'center'});const r=b.getBoundingClientRect();return {h:r.height,right:r.right,w:innerWidth}}")
+    await mpg.click("#tech-card .tech-card-danger-toggle")
+    mob = await mpg.evaluate(state_js)
+    check("tech tree dangers (T5701): at 375 px the spoiler button is a 44 px touch target inside the screen and opens (crisis early start)",
+          box["h"] >= 44 and box["right"] <= box["w"] and mob["reasons"] == ["crisisEarlyStart"] and mob["shown"], (box, mob["reasons"]))
+    check("tech tree dangers (T5701): no page errors", not errors, errors[:3])
+    await mpg.close()
     await pg.close()
 
 
