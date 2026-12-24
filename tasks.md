@@ -1,6 +1,6 @@
 # Codex Ignis — tareas pendientes
 
-> Progreso: **248 / 292 tareas (85%)**
+> Progreso: **249 / 293 tareas (85%)**
 
 Leyenda: `[ ]` pendiente · `[x]` hecha · ❓ espera tu decisión. Reglas: `~/.claude/CLAUDE.md` §7. Diseño: el DDW (`docs/DDW.md`, `CLAUDE.md` §1). Secciones terminadas: `tasks-archive.md`. Pruebas manuales: `manual-tests.md`. El orden de las secciones es una propuesta.
 
@@ -150,7 +150,7 @@ Pasadas de `DECISIONS_TO_REVIEW.md` al migrar al flujo global. Cuando el dueño 
   - Nota: los archivos no lo dicen. Architect entiende que los empleos automatizados no reciben la eficiencia de empleo de los pops y que +15 % de velocidad de construcción divide el tiempo entre 1,15.
   - Pregunta: ¿es lo que muestra el juego?
   - Respuesta: Correcto. los empleos automatizados no reciben la eficiencia de empleo de los pops. +15 % de velocidad de construcción divide el tiempo entre 1,15 (dueño, 2026-12-24)
-- [ ] **T5905** Guía de crecimiento de naves biológicas (T2533): corregir el aura del Gigante y comprobar los costes totales de naves
+- [x] **T5905** Guía de crecimiento de naves biológicas (T2533): corregir el aura del Gigante y comprobar los costes totales de naves
   - Nota: la guía da +3 de crecimiento por el aura del Gigante; en los archivos de 4.6.0 el aura que pueden montar las naves biológicas da +2 (la de +3 es solo de las arcanaves). Los costes totales dependen de los diseños de las capturas.
   - Pregunta: ¿se corrige la guía a +2? ¿Los costes de los diseños de las capturas son correctos?
   - Respuesta: Se deja como está y lo corrijo yo a mano. Pero apunta lo de las arcanaves si no está mencionado. (dueño, 2026-12-24). Lectura de Claude: la guía no se toca; solo comprobar si menciona las arcanaves (Nomads) y, si no, añadir una tarea para que el dueño lo escriba.
@@ -208,6 +208,10 @@ Pasadas de `DECISIONS_TO_REVIEW.md` al migrar al flujo global. Cuando el dueño 
   - Respuesta: hacerlo ya: revisar los borradores de los ocho idiomas con los nombres oficiales del juego de cada idioma, que se dan por buenos (no hay revisores nativos) (dueño, 2026-12-24)
 - [ ] **T5918** Bingo de autoridades: ordenar las casillas por autoridad base, una fila cada una (democrática y después sus autoridades avanzadas, oligárquica y las suyas…) (dueño, 2026-12-24, respuesta a T5913)
 - [ ] **T5919** Architect, cola de construcción de los imperios nómadas: sumar la capacidad de la cola (`planet_building_capacity_add`) de los edificios y módulos de la nave arca (`00_arkship_colony_buildings.txt` +2/+3, `00_arkship_spinal_modules.txt` +4, `00_arkship_utility_modules.txt` +1) (encontrado en T5903)
+- [ ] **T5920** Guía de crecimiento de naves biológicas (`js/content.js`, es/en/jp): mencionar que el aura de +3 de crecimiento (Feromonas de desarrollo) es solo de las arcanaves de Nomads y que la que montan las naves biológicas da +2 (archivos de 4.6.0) (encontrado en T5905)
+  - Nota: el dueño corrige la guía a mano (dueño, 2026-12-24); la guía no menciona las arcanaves.
+  - ❓ Bloqueada: el dueño escribe el texto en español (después se traduce al inglés y al japonés).
+  - Respuesta: _pendiente_
 
 ## 60 · Flujo global: DDW, README y créditos (dueño, 2026-12-10)
 - [ ] **T6004** Completar `CREDITS.md`: licencia de los iconos de StellarisAssets, licencia o permiso de los dos proyectos de inspiración del árbol, y autor y licencia de las imágenes de `img/` y de las páginas de la wiki de Stellaris usadas como fuente
