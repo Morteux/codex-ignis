@@ -41,7 +41,7 @@ Algunos principios distintos comparten icono; en ese caso el mismo archivo apare
 | 26 | Shadow Council | `Civic_shadow_council.png` | `civicShadowCouncil` | Consejo en la Sombra |
 | 27 | Slaver Guilds | `Civic_slaver_guilds.png` | `civicSlaverGuilds` | Gremios de Esclavistas |
 | 28 | Technocracy | `Civic_technocracy.png` | `civicTechnocracy` | Tecnocracia |
-| 29 | Warrior Culture | `Civic_warrior_culture.png` | `civicWarriorCulture` | Cultura Guerrera |
+| 29 | Warrior Culture | `Civic_warrior_culture.png` | `civicWarriorCulture` | Cultura guerrera |
 | 30 | Catalytic Processing | `Civic_catalytic_processing.png` | `civicCatalyticProcessing` | Procesamiento Catalítico |
 | 31 | Byzantine Bureaucracy | `Civic_byzantine_bureaucracy.png` | `civicByzantineBureaucracy` | Burocracia Bizantina |
 | 32 | Merchant Guilds | `Civic_merchant_guilds.png` | `civicMerchantGuilds` | Gremios de Mercaderes |
@@ -51,8 +51,8 @@ Algunos principios distintos comparten icono; en ese caso el mismo archivo apare
 | 36 | Death Cult | `Civic_death_cult.png` | `civicDeathCult` | Culto a la Muerte |
 | 37 | Memorialists | `Civic_memorialist.png` | `civicMemorialist` | Memorialista |
 | 38 | Reanimators | `Civic_reanimated_armies.png` | `civicReanimatedArmies` | Ejércitos Reanimados |
-| 39 | Mutagenic Spas | `Civic_toxic_baths.png` | `civicToxicBaths` | Baños Tóxicos |
-| 40 | Lubrication Tanks | `Civic_toxic_baths.png` | `civicToxicBaths` | Baños Tóxicos |
+| 39 | Mutagenic Spas | `Civic_toxic_baths.png` | `civicToxicBaths` | Balnearios mutagénicos |
+| 40 | Lubrication Tanks | `Civic_toxic_baths.png` | `civicToxicBathsIndividualMachine` | Cisternas de lubricación |
 | 41 | Relentless Industrialists | `Civic_relentless_industrialists.png` | `civicRelentlessIndustrialists` | Industriales Implacables |
 | 42 | Scavengers | `Civic_scavengers.png` | `civicScavengers` | Carroñeros |
 | 43 | Eager Explorers | `Civic_eager_explorers.png` | `civicEagerExplorers` | Exploradores Entusiastas |
@@ -83,7 +83,7 @@ Algunos principios distintos comparten icono; en ese caso el mismo archivo apare
 | 68 | Idyllic Bloom | `Civic_idyllic_bloom.png` | `civicIdyllicBloom` | Florecimiento Idílico |
 | 69 | Barbaric Despoilers | `Civic_barbaric_despoilers.png` | `civicBarbaricDespoilers` | Depredadores Bárbaros |
 | 70 | Anglers | `Civic_anglers.png` | `civicAnglers` | Pescadores |
-| 71 | Marine Machines | `Civic_anglers.png` | `civicAnglers` | Pescadores |
+| 71 | Marine Machines | `Civic_anglers.png` | `civicMachineAnglers` | Máquinas marinas |
 | 72 | Oppressive Autocracy | `Civic_dystopian_society.png` | `civicDystopianSociety` | Sociedad Distópica |
 | 73 | Sovereign Guardianship | `Civic_sovereign_guardianship.png` | `civicSovereignGuardianship` | Tutela Soberana |
 | 74 | Natural Design | `Civic_natural_design.png` | `civicNaturalDesign` | Diseño Natural |
@@ -101,9 +101,9 @@ Algunos principios distintos comparten icono; en ese caso el mismo archivo apare
 | 86 | Scorched World Heralds | `Civic_scorched_earth.png` | `civicScorchedEarth` | Tierra Quemada |
 | 87 | Void Reavers | `Civic_void_reavers.png` | `civicVoidReavers` | Saqueadores del Vacío |
 | 88 | Divine Sovereign | `Civic_psionic_sovereign.png` | `civicPsionicSovereign` | Soberano Psíquico |
-| 89 | Galactic Sovereign | `Civic_galactic_sovereign.png` | `civicGalacticSovereign` | Soberano Galáctico |
-| 90 | Corporate Sovereign | `Civic_galactic_sovereign.png` | `civicGalacticSovereign` | Soberano Galáctico |
-| 91 | Great Khan's Vision | `Civic_warrior_culture.png` | `civicWarriorCulture` | Visión del Gran Kan |
+| 89 | Galactic Sovereign | `Civic_galactic_sovereign.png` | `civicGalacticSovereign` | Soberano galáctico |
+| 90 | Corporate Sovereign | `Civic_galactic_sovereign.png` | `civicGalacticSovereignMegacorp` | Soberanía corporativa |
+| 91 | Great Khan's Vision | `Civic_warrior_culture.png` | `civicGreatKhansVision` | Visón del/de la gran kan |
 
 ## Mente colmena (40)
 
@@ -178,8 +178,8 @@ Algunos principios distintos comparten icono; en ese caso el mismo archivo apare
 | 16 | Astro-Mining Drones | `Civic_machine_astromining_drones.png` | `civicMachineAstrominingDrones` | Drones de Astrominería (Máquina) |
 | 17 | Memorialist | `Civic_machine_memorialist.png` | `civicMachineMemorialist` | Memorialista (Máquina) |
 | 18 | Spyware Directives | `Civic_machine_spybots.png` | `civicMachineSpybots` | Espíabots (Máquina) |
-| 19 | Hyper Lubrication Basin | `Civic_machine_toxic_baths.png` | `civicMachineToxicBaths` | Baños Tóxicos (Máquina) |
-| 20 | Mutagenic Spas | `Civic_machine_toxic_baths.png` | `civicMachineToxicBaths` | Baños Tóxicos (Máquina) |
+| 19 | Hyper Lubrication Basin | `Civic_machine_toxic_baths.png` | `civicMachineToxicBaths` | Cuenca de hiperlubricación |
+| 20 | Mutagenic Spas | `Civic_machine_toxic_baths.png` | `civicToxicBaths` | Balnearios mutagénicos |
 | 21 | Exploration Protocols | `Civic_machine_exploration_protocol.png` | `civicMachineExplorationProtocol` | Protocolo de Exploración (Máquina) |
 | 22 | Experience Cache | `Civic_memory_vault_machine.png` | `civicMachineMemoryVault` | Bóveda de Memoria (Máquina) |
 | 23 | Sovereign Circuits | `Civic_machine_upkeep_twister.png` | `civicMachineSovereignCircuits` | Circuitos Soberanos (Máquina) |
@@ -229,8 +229,8 @@ Algunos principios distintos comparten icono; en ese caso el mismo archivo apare
 | 17 | Public Relations Specialists | `Civic_public_relations_specialists.png` | `civicPublicRelationsSpecialists` | Especialistas en Relaciones Públicas |
 | 18 | Corporate Death Cult | `Civic_death_cult_corporate.png` | `civicCorporateDeathCult` | Culto a la Muerte (Corporativo) |
 | 19 | Permanent Employment | `Civic_permanent_employment.png` | `civicPermanentEmployment` | Empleo Permanente |
-| 20 | Mutagenic Luxury | `Civic_corporate_toxic_baths.png` | `civicCorporateToxicBaths` | Baños Tóxicos (Corporativo) |
-| 21 | Luxury Lubrication Pools | `Civic_corporate_toxic_baths.png` | `civicCorporateToxicBaths` | Baños Tóxicos (Corporativo) |
+| 20 | Mutagenic Luxury | `Civic_corporate_toxic_baths.png` | `civicCorporateToxicBaths` | Lujo mutagénico |
+| 21 | Luxury Lubrication Pools | `Civic_corporate_toxic_baths.png` | `civicCorporateToxicBathsIndividualMachine` | Tinas de lubricación de lujo |
 | 22 | Refurbishment Division | `Civic_corporate_scavengers.png` | `civicCorporateScavengers` | Carroñeros (Corporativo) |
 | 23 | Shareholder Values | `Civic_corporate_relentless_industrialists.png` | `civicCorporateRelentlessIndustrialists` | Industriales Implacables (Corporativo) |
 | 24 | Privatized Exploration | `Civic_privatized_exploration.png` | `civicPrivatizedExploration` | Exploración Privatizada |
@@ -252,8 +252,8 @@ Algunos principios distintos comparten icono; en ese caso el mismo archivo apare
 | 40 | Star Liner Academy | `Civic_corporate_flight_schools.png` | `civicCorporateFlightSchools` | Escuelas de Vuelo (Corporativo) |
 | 41 | Stellar Encounters Ltd | `Civic_corporate_star_seekers.png` | `civicCorporateStarSeekers` | Buscadores de Estrellas (Corporativo) |
 | 42 | Criminal Heritage | `Civic_criminal_heritage.png` | `civicCriminalHeritage` | Herencia Criminal |
-| 43 | Trawling Operations | `Civic_corporate_anglers.png` | `civicCorporateAnglers` | Pescadores (Corporativo) |
-| 44 | Maritime Robotics | `Civic_corporate_anglers.png` | `civicCorporateAnglers` | Pescadores (Corporativo) |
+| 43 | Trawling Operations | `Civic_corporate_anglers.png` | `civicCorporateAnglers` | Operaciones de arrastre |
+| 44 | Maritime Robotics | `Civic_corporate_anglers.png` | `civicCorporateMachineAnglers` | Robótica marítima |
 | 45 | Corporate Protectorate | `Civic_corporate_sovereign_guardianship.png` | `civicCorporateSovereignGuardianship` | Tutela Soberana (Corporativo) |
 | 46 | Shadow Corporation | `Civic_corporate_dark_consortium.png` | `civicCorporateDarkConsortium` | Consorcio Oscuro (Corporativo) |
 | 47 | Augmentation Bazaars | `Civic_augmentation_bazaars.png` | `civicCorporateAugmentationBazaars` | Bazares de Aumento (Corporativo) |

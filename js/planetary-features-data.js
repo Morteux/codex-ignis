@@ -70,7 +70,7 @@ export const DEPOSIT_FEATURE_BODIES = ["continental", "ocean", "tropical", "sava
 
 /** Uncapped district groups (wiki *Districts*, "Uncapped if either"): Anglers civics on an Ocean World make agriculture uncapped. */
 export const UNCAPPED_DISTRICTS = [
-  { district: "agriculture", bodies: ["ocean"], civics: ["civicAnglers", "civicCorporateAnglers"] }
+  { district: "agriculture", bodies: ["ocean"], civics: ["civicAnglers", "civicCorporateAnglers", "civicMachineAnglers", "civicCorporateMachineAnglers"] }
 ];
 
 /** Deposit features a planet has according to the wiki (warning outside this range). */

@@ -19,7 +19,7 @@ Game values that only apply under a condition (nomadic costs, gestalt jobs, trig
 | bombardment_stances | — | 13 | — | — | — | no simulator data |
 | [buildings](buildings.md) | 515 | 515 | 515 | 7 | 0 | 0 |
 | casus_belli | — | 47 | — | — | — | no simulator data |
-| [civics](civics.md) | 236 | 292 | 233 | 0 | 3 | 59 |
+| [civics](civics.md) | 242 | 292 | 239 | 0 | 3 | 53 |
 | councilors | — | 189 | — | — | — | no simulator data |
 | crisis_levels | — | 30 | — | — | — | no simulator data |
 | crisis_objectives | — | 42 | — | — | — | no simulator data |

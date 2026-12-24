@@ -1,6 +1,6 @@
 # Codex Ignis — tareas pendientes
 
-> Progreso: **250 / 293 tareas (85%)**
+> Progreso: **251 / 294 tareas (85%)**
 
 Leyenda: `[ ]` pendiente · `[x]` hecha · ❓ espera tu decisión. Reglas: `~/.claude/CLAUDE.md` §7. Diseño: el DDW (`docs/DDW.md`, `CLAUDE.md` §1). Secciones terminadas: `tasks-archive.md`. Pruebas manuales: `manual-tests.md`. El orden de las secciones es una propuesta.
 
@@ -162,7 +162,7 @@ Pasadas de `DECISIONS_TO_REVIEW.md` al migrar al flujo global. Cuando el dueño 
   - Nota: se quitaron porque los archivos ni las confirman ni las contradicen.
   - Pregunta: ¿se quitan también del banco 4.5.4?
   - Respuesta: Si, aunque de normal, no quiero que hagas mantenimiento ni tengas en cuenta preguntas o datos antiguos. Centrate siempre en la última versión disponible siempre que sea posible (dueño, 2026-12-24)
-- [ ] **T5909** Principios que comparten casilla (T1504): separar o no las 11 casillas que juntan varios nombres (Pescadores / Máquinas marinas…)
+- [x] **T5909** Principios que comparten casilla (T1504): separar o no las 11 casillas que juntan varios nombres (Pescadores / Máquinas marinas…)
   - Nota: algunos son principios distintos en el juego. Cambia el bingo y la lista de principios de Architect.
   - Pregunta: ¿se separan?
   - Respuesta: Si es posible separalos por tipo. Según autoridad, especie, etc. Así quizás queda más claro incluso cuando tienen el mismo icono o nombre. (dueño, 2026-12-24)
@@ -209,6 +209,10 @@ Pasadas de `DECISIONS_TO_REVIEW.md` al migrar al flujo global. Cuando el dueño 
 - [ ] **T5918** Bingo de autoridades: ordenar las casillas por autoridad base, una fila cada una (democrática y después sus autoridades avanzadas, oligárquica y las suyas…) (dueño, 2026-12-24, respuesta a T5913)
 - [ ] **T5919** Architect, cola de construcción de los imperios nómadas: sumar la capacidad de la cola (`planet_building_capacity_add`) de los edificios y módulos de la nave arca (`00_arkship_colony_buildings.txt` +2/+3, `00_arkship_spinal_modules.txt` +4, `00_arkship_utility_modules.txt` +1) (encontrado en T5903)
 - [ ] **T5920** Guía de crecimiento de naves biológicas (`js/content.js`, es/en/jp): mencionar que el aura de +3 de crecimiento (Feromonas de desarrollo) es solo de las arcanaves de Nomads y que la que montan las naves biológicas da +2 (archivos de 4.6.0) (encontrado en T5905)
+- [ ] **T5921** Casillas con nombres alternativos de un mismo principio (encontrado en T5909): «Enjambre devorador / Terrávoro / Devorar natura», «Drones cordicépticos / Simbiontes cordicépticos», «Drones autónomos / Simbiontes autónomos» y «Sirviente descontrolado / Sirviente hospitalario»
+  - Nota: T5909 separó los 7 grupos de principios distintos del juego (Pescadores / Máquinas marinas…). Estos 4 son un solo principio del juego que cambia de nombre según la especie u origen (litoide, Natura…), así que en Architect son uno.
+  - ❓ Bloqueada: ¿se separan solo en el bingo (una casilla por nombre, con el mismo icono) o se quedan juntos?
+  - Respuesta: _pendiente_
   - Nota: el dueño corrige la guía a mano (dueño, 2026-12-24); la guía no menciona las arcanaves.
   - ❓ Bloqueada: el dueño escribe el texto en español (después se traduce al inglés y al japonés).
   - Respuesta: _pendiente_

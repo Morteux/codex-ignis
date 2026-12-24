@@ -31,8 +31,9 @@ no string for. Everything written here is accepted by the owner (2026-12-04).
   find, or finds wrongly, are fixed in `tools/extract/game_name_overrides.json`
   (`{"key": "set/gameId"}`, or `null` to keep the hand-written text).
 - Only names that are exactly one game item get an official string from the matching. A key that
-  groups several civics under one card gets a list of targets in the overrides and its name is
-  their official names joined with " / " (T1504: "Pescadores / Máquinas marinas"); alternative names
+  groups several names under one card gets a list of targets in the overrides and its name is
+  their official names joined with " / " (T1504: "Devouring Swarm / Terravore / Devouring Wilderness"; since
+  T5909 different game civics, such as Anglers and Marine Machines, have their own key); alternative names
   that are not civics of their own (Terravore, Hospitality Servitor…) are localisation keys read from
   the game folder (`civicVariants`). Hand-made labels that combine items with a qualifier
   ("Cheap Thrills (Virtual hunting ground)") or describe something the game does not name stay

@@ -1,6 +1,6 @@
 {
   "rulesetId": "stellaris-pc-4.6.2",
-  "count": 997,
+  "count": 1003,
   "keys": {
     "authorityCorporate": "authorities/auth_corporate",
     "authorityDemocratic": "authorities/auth_democratic",
@@ -218,10 +218,7 @@
     "buildingWasteReprocessingCenter": "buildings/building_waste_reprocessing_center",
     "buildingXenobiologicalLab": "buildings/building_biolab_1",
     "civicAgrarianIdyll": "civics/civic_agrarian_idyll",
-    "civicAnglers": [
-      "civics/civic_anglers",
-      "civics/civic_machine_anglers"
-    ],
+    "civicAnglers": "civics/civic_anglers",
     "civicAristocraticElite": "civics/civic_aristocratic_elite",
     "civicAscensionists": "civics/civic_ascensionists",
     "civicAstrometeorology": "civics/civic_astrometeorology",
@@ -235,10 +232,7 @@
     "civicChosen": "civics/civic_chosen",
     "civicCitizenService": "civics/civic_citizen_service",
     "civicCivilEducation": "civics/civic_civil_education",
-    "civicCorporateAnglers": [
-      "civics/civic_corporate_anglers",
-      "civics/civic_corporate_machine_anglers"
-    ],
+    "civicCorporateAnglers": "civics/civic_corporate_anglers",
     "civicCorporateAscensionists": "civics/civic_corporate_ascensionists",
     "civicCorporateAstrometeorology": "civics/civic_astrometeorology_megacorp",
     "civicCorporateAugmentationBazaars": "civics/civic_augmentation_bazaars",
@@ -262,6 +256,7 @@
     "civicCorporateHedonism": "civics/civic_corporate_hedonism",
     "civicCorporateHiredGuns": "civics/civic_corporate_hired_guns",
     "civicCorporateHyperspaceSpecialty": "civics/civic_corporate_hyperspace_specialty",
+    "civicCorporateMachineAnglers": "civics/civic_corporate_machine_anglers",
     "civicCorporateMemoryVault": "civics/civic_memory_vault_corporate",
     "civicCorporateOpenStarsSovereignty": "civics/civic_corporate_open_stars_sovereignty",
     "civicCorporatePlanetscapers": "civics/civic_environmental_architects_megacorp",
@@ -274,10 +269,8 @@
     "civicCorporateSuperstitiousBeliefs": "civics/civic_corporate_superstitious_beliefs",
     "civicCorporateTankbound": "civics/civic_tankbound_corporate",
     "civicCorporateTaskDelegation": "civics/civic_task_delegation_corporate",
-    "civicCorporateToxicBaths": [
-      "civics/civic_corporate_toxic_baths",
-      "civics/civic_corporate_toxic_baths_individual_machine"
-    ],
+    "civicCorporateToxicBaths": "civics/civic_corporate_toxic_baths",
+    "civicCorporateToxicBathsIndividualMachine": "civics/civic_corporate_toxic_baths_individual_machine",
     "civicCorporateTwistedExperimenters": "civics/civic_twisted_experimenters_corporate",
     "civicCorporateWorldForgers": "civics/civic_corporate_world_forgers",
     "civicCorveeSystem": "civics/civic_corvee_system",
@@ -314,13 +307,12 @@
     "civicFreeTraders": "civics/civic_free_traders",
     "civicFunctionalArchitecture": "civics/civic_functional_architecture",
     "civicGalacticCurators": "civics/civic_galactic_curators",
-    "civicGalacticSovereign": [
-      "civics/civic_galactic_sovereign",
-      "civics/civic_galactic_sovereign_megacorp"
-    ],
+    "civicGalacticSovereign": "civics/civic_galactic_sovereign",
+    "civicGalacticSovereignMegacorp": "civics/civic_galactic_sovereign_megacorp",
     "civicGalvanicSymbiosis": "civics/civic_galvanic_symbiosis",
     "civicGeneticIdentification": "civics/civic_genetic_identification",
     "civicGospelOfTheMasses": "civics/civic_gospel_of_the_masses",
+    "civicGreatKhansVision": "civics/civic_great_khans_vision",
     "civicGuidedSapience": "civics/civic_guided_sapience",
     "civicHeroicTales": "civics/civic_heroic_tales",
     "civicHiredGuns": "civics/civic_hired_guns",
@@ -372,6 +364,7 @@
     "civicIndividualMachineReplication": "civics/civic_individual_machine_replication",
     "civicIndividualMachineWarbots": "civics/civic_individual_machine_warbots",
     "civicInwardPerfection": "civics/civic_inwards_perfection",
+    "civicMachineAnglers": "civics/civic_machine_anglers",
     "civicMachineAscensionists": "civics/civic_machine_ascensionists",
     "civicMachineAssimilator": "civics/civic_machine_assimilator",
     "civicMachineAstrometeorology": "civics/civic_astrometeorology_machine",
@@ -413,10 +406,7 @@
     "civicMachineSuperstitiousBeliefs": "civics/civic_machine_superstitious_beliefs",
     "civicMachineTacticalAlgorithms": "civics/civic_machine_tactical_algorithms",
     "civicMachineTerminator": "civics/civic_machine_terminator",
-    "civicMachineToxicBaths": [
-      "civics/civic_machine_toxic_baths",
-      "civics/civic_toxic_baths"
-    ],
+    "civicMachineToxicBaths": "civics/civic_machine_toxic_baths",
     "civicMachineUnitaryCohesion": "civics/civic_machine_unitary_cohesion",
     "civicMachineWarbots": "civics/civic_machine_warbots",
     "civicMachineWorldForgers": "civics/civic_machine_world_forgers",
@@ -471,20 +461,15 @@
     "civicSuperstitiousBeliefs": "civics/civic_superstitious_beliefs",
     "civicTankbound": "civics/civic_tankbound",
     "civicTechnocracy": "civics/civic_technocracy",
-    "civicToxicBaths": [
-      "civics/civic_toxic_baths",
-      "civics/civic_toxic_baths_individual_machine"
-    ],
+    "civicToxicBaths": "civics/civic_toxic_baths",
+    "civicToxicBathsIndividualMachine": "civics/civic_toxic_baths_individual_machine",
     "civicTradingPosts": "civics/civic_trading_posts",
     "civicTwistedExperimenters": "civics/civic_twisted_experimenters",
     "civicVoidHive": "civics/civic_void_hive",
     "civicVoidReavers": "civics/civic_void_reavers",
     "civicWarmongers": "civics/civic_warmongers",
     "civicWarmongersCorporate": "civics/civic_warmongers_corporate",
-    "civicWarriorCulture": [
-      "civics/civic_warrior_culture",
-      "civics/civic_great_khans_vision"
-    ],
+    "civicWarriorCulture": "civics/civic_warrior_culture",
     "civicWorkerCoop": "civics/civic_worker_coop",
     "civicWorldForgers": "civics/civic_world_forgers",
     "designationAgriWorld": "designations/col_farming",

@@ -32,7 +32,8 @@
  *    In an illegal building the bonus applies to the colony's Criminal jobs
  *    instead (owner decision 2026-11-20, as the Private Security Company).
  *    `perCivic` is added once per OWNER civic in `civics`; `allCivics: true`
- *    = the extra is given only with every civic in `civics` (Corporate Clinic).
+ *    = the extra is given only with every civic in `civics` (Corporate Clinic). An inner list in `civics` is one
+ *    civic in any of its versions (T5909: Mutagenic Luxury or Luxury Lubrication Pools).
  *  - colony: other colony effects { tradeFromJobsPct, workerOutputPct,
  *    happinessPct, amenitiesPer100: { jobs, amount } } and `info` (i18n keys of
  *    effects shown but not computed: ethics attraction, army experience, aura...).
@@ -148,9 +149,9 @@ export const BRANCH_OFFICE_BUILDINGS = [
   { id: "fastFoodChain", i18nKey: "branchFastFoodChain", img: "buildings/building_food_conglomerate.png", kind: "corporate", maxPerColony: 1,
     illegal: { id: "bioReprocessingPlants", i18nKey: "branchBioReprocessingPlants", img: "buildings/building_bio_reprocessing_facilities.png" },
     jobs: { farmer: 200 },
-    // Trawling Operations and Maritime Robotics share the corporate anglers icon (one key).
-    jobTrade: [trade(["farmer"], 0.1, 0.1, ["civicPermanentEmployment", "civicCorporateAnglers", "civicCorporateBeastmasters", "civicCorporateDeepSleep"])],
-    owner: { perBranchValue: { food: 10 }, [CAPITAL_TRADERS]: ["civicPermanentEmployment", "civicCorporateAnglers", "civicCorporateBeastmasters", "civicCorporateDeepSleep"] },
+    // Trawling Operations or Maritime Robotics (T5909: own keys) count as one civic.
+    jobTrade: [trade(["farmer"], 0.1, 0.1, ["civicPermanentEmployment", ["civicCorporateAnglers", "civicCorporateMachineAnglers"], "civicCorporateBeastmasters", "civicCorporateDeepSleep"])],
+    owner: { perBranchValue: { food: 10 }, [CAPITAL_TRADERS]: ["civicPermanentEmployment", "civicCorporateAnglers", "civicCorporateMachineAnglers", "civicCorporateBeastmasters", "civicCorporateDeepSleep"] },
     upkeep: { energy: 2 }, cost: cost(360, 10, 500, "volatile_motes", 50),
     // wiki note: does not prohibit Nanite Worlds (likely a bug) — Nanite Worlds have no branch offices anyway
     requires: [notCelestial("relic", "hive", "machine")] },
@@ -224,12 +225,12 @@ export const BRANCH_OFFICE_BUILDINGS = [
     requires: [civic("civicGospelOfTheMasses"), branch("illegal")] },
   { id: "corporateClinic", i18nKey: "branchCorporateClinic", img: "buildings/building_corporate_clinic.png", kind: "civic", maxPerColony: 1,
     jobs: { medical_worker: 200 },
-    // Per 100 Medical Workers: +100 amenities; +2 trade, +1 more with BOTH Pharma State and Mutagenic Luxury (Luxury Lubrication Pools shares its key)
-    jobTrade: [{ jobs: ["medical_worker"], amount: 2, perCivic: 1, civics: ["civicPrivateHealthcareCorporate", "civicCorporateToxicBaths"], allCivics: true }],
+    // Per 100 Medical Workers: +100 amenities; +2 trade, +1 more with BOTH Pharma State and Mutagenic Luxury or Luxury Lubrication Pools
+    jobTrade: [{ jobs: ["medical_worker"], amount: 2, perCivic: 1, civics: ["civicPrivateHealthcareCorporate", ["civicCorporateToxicBaths", "civicCorporateToxicBathsIndividualMachine"]], allCivics: true }],
     colony: { amenitiesPer100: { jobs: ["medical_worker"], amount: 100 } },
-    owner: { perBranchValue: { energy: 8, unity: 2 }, [CAPITAL_TRADERS]: ["civicPrivateHealthcareCorporate", "civicCorporateToxicBaths"] },
+    owner: { perBranchValue: { energy: 8, unity: 2 }, [CAPITAL_TRADERS]: ["civicPrivateHealthcareCorporate", "civicCorporateToxicBaths", "civicCorporateToxicBathsIndividualMachine"] },
     upkeep: { consumer_goods: 1 }, cost: cost(480, 25, 800, "rare_crystals", 80),
-    requires: [civic("civicPrivateHealthcareCorporate", "civicCorporateToxicBaths")] },
+    requires: [civic("civicPrivateHealthcareCorporate", "civicCorporateToxicBaths", "civicCorporateToxicBathsIndividualMachine")] },
   { id: "offworldImplantHub", i18nKey: "branchOffworldImplantHub", img: "buildings/building_corporate_augmentation_bazaars.png", kind: "civic", maxPerColony: 1,
     jobs: { augmentor: 200 },
     jobTrade: [trade(["augmentor"], 1, 0, [])],
@@ -253,7 +254,7 @@ export const BRANCH_OFFICE_BUILDINGS = [
     jobTrade: [trade(["merchant"], 1, 0, [])],
     owner: { perBranchValue: { energy: 8, trade: 20 }, info: ["branchInfoDiplomaticWeight"] },
     upkeep: {}, cost: cost(600, 25, 1000, "alloys", 100),
-    requires: [{ type: "anyOf", scope: "owner", rules: [civic("civicGalacticSovereign"), ownerUnmodelled("branchReqImperialCharter")] }] },
+    requires: [{ type: "anyOf", scope: "owner", rules: [civic("civicGalacticSovereignMegacorp"), ownerUnmodelled("branchReqImperialCharter")] }] },
 
   // ── Ascension corporate buildings (same building in legal and illegal branch offices) ──
   { id: "aiEmporium", i18nKey: "branchAiEmporium", img: "buildings/building_ai_emporium.png", kind: "ascension", maxPerColony: 1,
@@ -293,7 +294,7 @@ export const BRANCH_OWNER_CIVICS = (() => {
   });
   BRANCH_OFFICE_BUILDINGS.forEach((building) => {
     addRules(building.requires || []);
-    [...(building.jobTrade || []), ...(building.illegalJobTrade || [])].forEach((entry) => entry.civics.forEach((key) => keys.add(key)));
+    [...(building.jobTrade || []), ...(building.illegalJobTrade || [])].forEach((entry) => entry.civics.flat().forEach((key) => keys.add(key)));
     (building.owner?.capitalTraders || []).forEach((key) => keys.add(key));
   });
   return [...keys].sort();
@@ -406,7 +407,8 @@ export function branchBuildingJobs(building, illegal) {
 export function branchJobTrade(building, illegal, ownerCivicIds) {
   const entries = illegal && building.illegalJobTrade ? building.illegalJobTrade : (building.jobTrade || []);
   return entries.map((entry) => {
-    const matched = entry.civics.filter((key) => ownerCivicIds.includes(key));
+    // T5909: an inner list is one civic in any of its versions (Mutagenic Luxury / Luxury Lubrication Pools).
+    const matched = entry.civics.filter((key) => [key].flat().some((one) => ownerCivicIds.includes(one)));
     const extra = entry.allCivics ? (matched.length === entry.civics.length ? entry.perCivic : 0) : entry.perCivic * matched.length;
     const total = Math.round((entry.amount + extra) * 1000) / 1000;
     return { entry, jobs: isIllegalVariant(building, illegal) && !building.illegalJobTrade ? ["criminal"] : entry.jobs, total };

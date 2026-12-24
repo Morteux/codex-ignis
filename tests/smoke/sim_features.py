@@ -123,10 +123,10 @@ async def run(t):
         return await pg.evaluate("()=>[...document.querySelectorAll('.planet-district-card')[3].querySelectorAll('option')].map(o=>[o.value,o.disabled,o.textContent])")
     await pg.evaluate("()=>localStorage.clear()"); await pg.reload(); await pg.wait_for_timeout(500)
     await tab("empire")
-    # T2535: in 4.6.0 Anglers / Marine Machines are regular civics (Marine Machines is for machine species), not Machine Intelligence
+    # T2535: in 4.6.0 Anglers and Marine Machines are regular civics (Marine Machines is for machine species), not Machine Intelligence
     await ethic("Fanatic Materialist"); await ethic("Xenophile")
     await pg.evaluate("()=>[...document.querySelectorAll('#empire-authority-list button')].find(b=>b.innerText.startsWith('Democratic')).click()")
-    await civic_toggle("Anglers / Marine Machines")
+    await civic_toggle("Anglers")
     await body("Ocean World")
     ao = {v: (d, txt) for v, d, txt in await agri_opts()}
     check("Anglers on Ocean: Agricultural Focus disabled with the reason", ao.get("agriculturalFocus", (False, ""))[0] and "Not available with: Anglers" in ao["agriculturalFocus"][1] and "Ocean" in ao["agriculturalFocus"][1], ao.get("agriculturalFocus"))
@@ -140,7 +140,7 @@ async def run(t):
     check("Anglers on Arid: Farmers again, Aquaculture dropped", "Farmer" in jobs and "Angler" not in jobs, jobs[:600])
     ao = {v: d for v, d, _ in await agri_opts()}
     check("Anglers on Arid: Agricultural Focus available", ao.get("agriculturalFocus") is False, ao)
-    await civic_toggle("Anglers / Marine Machines")
+    await civic_toggle("Anglers")
     await body("Continental World")
 
     # P10.10: building requirement columns (Experimental Sentencing family, not Materialist; Uplink Node not Rogue Servitor)

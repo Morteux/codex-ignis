@@ -70,10 +70,10 @@ export const ORIGIN_BINGO = [
 ];
 
 /**
- * Civics: 226 entries, one per icon (civics/ folder of the assets API). The "civicXxx" key
+ * Civics: 243 entries, one per game civic (civics/ folder of the assets API). The "civicXxx" key
  * comes from the icon file name; the text of each key is in js/i18n.js and the official names
- * (wiki 4.5.2) in principios_del_juego.md. Some keys cover several civics that share an icon;
- * their names are joined with " / ".
+ * (wiki 4.5.2) in principios_del_juego.md. Different game civics have their own key even when they
+ * share an icon (T5909); a key with alternative names of one civic joins them with " / ".
  *
  * To add a civic: upload its icon to civics/, add a line
  * { img: "civics/Civic_xxx.png", i18nKey: "civicXxx" } here, its text in the three language
@@ -82,6 +82,7 @@ export const ORIGIN_BINGO = [
 export const PRINCIPLE_BINGO = [
   { img: "civics/Civic_agrarian_idyll.png", i18nKey: "civicAgrarianIdyll" },
   { img: "civics/Civic_anglers.png", i18nKey: "civicAnglers" },
+  { img: "civics/Civic_machine_anglers.png", i18nKey: "civicMachineAnglers" },
   { img: "civics/Civic_aristocratic_elite.png", i18nKey: "civicAristocraticElite" },
   { img: "civics/Civic_ascensionists.png", i18nKey: "civicAscensionists" },
   { img: "civics/Civic_astrometeorology.png", i18nKey: "civicAstrometeorology" },
@@ -96,6 +97,7 @@ export const PRINCIPLE_BINGO = [
   { img: "civics/Civic_citizen_service.png", i18nKey: "civicCitizenService" },
   { img: "civics/Civic_civil_education.png", i18nKey: "civicCivilEducation" },
   { img: "civics/Civic_corporate_anglers.png", i18nKey: "civicCorporateAnglers" },
+  { img: "civics/Civic_corporate_machine_anglers.png", i18nKey: "civicCorporateMachineAnglers" },
   { img: "civics/Civic_corporate_ascensionists.png", i18nKey: "civicCorporateAscensionists" },
   { img: "civics/Civic_astrometeorology_megacorp.png", i18nKey: "civicCorporateAstrometeorology" },
   { img: "civics/Civic_augmentation_bazaars.png", i18nKey: "civicCorporateAugmentationBazaars" },
@@ -132,6 +134,7 @@ export const PRINCIPLE_BINGO = [
   { img: "civics/Civic_tankbound_corporate.png", i18nKey: "civicCorporateTankbound" },
   { img: "civics/Civic_task_delegation_corporate.png", i18nKey: "civicCorporateTaskDelegation" },
   { img: "civics/Civic_corporate_toxic_baths.png", i18nKey: "civicCorporateToxicBaths" },
+  { img: "civics/Civic_corporate_toxic_baths_individual_machine.png", i18nKey: "civicCorporateToxicBathsIndividualMachine" },
   { img: "civics/Civic_twisted_experimenters_corporate.png", i18nKey: "civicCorporateTwistedExperimenters" },
   { img: "civics/Civic_corporate_world_forgers.png", i18nKey: "civicCorporateWorldForgers" },
   { img: "civics/Civic_corvee_system.png", i18nKey: "civicCorveeSystem" },
@@ -165,6 +168,7 @@ export const PRINCIPLE_BINGO = [
   { img: "civics/Civic_functional_architecture.png", i18nKey: "civicFunctionalArchitecture" },
   { img: "civics/Civic_galactic_curators.png", i18nKey: "civicGalacticCurators" },
   { img: "civics/Civic_galactic_sovereign.png", i18nKey: "civicGalacticSovereign" },
+  { img: "civics/Civic_galactic_sovereign.png", i18nKey: "civicGalacticSovereignMegacorp" },
   { img: "civics/Civic_galvanic_symbiosis.png", i18nKey: "civicGalvanicSymbiosis" },
   { img: "civics/Civic_genetic_identification.png", i18nKey: "civicGeneticIdentification" },
   { img: "civics/Civic_gospel_of_the_masses.png", i18nKey: "civicGospelOfTheMasses" },
@@ -307,6 +311,7 @@ export const PRINCIPLE_BINGO = [
   { img: "civics/Civic_tankbound.png", i18nKey: "civicTankbound" },
   { img: "civics/Civic_technocracy.png", i18nKey: "civicTechnocracy" },
   { img: "civics/Civic_toxic_baths.png", i18nKey: "civicToxicBaths" },
+  { img: "civics/Civic_toxic_baths_individual_machine.png", i18nKey: "civicToxicBathsIndividualMachine" },
   { img: "civics/Civic_trading_posts.png", i18nKey: "civicTradingPosts" },
   { img: "civics/Civic_twisted_experimenters.png", i18nKey: "civicTwistedExperimenters" },
   { img: "civics/Civic_void_hive.png", i18nKey: "civicVoidHive" },
@@ -314,6 +319,7 @@ export const PRINCIPLE_BINGO = [
   { img: "civics/Civic_warmongers.png", i18nKey: "civicWarmongers" },
   { img: "civics/Civic_warmongers_corporate.png", i18nKey: "civicWarmongersCorporate" },
   { img: "civics/Civic_warrior_culture.png", i18nKey: "civicWarriorCulture" },
+  { img: "civics/Civic_warrior_culture.png", i18nKey: "civicGreatKhansVision" },
   { img: "civics/Civic_worker_coop.png", i18nKey: "civicWorkerCoop" },
   { img: "civics/Civic_world_forgers.png", i18nKey: "civicWorldForgers" },
 ];

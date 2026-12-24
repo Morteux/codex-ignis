@@ -5,7 +5,7 @@
  "extractorOutput": "data/generated/stellaris-pc-4.6.2/",
  "review": {
   "report": "reports/stellaris-pc-4.6.2/summary.json",
-  "sha256": "8b816aa1bccd19692f0fbe6e0f599f720d937d71ffa70fa2445a1b3ba499f6c5",
+  "sha256": "55e977c0192251184e3db57ea0eb1cdf8b49511d0d9fbf7448052c68362f1357",
   "decisions": "DECISIONS_TO_REVIEW.md (T1402, T1403)"
  },
  "verificationSummary": {
@@ -241,20 +241,20 @@
  },
  "files": {
   "js/body-type-data.js": "fe7d57d26bd259ddc9a2e2241d5bd2b46598d5afd438309d0b4b4dadcad075c3",
-  "js/branch-office-data.js": "e4170d91fb0c3a68a3f78038cf2f20021eb212b483e57b0403d7590604e66813",
+  "js/branch-office-data.js": "c286961d37c9f6ddee4970e2d7787f09a79407ed3aa324d3f92a740ee6bbfb75",
   "js/build-time-data.js": "c36b3a418992349a229b9648c9f5cb11c7672e5e009dd1093a1918ad3d8be207",
   "js/celestial-data.js": "f410e3942fe13e9a37b08c1623fbf38ef12b754538905044656b7f6aca12b59a",
   "js/civic-effects-data.js": "3ba98289e781bd9518a77cea9fc939d7587d7e42039ded0c437e7ffdb3d1459d",
-  "js/civic-rules.js": "246c977ab8674d171b1bf31720a1b1bb6b3ee49950617a1ba2c9ccbc206c5ac2",
+  "js/civic-rules.js": "149844b3e74afd4f4ae0d1ebf50f2fd1749279de6015e04ad62c2f9123c6877a",
   "js/data-version.js": "f94243d6ba4399848fc217b46fe77c2a704359e3eba0a68605d5d24c12d3db17",
   "js/designation-data.js": "5286ec54f93f911f533e612bec9badbd6c824a861e3eaa1b1890d2d760b18c22",
   "js/edict-data.js": "440ea17a2880fa19620154358d2cce6d20be083066c91193b93e90a68d68bd95",
   "js/empire-data.js": "d9fc4cdf41f1e73893fe702aed188b01d1e68bab3b0fa773d41f5179dc1a6171",
-  "js/game-job-data.js": "4b27627438cd5a066bc79f8e5d96c9dd89a62c2de44ac5765fc1d007d73556a8",
+  "js/game-job-data.js": "aa81f9880127d9ad0e1da084297b6c09eec69ef953e3bae0b99b1867d1453fdf",
   "js/living-standard-data.js": "593e68e69c523e98437de9c29b3f879f8bf86648d6a5d2f62cd2ec69179e54fe",
-  "js/planet-data.js": "9a2023369958f3ebede96287777e0948b98ef825b09ca9d6a0c6e848b24efe4a",
+  "js/planet-data.js": "fe20de841ef33eb58d44ae4896767a271be944668a77a9377e2560dfda14c531",
   "js/planet-modifier-data.js": "ae0a64431dfb11a1de2f68f623c4d7bd047469d2a55fa0944df4cbc5ab924dce",
-  "js/planetary-features-data.js": "f100b55927f38f62d4fadb4d75cd8a82b7e454f0985672477b82a30f3d370b70",
+  "js/planetary-features-data.js": "a08e52229c016563d474e7fce98444eae516a4d044ad959346d12e77b0356713",
   "js/policy-data.js": "4a225dc916615024e3fec77c45da9dcc21dd762bab60589deb88893ad04791c6",
   "js/stacking-rules.js": "79580587616eb84192e3a59c4064a10f80f942b77e4bc2cec80c18fe4abee49b",
   "js/tech-data/stellaris-pc-4.6.2.js": "9229941bd07c79e0810b6ca15e7c235b06ec2cec34ae5bf7cd2d658329407538"

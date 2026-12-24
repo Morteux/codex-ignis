@@ -5,26 +5,17 @@
   "policyMutualAid": "policies/trade_policy_mutual_aid",
   "buildingHabitatAdministration": "buildings/building_hab_capital",
   "buildingParadiseDomes": "buildings/building_paradise_dome",
-  "civicAnglers": [
-    "civics/civic_anglers",
-    "civics/civic_machine_anglers"
-  ],
-  "civicCorporateAnglers": [
-    "civics/civic_corporate_anglers",
-    "civics/civic_corporate_machine_anglers"
-  ],
-  "civicCorporateToxicBaths": [
-    "civics/civic_corporate_toxic_baths",
-    "civics/civic_corporate_toxic_baths_individual_machine"
-  ],
+  "civicAnglers": "civics/civic_anglers",
+  "civicCorporateAnglers": "civics/civic_corporate_anglers",
+  "civicCorporateToxicBaths": "civics/civic_corporate_toxic_baths",
+  "civicGalacticSovereign": "civics/civic_galactic_sovereign",
+  "civicMachineToxicBaths": "civics/civic_machine_toxic_baths",
+  "civicToxicBaths": "civics/civic_toxic_baths",
+  "civicWarriorCulture": "civics/civic_warrior_culture",
   "civicDevouringSwarm": [
     "civics/civic_hive_devouring_swarm",
     "civicVariants/civic_hive_devouring_swarm_lithoid",
     "civicVariants/civic_hive_devouring_swarm_wilderness"
-  ],
-  "civicGalacticSovereign": [
-    "civics/civic_galactic_sovereign",
-    "civics/civic_galactic_sovereign_megacorp"
   ],
   "civicHiveAstrometeorology": "civics/civic_astrometeorology_hive",
   "civicHiveCordycepticDrones": [
@@ -39,18 +30,6 @@
   "civicMachineServitor": [
     "civics/civic_machine_servitor",
     "civicVariants/civic_machine_servitor_forever_cruise"
-  ],
-  "civicMachineToxicBaths": [
-    "civics/civic_machine_toxic_baths",
-    "civics/civic_toxic_baths"
-  ],
-  "civicToxicBaths": [
-    "civics/civic_toxic_baths",
-    "civics/civic_toxic_baths_individual_machine"
-  ],
-  "civicWarriorCulture": [
-    "civics/civic_warrior_culture",
-    "civics/civic_great_khans_vision"
   ],
   "designationEcumenopolisFactory": "designations/col_ecu_factory",
   "designationEcumenopolisFoundry": "designations/col_ecu_foundry",

@@ -20,11 +20,15 @@ async def run(t):
           [names.get(l, {}).get("jobMiner") for l in ("es", "en", "jp")] == ["Minero", "Miner", "鉱山労働者"]
           and [names.get(l, {}).get("resourceEnergy") for l in ("es", "en", "jp")] == ["Créditos energéticos", "Energy Credits", "エネルギー通貨"],
           {l: (names.get(l, {}).get("jobMiner"), names.get(l, {}).get("resourceEnergy")) for l in ("es", "en", "jp")})
-    grouped = node_json("const o={};for(const l of ['es','en','jp']){const m=await import('./js/game-names/'+l+'.js');o[l]=[m.names.civicAnglers,m.names.civicDevouringSwarm,m.names.civicCorporateAnglers]}console.log(JSON.stringify(o))")
-    check("grouped civics (T1504): a key that groups several civics under one card links every game civic and joins their official names",
-          keys.get("civicAnglers") == ["civics/civic_anglers", "civics/civic_machine_anglers"] and len(keys.get("civicDevouringSwarm", [])) == 3
-          and grouped.get("es", [None])[0] == "Pescadores / Máquinas marinas" and grouped.get("en", [None, None])[1] == "Devouring Swarm / Terravore / Devouring Wilderness"
-          and all(" / " in n for l in ("es", "en", "jp") for n in grouped.get(l, [""])), grouped)
+    grouped = node_json("const o={};for(const l of ['es','en','jp']){const m=await import('./js/game-names/'+l+'.js');o[l]=[m.names.civicDevouringSwarm,m.names.civicHiveCordycepticDrones,m.names.civicAnglers,m.names.civicMachineAnglers,m.names.civicGreatKhansVision]}console.log(JSON.stringify(o))")
+    check("grouped civics (T1504): a key that groups the alternative names of one civic links every one and joins their official names",
+          len(keys.get("civicDevouringSwarm", [])) == 3 and grouped.get("en", [None])[0] == "Devouring Swarm / Terravore / Devouring Wilderness"
+          and all(" / " in n for l in ("es", "en", "jp") for n in grouped.get(l, ["", ""])[:2]), grouped)
+    check("split civics (T5909): different game civics have their own key and name (Anglers / Marine Machines, Warrior Culture / Great Khan's Vision)",
+          keys.get("civicAnglers") == "civics/civic_anglers" and keys.get("civicMachineAnglers") == "civics/civic_machine_anglers"
+          and keys.get("civicGalacticSovereignMegacorp") == "civics/civic_galactic_sovereign_megacorp" and keys.get("civicMachineToxicBaths") == "civics/civic_machine_toxic_baths"
+          and grouped.get("es", [None] * 5)[2:4] == ["Pescadores", "Máquinas marinas"] and grouped.get("en", [None] * 5)[4] == "Great Khan's Vision"
+          and not any(isinstance(v, list) and any(t.startswith("civics/") for t in v[1:]) for v in keys.values()), grouped)
     check("grouped civics (T1504): no civic or origin name of es or jp is an English placeholder any more (every one without an official string is translated)",
           not node_json("""const {strings:e}=await import('./js/i18n-empire-names.js');const {strings:s}=await import('./js/i18n-simulator.js');const {names}=await import('./js/game-names/es.js');const {names:jn}=await import('./js/game-names/jp.js');
             const es={...s.es,...e.es},en={...s.en,...e.en},jp={...s.jp,...e.jp};

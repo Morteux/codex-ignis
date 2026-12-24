@@ -56,13 +56,13 @@
       "note": "no simulator data"
     },
     "civics": {
-      "simulator": 236,
+      "simulator": 242,
       "game": 292,
-      "matched": 233,
+      "matched": 239,
       "differing": 0,
       "differences": 0,
       "simulator_only": 3,
-      "game_only": 59
+      "game_only": 53
     },
     "councilors": {
       "game": 189,

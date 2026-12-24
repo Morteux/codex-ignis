@@ -32,7 +32,7 @@ function resourceName(lang, resourceId) {
 }
 
 function civicNames(lang, keys) {
-  return keys.map((key) => t(lang, key)).join(", ");
+  return keys.map((key) => [key].flat().map((one) => t(lang, one)).join(" / ")).join(", ");
 }
 
 /** Colony effect lines (applied to this planet from P19.3). */

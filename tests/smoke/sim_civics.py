@@ -55,3 +55,15 @@ async def run(t):
       updatePlanetState({ethicIds:[],authorityId:null,civicIds:[]});return bad}""")
     check("every civic with effects: consistent totals, no raw text in the panels", all_ok == [], all_ok)
     await pg.evaluate("()=>localStorage.clear()"); await pg.reload(); await pg.wait_for_timeout(500)
+
+    # T5909: the civics that shared a card have their own key; a branch office counts either version of one civic.
+    split = await pg.evaluate("""async()=>{const b=await import('./js/branch-office-data.js');const {PRINCIPLE_BINGO}=await import('./js/bingo-items.js');
+      const clinic=b.BRANCH_OFFICE_BUILDINGS.find(x=>x.id==='corporateClinic');const food=b.BRANCH_OFFICE_BUILDINGS.find(x=>x.id==='fastFoodChain');
+      const keys=PRINCIPLE_BINGO.map(x=>x.i18nKey);
+      return [b.branchJobTrade(clinic,false,['civicPrivateHealthcareCorporate','civicCorporateToxicBathsIndividualMachine'])[0].total,
+        b.branchJobTrade(clinic,false,['civicPrivateHealthcareCorporate'])[0].total,
+        b.branchJobTrade(food,false,['civicCorporateMachineAnglers'])[0].total,
+        ['civicMachineAnglers','civicCorporateMachineAnglers','civicToxicBathsIndividualMachine','civicCorporateToxicBathsIndividualMachine','civicGalacticSovereignMegacorp','civicGreatKhansVision'].every(k=>keys.includes(k)),
+        b.BRANCH_OWNER_CIVICS.includes('civicCorporateToxicBathsIndividualMachine')]}""")
+    check("split civics (T5909): Corporate Clinic +1 with Pharma State and Luxury Lubrication Pools, Fast Food Chain counts Maritime Robotics, bingo cards of the new keys",
+          split == [3, 2, 0.2, True, True], split)

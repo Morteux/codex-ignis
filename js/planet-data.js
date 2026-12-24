@@ -111,13 +111,13 @@ export function capitalSetForAuthority(authorityId, originId = null) {
  * Industry, que darían empleos de fábrica/fundición en vez de ranuras).
  */
 /**
- * P10.10: Anglers-family civics (Anglers / Marine Machines share civicAnglers, Trawling Operations / Maritime Robotics
- * share civicCorporateAnglers) on a wet-climate world (Ocean, Continental, Tropical). Wiki 4.5.2 "District
+ * P10.10: Anglers-family civics (Anglers, Marine Machines, Trawling Operations, Maritime Robotics; own keys since
+ * T5909) on a wet-climate world (Ocean, Continental, Tropical). Wiki 4.5.2 "District
  * specialization", Agriculture specializations: Agricultural Focus and Agrarian Villages are NOT available there
  * (Aquaculture and Coastal Hamlets replace them); Coastal Hamlets and Aquaculture need it. Anglers civic page: there
  * every Farmer becomes an Angler and every Artisan a Pearl Diver (Jobs page job swaps, js/job-swap-data.js).
  */
-export const ANGLERS_WET_CLIMATE = [{ type: "civic", keys: ["civicAnglers", "civicCorporateAnglers"] }, { type: "celestial", ids: ["ocean", "continental", "tropical"] }];
+export const ANGLERS_WET_CLIMATE = [{ type: "civic", keys: ["civicAnglers", "civicCorporateAnglers", "civicMachineAnglers", "civicCorporateMachineAnglers"] }, { type: "celestial", ids: ["ocean", "continental", "tropical"] }];
 const ANGLERS_WET_CLIMATE_BLOCK = { type: "notAll", rules: ANGLERS_WET_CLIMATE };
 /** P10.6: origin rules (js/building-requirements.js); the game writes them as is_wilderness_empire = yes / no. */
 export const WILDERNESS_ORIGIN = { type: "origin", ids: ["wilderness"], i18nKey: "reqWildernessOrigin" };

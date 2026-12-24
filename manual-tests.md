@@ -43,6 +43,13 @@ las de las tareas que se cierren desde ahora.
   marcadas. Pulsa «Borrar» en uno de ellos: se desmarcan todas sus casillas, pero el otro bingo conserva las suyas.
   En la página de privacidad, «Datos guardados en tu navegador» menciona ahora las casillas del bingo (es/en/jp).
   - RESPUESTA:
+- **T5909** *principios separados*: abre el bingo de principios: «Pescadores» y «Máquinas marinas», «Operaciones de
+  arrastre» y «Robótica marítima», «Balnearios mutagénicos» y «Cisternas de lubricación», «Lujo mutagénico» y «Tinas
+  de lubricación de lujo», «Soberano galáctico» y «Soberanía corporativa», «Cultura guerrera» y «Visón del/de la gran
+  kan» (así lo escribe el juego) son casillas distintas, y «Cuenca de hiperlubricación» ya no lleva otro nombre. En
+  Architect, pestaña Imperio, salen también por separado; con una corporación, la Clínica corporativa de la pestaña
+  Sucursales acepta «Tinas de lubricación de lujo» igual que «Lujo mutagénico».
+  - RESPUESTA:
 
 ## Árbol de tecnologías
 
