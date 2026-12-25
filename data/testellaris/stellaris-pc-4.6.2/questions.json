@@ -5417,25 +5417,25 @@
    },
    "answers": {
     "es": [
-     "Grunur",
      "Irassia",
+     "Grunur",
      "Fen Habbanis III",
      "Zron Prime"
     ],
     "en": [
-     "Grunur",
      "Irassia",
+     "Grunur",
      "Fen Habbanis III",
      "Zron Prime"
     ],
     "jp": [
-     "グルナー",
      "イラッシア",
+     "グルナー",
      "フェン・ハバニス III",
      "ズィロンプライム"
     ]
    },
-   "correct": 0,
+   "correct": 1,
    "explanation": {
     "es": "Cada precursor tiene su propia acción de un solo uso tras completar su cadena.",
     "en": "Each precursor offers its own single-use action after its chain is completed.",
@@ -5463,24 +5463,24 @@
    "answers": {
     "es": [
      "Bienes de lujo fabricados por los pops",
-     "Fragmentos de estrellas muertas",
      "Tecnología oscura y saber casi olvidado de civilizaciones antiguas",
+     "Fragmentos de estrellas muertas",
      "Obras de arte de los enclaves comerciantes"
     ],
     "en": [
      "Luxury goods made by pops",
-     "Fragments of dead stars",
      "Obscure technology and half-forgotten lore of ancient civilizations",
+     "Fragments of dead stars",
      "Artworks of the trader enclaves"
     ],
     "jp": [
      "人口が作る高級品",
-     "死んだ恒星のかけら",
      "古代文明の謎の技術や忘れかけられた伝承",
+     "死んだ恒星のかけら",
      "商人の飛び地の美術品"
     ]
    },
-   "correct": 2,
+   "correct": 1,
    "explanation": {
     "es": "Se obtienen sobre todo en lotes, de sucesos, proyectos y yacimientos arqueológicos.",
     "en": "They mostly come in batches from events, special projects and archaeological sites.",
@@ -8033,23 +8033,23 @@
     "es": [
      "Salto UL de emergencia",
      "Retirar",
-     "Salto astral",
-     "Bombardeo orbital"
+     "Bombardeo orbital",
+     "Salto astral"
     ],
     "en": [
      "Emergency FTL Jump",
      "Retreat",
-     "Astral Jump",
-     "Orbital bombardment"
+     "Orbital bombardment",
+     "Astral Jump"
     ],
     "jp": [
      "緊急FTLジャンプ",
      "撤退",
-     "アストラル・ジャンプ",
-     "軌道爆撃"
+     "軌道爆撃",
+     "アストラル・ジャンプ"
     ]
    },
-   "correct": 2,
+   "correct": 3,
    "explanation": {
     "es": "Desbloquea la orden Salto astral.",
     "en": "It unlocks the Astral Jump fleet order.",
@@ -8080,23 +8080,23 @@
     "es": [
      "Catapulta cuántica",
      "Esfera de cruce",
-     "Estación de agujeros de gusano",
-     "Megaingeniería"
+     "Megaingeniería",
+     "Estación de agujeros de gusano"
     ],
     "en": [
      "Quantum Catapult",
      "Rift Sphere",
-     "Wormhole Stabilization",
-     "Mega-Engineering"
+     "Mega-Engineering",
+     "Wormhole Stabilization"
     ],
     "jp": [
      "量子カタパルト",
      "リフトスフィア",
-     "ワームホール安定化",
-     "メガエンジニアリング"
+     "メガエンジニアリング",
+     "ワームホール安定化"
     ]
    },
-   "correct": 2,
+   "correct": 3,
    "explanation": {
     "es": "El cierre dimensional pide estabilizar agujeros de gusano.",
     "en": "Dimensional Lock needs Wormhole Stabilization.",
