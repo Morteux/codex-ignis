@@ -10,6 +10,8 @@ The source save is only read. Writes, next to this script:
     research_subsidies (needs Discovery in Architect) and fleet_supremacy (not in Architect), and the ascension perk
     ap_technological_ascendancy (not modelled). Their format is the one of the owner's 4.4.6 saves.
   - empire-4.4.6.sav: the same with the game version changed to 4.4.6 (a version without a reader).
+T5616: empire-4.6.2.sav also keeps the player's colonies as they are: their `colony` and `planets` entries and the
+`districts`, `zone_slots`, `zones`, `buildings` and `pop_jobs` entries they name (same ids as in the save).
 """
 import os, re, sys, zipfile
 
@@ -43,6 +45,49 @@ def top_level(text, key):
 def child(block, key):
     m = re.search(rf"(?m)^\t{key}=\s*\{{", block)
     return block[m.start():close_of(block, m.end() - 1)]
+
+
+def entries(block, ids):
+    """`<id> = { … }` entries of a top-level block, only the ids asked (in the block's order)."""
+    out = []
+    for m in re.finditer(r"(?m)^\t(\d+)=\s*\{", block):
+        if m.group(1) in ids:
+            out.append(block[m.start():close_of(block, m.end() - 1)])
+    return out
+
+
+def ids_in(block, key):
+    m = re.search(rf"(?m)^\t\t{key}=\s*\{{([^{{}}]*)\}}", block)
+    return m.group(1).split() if m else []
+
+
+def wrap(key, items, inner=None):
+    body = "\n".join(items)
+    if inner:
+        body = f"\t{inner}=\n\t{{\n" + "\n".join("\t" + line for line in body.split("\n")) + "\n\t}"
+    return f"{key}=\n{{\n{body}\n}}\n"
+
+
+def planet_sections(state, country):
+    colony_ids = list(dict.fromkeys(ids_in(country, "owned_planets") + ids_in(country, "controlled_colonies")))
+    colonies = entries(top_level(state, "colony"), set(colony_ids))
+    planet_ids = {re.search(r"reference=(\d+)", re.search(r"carrier=\s*\{[^}]*\}", c).group(0)).group(1) for c in colonies}
+    planets_block = top_level(state, "planets")
+    inner = planets_block[planets_block.index("{") + 1:planets_block.rindex("}")]
+    planet_block = re.search(r"(?m)^\tplanet=\s*\{", inner)
+    planet_text = inner[planet_block.start():close_of(inner, planet_block.end() - 1)]
+    planets = entries("\n".join(line[1:] for line in planet_text.split("\n")), planet_ids)
+    district_ids = {i for c in colonies for i in ids_in(c, "districts")}
+    districts = entries(top_level(state, "districts"), district_ids)
+    slot_ids = {i for d in districts for i in ids_in(d, "zone_slots")}
+    slots = entries(top_level(state, "zone_slots"), slot_ids)
+    zone_ids = {m for s in slots for m in re.findall(r"zone=(\d+)", s)}
+    zones = entries(top_level(state, "zones"), zone_ids)
+    building_ids = {i for z in zones for i in ids_in(z, "buildings")}
+    jobs = entries(top_level(state, "pop_jobs"), {i for c in colonies for i in ids_in(c, "pop_jobs")})
+    return (wrap("colony", colonies) + wrap("planets", planets, inner="planet") + wrap("districts", districts)
+            + wrap("zone_slots", slots) + wrap("zones", zones) + wrap("buildings", entries(top_level(state, "buildings"), building_ids))
+            + wrap("pop_jobs", jobs))
 
 
 def player_country(text):
@@ -87,10 +132,11 @@ def build(source):
     country_id = player_country(state)
     country = child(top_level(state, "country"), country_id)
     founder = re.search(r"(?m)^\t\tfounder_species_ref=(\d+)", country).group(1)
+    planets = planet_sections(state, country)
     country = country[:-1].rstrip() + ADDED + "\t}"
     species = child(top_level(state, "species_db"), founder)
     gamestate = (header + top_level(state, "player") + "\n" + f"species_db=\n{{\n{species}\n}}\n"
-                 + f"country=\n{{\n{country}\n}}\n")
+                 + f"country=\n{{\n{country}\n}}\n" + planets)
     for name, version in (("empire-4.6.2.sav", None), ("empire-4.4.6.sav", "Pegasus v4.4.6")):
         m, g = meta, gamestate
         if version:

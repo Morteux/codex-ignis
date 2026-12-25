@@ -175,6 +175,14 @@ las de las tareas que se cierren desde ahora.
   que Architect no tiene y las tecnologías). Prueba también la de Cthulhu (mente colmena) y una partida 4.4.6: esta se
   rechaza diciendo las dos versiones.
   - RESPUESTA:
+- **T5616** *Importar partida: planeta*: tras cargar la partida de Deviluke (T5615), en el mismo apartado elige
+  «Deviluke — Mundo Gaia (es la capital)» y pulsa «Cargar planeta». En la pestaña Planeta debería verse un Mundo Gaia de
+  tamaño 30 llamado Deviluke con 3 distritos urbanos (especializaciones Archivos e Industria Mixta), 2 generadores, 2
+  mineros y 3 agrícolas; Bastión, Holocines y Zonas comerciales en las ranuras base; Laboratorios de investigación y
+  dos Industrias civiles en sus especializaciones, y 13,2 civiles. Compara los trabajos ocupados con los
+  del juego. Debajo del botón dice que la designación de capital no está en Architect y que los yacimientos no se importan.
+  Prueba también R'lyeh de la partida de Cthulhu (mente colmena).
+  - RESPUESTA:
 
 ## Sitio
 - **T5901** *Privacidad: responsable y base legal*: abre `privacy.html` en es/en/jp: tras «Estado actual» sale «Responsable del tratamiento y base legal» con Ignis (Ignis Stellaris) y el consentimiento; al final, los contactos son correo, YouTube, Twitch y Discord; la fecha dice 24 de diciembre de 2026. Revisa el texto (borrador, no asesoramiento legal)
@@ -214,6 +222,7 @@ las de las tareas que se cierren desde ahora.
 | 2026-12-24 | T6203: las 121 preguntas de 4.6.0 que `carried()` no copia están todas en la lista revisada (119 iguales, 2 reescritas, ninguna quitada) y en el banco 4.6.2 tal como dice la lista; banco válido, al día, sin duplicados ni ambigüedades y equilibrado (`tests/testellaris/test_bank_462.py`) | OK |
 | 2026-12-24 | T5614: árboles de tradiciones de 4.6.2 (sin el de prueba): como mucho 7, uno solo de ascensión, con las condiciones del juego (Armonía no gestalt, Logística gestalt, Modularidad y Nanotecnología se excluyen); un árbol que deja de valer se desmarca con aviso; las condiciones de tradición de trabajos y edificios son reglas reales (físicos +2 comodidades con Descubrimiento) y los edictos que piden una tradición solo con su árbol; las tecnologías de evento y repetibles no cuentan como investigadas; se guardan con el imperio (`tests/smoke/sim_traditions.py`, `sim_edicts.py`, `i18n.py`, `localisation.py`) | OK |
 | 2026-12-25 | T5615: el lector de 4.6.2 lee de las dos partidas del dueño el imperio del jugador (éticas, autoridad, principios, origen, tipo de especie, políticas, nivel de vida) y, de una copia reducida con tradiciones y edictos añadidos, marca un árbol completo y no uno a medias, conserva el edicto que pide ese árbol y avisa de lo que Architect no tiene; una partida de otra versión o un archivo que no es zip se rechazan sin tocar nada; el borrador se guarda como imperio (`tests/smoke/save_import.py`, `i18n.py`, `localisation.py`) | OK |
+| 2026-12-25 | T5616: de la copia reducida de la partida de Deviluke se lista su colonia y, al cargarla, Architect pone Mundo Gaia de tamaño 30, los niveles de los distritos, las dos especializaciones urbanas, los edificios en sus ranuras, el nivel del capital, los civiles y los trabajos ocupados; la designación de capital y lo desconocido (distritos, edificios, trabajos) salen en la lista sin inventarse; un distrito de recursos con zona coloca su especialización y su edificio (`tests/smoke/save_import.py`, `i18n.py`, `localisation.py`) | OK |
 | 2026-12-25 | T5908: las 17 preguntas `DROPPED` de la wiki salen también del banco 4.5.4 (3517 preguntas); el banco 4.6.0 sigue al día y toda pregunta de la wiki del 4.5.4 tiene veredicto (`tests/testellaris/test_bank_460.py`, `test_bank_462.py`) | OK |
 
 ## Pendiente de entrega

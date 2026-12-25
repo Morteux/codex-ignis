@@ -17,10 +17,19 @@
  *  - reason "notModelled": data Architect does not model (ascension perks, species traits) or models in another way
  *    (technologies: Architect counts every technology as researched, T5614);
  *  - reason "missing": the save has no such data.
+ *
+ * T5616, planets. The country's `owned_planets` are colony ids; then
+ *  colony = { <id> = { districts = { … } pop_jobs = { … } final_designation carrier = { type = planet reference } } }
+ *  → planets = { planet = { <id> = { planet_class planet_size name = { key } colony } } }
+ *  → districts = { <id> = { type level zone_slots = { … } } } → zone_slots = { <id> = { zone_slot zone } }
+ *  → zones = { <id> = { type buildings = { … } } } → buildings = { <id> = { type position } }
+ *  and pop_jobs = { <id> = { type pop_groups = { { pop_group amount } … } } } (amounts ×100, 100 = 1 pop).
+ * listPlanets() gives the player's colonies; readPlanet() one of them with game ids and their Architect ids (null when
+ * Architect has none). Turning it into an Architect planet depends on the chosen body: js/save-planet.js does it.
  */
 
 import { get, getAll, values, node, topLevelBlock, childBlock, parseBlock } from "../save-file.js";
-import { GAME_KEYS, TRADITION_TREES as SAVE_TREES } from "./keys-stellaris-pc-4.6.2.js";
+import { GAME_KEYS, TRADITION_TREES as SAVE_TREES, SIM_IDS } from "./keys-stellaris-pc-4.6.2.js";
 import { ETHIC_OPTIONS, AUTHORITIES, ORIGINS, MUTUALISTIC_INTELLIGENCE } from "../empire-data.js";
 import { PRINCIPLE_BINGO } from "../bingo-items.js";
 import { POLICY_GROUPS } from "../policy-data.js";
@@ -170,5 +179,96 @@ export function readEmpire({ meta, gamestate }) {
       traditionIds: traditions.completed
     },
     notes
+  };
+}
+
+/* ── T5616: planets ───────────────────────────────────────────────────── */
+
+/** Every entry `<id> = { … }` of a top-level block, parsed once: Map id → node. */
+function indexBlock(text, key) {
+  const map = new Map();
+  (parseBlock(text, topLevelBlock(text, key)) || []).forEach(([id, value]) => { if (id !== null && Array.isArray(value)) map.set(id, value); });
+  return map;
+}
+
+/** Shown name of a planet: its own name, or null when the save only has a localisation key (generated names). */
+function planetName(planet) {
+  const name = node(planet, "name");
+  const key = get(name, "key");
+  if (!key || get(name, "variables") !== undefined || /^[A-Z0-9_]+$/.test(key)) return null;
+  return key;
+}
+
+/** The player's colonies: [{ colonyId, planetId, name, planetClass, celestialTypeId, size, capital }] (game order). */
+export function listPlanets({ gamestate: text }, countryId) {
+  const country = parseBlock(text, childBlock(text, topLevelBlock(text, "country"), countryId));
+  if (!country) return [];
+  const colonies = topLevelBlock(text, "colony");
+  const planets = childBlock(text, topLevelBlock(text, "planets"), "planet");
+  const capital = get(country, "capital");
+  const ids = [...new Set([...values(node(country, "owned_planets")), ...values(node(country, "controlled_colonies"))])];
+  return ids.map((colonyId) => {
+    const colony = parseBlock(text, childBlock(text, colonies, colonyId));
+    const carrier = node(colony, "carrier");
+    if (!colony || get(carrier, "type") !== "planet") return null;
+    const planetId = get(carrier, "reference");
+    const planet = parseBlock(text, childBlock(text, planets, planetId));
+    if (!planet) return null;
+    const planetClass = get(planet, "planet_class") || null;
+    return {
+      colonyId, planetId, name: planetName(planet), planetClass,
+      celestialTypeId: SIM_IDS.planet_classes[planetClass] || null,
+      size: Number(get(planet, "planet_size")) || null,
+      capital: colonyId === capital
+    };
+  }).filter(Boolean);
+}
+
+/**
+ * One colony of the player (an entry of listPlanets) with what Architect can use:
+ * { ...entry, designation: { game, id }, districts: [{ game, i18nKey, level, zones: [{ slot, game, id, buildings:
+ * [{ game, id, position }] }] }], jobs: [{ game, id, amount }] }. `id` fields are Architect ids (null = none).
+ */
+export function readPlanet(save, entry) {
+  const text = save.gamestate;
+  const colony = parseBlock(text, childBlock(text, topLevelBlock(text, "colony"), entry.colonyId));
+  if (!colony) return null;
+  const districts = indexBlock(text, "districts");
+  const zoneSlots = indexBlock(text, "zone_slots");
+  const zones = indexBlock(text, "zones");
+  const buildings = indexBlock(text, "buildings");
+  const popJobs = indexBlock(text, "pop_jobs");
+  const designation = get(colony, "final_designation") || null;
+  const readBuilding = (building) => {
+    const type = get(building, "type");
+    return { game: type, id: SIM_IDS.buildings[type] || null, position: Number(get(building, "position")) || 0 };
+  };
+  const readZone = (slot) => {
+    const zone = zones.get(get(slot, "zone"));
+    const zoneGame = zone ? get(zone, "type") : null;
+    return {
+      slot: get(slot, "zone_slot"),
+      game: zoneGame,
+      id: SIM_IDS.zones[zoneGame] || null,
+      buildings: values(node(zone, "buildings")).map((id) => buildings.get(id)).filter(Boolean).map(readBuilding)
+    };
+  };
+  return {
+    ...entry,
+    designation: { game: designation, id: SIM_IDS.designations[designation] || null },
+    districts: values(node(colony, "districts")).map((id) => districts.get(id)).filter(Boolean).map((district) => {
+      const game = get(district, "type");
+      return {
+        game,
+        i18nKey: GAME_KEYS.districts[game] || null,
+        level: Number(get(district, "level")) || 0,
+        zones: values(node(district, "zone_slots")).map((slotId) => zoneSlots.get(slotId)).filter(Boolean).map(readZone)
+      };
+    }),
+    jobs: values(node(colony, "pop_jobs")).map((id) => popJobs.get(id)).filter(Boolean).map((job) => {
+      const game = get(job, "type");
+      const amount = node(job, "pop_groups").reduce((sum, [, group]) => sum + (Array.isArray(group) ? Number(get(group, "amount")) || 0 : 0), 0);
+      return { game, id: SIM_IDS.jobs[game] || game, amount };
+    })
   };
 }
