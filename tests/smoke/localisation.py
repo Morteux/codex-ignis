@@ -161,7 +161,7 @@ async def run(t):
     wiki = await pg.evaluate("()=>[document.documentElement.lang,document.querySelectorAll('.lang-select').length]")
     check("game languages (T1503): the wiki stays es/en/jp: no selector, and a stored French choice shows English", wiki == ["en", 0], wiki)
     await pg.goto("file://" + ROOT + "/tech-tree.html")
-    await pg.wait_for_timeout(600)
+    await pg.wait_for_selector(".tech-node[data-tech-id=tech_lasers_1] .tech-node-name")
     tree_fr = await pg.evaluate("()=>[document.documentElement.lang,document.querySelector('.tech-node[data-tech-id=tech_lasers_1] .tech-node-name').textContent]")
     await pg.select_option(".lang-select", "de")
     await pg.wait_for_timeout(500)
