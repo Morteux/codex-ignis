@@ -281,6 +281,17 @@
           <p class="empire-profile-message" id="empire-profile-message" role="status" aria-live="polite"></p>
         </div>
 
+        <div class="planet-slots-panel" id="save-import-panel">
+          <h2 class="panel-heading planet-panel-heading"><img class="ui-icon" loading="lazy" src="img/ui/Menu_icon_planets_and_sectors.png" alt="" /><span data-i18n="saveImportHeading">Importar partida guardada</span></h2>
+          <p class="empire-note" id="save-import-note"></p>
+          <div class="empire-profile-controls">
+            <button type="button" id="save-import" class="planet-capital-btn" data-i18n="saveImportButton">Cargar partida (.sav)</button>
+            <input type="file" id="save-import-file" accept=".sav" hidden />
+          </div>
+          <p class="empire-profile-message" id="save-import-message" role="status" aria-live="polite"></p>
+          <div id="save-import-report" class="save-import-report"></div>
+        </div>
+
         <div class="planet-slots-panel">
           <h2 class="panel-heading planet-panel-heading"><img class="ui-icon" loading="lazy" src="https://morteux.github.io/StellarisAssets/modifiers/mod_ethic_attraction_mult.png" alt="" /><span data-i18n="empireEthicsHeading">Éticas</span><button type="button" class="info-btn" id="empire-ethics-info-btn" aria-expanded="false" aria-controls="empire-ethics-info">i</button></h2>
           <div id="empire-ethics-info-slot"></div>

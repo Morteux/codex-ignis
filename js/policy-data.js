@@ -68,7 +68,7 @@ const authority = (...ids) => ({ type: "authority", ids });
 const notAuthority = (...ids) => ({ type: "notAuthority", ids });
 const NOT_FEDERATION = { type: "notFederation" };
 
-const POLICY_GROUPS = [
+export const POLICY_GROUPS = [
   {
     id: "economic",
     i18nKey: "policyGroupEconomic",

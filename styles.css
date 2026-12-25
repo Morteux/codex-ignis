@@ -2916,6 +2916,24 @@ h1 {
     font-size: .72rem;
 }
 
+/* T5615: what a saved game import could not read */
+.save-import-report h3 {
+    margin: .6rem 0 .2rem;
+    font-size: .8rem;
+}
+
+.save-import-report ul {
+    margin: 0;
+    padding-left: 1.1rem;
+    color: var(--muted);
+    font-size: .72rem;
+    overflow-wrap: anywhere;
+}
+
+.save-import-report details p {
+    margin: .2rem 0;
+}
+
 .planet-notice {
     margin: 0 0 1.2rem;
     font-size: .76rem;

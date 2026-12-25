@@ -167,6 +167,14 @@ las de las tareas que se cierren desde ahora.
   megaciudades» (Willpower): la nota dice 2 a la vez, el total baja y la nota da el tiempo uno detrás de otro. Con el
   origen Natura dice 6 a la vez. Las arcas de Nomads que construyen más de uno a la vez aún no se cuentan (T5919).
   - RESPUESTA:
+- **T5615** *Importar partida: imperio*: abre Architect, pestaña Imperio, apartado «Importar partida guardada», pulsa
+  «Cargar partida (.sav)» y elige `Documentos/Paradox Interactive/Stellaris/save games/imperiodedeviluke_521517152/2200.01.01.sav`.
+  Deberían verse las éticas Xenófilo, Militarista y Materialista, autoridad Imperial, origen Sembrado de vida, los
+  principios Rey filósofo y Buscadores de placer, nivel de vida Estilo de vida decadente y el nombre «Imperio de Deviluke» en el
+  campo del nombre (sin guardar). Debajo sale la lista de lo que no se ha leído (rasgos de la especie, las políticas
+  que Architect no tiene y las tecnologías). Prueba también la de Cthulhu (mente colmena) y una partida 4.4.6: esta se
+  rechaza diciendo las dos versiones.
+  - RESPUESTA:
 
 ## Sitio
 - **T5901** *Privacidad: responsable y base legal*: abre `privacy.html` en es/en/jp: tras «Estado actual» sale «Responsable del tratamiento y base legal» con Ignis (Ignis Stellaris) y el consentimiento; al final, los contactos son correo, YouTube, Twitch y Discord; la fecha dice 24 de diciembre de 2026. Revisa el texto (borrador, no asesoramiento legal)
@@ -205,6 +213,7 @@ las de las tareas que se cierren desde ahora.
 | 2026-12-24 | T6201: datos de 4.6.2 (v4.6.2, 9281) extraídos en `data/generated/stellaris-pc-4.6.2/` con los 9 conjuntos de combate; diferencias con 4.6.0 en `reports/stellaris-pc-4.6.2/versions.md` (`tests/extract/test_compare_versions.py`, `test_combat.py`, `test_extract_all.py`, área `extractor`) | OK |
 | 2026-12-24 | T6203: las 121 preguntas de 4.6.0 que `carried()` no copia están todas en la lista revisada (119 iguales, 2 reescritas, ninguna quitada) y en el banco 4.6.2 tal como dice la lista; banco válido, al día, sin duplicados ni ambigüedades y equilibrado (`tests/testellaris/test_bank_462.py`) | OK |
 | 2026-12-24 | T5614: árboles de tradiciones de 4.6.2 (sin el de prueba): como mucho 7, uno solo de ascensión, con las condiciones del juego (Armonía no gestalt, Logística gestalt, Modularidad y Nanotecnología se excluyen); un árbol que deja de valer se desmarca con aviso; las condiciones de tradición de trabajos y edificios son reglas reales (físicos +2 comodidades con Descubrimiento) y los edictos que piden una tradición solo con su árbol; las tecnologías de evento y repetibles no cuentan como investigadas; se guardan con el imperio (`tests/smoke/sim_traditions.py`, `sim_edicts.py`, `i18n.py`, `localisation.py`) | OK |
+| 2026-12-25 | T5615: el lector de 4.6.2 lee de las dos partidas del dueño el imperio del jugador (éticas, autoridad, principios, origen, tipo de especie, políticas, nivel de vida) y, de una copia reducida con tradiciones y edictos añadidos, marca un árbol completo y no uno a medias, conserva el edicto que pide ese árbol y avisa de lo que Architect no tiene; una partida de otra versión o un archivo que no es zip se rechazan sin tocar nada; el borrador se guarda como imperio (`tests/smoke/save_import.py`, `i18n.py`, `localisation.py`) | OK |
 | 2026-12-25 | T5908: las 17 preguntas `DROPPED` de la wiki salen también del banco 4.5.4 (3517 preguntas); el banco 4.6.0 sigue al día y toda pregunta de la wiki del 4.5.4 tiene veredicto (`tests/testellaris/test_bank_460.py`, `test_bank_462.py`) | OK |
 
 ## Pendiente de entrega

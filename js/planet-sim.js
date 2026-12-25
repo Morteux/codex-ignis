@@ -64,6 +64,8 @@ import { renderActiveTabContent, setActiveTab, setMainTab } from "./planet-sim-t
 import "./planet-sim-events.js";
 // T3405: #building=<id> / #district=<id> open a catalogue entry (after every module has applied its state).
 import "./planet-sim-deeplink.js";
+// T5615: saved game import panel of the Empire tab (the readers load only when a file is picked).
+import "./save-import-ui.js";
 
 export { showNotice } from "./planet-sim-dom.js";
 export { capturePlanetConfig, applyPlanetConfig } from "./planet-sim-config.js";

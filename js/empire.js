@@ -1071,6 +1071,33 @@ export async function loadPlanetEmpire(empireId, snapshot) {
   return true;
 }
 
+/**
+ * T5615: applies the empire read from a saved game (js/save-import-ui.js) as an unsaved draft, with its name in the profile
+ * name field. Asks first when the selected empire has unsaved changes; returns null when the user cancels. As with a saved
+ * profile, what Architect does not allow for this empire is dropped (never replaced): the result lists it,
+ * [{ field, ids }] with field "ethics" | "authority" | "origin" | "civics" | "traditions" | "policies" | "edicts" | "livingStandard".
+ */
+export async function importEmpireConfig(config, name) {
+  if (!(await resolveUnsavedEmpireChanges())) return null;
+  selectedEmpireId = null;
+  applyConfig(config);
+  refresh();
+  if (profileNameEl) profileNameEl.value = String(name || "").trim().slice(0, 60);
+  const applied = currentConfig();
+  const missing = (wanted, kept) => (wanted || []).filter((id) => !(kept || []).includes(id));
+  const one = (wanted, kept) => (wanted && wanted !== kept ? [wanted] : []);
+  return [
+    { field: "ethics", ids: missing(config.ethicIds, applied.ethicIds) },
+    { field: "authority", ids: one(config.authorityId, applied.authorityId) },
+    { field: "origin", ids: one(config.originId, applied.originId) },
+    { field: "civics", ids: missing(config.civicIds, applied.civicIds) },
+    { field: "traditions", ids: missing(config.traditionIds, applied.traditionIds) },
+    { field: "policies", ids: Object.entries(config.policyIds || {}).filter(([group, option]) => applied.policyIds[group] !== option).map(([group, option]) => `${group}:${option}`) },
+    { field: "edicts", ids: missing(config.edictIds, applied.edictIds) },
+    { field: "livingStandard", ids: one(config.livingStandardId, applied.livingStandardId) }
+  ].filter((entry) => entry.ids.length);
+}
+
 if (profileSaveNewBtn) {
   profileSaveNewBtn.addEventListener("click", () => {
     const result = createEmpire(profileNameEl ? profileNameEl.value : "", currentConfig());
