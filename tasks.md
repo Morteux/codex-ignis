@@ -1,6 +1,6 @@
 # Codex Ignis — tareas pendientes
 
-> Progreso: **258 / 295 tareas (87%)**
+> Progreso: **259 / 295 tareas (87%)**
 
 Leyenda: `[ ]` pendiente · `[x]` hecha · ❓ espera tu decisión. Reglas: `~/.claude/CLAUDE.md` §7. Diseño: el DDW (`docs/DDW.md`, `CLAUDE.md` §1). Secciones terminadas: `tasks-archive.md`. Pruebas manuales: `manual-tests.md`. El orden de las secciones es una propuesta.
 
@@ -100,10 +100,9 @@ Feedback de dos revisores sobre los artículos de la wiki de `js/content.js` (pr
   - Modelo: sonnet
   - ❓ Bloqueada: el dueño da los porcentajes.
   - Respuesta: _pendiente_
-- [ ] **T5305** Escribir el artículo «Diseño de flota de fauna espacial» (ahora es un TO DO con el contenido del artículo de flota mecánica)
+- [x] **T5305** Escribir el artículo «Diseño de flota de fauna espacial» (ahora es un TO DO con el contenido del artículo de flota mecánica)
   - Modelo: sonnet
-  - ❓ Bloqueada: el dueño escribe el contenido (o da las flotas para escribirlo).
-  - Respuesta: _pendiente_
+  - Hecho (2026-12-26): el dueño pidió a Claude que lo escribiera. Flotas de fauna propia por etapa de partida (amebas, cristales, cutoloides, gusanos, bueyes ballena), cómo conseguirla y potenciarla, contra quién usarla y defensas; cifras y nombres de los archivos 4.6.2. Solo en español (en/jp vacíos hasta la traducción). Las composiciones no están probadas en partida: las revisa el dueño.
 - [ ] **T5306** «Flotas contra las crisis»: una imagen de cada diseño recomendado
   - Modelo: sonnet
   - ❓ Bloqueada: el dueño da las capturas (como T2210).

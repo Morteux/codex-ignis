@@ -2086,58 +2086,92 @@ export const knowledgeBase = [
         title: "Diseño de flotas de fauna espacial",
         icon: "✦",
         blocks: [
-            { type: "heading", text: "Diseños de flotas" },
-            { type: "note", text: "Guía de flotas estándar (no mecánica ni biológica) para las primeras etapas de la partida, cuando la [[icon+:spaceFauna|fauna espacial]] es la principal amenaza." },
+            { type: "note", text: "Flotas formadas solo por [[icon+:spaceFauna|fauna espacial]] propia, capturada o clonada. Necesitas el DLC Grand Archive. Los diseños de cada especie están en «Diseño de naves de [[icon+:spaceFauna|fauna espacial]]»." },
 
             { type: "heading", text: "Inicio de juego" },
-            { type: "note", text: "Solo [[icon+:corvette|corbetas]]" },
-            { type: "paragraph", text: "Lo más básico para el año 2200." },
-            { type: "paragraph", text: "Los enemigos serán aleatorios y no podrás saber nada de ellos ya que no podrás espiarles efectivamente." },
-            { type: "paragraph", text: "Solo podrás saber como contrarrestar su flota una vez que ocurra la primera batalla (viendo el log y los componentes enemigos), que en el early game suele ser también la última, así que lo más viable es prepararse contra todo." },
-            { type: "paragraph", text: "Si tienes problemas de amebas o drones mineros, usa [[icon+:energyWeapon|armas de energía]]. Si tienes problemas con entidades de energía, usa [[icon+:kineticWeapon|armas cinéticas]]. Simplemente, haz el protocolo de primer contacto y mira el [[icon+:armor|blindaje]] y escudo." },
-            { type: "note", text: "Solo [[icon+:destroyer|destructores]]" },
-            { type: "paragraph", text: "Muy caros en el early game y muy débiles contra [[icon+:corvette|corbetas]], mejor no usarlos." },
+
+            { type: "heading", text: "Solo amebas espaciales", level: 2 },
+            { type: "paragraph", text: "Lo más básico, y solo está disponible desde el año 2200 si empiezas con los principios Maestros de bestias, Enjambre salvaje, Biodrones o Rancheros espaciales. Con cualquier otro imperio, empieza con una flota normal y pásate a la fauna cuando puedas clonarla." },
+            { type: "paragraph", text: "Las amebas solo cuestan [[icon+:food|comida]], así que puedes dedicar tus [[icon+:alloys|aleaciones]] a bases estelares y a expandirte. Úsalas igual que las [[icon+:corvette|corbetas]]: en gran cantidad y contra objetivos pequeños. No tienen [[icon+:shield|escudos]] y su [[icon+:armor|blindaje]] es muy bajo, por lo que tendrás pérdidas en cada combate." },
+
+            { type: "heading", text: "Cómo conseguir otras especies", level: 2 },
+            {
+                type: "list", items: [
+                    "**Capturar:** investiga los [Cepos gravitatorios](tech-tree.html#tech_gravity_wells) y atrapa la fauna salvaje que encuentres. Necesitas espacio libre en el vivero.",
+                    "**Clonar:** con la [Reproducción artificial](tech-tree.html#tech_alien_cloning) ya puedes producir los ejemplares más jóvenes en un puerto de bestias. Las [Incubadoras mejoradas](tech-tree.html#tech_improved_incubators) desbloquean los medianos y los [Gases metabólicos](tech-tree.html#tech_metabolic_gases), los adultos.",
+                    "**Atraer:** al completar las tradiciones de Domesticación desbloqueas los señuelos del vacío, uno por especie."
+                ]
+            },
             { type: "divider" },
 
             { type: "heading", text: "Mitad de juego" },
-            { type: "note", text: "Solo [[icon+:corvette|corbetas]]" },
-            { type: "paragraph", text: "En caso de una flota solo de [[icon+:corvette|corbetas]], son útiles con disruptores, muy destructivos. En cambio, te aseguras pérdidas en cada combate." },
-            { type: "note", text: "Solo [[icon+:cruiser|cruceros]]" },
-            { type: "paragraph", text: "Si has centrado tu investigación militar en [[icon+:explosiveWeapon|misiles]], es posible que tengas ya los [[icon+:explosiveWeapon|misiles]] de remolino de primer nivel. Aunque son menos eficaces, ya puedes empezar a montar tu flota de [[icon+:cruiser|cruceros]] artilleros de [[icon+:explosiveWeapon|misiles]]." },
+
+            { type: "heading", text: "Una sola especie por flota", level: 2 },
+            { type: "paragraph", text: "Cada especie tiene su propia [[icon+:speed|velocidad]] y su propio alcance. Si las mezclas sin cuidado, las rápidas llegan solas al combate y mueren antes de que las lentas empiecen a disparar. Las cohortes de cristal son las más rápidas y las ballenas espaciales, las más lentas." },
+
+            { type: "heading", text: "Solo amebas espaciales madre", level: 2 },
+            { type: "paragraph", text: "Es la versión de fauna de los [[icon+:cruiser|cruceros]] portahangares. La madre ya lleva naves de ataque propias y puedes añadirle más con las mutaciones de flagelos, que mejoran con la misma [[icon+:technology|tecnología]] que los [[icon+:strikeCraft|hangares]] normales. Es la opción más equilibrada de esta etapa: solo cuesta [[icon+:food|comida]] y sirve contra naves pequeñas y medianas." },
+
+            { type: "heading", text: "Solo entidades cristalinas", level: 2 },
+            { type: "paragraph", text: "Se pagan con minerales y unos pocos cristales raros. Son rápidas y hacen buen daño, pero solo tienen [[icon+:hull|casco]]: ni [[icon+:armor|blindaje]] ni [[icon+:shield|escudos]]. Úsalas para perseguir flotas débiles y ocupar sistemas, no en guerras de desgaste." },
+
+            { type: "heading", text: "Primeras mutaciones", level: 2 },
+            { type: "paragraph", text: "Las [Mutaciones controladas](tech-tree.html#tech_controlled_mutations) dan tres espacios de mutación por criatura y las [Mutaciones controladas avanzadas](tech-tree.html#tech_controlled_mutations_2), otros tres. Una criatura sin mutaciones está muy por debajo de una nave normal, así que son tu prioridad de investigación." },
             { type: "divider" },
 
             { type: "heading", text: "Juego tardío" },
-            { type: "note", text: "Solo [[icon+:cruiser|cruceros]]" },
-            { type: "paragraph", text: "Una opción rápida de investigar y muy eficaz contra flotas de IA. Solo [[icon+:cruiser|cruceros]] artilleros de [[icon+:explosiveWeapon|misiles]] son más que suficientes para hacer frente incluso a flotas superiores en [[icon+:fleetPower|potencia de flota]]. Solo necesitan dos armas, los [[icon+:explosiveWeapon|misiles]] de remolino y los [[icon+:explosiveWeapon|misiles merodeadores]], así que es muy sencillo obtener el máximo daño muy pronto. Además, los [[icon+:cruiser|cruceros]] con triple postquemador tienen una gran [[icon+:speed|velocidad]], ideal antes de tener portales o mientras construyes tu red de hiperrelés." },
-            { type: "paragraph", text: "Hay que destacar un punto negativo, y es que estos [[icon+:cruiser|cruceros]] sufren mucho contra flotas de artillería que no son de [[icon+:explosiveWeapon|misiles]] o contra flotas muy buffadas por la dificultad, como las de crisis de mitad de juego, los imperios caídos y despertados y la crisis de fin de juego. En el caso de las crisis de mitad de juego, lo más probable es que puedas superarlas con estas flotas aunque sufriendo algunas pérdidas. Sin embargo, contra imperios caídos/despertados y crisis de fin de juego, si no eres capaz de ganar en una sola batalla, sufrirás tantas pérdidas a pesar de ganar algunos combates iniciales, que perderás por desgaste, ya que no serás capaz de destruir las flotas enemigas al completo y simplemente huirán mientras que las tuyas sí sufrirán pérdidas batalla tras batalla." },
-            { type: "note", text: "Solo [[icon+:battleship|acorazados]]" },
-            { type: "paragraph", text: "[[icon+:battleship|Acorazados]] artilleros combinados con [[icon+:battleship|acorazados]] portahangares. Esta combinación es la definitiva, si bien es mucho más cara de construir y de investigar, pero merece la pena. Los artilleros son tu fuente principal de daño contra objetivos grandes y medianos, mientras que los portahangares son el escudo defensivo de los artilleros, además de la fuente principal de daño contra objetivos pequeños y medianos. Eficaces contra imperios caídos/despertados y crisis de mitad y fin de juego por igual. No obstante, es posible que a esta altura aún no cuentes con la artillería [[icon+:kineticWeapon|cinética]] o algún [[icon+:slotX|arma X]] necesaria para que esta combinación funcione adecuadamente." },
+
+            { type: "heading", text: "Solo cutoloides", level: 2 },
+            { type: "paragraph", text: "Son la artillería de la [[icon+:spaceFauna|fauna espacial]] y la mejor fuente de daño para la [[icon+:navalCapacity|capacidad naval]] que ocupan. Su arma natural tiene un alcance de 120, igual que la artillería [[icon+:kineticWeapon|cinética]], y es muy buena contra [[icon+:shield|escudos]]." },
+            { type: "paragraph", text: "Su mutación única, la [Fuente gástrica](tech-tree.html#tech_unique_mutation_cutholoid), alcanza 180, más que la [[icon+:energyWeapon|lanza de taquiones]], y destroza el [[icon+:armor|blindaje]] y el [[icon+:hull|casco]]. Completa el diseño con rayos de [taquiones](tech-tree.html#tech_energy_lance_2) y [gigabombardas](tech-tree.html#tech_mass_accelerator_2)." },
+            { type: "paragraph", text: "Su punto débil es la defensa: mucho [[icon+:armor|blindaje]], poco [[icon+:hull|casco]] y nada de [[icon+:shield|escudos]]. Además, sus armas de largo alcance siguen mal a las naves pequeñas, así que necesitan a alguien delante." },
+
+            { type: "heading", text: "Gusanos del vacío adultos", level: 2 },
+            { type: "paragraph", text: "Combinan [[icon+:explosiveWeapon|misiles]] que atraviesan los [[icon+:shield|escudos]] con un mordisco muy potente a corta distancia. Aguantan un poco menos que los cutoloides y hacen bastante menos daño, pero tienen mucho más [[icon+:hull|casco]] y son algo más rápidos. Son una buena opción si puedes pagar minerales y [[icon+:food|comida]] a la vez." },
             { type: "divider" },
 
             { type: "heading", text: "Final de juego" },
-            { type: "note", text: "[[icon+:battleship|Acorazados]]" },
-            { type: "paragraph", text: "De 1 a 3 [[icon+:titan|titanes]], el resto mitad de [[icon+:battleship|acorazados]] artilleros y mitad de [[icon+:battleship|acorazados]] portahangares." },
+
+            { type: "heading", text: "Cutoloides y bueyes ballena", level: 2 },
+            { type: "paragraph", text: "La excepción a la regla de una sola especie, porque los dos tienen la misma [[icon+:speed|velocidad]] base. Equivale a la flota de [[icon+:battleship|acorazados]] artilleros y portahangares." },
             {
-                type: "list", items: [
-                    "El titán sirve de buffer/debuffer. Si llevas más de uno, cada uno debe llevar un aura ofensiva distinta.",
-                    "Los [[icon+:battleship|acorazados]] artilleros son la principal fuente de daño.",
-                    "Los [[icon+:battleship|acorazados]] portahangares sirven de escudo defensivo contra naves más pequeñas como [[icon+:corvette|corbetas]], [[icon+:destroyer|destructores]], naves de ataque y fragatas, para que no alcancen a los [[icon+:battleship|acorazados]] artilleros."
+                type: "columns",
+                columns: [
+                    [{ type: "paragraph", text: "Los cutoloides son la fuente principal de daño contra objetivos grandes. Mantenlos con armas de largo alcance." }],
+                    [{ type: "paragraph", text: "Los bueyes ballena son el muro: la criatura que más aguanta por [[icon+:navalCapacity|capacidad naval]] y con los tres tipos de defensa. Con mutaciones de flagelos llevan naves de ataque que protegen a los cutoloides de naves pequeñas." }]
                 ]
             },
-            { type: "note", text: "[[icon+:cruiser|Cruceros]]" },
-            { type: "paragraph", text: "Solo [[icon+:cruiser|cruceros]] artilleros de [[icon+:explosiveWeapon|misiles]]." },
-            { type: "paragraph", text: "Meta contra flotas de imperios de la IA. Menos eficaz contra imperios caídos, despertados y crisis de mitad y final de juego." },
-            { type: "paragraph", text: "Gracias al [[icon+:combatComputer|ordenador de combate]] de artillería, estos [[icon+:cruiser|cruceros]] tratarán de alejarse continuamente de los enemigos mientras lanzan una saturación de [[icon+:explosiveWeapon|misiles]] imposible de detener por [[icon+:pointDefense|defensa de punto]] normal." },
-            { type: "paragraph", text: "Solo pueden ser superados por naves con mayor rango de ataque, por ejemplo, la flota mixta de [[icon+:battleship|acorazados]], las naves de imperio caído o las de crisis." },
-            { type: "paragraph", text: "Su extrema [[icon+:speed|velocidad]] con triple postquemador hace que sean más rápidas que cualquier otra nave del juego, excepto las [[icon+:corvette|corbetas]]." },
-            { type: "note", text: "[[icon+:corvette|Corbetas]]" },
-            { type: "paragraph", text: "El enjambre de [[icon+:corvette|corbetas]] con disruptores tiene dos usos principales en los que destaca por encima de todas las demás." },
+
+            { type: "heading", text: "Amebas espaciales madre con Sanguinave", level: 2 },
+            { type: "paragraph", text: "La mutación única de las amebas, [Sanguinave](tech-tree.html#tech_unique_mutation_space_amoeba), hace que la madre se cure con el daño que causa. Con el resto de espacios llenos de [superflagelos](tech-tree.html#tech_strike_craft_3), tienes una flota de naves de ataque ideal para guerras largas lejos de tus astilleros." },
+
+            { type: "heading", text: "Troikas de gusanos del vacío", level: 2 },
+            { type: "paragraph", text: "Es lo más parecido a los [[icon+:titan|titanes]] que tiene la fauna. Tiene muchísimo [[icon+:hull|casco]], pero ocupa lo mismo que dos cutoloides, que hacen más daño. Úsala como punta de lanza delante de otros gusanos, no como base de tu flota." },
+
+            { type: "heading", text: "Contra quién usarlas", level: 2 },
             {
                 type: "list", items: [
-                    "**Carne de cañón:** en grandes combates de flotas, los [[icon+:battleship|acorazados]] portahangares no son suficientes para proteger a los [[icon+:battleship|acorazados]] artilleros. Por tanto, se suman grandes cantidades de [[icon+:corvette|corbetas]] como muro desechable.",
-                    "**Flota defensiva pírrica:** en caso de necesidad, esta flota puede ganar en 1vs1 a cualquier otra flota del juego que no sea especializada contra ella (como [[icon+:cruiser|cruceros]] de disruptores), aunque sufriendo en muchos casos una victoria pírrica, siendo suficiente para expulsar invasores. Además, al ser una flota de [[icon+:corvette|corbetas]], tiene una mucho mayor [[icon+:speed|velocidad]] para llegar a cualquier rincón de tu imperio."
+                    "**Imperios de la IA:** cualquiera de estas flotas funciona si está mutada y al día de [[icon+:technology|tecnología]].",
+                    "**Azote Prethoryn:** cutoloides con Fuente gástrica y rayos de taquiones, ya que el enemigo no tiene [[icon+:shield|escudos]].",
+                    "**Invasores Extradimensionales:** bueyes ballena y cutoloides con gigabombardas. El arma natural de ambos es muy buena contra [[icon+:shield|escudos]], la principal defensa de esta crisis.",
+                    "**Imperios caídos, despertados y otras crisis:** úsalas como apoyo de una flota mecánica o biológica. A igualdad de [[icon+:technology|tecnología]], la fauna suele rendir peor que las naves normales en esta etapa."
                 ]
             },
+            { type: "divider" },
+
+            { type: "heading", text: "Cómo potenciar tu fauna" },
+            {
+                type: "list", items: [
+                    "**Tradiciones de Domesticación:** abaratan la clonación, y con Instinto asesino ganas un 15% de daño y de [[icon+:speed|velocidad]].",
+                    "**Política de Regulación metabólica:** el Acelerador de crecimiento hace crecer antes a tus criaturas a cambio de más mantenimiento. Cuando ya tengas los adultos que quieres, cambia al Racionamiento de nutrientes.",
+                    "**Política de Crecimiento de la [[icon+:spaceFauna|fauna espacial]]:** déjala en Controlado para que no crezcan por encima de tu [[icon+:navalCapacity|capacidad naval]].",
+                    "**Mutaciones generales:** el Tejido elástico da un 35% más de [[icon+:hull|casco]], [[icon+:armor|blindaje]] y [[icon+:shield|escudos]], y las Sinapsis de combate, un 15% más de daño y de cadencia de fuego. El primero es mejor para las criaturas que van delante y las segundas, para la artillería."
+                ]
+            },
+            { type: "divider" },
+
+            { type: "heading", text: "Defensas" },
+            { type: "paragraph", text: "La fauna no tiene plataformas de defensa propias, así que usa las defensas mecánicas o biológicas de tu imperio. Tu flota de fauna es el complemento: colócala detrás de la [[icon+:starbase|base estelar]] para que esta reciba los primeros disparos, sobre todo si es de cutoloides." },
 
             { type: "divider" },
             { type: "quote", text: "Arregla la fauna espacial... ¡PAAAAARAAAAAAAAAADOOOOOOOOOX!", cite: "Capitán Marla" }

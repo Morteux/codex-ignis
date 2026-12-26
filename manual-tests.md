@@ -79,7 +79,10 @@ las de las tareas que se cierren desde ahora.
   - RESPUESTA:
 
 ## Wiki
-
+- **T5305** *Flotas de fauna espacial*: abre la wiki, artículo «Diseño de flotas de fauna espacial»: ya no habla de flotas
+  mecánicas, sino de fauna propia por etapa de partida. Lee las composiciones recomendadas y di cuáles no encajan con tu
+  experiencia, sobre todo «Cutoloides y bueyes ballena» y «Contra quién usarlas».
+  - RESPUESTA:
 - **T5303** *título de flota biológica*: abre el artículo «Diseño de flotas biológicas», sección «Final de juego»: el
   subtítulo debe decir «Tejedores + Aguijones/Heraldos» (también en en y jp).
   - RESPUESTA:

@@ -164,7 +164,7 @@ async def run(t):
         "flotas-contra-crisis": weapons | {"hull", "armor", "shield", "explosiveWeapon", "strikeCraft", "pointDefense", "flak", "slotX", "slotT", "combatComputer", "corvette", "destroyer", "cruiser", "battleship"},
         "diseño-flotas-mecnicas": weapons | stations | {"explosiveWeapon", "strikeCraft", "pointDefense", "cloaking", "slotX", "combatComputer", "cruiser", "battleship", "titan"},
         "diseño-flotas-biologicas": weapons | stations | {"armor", "evasion", "speed", "cloaking", "slotG", "slotX", "slotT", "titan", "weaver", "harbinger"},
-        "diseño-flotas-fauna-espacial": weapons | {"explosiveWeapon", "pointDefense", "speed", "combatComputer", "fleetPower", "corvette", "cruiser", "battleship", "titan", "spaceFauna"},
+        "diseño-flotas-fauna-espacial": weapons | {"explosiveWeapon", "strikeCraft", "hull", "armor", "shield", "speed", "navalCapacity", "food", "technology", "corvette", "cruiser", "battleship", "titan", "spaceFauna"},
         "mecanica-crecimiento-naves-biologicas": {"mauler", "harbinger", "weaver", "starbase", "food", "alloys"},
         "titanes-aura": {"titan", "battleship"},
         "simulacion-combate": {"technology", "edict", "fleet"},
