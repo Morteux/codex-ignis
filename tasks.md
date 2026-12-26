@@ -1,6 +1,6 @@
 # Codex Ignis — tareas pendientes
 
-> Progreso: **258 / 294 tareas (88%)**
+> Progreso: **258 / 295 tareas (87%)**
 
 Leyenda: `[ ]` pendiente · `[x]` hecha · ❓ espera tu decisión. Reglas: `~/.claude/CLAUDE.md` §7. Diseño: el DDW (`docs/DDW.md`, `CLAUDE.md` §1). Secciones terminadas: `tasks-archive.md`. Pruebas manuales: `manual-tests.md`. El orden de las secciones es una propuesta.
 
@@ -18,7 +18,7 @@ Cubre todo el sitio: wiki (`index.html`, `js/app.js`, `js/content.js`), bingo, A
 
 ## 50 · Shipyard, diseñador de naves y flotas (dueño, 2026-12-03)
 Herramienta nueva del sitio, con selector de versión como el de Architect. Dos partes: un **diseñador de naves** (diseños compartidos por enlace) y un **diseñador de flotas** (cuántas naves de cada diseño caben en un límite de mando, cuánto cuestan y cuánto tardan en construirse). **No es un simulador de combate**: ni batallas ni resultados de flota contra flota (dueño).
-**Aplazada (dueño, 2026-12-03):** la herramienta no entra en la versión 1.0 del sitio; solo se hizo T5011 (página provisional); T5001–T5010 esperan a después de la 1.0.
+**Aplazada (dueño, 2026-12-03):** la herramienta no entra en la versión 1.0 del sitio; solo se hizo T5011 (página provisional); T5001–T5010, T5012 y T5013 esperan a después de la 1.0.
 - [ ] **T5001** Sección de Shipyard en el DDW (pestaña «DDW» del Google Doc): alcance (las dos partes, sin simulación de combate), página `shipyard.html` (nombre y archivo según T5804), datos por versión, qué incluyen las estadísticas (valores base del casco, las secciones y los componentes; los modificadores de tecnologías, imperio y líderes fuera o como unas pocas entradas opcionales: decidirlo y anotarlo), formato del enlace, idiomas (según `LOCALISATION_PLAN.md`) y, desde los archivos del juego: cómo se calculan el tiempo de construcción, el coste y el mantenimiento de una nave, cómo construyen en paralelo varios astilleros (¿una nave por astillero a la vez?), el límite de mando (`COMMAND_LIMIT_BASE = 50` en `common/defines/00_defines.txt`) y la capacidad naval, y la fórmula de potencia de flota de los defines (`MILITARY_POWER_*`: `power = ((effective_health × damage_per_day) ^ 0.65) × 0.25` con los pesos de casco, blindaje, escudo, daño, penetración, seguimiento, alcance, misiles y defensa de punto); lo que necesite al dueño, como tarea nueva con `❓ Bloqueada`
   - Pregunta: aplazada hasta después de la versión 1.0 (dueño, 2026-12-03).
   - Respuesta: un astillero construye una nave. Por ejemplo, una base estelar puede tener hasta 6 astilleros y luego hay muchas otras formas de conseguir astilleros (dueño, 2026-12-24).
@@ -42,6 +42,12 @@ Herramienta nueva del sitio, con selector de versión como el de Architect. Dos 
   - ❓ Bloqueada: aplazada hasta después de la versión 1.0 (dueño, 2026-12-03).
   - Respuesta: _pendiente_
   - Nota: prueba manual al cerrarla: en `shipyard.html` elige Acorazado, la sección media de 3 ranuras L y artillería cinética en cada una: las ranuras solo ofrecen armas de su tamaño y el panel muestra el coste en aleaciones, el mantenimiento, la potencia (en rojo si falta reactor) y el daño por día.
+- [ ] **T5013** Interfaz del diseñador de naves exactamente igual que la del juego en las partes de estadísticas y de componentes (dueño, 2026-12-26): misma disposición, ranuras, iconos, colores, textos y orden de los datos que el diseñador de naves de Stellaris; la imagen 3D de la nave no se reproduce: en su sitio va una imagen fija provisional que no cambia con el diseño
+  - Nota: concreta el aspecto del panel de estadísticas y de los componentes de T5005.
+  - Nota: la referencia es la interfaz del juego instalado (última versión): sus archivos de interfaz y capturas del diseñador; no inventar lo que no se vea ahí.
+  - ❓ Bloqueada: aplazada con el diseñador hasta después de la versión 1.0 (dueño, 2026-12-03).
+  - Respuesta: _pendiente_
+  - Nota: prueba manual al cerrarla: abre el mismo diseño en `shipyard.html` y en el juego: las estadísticas y los componentes se ven igual y en el mismo orden; al cambiar de casco o de componentes, la imagen de la nave no cambia.
 - [ ] **T5006** Compartir un diseño por enlace: el diseño (versión de datos, casco, secciones, componentes) codificado en el hash de la URL, lo bastante corto para pegarlo en Discord; botón «Copiar enlace»; al abrir el enlace se recupera el diseño en su versión, y los ids que ya no existen en esa versión salen como aviso, no se pierden en silencio; pruebas
   - ❓ Bloqueada: aplazada hasta después de la versión 1.0 (dueño, 2026-12-03).
   - Respuesta: _pendiente_
@@ -63,9 +69,12 @@ Herramienta nueva del sitio, con selector de versión como el de Architect. Dos 
   - ❓ Bloqueada: aplazada hasta después de la versión 1.0 (dueño, 2026-12-03).
   - Respuesta: _pendiente_
   - Nota: prueba manual al cerrarla: abre `index.html`: el resumen de Shipyard sale con los demás y su enlace abre `shipyard.html`.
-- [ ] **T5012** Imágenes de diseños de la wiki en el idioma del lector (feedback F3 de los revisores, dueño, 2026-12-05): las imágenes de diseños de los artículos de naves y flotas salen del diseñador (generadas por idioma, o el artículo incrusta el diseño) en vez de capturas fijas del juego, para que sigan el idioma de la página
+- [ ] **T5012** Diseños de nave y de flota interactivos en los artículos de la wiki, solo de lectura (dueño, 2026-12-26): un artículo incrusta un diseño de nave o de flota hecho por el dueño y guardado en la propia web, y el lector lo ve con la interfaz del diseñador (T5013) y puede consultarlo, pero no cambiarlo. A futuro sustituye a las capturas del juego de los artículos de naves y flotas
+  - Nota: también resuelve el feedback F3 de los revisores (dueño, 2026-12-05): los diseños salen en el idioma de la página, cosa que una captura fija no puede hacer.
+  - Nota: por decidir al hacerla: cómo guarda el dueño un diseño en la web (p. ej. un archivo de datos con el código del enlace de T5006 y T5007) y cómo lo cita un artículo de `js/content.js`.
   - ❓ Bloqueada: aplazada con el diseñador hasta después de la versión 1.0 (dueño, 2026-12-05).
   - Respuesta: _pendiente_
+  - Nota: prueba manual al cerrarla: abre un artículo con un diseño de nave y otro de flota incrustados: se ven como en el diseñador, se pueden consultar los datos de cada componente, no se puede cambiar nada, y con EN y JP cambian de idioma.
 
 ## 52 · Testellaris: preguntas nuevas de 4.6, con combate (dueño, 2026-12-04)
 Preguntas nuevas para el banco 4.6.0 en las cuatro categorías (Ingeniería, Física, Sociedad, Unidad) y los cinco niveles. **El combate es la prioridad**: es uno de los temas principales del canal de YouTube del dueño y el banco casi no pregunta por él (258 preguntas de `ships`, casi todas datos de componentes: tipo de daño, mejora, tecnología, alcance; casi nada de cómo funciona una batalla o una guerra). Mismas reglas que la sección 44 (`TESTELLARIS_GDD.md` §5): es/en/jp con los nombres oficiales del juego, con palabras propias, fuente citada y categorías equilibradas.
